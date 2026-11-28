@@ -1,151 +1,238 @@
 <!doctype html>
 <!--
-  Painel dos eventos que a conta pode consultar. Números e tabelas são calculados dos registros;
-  o evento selecionado define os atalhos administrativos.
+  Painel estático de gerenciamento dos eventos. Reúne indicadores, uma tabela de eventos e resumos de
+  inscrições e atividades. Os valores são definidos neste documento e os botões representam as ações
+  previstas para uma futura integração.
 -->
 <html lang="pt-BR">
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
+    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
+    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
+    abaixo definem a aparência e as interações desta tela.
   -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Gerenciar eventos | EAS</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programação</title>
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
+      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
+      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
+      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
+      complementar as anteriores.
     -->
-    <link href="assets/css/base.css" rel="stylesheet" />
-    <link href="assets/css/componentes.css" rel="stylesheet" />
-    <link href="assets/css/layout.css" rel="stylesheet" />
-    <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <link href="assets/css/paginas/gerenciamento-evento.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
     <!--
-      O tema é aplicado cedo para reduzir a troca de cores após a página aparecer. A preferência
-      fica em localStorage, separada dos registros do banco.
+      Estilos exclusivos desta tela em assets/css/paginas/gerenciamento-evento.css. Complementam as
+      folhas compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados
+      nesta página.
+    -->
+    <link rel="stylesheet" href="assets/css/paginas/gerenciamento-evento.css" />
+
+    <!--
+      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
+      navegador executa o arquivo após analisar o HTML.
     -->
     <script src="assets/js/tema.js"></script>
-    <link href="assets/css/funcionalidades.css" rel="stylesheet" />
   </head>
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
+    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
+    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
   -->
   <body>
     <!--
-      O cabeçalho não está repetido neste arquivo. componente.js busca includes/header.html e
-      preenche este contêiner antes de app.js montar a navegação.
+      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
+      locais funcione corretamente.
     -->
     <div id="header-container"></div>
     <!--
-      Região principal da página: main identifica o conteúdo central. Os IDs e classes também
-      são pontos de ligação com app.js; alterá-los exige revisar os seletores do script.
+      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+      referências para âncoras e scripts.
     -->
     <main class="painel">
       <!--
-        Área do menu do organizador. paineladm.js carrega os links e app.js acrescenta o seletor
-        de eventos e o contexto da URL.
+        Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e
+        destaca o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as
+        telas administrativas, sem aplicar controle de acesso.
       -->
       <div id="painel-adm"></div>
       <div class="titulo-painel">
         <div class="texto-painel">
-          <p class="h5-fraco">PAINEL / EVENTOS / GERENCIAMENTO</p>
+          <h5 class="h5-fraco">PAINEL / EVENTOS / GERENCIAMENTO</h5>
           <h1>Gerenciar eventos</h1>
           <p>
             Acompanhe inscrições, pagamentos, mapas e atividades em um só lugar.
           </p>
         </div>
-        <button class="btn-confirmacao btn-painel" type="button">
-          + Novo evento
-        </button>
+        <button class="btn-confirmacao btn-painel">+ Novo evento</button>
       </div>
+      <!--
+        Faixa de indicadores do painel. Cada cartão combina ícone, valor e legenda para facilitar a
+        comparação. Todos os números são exemplos definidos no HTML e não são atualizados por uma
+        consulta.
+      -->
       <div class="card-informativos">
         <div class="card-informacao">
           <h5 class="h5-fraco">Eventos ativos</h5>
-          <h2>—</h2>
-          <h5 class="h5-fraco">Carregando registros…</h5>
+          <h2>04</h2>
+          <h5 class="h5-fraco">2 com inscrições abertas</h5>
         </div>
         <div class="card-informacao">
           <h5 class="h5-fraco">Inscritos</h5>
-          <h2>—</h2>
-          <h5 class="h5-fraco">Carregando registros…</h5>
+          <h2>1.248</h2>
+          <h5 class="h5-fraco">+84 nos últimos 7 dias</h5>
         </div>
         <div class="card-informacao">
           <h5 class="h5-fraco">Pagamentos</h5>
-          <h2>—</h2>
-          <h5 class="h5-fraco">Carregando registros…</h5>
+          <h2>87%</h2>
+          <h5 class="h5-fraco">Das inscrições pagas</h5>
         </div>
         <div class="card-informacao">
           <h5 class="h5-fraco">Credenciados</h5>
-          <h2>—</h2>
-          <h5 class="h5-fraco">Carregando registros…</h5>
+          <h2>642</h2>
+          <h5 class="h5-fraco">Atualizado hoje</h5>
         </div>
       </div>
+      <!--
+        Listagem central do painel, com título, descrição e tabela. Os registros e as opções visuais de
+        gestão são exemplos fixos; os estilos existentes determinam a distribuição e a leitura em telas
+        menores.
+      -->
       <div class="integrantes-equipe">
         <h3>Eventos cadastrados</h3>
         <h5 class="h5-fraco">
           Selecione um evento para consultar ou gerenciar.
         </h5>
         <!--
-          Tabela para dados com relação entre linhas e colunas. th com scope=col identifica os
-          cabeçalhos; tbody recebe os registros exibidos pela aplicação.
+          Tabela de dados organizada em cabeçalho e corpo. As colunas representam: Evento, Período,
+          Inscritos, Pagamento, Situação, Ação. thead reúne os títulos; tbody contém as linhas, cada uma
+          formada por células na mesma ordem. As linhas são exemplos definidos no HTML e não são
+          consultadas de um cadastro.
         -->
         <table>
           <thead>
             <tr>
-              <th scope="col">Evento</th>
-              <th scope="col">Período</th>
-              <th scope="col">Inscritos</th>
-              <th scope="col">Pagamento</th>
-              <th scope="col">Situação</th>
-              <th scope="col">Ação</th>
+              <th>Evento</th>
+              <th>Período</th>
+              <th>Inscritos</th>
+              <th>Pagamento</th>
+              <th>Situação</th>
+              <th>Ação</th>
             </tr>
           </thead>
-          <tbody></tbody>
+          <tbody>
+            <tr>
+              <td><h5>Semana de Tecnologia 2026</h5></td>
+              <td><p>20–22 nov</p></td>
+              <td><p>428 / 500</p></td>
+              <td><span class="elemento-table">Gratuito</span></td>
+              <td><span class="elemento-table">Publicado</span></td>
+              <td><a href="#">Gerenciar →</a></td>
+            </tr>
+            <tr>
+              <td><h5>Simpósio de Pesquisa</h5></td>
+              <td><p>04–05 dez</p></td>
+              <td><p>172 / 300</p></td>
+              <td><span class="elemento-table table-amrelo">Conferir</span></td>
+              <td><span class="elemento-table">Publicado</span></td>
+              <td><a href="#">Gerenciar →</a></td>
+            </tr>
+            <tr>
+              <td><h5>Oficina de Robótica</h5></td>
+              <td><p>13 dez</p></td>
+              <td><p>48 / 60</p></td>
+              <td><span class="elemento-table">Concluído</span></td>
+              <td><span class="elemento-table">Rascunho</span></td>
+              <td><a href="#">Editar →</a></td>
+            </tr>
+          </tbody>
         </table>
       </div>
+      <!--
+        Resumo estático de inscrições e pagamentos do evento selecionado no exemplo. As quantidades são
+        textos do HTML e o botão de lista não possui um carregamento de inscritos associado.
+      -->
       <div class="inscricoes">
-        <!-- Conteúdo criado por app.js a partir dos registros do banco; não cadastre eventos diretamente neste HTML. -->
-        <p class="eas-carregamento" role="status">
-          Carregando inscrições do evento…
-        </p>
+        <h3>Inscritos e pagamentos</h3>
+        <h5 class="h5-fraco">Evento selecionado: Semana de Tecnologia 2026</h5>
+        <h1 class="numero-inscritos">428</h1>
+        <h5 class="h5-fraco texto-inscritos">participantes inscritos</h5>
+        <span class="micro-table"
+          ><p>Validar entrada dos inscritos</p>
+          <span class="inscricoes-elemt">382</span></span
+        >
+        <span class="micro-table"
+          ><p>Criar e gerenciar eventos</p>
+          <span class="inscricoes-elemt elemt-amrelo">46</span></span
+        >
+        <button class="btn-segundario">Ver lista de inscritos</button>
       </div>
+      <!--
+        Resumo visual das atividades, locais e certificados da equipe. O esquema usa elementos de texto
+        posicionados pelo CSS. O botão representa o acesso à gestão de atividades, sem acionar uma
+        operação conectada.
+      -->
       <div class="mapa-atividades">
-        <!-- Conteúdo criado por app.js a partir dos registros do banco; não cadastre eventos diretamente neste HTML. -->
-        <p class="eas-carregamento" role="status">Carregando programação…</p>
+        <h3>Certificados da equipe</h3>
+        <h5 class="h5-fraco">
+          Emita certificados para quem cumpriu as funções.
+        </h5>
+        <div class="mapa-container">
+          <div class="mapa">
+            <span class="elemento-mapa">AUDITÓRIO</span>
+            <span class="elemento-mapa">LAB 02</span>
+          </div>
+          <div class="informacoes-extra">
+            <h4>12 atividades programadas</h4>
+            <h5 class="h5-fraco">4 locais cadastrados</h5>
+            <h5 class="h5-fraco">8 palestrantes confirmados</h5>
+            <button class="btn-confirmacao btn-cetificado">
+              Gerenciar atividades
+            </button>
+          </div>
+        </div>
       </div>
     </main>
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
+      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
     -->
     <div id="footer-container"></div>
     <!--
-      Carrega os fragmentos compartilhados e registra interações comuns. componentesProntos
-      informa quando cabeçalho e rodapé já estão disponíveis.
+      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
+      que declaram um redirecionamento de demonstração.
     -->
     <script src="assets/js/componente.js"></script>
     <!--
-      Carrega o menu administrativo em escopo isolado e destaca a página atual. app.js aguarda
-      painelPronto antes de ajustar os destinos.
+      Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e
+      identifica o link da página atual. aria-current e a classe de seleção comunicam a posição no
+      painel.
     -->
     <script src="assets/js/paineladm.js"></script>
     <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
+      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+      permanecem definidos no HTML.
     -->
     <script
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
-    ></script>
-    <script
-      nomodule=""
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
     <!--
-      Módulo principal: type=module permite import/export e aguarda a leitura do HTML. app.js
-      importa banco.js, verifica a sessão e conecta os controles desta página.
+      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+      acrescentar regras de negócio.
     -->
-    <script src="assets/js/app.js" type="module"></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
   </body>
 </html>

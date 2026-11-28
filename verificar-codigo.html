@@ -1,169 +1,208 @@
 <!doctype html>
 <!--
-  Validação do código temporário e definição de uma nova senha. Código e validade são conferidos
-  pelos serviços, não apenas pelo formato dos campos.
+  Etapa visual de digitação de quatro dígitos para recuperação de senha. Os atributos dos inputs limitam
+  o formato aceito pelo navegador. O endereço exibido é ilustrativo; o envio navega à home sem conferir
+  um código ou redefinir credenciais.
 -->
 <html lang="pt-BR">
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
+    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
+    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
+    abaixo definem a aparência e as interações desta tela.
   -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Verificar código | EAS</title>
+
+    <!-- Estilos compartilhados em todas as páginas -->
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
+      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
+      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
+      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
+      complementar as anteriores.
     -->
-    <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <link href="assets/css/base.css" rel="stylesheet" />
-    <link href="assets/css/componentes.css" rel="stylesheet" />
-    <link href="assets/css/layout.css" rel="stylesheet" />
-    <link href="assets/css/paginas/verificar-codigo.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- Apenas particularidades da página -->
     <!--
-      O tema é aplicado cedo para reduzir a troca de cores após a página aparecer. A preferência
-      fica em localStorage, separada dos registros do banco.
+      Estilos exclusivos desta tela em assets/css/paginas/verificar-codigo.css. Complementam as folhas
+      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
+      página.
+    -->
+    <link rel="stylesheet" href="assets/css/paginas/verificar-codigo.css" />
+
+    <!--
+      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
+      navegador executa o arquivo após analisar o HTML.
     -->
     <script src="assets/js/tema.js"></script>
-    <link href="assets/css/funcionalidades.css" rel="stylesheet" />
   </head>
+
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
+    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
+    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
   -->
   <body class="page-acesso page-verificar-codigo">
     <!--
-      O cabeçalho não está repetido neste arquivo. componente.js busca includes/header.html e
-      preenche este contêiner antes de app.js montar a navegação.
+      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
+      locais funcione corretamente.
     -->
     <div id="header-container"></div>
+
     <!--
-      Região principal da página: main identifica o conteúdo central. Os IDs e classes também
-      são pontos de ligação com app.js; alterá-los exige revisar os seletores do script.
+      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+      referências para âncoras e scripts.
     -->
     <main class="area-acesso" id="section-verificar-codigo">
       <!--
-        Seção temática: Enviamos um código para xx*@gmail.com. O agrupamento organiza o
-        conteúdo; as classes determinam sua apresentação no CSS.
+        Cartão central de acesso. Agrupa o ícone, o título, o formulário e os atalhos relacionados à
+        etapa. aria-labelledby referencia o título visível e as classes permitem reaproveitar o mesmo
+        padrão de cartão nas telas de acesso.
       -->
       <section
-        aria-labelledby="titulo-verificacao"
         class="cartao cartao--acesso cartao--verificacao"
+        aria-labelledby="titulo-verificacao"
       >
-        <div aria-hidden="true" class="avatar avatar--acesso">
+        <div class="avatar avatar--acesso" aria-hidden="true">
           <ion-icon name="mail-unread-outline"></ion-icon>
         </div>
+
         <h1 class="titulo-acesso" id="titulo-verificacao">
           Enviamos um código para
-          <span class="email-enviado"> xx*@gmail.com </span>
+          <span class="email-enviado">xx*@gmail.com</span>
         </h1>
+
+        <!-- O e-mail exibido é apenas ilustrativo; não há autenticação sem backend. -->
         <!--
-          Formulário de entrada de dados. app.js intercepta submit com preventDefault, usa a
-          validação nativa e chama banco.js. required exige preenchimento; label com for
-          identifica o input correspondente.
+          Formulário com método GET e destino index.html. Os controles com name participam do envio
+          nativo; id identifica elementos e permite associar rótulos. required e os tipos dos campos
+          oferecem validação do navegador, sem executar regras de cadastro ou autenticação.
         -->
         <form
-          action="index.html"
           class="formulario-acesso formulario-acesso--centralizado"
           id="form-verificar-codigo"
+          action="index.html"
         >
           <!--
-            fieldset agrupa campos relacionados; legend dá nome ao grupo. Checkboxes permitem
-            escolher várias opções, cujos values são lidos pelo JavaScript.
+            Grupo dos quatro dígitos do código. legend identifica a finalidade do conjunto. inputmode
+            sugere teclado numérico, pattern exige um dígito por campo e maxlength limita o tamanho;
+            essas regras verificam o formato, não a validade de um código recebido.
           -->
           <fieldset class="grupo-verificacao">
             <legend>Digite o código para redefinir sua senha.</legend>
             <div class="grupo-codigo">
+              <!--
+                Controle de Primeiro dígito. Recebe texto; o placeholder é apenas uma dica e não
+                substitui o rótulo. required exige o preenchimento no envio que usa a validação nativa.
+                maxlength limita a entrada a 1 caracteres. pattern restringe o conteúdo a um único
+                dígito.
+              -->
               <input
-                aria-label="Primeiro dígito"
+                class="campo-codigo"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]"
+                maxlength="1"
                 autocomplete="one-time-code"
-                class="campo-codigo"
-                inputmode="numeric"
-                maxlength="1"
-                pattern="[0-9]"
                 placeholder="0"
-                required=""
-                type="text"
+                aria-label="Primeiro dígito"
+                required
               />
               <input
+                class="campo-codigo"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]"
+                maxlength="1"
+                placeholder="0"
                 aria-label="Segundo dígito"
-                class="campo-codigo"
-                inputmode="numeric"
-                maxlength="1"
-                pattern="[0-9]"
-                placeholder="0"
-                required=""
-                type="text"
+                required
               />
               <input
+                class="campo-codigo"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]"
+                maxlength="1"
+                placeholder="0"
                 aria-label="Terceiro dígito"
-                class="campo-codigo"
-                inputmode="numeric"
-                maxlength="1"
-                pattern="[0-9]"
-                placeholder="0"
-                required=""
-                type="text"
+                required
               />
               <input
-                aria-label="Quarto dígito"
                 class="campo-codigo"
-                inputmode="numeric"
-                maxlength="1"
-                pattern="[0-9]"
-                placeholder="0"
-                required=""
                 type="text"
+                inputmode="numeric"
+                pattern="[0-9]"
+                maxlength="1"
+                placeholder="0"
+                aria-label="Quarto dígito"
+                required
               />
             </div>
           </fieldset>
+
           <div class="opcoes-codigo">
             <p class="texto-auxiliar">
               Mudou de e-mail?
-              <a href="recuperar-senha.html"> Atualizar e-mail </a>
+              <a href="recuperar-senha.html">Atualizar e-mail</a>
             </p>
             <p class="texto-auxiliar">
               Não recebeu o código?
-              <a href="recuperar-senha.html"> Reenviar código </a>
+              <a href="recuperar-senha.html">Reenviar código</a>
             </p>
           </div>
-          <button class="btn-confirmacao" type="submit">Verificar</button>
+
+          <!-- Sem backend, não podemos validar o código nem afirmar sucesso. -->
+          <button type="submit" class="btn-confirmacao">Verificar</button>
         </form>
+
         <p class="texto-auxiliar suporte-acesso">
           Ainda precisa de ajuda?
-          <a href="informacoes.html#contato"> Fale conosco </a>
+          <a href="informacoes.html#contato">Fale conosco</a>
         </p>
         <p class="texto-prototipo">
-          Demonstração local: os registros são mantidos neste navegador.
+          Protótipo: o código não é validado nesta versão.
         </p>
       </section>
     </main>
+
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
+      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
     -->
     <div id="footer-container"></div>
+    <!-- JavaScript utilizado somente para os componentes de layout existentes -->
     <!--
-      Carrega os fragmentos compartilhados e registra interações comuns. componentesProntos
-      informa quando cabeçalho e rodapé já estão disponíveis.
+      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
+      que declaram um redirecionamento de demonstração.
     -->
     <script src="assets/js/componente.js"></script>
     <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
+      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+      permanecem definidos no HTML.
     -->
     <script
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
-    ></script>
-    <script
-      nomodule=""
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
     <!--
-      Módulo principal: type=module permite import/export e aguarda a leitura do HTML. app.js
-      importa banco.js, verifica a sessão e conecta os controles desta página.
+      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+      acrescentar regras de negócio.
     -->
-    <script src="assets/js/app.js" type="module"></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
   </body>
 </html>

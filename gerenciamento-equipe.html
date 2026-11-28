@@ -1,64 +1,81 @@
 <!doctype html>
 <!--
-  Gestão dos vínculos da equipe com o evento. O diálogo de edição é criado por app.js;
-  permissões e horas são verificadas por banco.js.
+  Painel estático de equipe do organizador. Exibe indicadores, integrantes, funções e um resumo de
+  certificados. Nomes, permissões e quantidades são exemplos de apresentação; os controles de gestão não
+  executam operações de cadastro ou emissão.
 -->
 <html lang="pt-BR">
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
+    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
+    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
+    abaixo definem a aparência e as interações desta tela.
   -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Gerenciar equipe | EAS</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programação</title>
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
+      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
+      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
+      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
+      complementar as anteriores.
     -->
-    <link href="assets/css/base.css" rel="stylesheet" />
-    <link href="assets/css/componentes.css" rel="stylesheet" />
-    <link href="assets/css/layout.css" rel="stylesheet" />
-    <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <link href="assets/css/paginas/gerenciamento-equipe.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
     <!--
-      O tema é aplicado cedo para reduzir a troca de cores após a página aparecer. A preferência
-      fica em localStorage, separada dos registros do banco.
+      Estilos exclusivos desta tela em assets/css/paginas/gerenciamento-equipe.css. Complementam as
+      folhas compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados
+      nesta página.
+    -->
+    <link rel="stylesheet" href="assets/css/paginas/gerenciamento-equipe.css" />
+
+    <!--
+      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
+      navegador executa o arquivo após analisar o HTML.
     -->
     <script src="assets/js/tema.js"></script>
-    <link href="assets/css/funcionalidades.css" rel="stylesheet" />
   </head>
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
+    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
+    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
   -->
   <body>
     <!--
-      O cabeçalho não está repetido neste arquivo. componente.js busca includes/header.html e
-      preenche este contêiner antes de app.js montar a navegação.
+      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
+      locais funcione corretamente.
     -->
     <div id="header-container"></div>
     <!--
-      Região principal da página: main identifica o conteúdo central. Os IDs e classes também
-      são pontos de ligação com app.js; alterá-los exige revisar os seletores do script.
+      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+      referências para âncoras e scripts.
     -->
     <main class="painel">
       <!--
-        Área do menu do organizador. paineladm.js carrega os links e app.js acrescenta o seletor
-        de eventos e o contexto da URL.
+        Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e
+        destaca o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as
+        telas administrativas, sem aplicar controle de acesso.
       -->
       <div id="painel-adm"></div>
       <div class="titulo-painel">
         <div class="texto-painel">
-          <p class="h5-fraco">PAINEL / EQUIPE / GERENCIAR</p>
+          <h5 class="h5-fraco">PAINEL / EQUIPE / GERENCIAR</h5>
           <h1>Gerenciamento de equipe</h1>
           <p>
             Defina funções, permissões e certificados da equipe organizadora.
           </p>
         </div>
-        <button class="btn-confirmacao btn-painel" type="button">
-          + Adicionar membro
-        </button>
+        <button class="btn-confirmacao btn-painel">+ Adicionar membro</button>
       </div>
+      <!--
+        Faixa de indicadores do painel. Cada cartão combina ícone, valor e legenda para facilitar a
+        comparação. Todos os números são exemplos definidos no HTML e não são atualizados por uma
+        consulta.
+      -->
       <div class="card-informativos">
         <div class="card-informacao">
           <h5 class="h5-fraco">Membros ativos</h5>
@@ -81,23 +98,30 @@
           <h5 class="h5-fraco">Aguardando validação</h5>
         </div>
       </div>
+      <!--
+        Listagem central do painel, com título, descrição e tabela. Os registros e as opções visuais de
+        gestão são exemplos fixos; os estilos existentes determinam a distribuição e a leitura em telas
+        menores.
+      -->
       <div class="integrantes-equipe">
         <h3>Integrantes da equipe</h3>
         <h5 class="h5-fraco">
           Organize cargos e permissões de cada participante.
         </h5>
         <!--
-          Tabela para dados com relação entre linhas e colunas. th com scope=col identifica os
-          cabeçalhos; tbody recebe os registros exibidos pela aplicação.
+          Tabela de dados organizada em cabeçalho e corpo. As colunas representam: Integrante, Função,
+          Permissões, Certificado, Ações. thead reúne os títulos; tbody contém as linhas, cada uma
+          formada por células na mesma ordem. As linhas são exemplos definidos no HTML e não são
+          consultadas de um cadastro.
         -->
         <table>
           <thead>
             <tr>
-              <th scope="col">Integrante</th>
-              <th scope="col">Função</th>
-              <th scope="col">Permissões</th>
-              <th scope="col">Certificado</th>
-              <th scope="col">Ações</th>
+              <th>Integrante</th>
+              <th>Função</th>
+              <th>Permissões</th>
+              <th>Certificado</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -106,92 +130,69 @@
                 <span class="foto-integrante"></span>
                 <h5>Manoela Amaral</h5>
               </td>
-              <td>
-                <p>Coordenação geral</p>
-              </td>
-              <td>
-                <span class="elemento-table"> Acesso total </span>
-              </td>
-              <td>
-                <span class="elemento-table"> Apto </span>
-              </td>
-              <td>
-                <a href="#"> Editar → </a>
-              </td>
+              <td><p>Coordenação geral</p></td>
+              <td><span class="elemento-table">Acesso total</span></td>
+              <td><span class="elemento-table">Apto</span></td>
+              <td><a href="#">Editar →</a></td>
             </tr>
             <tr>
               <td class="integrante">
                 <span class="foto-integrante"></span>
                 <h5>Gustavo Crisóstono</h5>
               </td>
-              <td>
-                <p>Credenciamento</p>
-              </td>
-              <td>
-                <span class="elemento-table"> Validar presença </span>
-              </td>
-              <td>
-                <span class="elemento-table"> Apto </span>
-              </td>
-              <td>
-                <a href="#"> Editar → </a>
-              </td>
+              <td><p>Credenciamento</p></td>
+              <td><span class="elemento-table">Validar presença</span></td>
+              <td><span class="elemento-table">Apto</span></td>
+              <td><a href="#">Editar →</a></td>
             </tr>
             <tr>
               <td class="integrante">
                 <span class="foto-integrante"></span>
                 <h5>Heitor de Souza</h5>
               </td>
-              <td>
-                <p>Monitora de sala</p>
-              </td>
-              <td>
-                <span class="elemento-table"> Atividades </span>
-              </td>
-              <td>
-                <span class="elemento-table table-amrelo"> Pendente </span>
-              </td>
-              <td>
-                <a href="#"> Editar → </a>
-              </td>
+              <td><p>Monitora de sala</p></td>
+              <td><span class="elemento-table">Atividades</span></td>
+              <td><span class="elemento-table table-amrelo">Pendente</span></td>
+              <td><a href="#">Editar →</a></td>
             </tr>
             <tr>
               <td class="integrante">
                 <span class="foto-integrante"></span>
                 <h5>Fernando José</h5>
               </td>
-              <td>
-                <p>Apoio e logística</p>
-              </td>
-              <td>
-                <span class="elemento-table"> Consulta </span>
-              </td>
-              <td>
-                <span class="elemento-table"> Apto </span>
-              </td>
-              <td>
-                <a href="#"> Editar → </a>
-              </td>
+              <td><p>Apoio e logística</p></td>
+              <td><span class="elemento-table">Consulta</span></td>
+              <td><span class="elemento-table">Apto</span></td>
+              <td><a href="#">Editar →</a></td>
             </tr>
           </tbody>
         </table>
       </div>
+      <!--
+        Explicação das funções mostradas na equipe. Os textos descrevem responsabilidades esperadas de
+        cada papel. Esta apresentação não concede permissões nem restringe o acesso às páginas do
+        protótipo.
+      -->
       <div class="funcoes">
         <h3>Funções e acessos</h3>
         <h5 class="h5-fraco">Responsabilidades definidas por perfil.</h5>
-        <span class="micro-table">
-          <h4>Coordenação</h4>
-          <p>Criar e gerenciar eventos</p>
-        </span>
-        <span class="micro-table">
-          <h4>Credenciamento</h4>
-          <p>Validar entrada dos inscritos</p>
-        </span>
-        <span class="micro-table">
-          <h4>Coordenação</h4>
-          <p>Criar e gerenciar eventos</p>
-        </span>
+        <span class="micro-table"
+          ><h4>Coordenação</h4>
+          <p>Criar e gerenciar eventos</p></span
+        >
+        <span class="micro-table"
+          ><h4>Credenciamento</h4>
+          <p>Validar entrada dos inscritos</p></span
+        >
+        <span class="micro-table"
+          ><h4>Coordenação</h4>
+          <p>Criar e gerenciar eventos</p></span
+        >
       </div>
+      <!--
+        Resumo de certificados da equipe no painel. As quantidades e situações são exemplos estáticos. O
+        botão de emissão integra o desenho da tela e não gera documentos.
+      -->
       <div class="certificados">
         <h3>Certificados da equipe</h3>
         <h5 class="h5-fraco">
@@ -207,42 +208,46 @@
             <p>Confira cargo, horas e período de atuação.</p>
           </div>
         </div>
-        <button class="btn-confirmacao btn-cetificado" type="button">
+        <button class="btn-confirmacao btn-cetificado">
           Emitir certificados
         </button>
       </div>
     </main>
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
+      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
     -->
     <div id="footer-container"></div>
     <!--
-      Carrega os fragmentos compartilhados e registra interações comuns. componentesProntos
-      informa quando cabeçalho e rodapé já estão disponíveis.
+      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
+      que declaram um redirecionamento de demonstração.
     -->
     <script src="assets/js/componente.js"></script>
     <!--
-      Carrega o menu administrativo em escopo isolado e destaca a página atual. app.js aguarda
-      painelPronto antes de ajustar os destinos.
+      Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e
+      identifica o link da página atual. aria-current e a classe de seleção comunicam a posição no
+      painel.
     -->
     <script src="assets/js/paineladm.js"></script>
     <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
+      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+      permanecem definidos no HTML.
     -->
     <script
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
-    ></script>
-    <script
-      nomodule=""
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
     <!--
-      Módulo principal: type=module permite import/export e aguarda a leitura do HTML. app.js
-      importa banco.js, verifica a sessão e conecta os controles desta página.
+      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+      acrescentar regras de negócio.
     -->
-    <script src="assets/js/app.js" type="module"></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
   </body>
 </html>

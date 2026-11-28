@@ -1,156 +1,209 @@
 <!doctype html>
 <!--
-  Acesso à conta por e-mail ou CPF. O envio é interceptado por app.js; credenciais não devem
-  aparecer nos parâmetros da URL.
+  Tela de acesso com identificação, senha, recuperação e atalhos para cadastro. A exibição da senha é
+  controlada por componente.js. O formulário é uma interface estática: não autentica usuários e o botão
+  do Google permanece desativado.
 -->
 <html lang="pt-BR">
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
+    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
+    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
+    abaixo definem a aparência e as interações desta tela.
   -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Entrar | EAS</title>
+
+    <!-- Estilos compartilhados: mesma ordem da Home -->
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
+      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
+      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
+      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
+      complementar as anteriores.
     -->
-    <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <link href="assets/css/base.css" rel="stylesheet" />
-    <link href="assets/css/componentes.css" rel="stylesheet" />
-    <link href="assets/css/layout.css" rel="stylesheet" />
-    <link href="assets/css/paginas/login.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- Apenas os ajustes da página de Login -->
     <!--
-      O tema é aplicado cedo para reduzir a troca de cores após a página aparecer. A preferência
-      fica em localStorage, separada dos registros do banco.
+      Estilos exclusivos desta tela em assets/css/paginas/login.css. Complementam as folhas
+      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
+      página.
+    -->
+    <link rel="stylesheet" href="assets/css/paginas/login.css" />
+
+    <!--
+      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
+      navegador executa o arquivo após analisar o HTML.
     -->
     <script src="assets/js/tema.js"></script>
-    <link href="assets/css/funcionalidades.css" rel="stylesheet" />
   </head>
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
+    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
+    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
   -->
   <body class="page-login">
     <!--
-      O cabeçalho não está repetido neste arquivo. componente.js busca includes/header.html e
-      preenche este contêiner antes de app.js montar a navegação.
+      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
+      locais funcione corretamente.
     -->
     <div id="header-container"></div>
+
     <!--
-      Região principal da página: main identifica o conteúdo central. Os IDs e classes também
-      são pontos de ligação com app.js; alterá-los exige revisar os seletores do script.
+      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+      referências para âncoras e scripts.
     -->
     <main class="area-acesso">
       <!--
-        Seção temática: Entrar. O agrupamento organiza o conteúdo; as classes determinam sua
-        apresentação no CSS.
+        Cartão central de acesso. Agrupa o ícone, o título, o formulário e os atalhos relacionados à
+        etapa. aria-labelledby referencia o título visível e as classes permitem reaproveitar o mesmo
+        padrão de cartão nas telas de acesso.
       -->
       <section
-        aria-labelledby="login-title"
         class="cartao cartao--acesso cartao--login"
+        aria-labelledby="login-title"
       >
-        <div aria-hidden="true" class="avatar avatar--acesso">
+        <div class="avatar avatar--acesso" aria-hidden="true">
           <ion-icon name="person-add-outline"></ion-icon>
         </div>
+
         <h1 id="login-title">Entrar</h1>
+
+        <!-- Demonstração de interface: ainda não envia credenciais ao servidor. -->
         <!--
-          Formulário de entrada de dados. app.js intercepta submit com preventDefault, usa a
-          validação nativa e chama banco.js. required exige preenchimento; label com for
-          identifica o input correspondente.
+          Formulário com método GET e destino a própria página. Os controles com name participam do
+          envio nativo; id identifica elementos e permite associar rótulos. required e os tipos dos
+          campos oferecem validação do navegador, sem executar regras de cadastro ou autenticação.
         -->
         <form class="formulario-acesso" id="login-form">
-          <!--
-            Grupo de campo: o rótulo explica o dado solicitado. O placeholder é apenas uma dica
-            visual; não substitui label. autocomplete ajuda o navegador a oferecer preenchimento
-            adequado.
-          -->
           <div class="campo-linha">
-            <ion-icon aria-hidden="true" name="person-add-outline"></ion-icon>
-            <label class="texto-oculto" for="usuario"> E-mail ou CPF </label>
+            <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
+            <label class="texto-oculto" for="usuario">E-mail ou CPF</label>
+            <!--
+              Controle de E-mail ou CPF. Recebe texto; o placeholder é apenas uma dica e não substitui o
+              rótulo. required exige o preenchimento no envio que usa a validação nativa.
+            -->
             <input
-              autocomplete="username"
               id="usuario"
-              placeholder="E-mail ou CPF"
-              required=""
+              name="usuario"
               type="text"
+              placeholder="E-mail ou CPF"
+              autocomplete="username"
+              required
             />
           </div>
+
           <div class="campo-linha">
-            <ion-icon aria-hidden="true" name="lock-closed-outline"></ion-icon>
-            <label class="texto-oculto" for="senha"> Senha </label>
+            <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+            <label class="texto-oculto" for="senha">Senha</label>
+            <!--
+              Controle de Senha. O tipo password oculta visualmente os caracteres digitados; não
+              implementa autenticação. required exige o preenchimento no envio que usa a validação
+              nativa.
+            -->
             <input
-              autocomplete="current-password"
               id="senha"
-              placeholder="Senha"
-              required=""
+              name="senha"
               type="password"
+              placeholder="Senha"
+              autocomplete="current-password"
+              required
             />
+            <!--
+              Botão de exibição da senha. type button impede o envio do formulário. componente.js
+              alterna o tipo do campo entre password e text, troca o ícone e atualiza aria-label para
+              descrever a próxima ação.
+            -->
             <button
-              aria-label="Mostrar senha"
               class="password-toggle"
               type="button"
+              aria-label="Mostrar senha"
             >
-              <ion-icon aria-hidden="true" name="eye-off-outline"></ion-icon>
+              <ion-icon name="eye-off-outline" aria-hidden="true"></ion-icon>
             </button>
           </div>
-          <a class="link-recuperar" href="recuperar-senha.html">
-            Esqueci minha senha
-          </a>
+
+          <a class="link-recuperar" href="recuperar-senha.html"
+            >Esqueci minha senha</a
+          >
           <button class="btn-confirmacao botao-entrar" type="submit">
             Entrar
           </button>
+          <!--
+            Região reservada a mensagens da interface. role status permite anunciar alterações sem
+            interromper a leitura. O texto inicial vazio mantém o espaço pronto para os avisos do script
+            correspondente, quando houver. Nesta tela de login, não há rotina de autenticação que
+            preencha a região.
+          -->
           <p
-            aria-live="polite"
             class="formulario-mensagem"
             id="login-estado"
             role="status"
+            aria-live="polite"
           ></p>
         </form>
-        <div aria-hidden="true" class="separador-texto">
-          <span> ou </span>
-        </div>
+
+        <div class="separador-texto" aria-hidden="true"><span>ou</span></div>
+
+        <!--
+          Controle apresentado como indisponível. disabled impede o clique e o foco de navegação
+          habitual; o title explica o estado quando informado. No acesso por Google, o botão representa
+          a integração prevista no desenho da interface.
+        -->
         <button
           class="btn-segundario btn-google"
-          disabled=""
-          title="Login com Google depende de integração com o servidor"
           type="button"
+          disabled
+          title="Login com Google depende de integração com o servidor"
         >
-          <img alt="" src="assets/img/google.png" />
+          <img src="assets/img/google.png" alt="" />
           Entrar com Google
         </button>
+
         <p class="texto-acesso">
           Não tem conta?
-          <a class="link-destaque" href="cadastro.html"> Cadastre-se </a>
+          <a class="link-destaque" href="cadastro.html">Cadastre-se</a>
         </p>
       </section>
     </main>
+
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
+      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
     -->
     <div id="footer-container"></div>
+
+    <!-- Mantém a injeção do header/footer e o botão de exibir senha. -->
     <!--
-      Carrega os fragmentos compartilhados e registra interações comuns. componentesProntos
-      informa quando cabeçalho e rodapé já estão disponíveis.
+      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
+      que declaram um redirecionamento de demonstração.
     -->
     <script src="assets/js/componente.js"></script>
     <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
+      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+      permanecem definidos no HTML.
     -->
     <script
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
-    ></script>
-    <script
-      nomodule=""
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
     <!--
-      Módulo principal: type=module permite import/export e aguarda a leitura do HTML. app.js
-      importa banco.js, verifica a sessão e conecta os controles desta página.
+      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+      acrescentar regras de negócio.
     -->
-    <script src="assets/js/app.js" type="module"></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
   </body>
 </html>

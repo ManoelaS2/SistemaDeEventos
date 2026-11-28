@@ -1,56 +1,75 @@
 <!doctype html>
 <!--
-  Informações institucionais e seções acessadas pelas âncoras do rodapé. Os IDs sobre, contato e
-  termos permitem navegar diretamente a cada assunto.
+  Página institucional dividida em Sobre, Contato, Termos e Ajuda. Os IDs permitem abrir diretamente uma
+  seção por uma âncora na URL. Também fornece os destinos informativos dos links presentes no rodapé
+  compartilhado.
 -->
 <html lang="pt-BR">
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
+    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
+    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
+    abaixo definem a aparência e as interações desta tela.
   -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Informações | EAS</title>
+
+    <!-- Estilos compartilhados de todas as páginas -->
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
+      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
+      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
+      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
+      complementar as anteriores.
     -->
-    <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <link href="assets/css/base.css" rel="stylesheet" />
-    <link href="assets/css/componentes.css" rel="stylesheet" />
-    <link href="assets/css/layout.css" rel="stylesheet" />
-    <link href="assets/css/paginas/informacoes.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- Somente os ajustes específicos desta página -->
     <!--
-      O tema é aplicado cedo para reduzir a troca de cores após a página aparecer. A preferência
-      fica em localStorage, separada dos registros do banco.
+      Estilos exclusivos desta tela em assets/css/paginas/informacoes.css. Complementam as folhas
+      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
+      página.
+    -->
+    <link rel="stylesheet" href="assets/css/paginas/informacoes.css" />
+
+    <!--
+      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
+      navegador executa o arquivo após analisar o HTML.
     -->
     <script src="assets/js/tema.js"></script>
-    <link href="assets/css/funcionalidades.css" rel="stylesheet" />
   </head>
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
+    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
+    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
   -->
   <body class="page-info">
     <!--
-      O cabeçalho não está repetido neste arquivo. componente.js busca includes/header.html e
-      preenche este contêiner antes de app.js montar a navegação.
+      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
+      locais funcione corretamente.
     -->
     <div id="header-container"></div>
+
     <!--
-      Região principal da página: main identifica o conteúdo central. Os IDs e classes também
-      são pontos de ligação com app.js; alterá-los exige revisar os seletores do script.
+      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+      referências para âncoras e scripts.
     -->
     <main class="secao pagina-informacoes" id="conteudo-principal">
       <div class="informacoes-conteudo">
         <!--
-          Seção temática: Sobre o EAS. O agrupamento organiza o conteúdo; as classes determinam
-          sua apresentação no CSS.
+          Seção institucional sobre o projeto EAS. O ID sobre permite apontar diretamente para este
+          bloco usando informacoes.html#sobre. aria-labelledby relaciona a seção ao título que aparece
+          dentro dela.
         -->
         <section
-          aria-labelledby="titulo-sobre"
           class="informacoes-bloco"
           id="sobre"
+          aria-labelledby="titulo-sobre"
         >
           <h1 id="titulo-sobre">Sobre o EAS</h1>
           <p>
@@ -58,14 +77,15 @@
             divulgação e participação em eventos.
           </p>
         </section>
+
         <!--
-          Seção temática: Contato. O agrupamento organiza o conteúdo; as classes determinam sua
-          apresentação no CSS.
+          Informações de contato da página institucional. O ID contato funciona como destino dos links
+          de ajuda e do rodapé. O bloco contém texto estático e não envia mensagens por conta própria.
         -->
         <section
-          aria-labelledby="titulo-contato"
           class="informacoes-bloco"
           id="contato"
+          aria-labelledby="titulo-contato"
         >
           <h2 id="titulo-contato">Contato</h2>
           <p>
@@ -73,14 +93,16 @@
             responsável pelo projeto.
           </p>
         </section>
+
         <!--
-          Seção temática: Termos. O agrupamento organiza o conteúdo; as classes determinam sua
-          apresentação no CSS.
+          Termos apresentados na demonstração. A âncora termos permite acessar diretamente esta seção a
+          partir dos links de cadastro e rodapé. O conteúdo é informativo e não implementa aceite ou
+          registro de consentimento.
         -->
         <section
-          aria-labelledby="titulo-termos"
           class="informacoes-bloco"
           id="termos"
+          aria-labelledby="titulo-termos"
         >
           <h2 id="titulo-termos">Termos</h2>
           <p>
@@ -88,54 +110,59 @@
             pagamentos ou inscrições reais.
           </p>
         </section>
+
         <!--
-          Seção temática: Ajuda. O agrupamento organiza o conteúdo; as classes determinam sua
-          apresentação no CSS.
+          Atalho institucional para o conteúdo de suporte. A âncora ajuda identifica a seção e o link
+          encaminha à central de perguntas frequentes.
         -->
         <section
-          aria-labelledby="titulo-ajuda"
           class="informacoes-bloco"
           id="ajuda"
+          aria-labelledby="titulo-ajuda"
         >
           <h2 id="titulo-ajuda">Ajuda</h2>
           <p>
             Para conhecer eventos, consulte a
-            <a class="link-destaque" href="index.html#eventos">
-              lista de eventos
-            </a>
-            . Para acessar sua conta, abra a
-            <a class="link-destaque" href="login.html"> tela de login </a>
-            .
+            <a class="link-destaque" href="index.html#eventos"
+              >lista de eventos</a
+            >. Para acessar sua conta, abra a
+            <a class="link-destaque" href="login.html">tela de login</a>.
           </p>
         </section>
       </div>
     </main>
+
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
+      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
     -->
     <div id="footer-container"></div>
+
+    <!-- Scripts existentes: inclusão do header/footer e alternância de tema -->
     <!--
-      Carrega os fragmentos compartilhados e registra interações comuns. componentesProntos
-      informa quando cabeçalho e rodapé já estão disponíveis.
+      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
+      que declaram um redirecionamento de demonstração.
     -->
     <script src="assets/js/componente.js"></script>
     <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
+      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+      permanecem definidos no HTML.
     -->
     <script
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
-    ></script>
-    <script
-      nomodule=""
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
     <!--
-      Módulo principal: type=module permite import/export e aguarda a leitura do HTML. app.js
-      importa banco.js, verifica a sessão e conecta os controles desta página.
+      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+      acrescentar regras de negócio.
     -->
-    <script src="assets/js/app.js" type="module"></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
   </body>
 </html>

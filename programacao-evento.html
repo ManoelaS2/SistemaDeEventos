@@ -1,121 +1,207 @@
 <!doctype html>
 <!--
-  Agenda do evento por dia, horário e local. Pode ser consultada publicamente para eventos
-  publicados; a edição depende da permissão da conta.
+  Página estática da programação do evento, com datas, horários, locais, responsáveis e mapa
+  esquemático. As atividades são blocos de HTML. Os botões de dias e de mapa compõem o modelo visual,
+  sem trocar a agenda ou carregar mapas externos.
 -->
 <html lang="pt-BR">
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
+    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
+    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
+    abaixo definem a aparência e as interações desta tela.
   -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Programação</title>
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
+      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
+      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
+      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
+      complementar as anteriores.
     -->
-    <link href="assets/css/base.css" rel="stylesheet" />
-    <link href="assets/css/componentes.css" rel="stylesheet" />
-    <link href="assets/css/layout.css" rel="stylesheet" />
-    <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <link href="assets/css/paginas/programacao-evento.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
     <!--
-      O tema é aplicado cedo para reduzir a troca de cores após a página aparecer. A preferência
-      fica em localStorage, separada dos registros do banco.
+      Estilos exclusivos desta tela em assets/css/paginas/programacao-evento.css. Complementam as folhas
+      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
+      página.
+    -->
+    <link rel="stylesheet" href="assets/css/paginas/programacao-evento.css" />
+
+    <!--
+      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
+      navegador executa o arquivo após analisar o HTML.
     -->
     <script src="assets/js/tema.js"></script>
-    <link href="assets/css/funcionalidades.css" rel="stylesheet" />
   </head>
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
+    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
+    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
   -->
   <body>
     <!--
-      O cabeçalho não está repetido neste arquivo. componente.js busca includes/header.html e
-      preenche este contêiner antes de app.js montar a navegação.
+      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
+      locais funcione corretamente.
     -->
     <div id="header-container"></div>
     <!--
-      Região principal da página: main identifica o conteúdo central. Os IDs e classes também
-      são pontos de ligação com app.js; alterá-los exige revisar os seletores do script.
+      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+      referências para âncoras e scripts.
     -->
     <main class="painel">
       <!--
-        Área do menu do organizador. paineladm.js carrega os links e app.js acrescenta o seletor
-        de eventos e o contexto da URL.
+        Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e
+        destaca o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as
+        telas administrativas, sem aplicar controle de acesso.
       -->
       <div id="painel-adm"></div>
       <div class="titulo-organizador">
-        <p class="h5-fraco">PAINEL/PROGRAMAÇÃO</p>
-        <h1>Programação do evento</h1>
+        <h5 class="h5-fraco">PAINEL/PROGRAMAÇÃO</h5>
+        <h2>Programação do evento</h2>
         <p>Consulte horários, locais, palestrantes e o mapa das atividades.</p>
       </div>
       <div class="titulo-evento">
-        <h3>Carregando evento…</h3>
-        <p></p>
+        <h3>Semana de Tecnologia e Inovação 2026</h3>
+        <p>
+          20 a 22 de novembro • Campus Ceres • Programação sujeita a ajustes
+        </p>
+        <!--
+          Seletores visuais dos dias do evento. As classes dos botões diferenciam o dia em destaque das
+          outras opções. Sem um script específico de agenda, os cliques não substituem as atividades
+          exibidas.
+        -->
         <div class="buttons-titulo">
-          <!-- Conteúdo criado por app.js a partir dos registros do banco; não cadastre eventos diretamente neste HTML. -->
+          <button class="btn-confirmacao btn-grande">20 NOV • SEX</button>
+          <button class="btn-segundario btn-grande">21 NOV • SÁB</button>
+          <button class="btn-segundario btn-grande">22 NOV • DOM</button>
         </div>
       </div>
+      <!--
+        Agenda de exemplo organizada em blocos consecutivos. Cada atividade mostra horário, nome, local,
+        responsável e tipo. Para modificar a programação desta versão, edite os textos dos blocos no
+        próprio HTML.
+      -->
       <div class="agenda-evento">
-        <!-- Conteúdo criado por app.js a partir dos registros do banco; não cadastre eventos diretamente neste HTML. -->
-        <p class="eas-carregamento" role="status">Carregando atividades…</p>
+        <h3>Agenda • 20 de novembro</h3>
+        <p>Atividades confirmadas para o primeiro dia.</p>
+        <div class="evento">
+          <span class="horario-evento">08:00 – 09:00</span>
+          <div class="descricao-evento">
+            <h4>Credenciamento e recepção</h4>
+            <p>Hall de entrada • Equipe EAS</p>
+            <span class="tipo-evento">Credenciamento</span>
+          </div>
+        </div>
+        <div class="evento">
+          <span class="horario-evento">09:00 – 10:30</span>
+          <div class="descricao-evento">
+            <h4>Abertura: Tecnologia e Sociedade</h4>
+            <p>Auditório central • Prof. André Luiz Nascente Ferreira</p>
+            <span class="tipo-evento">Palestra</span>
+          </div>
+        </div>
+        <div class="evento">
+          <span class="horario-evento">10:45 – 12:00</span>
+          <div class="descricao-evento">
+            <h4>Inovação na Educação</h4>
+            <p>Auditório central • Prof. Sarah Elayne de Freitas Rezende</p>
+            <span class="tipo-evento">Mesa-redonda</span>
+          </div>
+        </div>
+        <div class="evento">
+          <span class="horario-evento">14:00 – 17:00</span>
+          <div class="descricao-evento">
+            <h4>Introdução à Inteligência Artificial</h4>
+            <p>Laboratório 02 • Prof. Davi de Faria</p>
+            <span class="evento-verde">Oficina</span>
+          </div>
+        </div>
+        <div class="evento">
+          <span class="horario-evento">17:15 – 18:00</span>
+          <div class="descricao-evento">
+            <h4>Networking e encerramento do dia</h4>
+            <p>Área de convivência • Equipe EAS</p>
+            <span class="tipo-evento">Encontro</span>
+          </div>
+        </div>
       </div>
+      <!--
+        Mapa esquemático construído com HTML e CSS. As áreas representam locais do campus sem usar
+        coordenadas ou um serviço de mapas. O botão de mapa completo é parte visual do protótipo.
+      -->
       <div class="mapa-eventos">
         <h3>Mapa e locais</h3>
         <p>Visualização esquemática dos espaços.</p>
         <div class="mapa">
-          <!-- Conteúdo criado por app.js a partir dos registros do banco; não cadastre eventos diretamente neste HTML. -->
+          <span class="elemento-mapa">AUDITÓRIO</span>
+          <span class="elemento-mapa">LAB 02</span>
+          <span class="elemento-mapa">HALL</span>
+          <span class="elemento-mapa">CONVIVÊNCIA</span>
         </div>
-        <button class="btn-confirmacao btn-extendido" type="button">
-          Ver mapa completo
-        </button>
+        <button class="btn-confirmacao btn-extendido">Ver mapa completo</button>
       </div>
+      <!--
+        Orientações de participação apresentadas como conteúdo fixo. Este bloco complementa a agenda com
+        instruções sobre salas, antecedência e vagas.
+      -->
       <div class="informacoes-uteis">
         <h3>Informações úteis</h3>
         <p>Orientações para participantes.</p>
-        <ul>
-          <li class="elemento-lista">
-            Confirme a sala antes de cada atividade.
-          </li>
-          <li class="elemento-lista">Chegue 15 minutos antes do início.</li>
-          <li class="elemento-lista">Vagas de oficinas são limitadas.</li>
-        </ul>
+        <li>
+          <ul class="elemento-lista">
+            • Confirme a sala antes de cada atividade.
+          </ul>
+          <ul class="elemento-lista">
+            • Chegue 15 minutos antes do início.
+          </ul>
+          <ul class="elemento-lista">
+            • Vagas de oficinas são limitadas.
+          </ul>
+        </li>
       </div>
     </main>
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
+      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
     -->
     <div id="footer-container"></div>
     <!--
-      Carrega os fragmentos compartilhados e registra interações comuns. componentesProntos
-      informa quando cabeçalho e rodapé já estão disponíveis.
+      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
+      que declaram um redirecionamento de demonstração.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Carrega o menu administrativo em escopo isolado e destaca a página atual. app.js aguarda
-      painelPronto antes de ajustar os destinos.
+      Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e
+      identifica o link da página atual. aria-current e a classe de seleção comunicam a posição no
+      painel.
     -->
     <script src="assets/js/paineladm.js"></script>
     <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
+      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+      permanecem definidos no HTML.
     -->
     <script
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
-    ></script>
-    <script
-      nomodule=""
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
     <!--
-      Módulo principal: type=module permite import/export e aguarda a leitura do HTML. app.js
-      importa banco.js, verifica a sessão e conecta os controles desta página.
+      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+      acrescentar regras de negócio.
     -->
-    <script src="assets/js/app.js" type="module"></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
   </body>
 </html>

@@ -1,9 +1,15 @@
 <!doctype html>
 <!--
-  Edição de perfil e manutenção dos dados locais. app.js conecta o formulário e acrescenta
-  controles de exportação/importação do banco.
+  Tela de configurações de perfil com identificação, formulário e área de ações sobre a conta.
+  gerenciamento-conta.js associa os lápis aos campos e apresenta uma mensagem ao enviar o formulário.
+  Nenhuma alteração é persistida e os links de desativação e exclusão são exemplos.
 -->
 <html lang="pt-BR">
+<!--
+  Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura aos
+  dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts abaixo
+  definem a aparência e as interações desta tela.
+-->
 <head>
   <meta charset="UTF-8">
   <!-- viewport: faz a página se ajustar bem ao tamanho da tela do celular -->
@@ -11,21 +17,50 @@
   <title>Gerenciamento de Conta | EAS</title>
 
   <!-- Estilos compartilhados por todas as páginas (nesta ordem, uma vez só) -->
+  <!--
+    Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece regras
+    gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a estrutura. A
+    ordem de importação existente é preservada, pois regras posteriores podem complementar as
+    anteriores.
+  -->
   <link rel="stylesheet" href="assets/css/variaveis.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/componentes.css">
   <link rel="stylesheet" href="assets/css/layout.css">
 
   <!-- Estilos exclusivos desta página -->
+  <!--
+    Estilos exclusivos desta tela em assets/css/paginas/gerenciamento-conta.css. Complementam as folhas
+    compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
+    página.
+  -->
   <link rel="stylesheet" href="assets/css/paginas/gerenciamento-conta.css">
 </head>
+<!--
+  Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo desta
+  página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+-->
 <body class="page-details">
   <!-- O cabeçalho (com o botão de tema) é carregado aqui pelo componente.js -->
+  <!--
+    Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+    insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos locais
+    funcione corretamente.
+  -->
   <div id="header-container"></div>
 
+  <!--
+    Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+    principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+    referências para âncoras e scripts.
+  -->
   <main class="conta">
     <h1>Minha Conta</h1>
 
+    <!--
+      Resumo visual do perfil, com avatar, identificação de exemplo e atalho de perfil. Os elementos não
+      são preenchidos a partir de uma sessão autenticada.
+    -->
     <div class="conta-perfil">
       <div class="conta-avatar"><ion-icon name="person-outline"></ion-icon></div>
       <div>
@@ -42,32 +77,57 @@
     <!-- id="form-conta": o JS encontra o formulário por esse id.
          Os campos já aceitam digitação; o lápis só leva o cursor até o campo
          (o JS lê o atributo data-campo de cada lápis). -->
+    <!--
+      Formulário de edição visual do perfil. gerenciamento-conta.js cancela o envio nativo, verifica o
+      campo de usuário e escreve uma mensagem em mensagem. Os lápis usam data-campo para focar o input
+      correspondente; os valores não são salvos.
+    -->
     <form class="cartao conta-caixa" id="form-conta">
       <div class="conta-linha-campo">
         <label for="usuario">Usuário:</label>
+        <!--
+          Controle de Usuário. Recebe texto; o placeholder é apenas uma dica e não substitui o rótulo.
+        -->
         <input id="usuario" type="text" placeholder="Nome completo">
         <button type="button" class="conta-lapis" data-campo="usuario" aria-label="Editar usuário"><ion-icon name="pencil-outline"></ion-icon></button>
       </div>
 
       <div class="conta-linha-campo">
         <label for="nome-tela">Nome de tela:</label>
+        <!--
+          Controle de Nome de tela. Recebe texto; o placeholder é apenas uma dica e não substitui o
+          rótulo.
+        -->
         <input id="nome-tela" type="text" placeholder="Nome social / Apelido">
         <button type="button" class="conta-lapis" data-campo="nome-tela" aria-label="Editar nome de tela"><ion-icon name="pencil-outline"></ion-icon></button>
       </div>
 
       <div class="conta-linha-campo">
         <label for="email">E-mail:</label>
+        <!--
+          Controle de E-mail. O tipo email permite ao navegador verificar o formato de um endereço, sem
+          comprovar sua existência.
+        -->
         <input id="email" type="email" placeholder="seuemail@gmail.com">
         <button type="button" class="conta-lapis" data-campo="email" aria-label="Editar e-mail"><ion-icon name="pencil-outline"></ion-icon></button>
       </div>
 
       <div class="conta-linha-campo">
         <label for="senha">Senha:</label>
+        <!--
+          Controle de Senha. O tipo password oculta visualmente os caracteres digitados; não implementa
+          autenticação.
+        -->
         <input id="senha" type="password" placeholder="********">
         <button type="button" class="conta-lapis" data-campo="senha" aria-label="Editar senha"><ion-icon name="pencil-outline"></ion-icon></button>
       </div>
 
       <button type="submit" class="btn-confirmacao">Salvar alterações</button>
+      <!--
+        Região reservada a mensagens da interface. role status permite anunciar alterações sem
+        interromper a leitura. O texto inicial vazio mantém o espaço pronto para os avisos do script
+        correspondente, quando houver.
+      -->
       <p class="conta-mensagem" id="mensagem" role="status"></p>
     </form>
 
@@ -76,6 +136,11 @@
     <h2>Zona de Perigo</h2>
     <p class="conta-descricao">Desativar completamente a sua conta</p>
 
+    <!--
+      Apresentação de uma ação sobre a conta. O link com destino cerquilha é um espaço reservado do
+      protótipo; não desativa nem exclui usuários. O texto e a distribuição visual são mantidos nesta
+      página.
+    -->
     <div class="conta-perigo-linha">
       <strong>Desabilitar a sua conta EAS:</strong>
       <span>Caso deseje desabilitar sua conta EAS, acesse a página <a href="#">Desabilitar conta.</a></span>
@@ -87,13 +152,42 @@
   </main>
 
   <!-- O rodapé é carregado aqui pelo componente.js -->
+  <!--
+    Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+    includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+    compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+  -->
   <div id="footer-container"></div>
 
   <!-- componente.js = carrega cabeçalho e rodapé | tema.js = tema claro/escuro -->
+  <!--
+    Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+    de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários que
+    declaram um redirecionamento de demonstração.
+  -->
   <script src="assets/js/componente.js"></script>
+  <!--
+    Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+    cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o navegador
+    executa o arquivo após analisar o HTML.
+  -->
   <script src="assets/js/tema.js"></script>
+  <!--
+    Interações locais do formulário de conta. Cada lápis foca o campo indicado em data-campo. O envio é
+    interceptado para mostrar uma mensagem de preenchimento ou confirmação visual, sem salvar o perfil.
+  -->
   <script src="assets/js/gerenciamento-conta.js"></script>
+  <!--
+    Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+    usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+    permanecem definidos no HTML.
+  -->
   <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+  <!--
+    Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+    executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+    acrescentar regras de negócio.
+  -->
   <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>
 </html>

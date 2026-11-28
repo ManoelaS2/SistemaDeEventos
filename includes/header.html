@@ -2,7 +2,16 @@
   Fragmento compartilhado: contém cabeçalho, busca e navegação. componente.js o insere no
   contêiner header-container; não é um documento HTML completo.
 -->
+<!--
+  Fragmento compartilhado de cabeçalho, inserido por componente.js em header-container. Reúne marca,
+  pesquisa, navegação, tema e menu móvel. Como é parte de outra página, não repete doctype, head ou
+  body; seus caminhos são resolvidos a partir da página que o recebe.
+-->
 <header class="site-header">
+  <!--
+    Conteúdo interno do cabeçalho, alinhado pelo layout compartilhado. A marca leva à home; pesquisa,
+    navegação e controles permanecem em grupos próprios para adaptação à largura da tela.
+  -->
   <div class="header-inner">
     <a aria-label="EAS - Página inicial" class="brand" href="index.html">
       <img alt="" src="assets/img/logo-icon.png" class="brand-img">
@@ -14,13 +23,26 @@
       Busca com nome acessível. O campo busca pode viajar na URL por GET porque contém um termo
       de pesquisa, não uma senha.
     -->
+    <!--
+      Busca do cabeçalho com envio GET para index.html. O name busca transforma o texto em um parâmetro
+      da URL e componente.js o recoloca no input. A home estática não possui uma rotina para filtrar
+      seus cartões a partir desse termo.
+    -->
     <form action="index.html" class="header-search" method="get" role="search">
       <ion-icon aria-hidden="true" name="search-outline"></ion-icon>
+      <!--
+        Controle de Buscar eventos. O tipo search oferece entrada textual para uma busca; o atributo name identifica o parâmetro enviado pelo formulário.
+      -->
       <input aria-label="Buscar eventos" name="busca" placeholder="Buscar eventos" type="search">
     </form>
     <!--
       nav reúne links de navegação. aria-label explica a finalidade deste conjunto quando há
       mais de um menu na página.
+    -->
+    <!--
+      Navegação principal do cabeçalho. As classes home-only e login-only são usadas pelo CSS para
+      selecionar os atalhos visíveis em cada contexto. Os destinos são estáticos; exibir ou ocultar um
+      link não indica uma sessão autenticada.
     -->
     <nav aria-label="Navegação principal" class="main-nav" id="main-nav">
       <button class="nav-location" type="button">
@@ -44,10 +66,18 @@
         <ion-icon name="log-in-outline"></ion-icon>
         Entrar
       </a>
+      <!--
+        Alternância de tema claro e escuro. tema.js detecta o clique neste botão, atualiza a aparência
+        global e lembra a preferência visual. type button mantém esta ação independente dos formulários.
+      -->
       <button aria-label="Alternar tema" class="theme-button" type="button">
         <ion-icon name="moon"></ion-icon>
       </button>
     </nav>
+    <!--
+      Controle do menu em telas pequenas. aria-controls aponta para main-nav e aria-expanded informa se
+      o menu está aberto. componente.js alterna esse estado e a classe visual usada pelo layout.
+    -->
     <button aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button">
       <span aria-hidden="true">
         ☰
@@ -55,4 +85,9 @@
     </button>
   </div>
 </header>
+<!--
+  Espaçador do cabeçalho fixo. layout.css transforma este span em um bloco com a altura necessária
+  para manter o conteúdo da página abaixo do header, que foi retirado do fluxo normal pelo
+  posicionamento fixo.
+-->
 <span class="spam-header"></span>

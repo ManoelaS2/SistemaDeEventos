@@ -1,7 +1,7 @@
 # Imagens do projeto
 
-As novas capas e os retratos dos cadastros de demonstração estão em
-[`demonstracao`](demonstracao/README.md), com seus prompts e vínculos documentados.
+As capas e os retratos ilustrativos estão em
+[`demonstracao`](demonstracao/README.md), com seus prompts documentados.
 
 Arquivos PNG são binários: não recebem comentários de código. Esta tabela identifica
 cada recurso por nome e tamanho. Os nomes dos ícones descrevem sua finalidade visual;
@@ -38,6 +38,5 @@ muitos pertencem às primeiras telas e não são carregados pela interface atual
 O SVG Logo.svg incorpora uma imagem PNG e contém comentários sobre sua estrutura.
 Não é preciso modificar os dados base64 para estudar a lógica do sistema.
 
-As capas e fotos enviadas nos formulários não são salvas nesta pasta: ficam na coleção
-midias do IndexedDB. Eventos usam capaId e palestrantes usam fotoId para encontrá-las.
+As páginas usam conteúdo estático. Para exibir uma imagem, adicione sua referência ao HTML.
 No HTML, alt descreve uma imagem informativa; alt vazio indica imagem decorativa.

@@ -1,88 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--
-  Consulta e download dos certificados da conta. Um certificado só aparece depois de emitido
-  pela organização; o arquivo gerado é HTML imprimível.
+  Tela de consulta de certificados com campo de pesquisa e tabela de exemplo. O registro é escrito
+  diretamente no HTML e o controle de download é apenas visual. Não há consulta de certificados,
+  filtragem ou geração de arquivos conectada a esta página.
 -->
 <html lang="pt-BR">
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
+    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
+    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
+    abaixo definem a aparência e as interações desta tela.
   -->
   <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>
-      Certificados | EAS
-    </title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificados | EAS</title>
+
+    <!-- Importação do Ionicons (já utilizado no seu script) -->
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
+      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
+      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
+      permanecem definidos no HTML.
     -->
-    <link href="assets/css/variaveis.css" rel="stylesheet">
-    <link href="assets/css/base.css" rel="stylesheet">
-    <link href="assets/css/componentes.css" rel="stylesheet">
-    <link href="assets/css/layout.css" rel="stylesheet">
-    <link href="assets/css/paginas/certificados.css" rel="stylesheet">
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
     <!--
-      O tema é aplicado cedo para reduzir a troca de cores após a página aparecer. A preferência
-      fica em localStorage, separada dos registros do banco.
+      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
+      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
+      acrescentar regras de negócio.
+    -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+
+    <!--
+      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
+      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
+      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
+      complementar as anteriores.
+    -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!--
+      Estilos exclusivos desta tela em assets/css/paginas/certificados.css. Complementam as folhas
+      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
+      página.
+    -->
+    <link rel="stylesheet" href="assets/css/paginas/certificados.css" />
+
+    <!--
+      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
+      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
+      navegador executa o arquivo após analisar o HTML.
     -->
     <script src="assets/js/tema.js"></script>
-    <link href="assets/css/funcionalidades.css" rel="stylesheet">
   </head>
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
+    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
+    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
   -->
   <body>
     <!--
-      O cabeçalho não está repetido neste arquivo. componente.js busca includes/header.html e
-      preenche este contêiner antes de app.js montar a navegação.
+      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
+      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
+      locais funcione corretamente.
     -->
     <div id="header-container"></div>
+
     <!--
-      Região principal da página: main identifica o conteúdo central. Os IDs e classes também
-      são pontos de ligação com app.js; alterá-los exige revisar os seletores do script.
+      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
+      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
+      referências para âncoras e scripts.
     -->
     <main class="certificados-main">
       <div class="certificados-container">
-        <h1 class="page-title">
-          Certificados
-        </h1>
+        <h1 class="page-title">Certificados</h1>
+
+        <!-- Barra de Pesquisa -->
+        <!--
+          Apresentação do campo de consulta de certificados. O rótulo oculto mantém o nome acessível do
+          controle. Como não há script de filtragem nesta tela, digitar não modifica a tabela de
+          exemplo.
+        -->
         <div class="search-certificados-box">
-          <ion-icon class="search-icon" name="search-outline"></ion-icon>
+          <ion-icon name="search-outline" class="search-icon"></ion-icon>
           <div class="search-input-wrapper">
-            <label class="sr-only" for="filtro-certificado">
-              Consultar Certificados
-            </label>
-            <input autocomplete="off" id="filtro-certificado" placeholder="Consultar Certificados:" type="text">
+            <label for="filtro-certificado" class="sr-only"
+              >Consultar Certificados</label
+            >
+            <!--
+              Controle de Consultar Certificados. Recebe texto; o placeholder é apenas uma dica e não
+              substitui o rótulo.
+            -->
+            <input
+              type="text"
+              id="filtro-certificado"
+              placeholder="Consultar Certificados:"
+              autocomplete="off"
+            />
           </div>
         </div>
+
+        <!-- Tabela de Certificados -->
         <div class="table-responsive">
           <!--
-            Tabela de dados, com cabeçalhos no thead e registros no tbody. app.js substitui o
-            conteúdo de exemplo pelos certificados da conta.
+            Tabela de dados organizada em cabeçalho e corpo. As colunas representam: Certificado, Tipo
+            Evento, Data, Baixar. thead reúne os títulos; tbody contém as linhas, cada uma formada por
+            células na mesma ordem. As linhas são exemplos definidos no HTML e não são consultadas de um
+            cadastro.
           -->
           <table class="certificados-table" id="tabela-certificados">
             <thead>
               <tr>
-                <th scope="col">
-                  Certificado
-                </th>
-                <th scope="col">
-                  Tipo Evento
-                </th>
-                <th scope="col">
-                  Data
-                </th>
-                <th scope="col">
-                  Baixar
-                </th>
+                <th>Certificado</th>
+                <th>Tipo Evento</th>
+                <th>Data</th>
+                <th>Baixar</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td colspan="4">
-                  Carregando certificados...
+                <td>Certificado de Ecologia</td>
+                <td>Evento de Ecologia</td>
+                <td>30/10/2026</td>
+                <td>
+                  <a
+                    aria-disabled="true"
+                    title="Exemplo visual de certificado"
+                    class="btn-download"
+                  >
+                    <ion-icon name="download-outline"></ion-icon>
+                    <span>nomecertificado.pdf</span>
+                  </a>
                 </td>
               </tr>
             </tbody>
@@ -90,26 +144,28 @@
         </div>
       </div>
     </main>
+
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
+      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
+      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
+      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
     -->
     <div id="footer-container"></div>
+
+    <!-- Script compartilhado de cabeçalho, rodapé e interações gerais; a tabela de certificados permanece estática. -->
     <!--
-      Carrega os fragmentos compartilhados e registra interações comuns. componentesProntos
-      informa quando cabeçalho e rodapé já estão disponíveis.
+      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
+      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
+      que declaram um redirecionamento de demonstração.
     -->
     <script src="assets/js/componente.js"></script>
-    <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
-    -->
-    <script src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js" type="module"></script>
-    <script nomodule="" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
-    <!--
-      Módulo principal: type=module permite import/export e aguarda a leitura do HTML. app.js
-      importa banco.js, verifica a sessão e conecta os controles desta página.
-    -->
-    <script src="assets/js/app.js" type="module"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
   </body>
 </html>
