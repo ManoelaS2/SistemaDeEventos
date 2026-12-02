@@ -7,17 +7,6 @@ armazenados.
 
 ## Executar
 
-Abra a raiz no Live Server ou execute:
-
-```powershell
-py -3 -m http.server 8000 --bind 127.0.0.1
-```
-
-Acesse `http://127.0.0.1:8000`. Use um servidor HTTP para carregar os fragmentos
-compartilhados de cabeçalho, rodapé e menu do organizador.
-
-## Organização
-
 - Os arquivos HTML na raiz contêm o conteúdo estático de cada tela.
 - `includes/` reúne cabeçalho, rodapé e menu do organizador.
 - `assets/css/` contém os estilos compartilhados e os ajustes de cada página.
@@ -36,5 +25,3 @@ compartilhados de cabeçalho, rodapé e menu do organizador.
 Para mudar os eventos da home, edite os cartões em `index.html`. Para alterar
 atividades, participantes ou certificados, edite o HTML da tela correspondente.
 Ícones e fontes são carregados de CDN.
-
-O [guia para iniciantes](docs/GUIA-PARA-INICIANTES.md) explica como navegar pelo código.
