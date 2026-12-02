@@ -1,951 +1,2913 @@
 /*
- * Contém peças visuais reutilizáveis, como cartões, botões, campos, perfis e grades.
- * Reutilizar classes evita copiar a mesma aparência para cada página.
+ * COMPONENTES REUTILIZÁVEIS — Define seções, cartões, botões, campos, perfis e diálogos usados por
+ * várias páginas. É carregado antes de layout.css e dos CSS de páginas; seletores mais específicos
+ * e regras posteriores podem substituir estes valores. Uma mudança aqui deve considerar todos os
+ * HTML que usam a classe.
  */
 
 /*
- * EAS — Componentes reutilizáveis em qualquer página
- */
-
-/*
- * SEÇÃO E CABEÇALHO
+ * Centraliza uma seção e limita sua largura por --largura-secao, reservando 20px nas laterais.
+ * Aumentar max-width amplia o conteúdo; retirar padding-inline encosta os componentes nas bordas em
+ * telas estreitas.
  */
 .secao {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Usa o valor de --largura-secao. A caixa ainda pode ficar menor; aumentar o limite só amplia
+   * elementos que alcançarem esse máximo.
+   */
   max-width: var(--largura-secao);
+  /*
+   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
+   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
+   */
   margin: 0 auto;
+  /*
+   * Define o recuo nas bordas do eixo de leitura, que são as laterais neste documento. Aumentar
+   * 20px aproxima o conteúdo do centro.
+   */
   padding-inline: 20px;
 }
 
+/*
+ * Alinha título e link de seção em uma linha, com suas bases de texto alinhadas. gap e
+ * margin-bottom controlam a distância entre ações e grade; títulos maiores podem exigir quebra ou
+ * adaptação responsiva.
+ */
 .secao-cabecalho {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Alinha as bases das linhas de texto dos filhos. Trocar por center centraliza as caixas, mas
+   * pode desalinhá-las visualmente quando as fontes têm tamanhos diferentes.
+   */
   align-items: baseline;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 20px;
+  /*
+   * Define margem inferior de 36px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 36px;
 }
 
 /*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Título da seção ao lado do link de navegação. As medidas aqui controlam sua hierarquia e o espaço
+ * que ele ocupa na linha.
  */
 .secao-cabecalho h2 {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Define o tamanho das letras ou do ícone em 38px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 38px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
 /*
- * Controles de ação: estabelece tamanho, alinhamento e aparência dos botões ou links. A classe
- * CSS não muda a função HTML: navegar usa a; enviar usa button type=submit.
+ * Links que precisam chamar atenção dentro de textos e cabeçalhos. A cor e o peso diferenciam
+ * navegação do conteúdo ao redor.
  */
 .link-destaque {
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-primaria);
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
 /*
- * Destaque de eventos: dimensiona a área principal e seus controles. Camadas posicionadas
- * permitem colocar título sobre a imagem sem alterar o conteúdo salvo.
+ * Link de ação dentro do cabeçalho da seção. Sobrescreve seu tamanho sem alterar todos os outros
+ * links de destaque.
  */
 .secao-cabecalho .link-destaque {
+  /*
+   * Define o tamanho das letras ou do ícone em 23px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 23px;
 }
 
 /*
- * GRADES
- */
-/*
- * Distribuição do conteúdo: Grid organiza linhas e colunas; Flexbox alinha itens em uma
- * direção. gap cria espaço entre itens sem margens individuais.
+ * Ativa CSS Grid e seu espaçamento padrão, sem definir o número de colunas. As variações de página
+ * fornecem grid-template-columns; mudar apenas esta classe afeta todas as grades que herdam seu
+ * gap.
  */
 .grade {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em var(--espacamento-grade). Aumentar
+   * afasta os filhos e reduz o espaço que sobra para seu conteúdo.
+   */
   gap: var(--espacamento-grade);
 }
 
 /*
- * CARTÕES: o elemento base é compartilhado por todas as páginas
- */
-/*
- * Cartões e painéis: agrupam informações relacionadas usando fundo, borda e espaçamento. Essas
- * caixas visuais complementam a estrutura semântica do HTML.
+ * Compartilha superfície, sombra e cantos dos cartões. position:relative também serve de referência
+ * para avatares e etiquetas posicionados de forma absoluta; removê-lo pode deslocá-los para outro
+ * ancestral.
  */
 .cartao,
 .login-card,
 .simple-card {
+  /*
+   * Mantém o espaço do elemento no fluxo e cria referência para descendentes absolutos. Remover
+   * pode deslocar avatares, selos ou decoração posicionada.
+   */
   position: relative;
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-cartao);
+  /*
+   * Arredonda os cantos com var(--radius-card). Aumentar aproxima a caixa de uma cápsula ou
+   * círculo, conforme suas dimensões.
+   */
   border-radius: var(--radius-card);
+  /*
+   * Usa o valor de --sombra-card. Mudar os deslocamentos, desfoque ou opacidade altera a
+   * profundidade visual sem reservar espaço no fluxo.
+   */
   box-shadow: var(--sombra-card);
 }
 
+/*
+ * Centraliza o texto das variantes login-card e simple-card; os HTML atuais usam outras variantes
+ * de cartão. A regra atua se essas classes forem incluídas.
+ */
 .login-card,
 .simple-card {
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Centraliza o conteúdo ilustrativo da área de imagem e cria uma referência de posicionamento. A
+ * regra não carrega uma imagem: para mostrar uma capa real, é necessário definir a mídia no HTML ou
+ * no CSS correspondente.
+ */
 .cartao-imagem {
+  /*
+   * Mantém o espaço do elemento no fluxo e cria referência para descendentes absolutos. Remover
+   * pode deslocar avatares, selos ou decoração posicionada.
+   */
   position: relative;
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-cartao);
 }
 
+/*
+ * Empilha texto e dados dentro dos cartões. Alterar padding muda a área útil, e os tamanhos de
+ * título e descrição abaixo influenciam a altura e a quebra das linhas.
+ */
 .cartao-conteudo {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 10px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 10px;
+  /*
+   * Define recuo interno de 18px em cima, 20px nas laterais e 16px embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 18px 20px 16px;
 }
 
+/*
+ * Título interno dos cartões reutilizáveis. Alterar estas medidas pode atingir cartões em várias
+ * páginas.
+ */
 .cartao-titulo {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 24px;
 }
 
+/*
+ * Texto descritivo dos cartões. Margens e tipografia determinam a distância e a quebra das
+ * explicações.
+ */
 .cartao-descricao {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 2px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 2px;
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 22px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 22px;
+  /*
+   * Usa peso 400 (regular). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 400;
 }
 
+/*
+ * Legenda e dado complementar do cartão, como período de inscrição. O agrupamento mantém os dois
+ * com o mesmo tamanho de texto.
+ */
 .cartao-legenda,
 .cartao-dado {
+  /*
+   * Define o tamanho das letras ou do ícone em 15px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 15px;
 }
 
 /*
- * ETIQUETAS: uso em cards, estados ou destaques
+ * Cria o selo arredondado de status ou categoria. As variações de página trocam cores e posições;
+ * mudar a cor base atinge, por exemplo, os selos Gratuito e Presente que não tiverem sobrescrita.
  */
 .etiqueta {
+  /*
+   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
+   * a caixa participar como bloco.
+   */
   display: inline-flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 4px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 4px;
+  /*
+   * Define recuo interno de 5px em cima/embaixo e 9px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 5px 9px;
+  /*
+   * Arredonda os cantos com 30px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
   border-radius: 30px;
+  /*
+   * Usa a cor principal da marca para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--marca-primaria);
+  /*
+   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
+   * muda o destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-fundo-escuro);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
 /*
- * BOTÕES DE ÍCONE: sliders, navegação, ações compactas
+ * Centraliza um ícone em um controle circular sem fixar seu tamanho. As classes de carrossel e
+ * próximo definem as dimensões; o CSS fornece aparência e o HTML ou JavaScript determina a ação.
  */
 .botao-icone {
+  /*
+   * Cria uma grade com caixa externa em linha. place-items centraliza seu conteúdo; trocar o
+   * display pode mudar o alinhamento do ícone.
+   */
   display: inline-grid;
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
   place-items: center;
+  /*
+   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
+   * os vizinhos, mas pode comprimir o ícone ou controle.
+   */
   flex-shrink: 0;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Arredonda os cantos até o formato oval; com largura e altura iguais, a caixa fica circular.
+   * Mudar para um raio menor em px preserva cantos mais retos.
+   */
   border-radius: 50%;
+  /*
+   * Usa a cor secundária de texto para preencher a superfície. Trocar altera o contraste com texto
+   * e bordas.
+   */
   background: var(--texto-secundario);
+  /*
+   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
+   * muda o destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-fundo-escuro);
+  /*
+   * Remove o sublinhado padrão do link. Recolocá-lo muda a identificação visual da navegação, sem
+   * alterar seu destino.
+   */
   text-decoration: none;
 }
 
 /*
- * Acessibilidade: preserva rótulos e foco para navegação por teclado ou leitores de tela.
- * Ocultar visualmente um texto não deve removê-lo da informação acessível.
+ * Marca o foco de teclado em ícones, links e cartões clicáveis. Diminuir ou remover o contorno
+ * dificulta identificar a posição atual durante a navegação com Tab.
  */
 .botao-icone:focus-visible,
 .link-destaque:focus-visible,
 .cartao:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /* Afasta o contorno da borda em 3px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 3px;
 }
 
 /*
- * BOTÕES: nomes originais preservados conforme combinado
+ * Base comum das quatro famílias de ação: dimensões, tipografia, alinhamento e sombra.
+ * --botao-largura e --botao-altura mudam vários botões; estilos de página podem ajustar a largura
+ * para caber em formulários e linhas compactas.
  */
 .btn-confirmacao,
 .btn-segundario,
 .btn-aviso,
 .btn-alerta {
+  /*
+   * Inclui padding e borda nas dimensões declaradas. Trocar por content-box acrescenta essas
+   * medidas por fora da largura e altura.
+   */
   box-sizing: border-box;
+  /*
+   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
+   * a caixa participar como bloco.
+   */
   display: inline-flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Usa o valor de --botao-largura. Mudar a variável redimensiona esta caixa, sujeito aos limites
+   * do contêiner.
+   */
   width: var(--botao-largura);
+  /*
+   * Usa o valor de --botao-altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: var(--botao-altura);
+  /*
+   * Define recuo interno de 0 em cima/embaixo e var(--botao-padding-horizontal) nas laterais.
+   * Aumentar reduz a área interna útil quando a largura externa permanece limitada.
+   */
   padding: 0 var(--botao-padding-horizontal);
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Arredonda os cantos com var(--radius-button). Aumentar aproxima a caixa de uma cápsula ou
+   * círculo, conforme suas dimensões.
+   */
   border-radius: var(--radius-button);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Usa o valor de --botao-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a linha e
+   * exigir mais espaço horizontal.
+   */
   font-size: var(--botao-fonte-tamanho);
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
+  /*
+   * Exibe o cursor de ação ao apontar. Mudar o cursor altera somente a indicação visual; não cria
+   * comportamento de clique.
+   */
   cursor: pointer;
+  /*
+   * Usa o valor de --sombra-button. Mudar os deslocamentos, desfoque ou opacidade altera a
+   * profundidade visual sem reservar espaço no fluxo.
+   */
   box-shadow: var(--sombra-button);
 }
 
+/*
+ * Diferencia confirmação, ação secundária, aviso e alerta por cor. :hover fornece retorno visual ao
+ * apontar; estas classes não publicam, salvam ou excluem dados por conta própria.
+ */
 .btn-confirmacao {
+  /*
+   * Usa a cor principal da marca para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--marca-primaria);
+  /*
+   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
+   * muda o destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-fundo-escuro);
 }
 
+/*
+ * Retorno visual do botão principal ao passar o ponteiro. A alteração de cor não executa sua ação.
+ */
 .btn-confirmacao:hover {
+  /*
+   * Usa a cor de realce da marca para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--marca-hover);
 }
 
+/*
+ * Variante secundária de ação, identificada por superfície e borda em vez do preenchimento da
+ * marca.
+ */
 .btn-segundario {
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Define contorno inteiro com 2px solid var(--borda-padrao). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border: 2px solid var(--borda-padrao);
 }
 
+/*
+ * Diferencia a ação secundária sob o ponteiro. A regra complementa sua aparência normal.
+ */
 .btn-segundario:hover {
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-cartao);
 }
 
+/*
+ * Variante visual de aviso. A ação efetiva continua definida pelo tipo do botão ou pelo link no
+ * HTML.
+ */
 .btn-aviso {
+  /*
+   * Usa a cor de aviso para preencher a superfície. Trocar altera o contraste com texto e bordas.
+   */
   background: var(--aviso);
+  /*
+   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
+   * muda o destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-fundo-escuro);
 }
 
+/*
+ * Variante visual de alerta. A cor não implementa exclusão ou confirmação por conta própria.
+ */
 .btn-alerta {
+  /*
+   * Usa a cor de alerta para preencher a superfície. Trocar altera o contraste com texto e bordas.
+   */
   background: var(--erro);
+  /*
+   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
+   * muda o destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-fundo-escuro);
 }
 
+/*
+ * Retorno visual comum aos botões de aviso e alerta quando o ponteiro está sobre eles.
+ */
 .btn-aviso:hover,
 .btn-alerta:hover {
+  /*
+   * Aplica opacidade 0.85 ao elemento inteiro, incluindo filhos. Reduzir enfraquece a apresentação;
+   * não desabilita cliques por si só.
+   */
   opacity: 0.85;
 }
 
+/*
+ * Mostra visualmente botões com o atributo disabled. A restrição de clique e envio vem do HTML;
+ * aplicar apenas opacity ou cursor em um botão ativo não o desabilita.
+ */
 .btn-confirmacao:disabled,
 .btn-segundario:disabled,
 .btn-aviso:disabled,
 .btn-alerta:disabled {
+  /*
+   * Aplica opacidade 0.5 ao elemento inteiro, incluindo filhos. Reduzir enfraquece a apresentação;
+   * não desabilita cliques por si só.
+   */
   opacity: 0.5;
+  /*
+   * Indica visualmente indisponibilidade. O bloqueio real precisa do atributo disabled ou de
+   * lógica; o cursor sozinho não impede a ação.
+   */
   cursor: not-allowed;
 }
 
 /*
- * CAMPOS, AVATARES, CHECKBOX/RADIO - reutilizáveis em outras páginas
- */
-/*
- * Imagens e identificação: medidas e object-fit controlam o enquadramento. cover pode recortar
- * bordas para preencher a área; contain preserva a imagem inteira.
+ * Mantém estilos para as classes login-avatar e simple-avatar, sem uso nos HTML atuais. São uma
+ * base alternativa; os avatares das telas atuais utilizam .avatar--acesso, definida mais abaixo.
  */
 .login-avatar,
 .simple-avatar {
+  /*
+   * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
+   * top/left/right desloca a caixa sem reservar espaço.
+   */
   position: absolute;
+  /*
+   * Define o afastamento da borda esquerda em 50%, conforme a referência de position. Aumentar
+   * desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
+   */
   left: 50%;
+  /*
+   * Desloca a caixa para a esquerda em metade da própria largura. Com left:50%, centraliza o
+   * elemento; remover deixa sua borda esquerda no centro.
+   */
   transform: translateX(-50%);
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
   place-items: center;
+  /*
+   * Arredonda os cantos até o formato oval; com largura e altura iguais, a caixa fica circular.
+   * Mudar para um raio menor em px preserva cantos mais retos.
+   */
   border-radius: 50%;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
 }
 
+/*
+ * Base para campos de linha, incluindo .campo-codigo. Seletores como .campo-linha>input e
+ * .grupo-codigo .campo-codigo refinam a apresentação adiante; mudar esta regra pode ser encoberto
+ * por essas sobrescritas.
+ */
 .field-row input,
 .simple-form input,
-/*
- * Campos e formulários: organiza rótulos, entradas e opções. Bordas e espaçamentos ajudam a
- * distinguir o campo sem depender somente da cor.
- */
+
 .campo-email,
 .campo-codigo {
+  /*
+   * Usa o valor de --campo-altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: var(--campo-altura);
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Define borda inferior com 2px solid var(--texto-principal). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-bottom: 2px solid var(--texto-principal);
+  /*
+   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
+   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
+   */
   outline: none;
+  /*
+   * Mantém o fundo transparente, deixando aparecer a superfície ancestral. Aplicar uma cor sólida
+   * cria uma área preenchida.
+   */
   background: transparent;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Usa o valor de --campo-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a linha e
+   * exigir mais espaço horizontal.
+   */
   font-size: var(--campo-fonte-tamanho);
 }
 
+/*
+ * Realça a borda inferior desses campos durante a edição. Os seletores agrupados compartilham o
+ * mesmo estado de foco.
+ */
 .field-row input:focus,
 .simple-form input:focus,
 .campo-email:focus,
 .campo-codigo:focus {
+  /*
+   * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-bottom-color: var(--marca-primaria);
 }
 
+/*
+ * Alinha o controle de seleção com seu rótulo e aplica cor e tamanho aos inputs nativos. O tipo
+ * checkbox permite múltiplas escolhas; radio depende do name no HTML para formar um grupo
+ * exclusivo.
+ */
 .checkbox-label,
 .radio-label {
+  /*
+   * Define espaço externo nos quatro lados (15px). Mudar afasta ou aproxima a caixa dos elementos
+   * vizinhos.
+   */
   margin: 15px;
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Reserva 1.5em para o controle e dimensiona a coluna de texto automaticamente. Mudar a primeira
+   * medida altera o alinhamento entre checkbox/radio e rótulo.
+   */
   grid-template-columns: 1.5em auto;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em var(--espacamento-componentes). Aumentar
+   * afasta os filhos e reduz o espaço que sobra para seu conteúdo.
+   */
   gap: var(--espacamento-componentes);
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Exibe o cursor de ação ao apontar. Mudar o cursor altera somente a indicação visual; não cria
+   * comportamento de clique.
+   */
   cursor: pointer;
 }
 
+/*
+ * Dimensões e cor dos controles nativos de escolha. A seleção e a exclusividade continuam
+ * dependendo de type, name e checked no HTML.
+ */
 .checkbox-input,
 .radio-input {
+  /*
+   * Usa o valor de --seletor-tamanho. Mudar a variável redimensiona esta caixa, sujeito aos limites
+   * do contêiner.
+   */
   width: var(--seletor-tamanho);
+  /*
+   * Usa o valor de --seletor-tamanho. Alterar a variável muda a altura reservada e pode exigir
+   * rever o conteúdo.
+   */
   height: var(--seletor-tamanho);
+  /*
+   * Usa a cor principal da marca no controle nativo marcado. Trocar a variável muda o destaque
+   * visual, sem alterar checked ou o valor enviado.
+   */
   accent-color: var(--marca-primaria);
 }
 
+/*
+ * Destaque de links nas estruturas de acesso e informação listadas. Estes nomes alternativos só
+ * produzem efeito quando estiverem presentes no HTML.
+ */
 .signup-prompt a,
 .page-info .info-content a,
 .simple-card>a,
 .simple-card p a {
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-primaria);
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
-/* ========================================
-   ACESSO — compartilhado por Login, Cadastro
-   e Recuperação de senha
-======================================== */
+/*
+ * Centraliza os cartões de login, cadastro, recuperação e verificação. O padding superior reserva
+ * espaço para o avatar que ultrapassa o cartão; reduzi-lo demais pode aproximar o avatar do
+ * cabeçalho.
+ */
 .area-acesso {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível. Trocar
+   * por 0 impede esse crescimento automático.
+   */
   flex: 1;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Define recuo interno de 90px em cima, 24px nas laterais e 55px embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 90px 24px 55px;
 }
 
+/*
+ * Limita a largura ao menor valor entre a variável do cartão e o contêiner. Cada página redefine
+ * variáveis para sua variante; alterar aqui o padding padrão pode atingir todas as telas de acesso.
+ */
 .cartao--acesso {
+  /*
+   * Escolhe a menor das larguras indicadas, limitando a caixa ao espaço disponível. Aumentar o
+   * primeiro limite só tem efeito quando o contêiner comportar.
+   */
   width: min(var(--cartao-acesso-largura), 100%);
+  /*
+   * Define recuo interno de var(--cartao-acesso-padding-superior) em cima,
+   * var(--cartao-acesso-padding-horizontal) nas laterais e var(--cartao-acesso-padding-inferior)
+   * embaixo. Aumentar reduz a área interna útil quando a largura externa permanece limitada.
+   */
   padding: var(--cartao-acesso-padding-superior) var(--cartao-acesso-padding-horizontal) var(--cartao-acesso-padding-inferior);
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Superfície circular reutilizável do avatar. A variante de acesso define o tamanho e a posição
+ * sobre o cartão.
+ */
 .avatar {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
   place-items: center;
+  /*
+   * Arredonda os cantos até o formato oval; com largura e altura iguais, a caixa fica circular.
+   * Mudar para um raio menor em px preserva cantos mais retos.
+   */
   border-radius: 50%;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
 }
 
+/*
+ * Posiciona o avatar metade para fora do topo do cartão e o centraliza com translateX. Alterar
+ * --avatar-acesso-tamanho afeta tamanho, posição e ícone; mantenha a referência position:relative
+ * no cartão.
+ */
 .avatar--acesso {
+  /*
+   * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
+   * top/left/right desloca a caixa sem reservar espaço.
+   */
   position: absolute;
+  /*
+   * Define o afastamento do topo em calc(var(--avatar-acesso-tamanho) / -2), conforme a referência
+   * de position. Aumentar desloca a caixa a partir dessa borda; em position:static a propriedade
+   * não atua.
+   */
   top: calc(var(--avatar-acesso-tamanho) / -2);
+  /*
+   * Define o afastamento da borda esquerda em 50%, conforme a referência de position. Aumentar
+   * desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
+   */
   left: 50%;
+  /*
+   * Usa o valor de --avatar-acesso-tamanho. Mudar a variável redimensiona esta caixa, sujeito aos
+   * limites do contêiner.
+   */
   width: var(--avatar-acesso-tamanho);
+  /*
+   * Usa o valor de --avatar-acesso-tamanho. Alterar a variável muda a altura reservada e pode
+   * exigir rever o conteúdo.
+   */
   height: var(--avatar-acesso-tamanho);
+  /*
+   * Desloca a caixa para a esquerda em metade da própria largura. Com left:50%, centraliza o
+   * elemento; remover deixa sua borda esquerda no centro.
+   */
   transform: translateX(-50%);
 }
 
+/*
+ * Ícone dentro do avatar das telas de acesso. O tamanho acompanha a variável do diâmetro para
+ * manter sua proporção.
+ */
 .avatar--acesso ion-icon {
+  /*
+   * Calcula o tamanho do ícone a partir da medida indicada. Aumentar pode elevar a linha e exigir
+   * mais espaço horizontal.
+   */
   font-size: calc(var(--avatar-acesso-tamanho) * 0.74);
 }
 
+/*
+ * Alinhamento do conteúdo dos formulários de acesso. Evita que a centralização do cartão se estenda
+ * a todos os campos.
+ */
 .formulario-acesso {
+  /*
+   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+   */
   text-align: left;
 }
 
 /*
- * Campo com ícone e linha inferior, reutilizado em todo formulário.
+ * Organiza ícone, campo e botão de senha em uma mesma linha. min-width:0 permite encolher o input;
+ * o padding direito reserva lugar para o botão absoluto de visibilidade. Retirar essa reserva pode
+ * fazer o texto passar sob o botão.
  */
 .campo-linha {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Mantém o espaço do elemento no fluxo e cria referência para descendentes absolutos. Remover
+   * pode deslocar avatares, selos ou decoração posicionada.
+   */
   position: relative;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em var(--campo-acesso-gap). Aumentar afasta
+   * os filhos e reduz o espaço que sobra para seu conteúdo.
+   */
   gap: var(--campo-acesso-gap);
+  /*
+   * Reserva ao menos 58px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: 58px;
+  /*
+   * Define margem inferior de var(--campo-acesso-espacamento). Aumentar afasta os elementos nessa
+   * direção; zerar aproxima os blocos.
+   */
   margin-bottom: var(--campo-acesso-espacamento);
 }
 
+/*
+ * Ícone que é filho direto da linha de entrada. Inserir um contêiner entre os dois exige rever o
+ * seletor >.
+ */
 .campo-linha>ion-icon {
+  /*
+   * Usa o valor de --campo-acesso-icone-tamanho para o tamanho das letras. Aumentar pode elevar a
+   * linha e exigir mais espaço horizontal.
+   */
   font-size: var(--campo-acesso-icone-tamanho);
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
 }
 
+/*
+ * Entrada diretamente dentro da linha com ícone. O recuo à direita acomoda o controle de
+ * visibilidade da senha.
+ */
 .campo-linha>input {
+  /*
+   * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível. Trocar
+   * por 0 impede esse crescimento automático.
+   */
   flex: 1;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Usa o valor de --campo-altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: var(--campo-altura);
+  /*
+   * Define recuo interno de 11px em cima, 42px à direita, 7px embaixo e 0 à esquerda. Aumentar
+   * reduz a área interna útil quando a largura externa permanece limitada.
+   */
   padding: 11px 42px 7px 0;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Define borda inferior com 2px solid var(--texto-principal). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-bottom: 2px solid var(--texto-principal);
+  /*
+   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
+   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
+   */
   outline: 0;
+  /*
+   * Mantém o fundo transparente, deixando aparecer a superfície ancestral. Aplicar uma cor sólida
+   * cria uma área preenchida.
+   */
   background: transparent;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Usa o valor de --campo-acesso-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a
+   * linha e exigir mais espaço horizontal.
+   */
   font-size: var(--campo-acesso-fonte-tamanho);
+  /*
+   * Usa peso 500 (médio). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 500;
 }
 
+/*
+ * Texto de exemplo mostrado enquanto a entrada estiver vazia. A regra não modifica o valor
+ * digitado.
+ */
 .campo-linha>input::placeholder {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Mostra a caixa e seus descendentes com opacidade total. Reduzir torna todo o conjunto mais
+   * transparente, incluindo texto e ícones.
+   */
   opacity: 1;
 }
 
+/*
+ * Indicação de edição na entrada da linha. A mudança de borda identifica onde o teclado está
+ * escrevendo.
+ */
 .campo-linha>input:focus {
+  /*
+   * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-bottom-color: var(--marca-primaria);
 }
 
 /*
- * Classe preservada porque o JavaScript compartilhado a utiliza.
+ * Posiciona o botão do olho na borda direita da linha. componente.js conecta .password-toggle ao
+ * input #senha; renomear a classe exige atualizar o script. Alterar este CSS reposiciona o
+ * controle, sem mostrar a senha por si só.
  */
 .password-toggle {
+  /*
+   * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
+   * top/left/right desloca a caixa sem reservar espaço.
+   */
   position: absolute;
+  /*
+   * Define o afastamento da borda direita em 0, conforme a referência de position. Aumentar desloca
+   * a caixa a partir dessa borda; em position:static a propriedade não atua.
+   */
   right: 0;
+  /*
+   * Define o afastamento do topo em 50%, conforme a referência de position. Aumentar desloca a
+   * caixa a partir dessa borda; em position:static a propriedade não atua.
+   */
   top: 50%;
+  /*
+   * Cria uma grade com caixa externa em linha. place-items centraliza seu conteúdo; trocar o
+   * display pode mudar o alinhamento do ícone.
+   */
   display: inline-grid;
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
   place-items: center;
+  /*
+   * Desloca a caixa para cima em metade da própria altura. Com top:50%, centraliza verticalmente;
+   * remover deixa o topo no meio da linha.
+   */
   transform: translateY(-50%);
+  /*
+   * Define recuo interno nos quatro lados (7px). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 7px;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Mantém o fundo transparente, deixando aparecer a superfície ancestral. Aplicar uma cor sólida
+   * cria uma área preenchida.
+   */
   background: transparent;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 24px;
+  /*
+   * Exibe o cursor de ação ao apontar. Mudar o cursor altera somente a indicação visual; não cria
+   * comportamento de clique.
+   */
   cursor: pointer;
 }
 
+/*
+ * Fornece contorno para entrada, olho e Google quando recebem foco de teclado. Os campos também
+ * mudam a borda inferior no foco; esses retornos tornam a área ativa identificável.
+ */
 .password-toggle:focus-visible,
 .campo-linha>input:focus-visible,
 .btn-google:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 2px;
 }
 
+/*
+ * Exibe o texto 'ou' entre duas linhas desenhadas com ::before e ::after. Retirar content dos
+ * pseudoelementos remove as linhas; elas são decoração e não devem substituir conteúdo do
+ * formulário.
+ */
 .separador-texto {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 16px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 16px;
+  /*
+   * Define espaço externo de 20px em cima, 0 nas laterais e 22px embaixo. Mudar afasta ou aproxima
+   * a caixa dos elementos vizinhos.
+   */
   margin: 20px 0 22px;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 18px;
 }
 
+/*
+ * Linhas decorativas antes e depois de 'ou'. São geradas pelo CSS, sem acrescentar conteúdo
+ * funcional ao formulário.
+ */
 .separador-texto::before,
 .separador-texto::after {
+  /*
+   * Cria o pseudoelemento vazio usado como decoração. Retirar content impede a geração desse
+   * ::before/::after.
+   */
   content: "";
+  /*
+   * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível. Trocar
+   * por 0 impede esse crescimento automático.
+   */
   flex: 1;
+  /*
+   * Define a altura em 1px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 1px;
+  /*
+   * Usa a cor padrão de borda para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--borda-padrao);
 }
 
 /*
- * O Google usa o mesmo tamanho global dos demais botões.
+ * Alinha logo e texto da alternativa Google. :disabled reduz a opacidade; nas páginas atuais o
+ * atributo disabled informa indisponibilidade e não há integração de autenticação vinculada a esta
+ * classe.
  */
 .btn-google {
+  /*
+   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
+   * a caixa participar como bloco.
+   */
   display: inline-flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em var(--espacamento-componentes). Aumentar
+   * afasta os filhos e reduz o espaço que sobra para seu conteúdo.
+   */
   gap: var(--espacamento-componentes);
 }
 
+/*
+ * Logo dentro da ação Google. As dimensões fixas mantêm o alinhamento com o rótulo.
+ */
 .btn-google img {
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
+  /* Define a largura em 24px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 24px;
+  /*
+   * Define a altura em 24px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 24px;
+  /*
+   * Ajusta a imagem inteira às dimensões da caixa sem cortar sua proporção. Trocar contain por
+   * cover preenche a caixa, mas pode cortar partes da imagem.
+   */
   object-fit: contain;
 }
 
+/*
+ * Aparência da alternativa Google indisponível. O bloqueio de interação vem do atributo disabled.
+ */
 .btn-google:disabled {
+  /*
+   * Aplica opacidade 0.65 ao elemento inteiro, incluindo filhos. Reduzir enfraquece a apresentação;
+   * não desabilita cliques por si só.
+   */
   opacity: 0.65;
+  /*
+   * Indica visualmente indisponibilidade. O bloqueio real precisa do atributo disabled ou de
+   * lógica; o cursor sozinho não impede a ação.
+   */
   cursor: not-allowed;
 }
 
+/*
+ * Convite de navegação entre entrar e criar conta. Controla a posição e a leitura desse texto após
+ * os botões.
+ */
 .texto-acesso {
+  /*
+   * Define espaço externo de 18px em cima, 0 nas laterais e 0 embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 18px 0 0;
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 18px;
+  /*
+   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+   */
   text-align: left;
 }
 
+/*
+ * Estiliza mensagens de formulário; :empty retira a região do layout enquanto ela estiver sem
+ * conteúdo. Inserir texto faz a área reaparecer. Atualmente #login-estado não é preenchido por um
+ * listener de login.
+ */
 .formulario-mensagem {
+  /*
+   * Define espaço externo de 15px em cima, 0 nas laterais e 0 embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 15px 0 0;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Oculta a região de retorno enquanto ela não tiver conteúdo. Inserir texto faz a mensagem voltar a
+ * participar do layout.
+ */
 .formulario-mensagem:empty {
+  /*
+   * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
+   * Trocar o valor volta a reservar espaço para ele.
+   */
   display: none;
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 600px, reduz margens internas, ícones e fontes das telas de acesso. Aumentar esse limite
+ * aplica a versão compacta mais cedo; confira também os ajustes de cada CSS de página.
  */
 @media (max-width: 600px) {
+  /*
+   * Até 600px de largura: área que centraliza os cartões de acesso. Seu recuo protege o espaço do
+   * avatar e separa o formulário do cabeçalho e rodapé.
+   */
   .area-acesso {
+    /*
+     * Define recuo interno de 85px em cima, 18px nas laterais e 50px embaixo. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 85px 18px 50px;
   }
 
+  /*
+   * Até 600px de largura: medidas e recuos do cartão de acesso compartilhado. As variantes de
+   * página podem redefinir as variáveis usadas aqui.
+   */
   .cartao--acesso {
+    /*
+     * Define o recuo nas bordas do eixo de leitura, que são as laterais neste documento. Aumentar
+     * 26px aproxima o conteúdo do centro.
+     */
     padding-inline: 26px;
   }
 
+  /*
+   * Até 600px de largura: ícone que é filho direto da linha de entrada. Inserir um contêiner entre
+   * os dois exige rever o seletor >.
+   */
   .campo-linha>ion-icon {
+    /*
+     * Define o tamanho das letras ou do ícone em 30px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 30px;
   }
 
+  /*
+   * Até 600px de largura: entrada diretamente dentro da linha com ícone. O recuo à direita acomoda
+   * o controle de visibilidade da senha.
+   */
   .campo-linha>input {
+    /*
+     * Usa o valor de --campo-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a linha
+     * e exigir mais espaço horizontal.
+     */
     font-size: var(--campo-fonte-tamanho);
   }
 
+  /*
+   * Até 600px de largura: convite de navegação entre entrar e criar conta. Controla a posição e a
+   * leitura desse texto após os botões.
+   */
   .texto-acesso {
+    /*
+     * Define o tamanho das letras ou do ícone em 15px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 15px;
   }
 }
 
 /*
- * Ajustes globais de componentes no mobile
- */
-/*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 850px, compacta títulos e textos dos cartões compartilhados. Alterar estes tamanhos afeta
+ * componentes em várias telas; regras de página mais específicas ainda podem prevalecer.
  */
 @media (max-width: 850px) {
+  /*
+   * Até 850px de largura: contêiner centralizado das seções públicas. Define o limite lateral do
+   * conteúdo que ele envolve.
+   */
   .secao {
+    /*
+     * Define o recuo nas bordas do eixo de leitura, que são as laterais neste documento. Aumentar
+     * 18px aproxima o conteúdo do centro.
+     */
     padding-inline: 18px;
   }
 
+  /*
+   * Até 850px de largura: título da seção ao lado do link de navegação. As medidas aqui controlam
+   * sua hierarquia e o espaço que ele ocupa na linha.
+   */
   .secao-cabecalho h2 {
+    /*
+     * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 24px;
   }
 
+  /*
+   * Até 850px de largura: link de ação dentro do cabeçalho da seção. Sobrescreve seu tamanho sem
+   * alterar todos os outros links de destaque.
+   */
   .secao-cabecalho .link-destaque {
+    /*
+     * Define o tamanho das letras ou do ícone em 16px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 16px;
   }
 
+  /*
+   * Até 850px de largura: título interno dos cartões reutilizáveis. Alterar estas medidas pode
+   * atingir cartões em várias páginas.
+   */
   .cartao-titulo {
+    /*
+     * Define o tamanho das letras ou do ícone em 15px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 15px;
   }
 
+  /*
+   * Até 850px de largura: ajuste conjunto dos textos secundários do cartão. Mantém proporção entre
+   * descrição, legenda e informação complementar.
+   */
   .cartao-descricao,
   .cartao-legenda,
   .cartao-dado {
+    /*
+     * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 13px;
   }
 }
 
-/* ========================================
-   RECUPERAÇÃO / VERIFICAÇÃO DE CÓDIGO
-   Componentes compartilhados pelas telas de acesso
-======================================== */
-
+/*
+ * Padroniza títulos, mensagens e o alinhamento central das telas de recuperação e verificação. O
+ * modificador --centralizado organiza seus filhos em coluna; retirar width:100% dos campos pode
+ * estreitar a área editável.
+ */
 .titulo-acesso {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Define o tamanho das letras ou do ícone em 26px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 26px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
+  /*
+   * Usa entrelinha de 1.35 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.35;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Instrução exibida no cartão de recuperação. A largura limitada e a entrelinha organizam o
+ * parágrafo centralizado.
+ */
 .mensagem-acesso {
+  /*
+   * Limita a largura a 340px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
   max-width: 340px;
+  /*
+   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
+   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
+   */
   margin: 0 auto;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 15px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 15px;
+  /*
+   * Usa entrelinha de 1.55 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.55;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Variante que empilha e centraliza os elementos do formulário de recuperação ou verificação.
+ */
 .formulario-acesso--centralizado {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Faz a linha de entrada acompanhar a largura do formulário centralizado, sem a margem das linhas
+ * comuns.
+ */
 .formulario-acesso--centralizado .campo-linha {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Define margem inferior de 0. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 0;
 }
 
+/*
+ * Entrada sem botão de olho nas telas centralizadas. Retira a reserva lateral que seria usada por
+ * esse controle.
+ */
 .formulario-acesso--centralizado .campo-linha>input {
+  /*
+   * Reserva 0 de espaço interno à direita do conteúdo. Aumentar pode reservar mais lugar para um
+   * controle sobreposto.
+   */
   padding-right: 0;
 }
 
+/*
+ * Alinha seta e texto dos links de volta. :hover e :focus-visible acrescentam cor e sublinhado,
+ * indicando a navegação sem alterar o destino definido pelo href.
+ */
 .link-retorno {
+  /*
+   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
+   * a caixa participar como bloco.
+   */
   display: inline-flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 8px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 8px;
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-primaria);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Remove o sublinhado padrão do link. Recolocá-lo muda a identificação visual da navegação, sem
+   * alterar seu destino.
+   */
   text-decoration: none;
 }
 
+/*
+ * Realce de retorno e navegação ao apontar ou usar o teclado. Os estados compartilham cor e
+ * sublinhado.
+ */
 .link-retorno:hover,
 .link-retorno:focus-visible,
 .link-destaque:hover,
 .link-destaque:focus-visible {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Sublinha o texto enquanto esta regra se aplica. Remover reduz essa indicação visual de link ou
+   * estado interativo.
+   */
   text-decoration: underline;
 }
 
+/*
+ * Retira bordas do fieldset e mantém sua legend acessível. .grupo-codigo distribui quatro entradas
+ * com largura fixa; mudar repeat(4, ...) exige acompanhar a quantidade de inputs no HTML.
+ */
 .grupo-verificacao {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
 }
 
+/*
+ * Rótulo acessível do conjunto de dígitos. A estilização conserva a função de nomear os campos
+ * relacionados.
+ */
 .grupo-verificacao legend {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
+  /*
+   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+   */
   text-align: left;
 }
 
+/*
+ * Grade das quatro entradas do código. O número de colunas precisa acompanhar a quantidade de
+ * inputs no HTML.
+ */
 .grupo-codigo {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Cria 4 colunas com a medida repetida. Alterar 4 muda quantos itens cabem por linha; mínimos
+   * maiores podem exigir mais largura.
+   */
   grid-template-columns: repeat(4, var(--codigo-campo-largura));
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em var(--codigo-gap). Aumentar afasta os
+   * filhos e reduz o espaço que sobra para seu conteúdo.
+   */
   gap: var(--codigo-gap);
+  /*
+   * Define margem superior de 24px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 24px;
 }
 
+/*
+ * Centraliza cada dígito e define borda, largura e altura da entrada. O CSS não limita o conteúdo
+ * numérico: pattern, maxlength e required em verificar-codigo.html fazem a validação de formato.
+ */
 .grupo-codigo .campo-codigo {
+  /*
+   * Usa o valor de --codigo-campo-largura. Mudar a variável redimensiona esta caixa, sujeito aos
+   * limites do contêiner.
+   */
   width: var(--codigo-campo-largura);
+  /*
+   * Usa o valor de --codigo-campo-altura. Alterar a variável muda a altura reservada e pode exigir
+   * rever o conteúdo.
+   */
   height: var(--codigo-campo-altura);
+  /*
+   * Retira uma altura mínima adicional neste estado. A caixa pode acompanhar o conteúdo, embora
+   * outra height ainda possa limitar sua altura.
+   */
   min-height: 0;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Define borda inferior com 2px solid var(--texto-secundario). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-bottom: 2px solid var(--texto-secundario);
+  /*
+   * Remove o arredondamento dos cantos. Aumentar o raio curva as bordas e pode mudar a aparência
+   * dos campos ou cartões.
+   */
   border-radius: 0;
+  /*
+   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
+   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
+   */
   outline: none;
+  /*
+   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
+   * ou imagem volta a preencher a superfície.
+   */
   background: none;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 26px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 26px;
+  /*
+   * Usa peso 400 (regular). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 400;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Dígito ilustrativo de uma entrada vazia. Alterar sua aparência não preenche nem verifica o
+ * código.
+ */
 .grupo-codigo .campo-codigo::placeholder {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Mostra a caixa e seus descendentes com opacidade total. Reduzir torna todo o conjunto mais
+   * transparente, incluindo texto e ícones.
+   */
   opacity: 1;
 }
 
+/*
+ * Distingue o dígito que está sendo editado. A validação numérica vem dos atributos do input.
+ */
 .grupo-codigo .campo-codigo:focus {
+  /*
+   * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-bottom-color: var(--marca-primaria);
 }
 
+/*
+ * Estilos de orientação, links auxiliares, aviso do protótipo e e-mail. overflow-wrap:anywhere
+ * evita que um endereço comprido ultrapasse o cartão; removê-lo pode gerar rolagem horizontal.
+ */
 .texto-auxiliar {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Links inseridos em orientações, como atualizar e-mail ou pedir ajuda. O destaque os diferencia da
+ * explicação.
+ */
 .texto-auxiliar a {
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-primaria);
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Retorno visual dos links de orientação para ponteiro e teclado.
+ */
 .texto-auxiliar a:hover,
 .texto-auxiliar a:focus-visible {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Sublinha o texto enquanto esta regra se aplica. Remover reduz essa indicação visual de link ou
+   * estado interativo.
+   */
   text-decoration: underline;
 }
 
+/*
+ * Aviso explicativo da demonstração. Ajusta sua largura, posição e legibilidade sem acrescentar
+ * lógica de cadastro.
+ */
 .texto-prototipo {
+  /*
+   * Limita a largura a 310px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
   max-width: 310px;
+  /*
+   * Define espaço externo de 12px em cima, auto nas laterais e 0 embaixo. Mudar afasta ou aproxima
+   * a caixa dos elementos vizinhos.
+   */
   margin: 12px auto 0;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Endereço ilustrativo no título da verificação. Permite que um texto comprido quebre sem alargar o
+ * cartão.
+ */
 .email-enviado {
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
+  /*
+   * Permite quebrar palavras longas em qualquer ponto para caberem na largura disponível. Remover
+   * pode deixar um endereço de e-mail ultrapassar o cartão.
+   */
   overflow-wrap: anywhere;
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 480px, reduz títulos, mensagens e o espaço entre dígitos para caberem no cartão. Se aumentar
+ * a largura dos campos de código, revise também este gap.
  */
 @media (max-width: 480px) {
+  /*
+   * Até 480px de largura: título das variantes de acesso. Sua tipografia organiza o início do
+   * cartão.
+   */
   .titulo-acesso {
+    /*
+     * Define o tamanho das letras ou do ícone em 22px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 22px;
   }
 
+  /*
+   * Até 480px de largura: instrução exibida no cartão de recuperação. A largura limitada e a
+   * entrelinha organizam o parágrafo centralizado.
+   */
   .mensagem-acesso {
+    /*
+     * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 14px;
   }
 
+  /*
+   * Até 480px de largura: grade das quatro entradas do código. O número de colunas precisa
+   * acompanhar a quantidade de inputs no HTML.
+   */
   .grupo-codigo {
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 10px. Aumentar afasta os filhos e
+     * reduz o espaço que sobra para seu conteúdo.
+     */
     gap: 10px;
   }
 }
 
-
-/* ========================================
-   FORMULÁRIOS VERTICAIS — REUTILIZÁVEIS
-   Cadastro, perfil, criação e edição de dados.
-======================================== */
+/*
+ * Empilha grupos de rótulo e input com espaçamento uniforme. .campo-formulario>input só alcança
+ * filhos diretos: inserir outro elemento envolvendo o input exige adaptar o seletor.
+ */
 .formulario-campos {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 18px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 18px;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
 }
 
+/*
+ * Grupo vertical de rótulo e controle. O espaçamento entre eles e a largura se aplicam a cada
+ * campo.
+ */
 .campo-formulario {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 7px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 7px;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+   */
   text-align: left;
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
 }
 
+/*
+ * Rótulo que é filho direto do grupo de campo. A apresentação distingue a identificação do texto
+ * digitado.
+ */
 .campo-formulario>label {
+  /*
+   * Usa o valor de --campo-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a linha e
+   * exigir mais espaço horizontal.
+   */
   font-size: var(--campo-fonte-tamanho);
+  /*
+   * Usa peso 500 (médio). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 500;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
 }
 
+/*
+ * Entrada diretamente dentro do grupo de campo. Esta base compartilha dimensões e borda sublinhada.
+ */
 .campo-formulario>input {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Usa o valor de --campo-altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: var(--campo-altura);
+  /*
+   * Define recuo interno de 10px em cima/embaixo e 5px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 10px 5px;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Define borda inferior com 2px solid var(--texto-principal). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-bottom: 2px solid var(--texto-principal);
+  /*
+   * Remove o arredondamento dos cantos. Aumentar o raio curva as bordas e pode mudar a aparência
+   * dos campos ou cartões.
+   */
   border-radius: 0;
+  /*
+   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
+   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
+   */
   outline: none;
+  /*
+   * Mantém o fundo transparente, deixando aparecer a superfície ancestral. Aplicar uma cor sólida
+   * cria uma área preenchida.
+   */
   background: transparent;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Usa o valor de --campo-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a linha e
+   * exigir mais espaço horizontal.
+   */
   font-size: var(--campo-fonte-tamanho);
 }
 
+/*
+ * Texto de exemplo da entrada do formulário. A opacidade e a cor controlam sua diferença em relação
+ * ao conteúdo preenchido.
+ */
 .campo-formulario>input::placeholder {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Mostra a caixa e seus descendentes com opacidade total. Reduzir torna todo o conjunto mais
+   * transparente, incluindo texto e ícones.
+   */
   opacity: 1;
 }
 
+/*
+ * Destaque da entrada ativa no grupo de campo. A regra troca a borda, sem modificar o valor.
+ */
 .campo-formulario>input:focus {
+  /*
+   * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-bottom-color: var(--marca-primaria);
 }
 
+/*
+ * Realça o campo para quem navega pelo teclado. Preserva a identificação do foco mesmo quando a
+ * borda inferior é pouco perceptível sobre o fundo.
+ */
 .campo-formulario>input:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 2px;
 }
 
 /*
- * PERFIS — pessoas, palestrantes e membros de equipe
+ * Agrupa foto e legenda em coluna centralizada. A foto mantém proporção quadrada por aspect-ratio e
+ * limita o tamanho ao espaço disponível; --perfil-foto-tamanho maior amplia os perfis onde não
+ * houver sobrescrita.
  */
 .perfil {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 10px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 10px;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
+/*
+ * Área de foto do perfil. O limite de largura e a proporção quadrada mantêm o retrato dentro da
+ * coluna.
+ */
 .perfil-foto {
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
+  /*
+   * Escolhe a menor das larguras indicadas, limitando a caixa ao espaço disponível. Aumentar o
+   * primeiro limite só tem efeito quando o contêiner comportar.
+   */
   width: min(var(--perfil-foto-tamanho), 100%);
+  /*
+   * Mantém proporção 1:1 quando uma dimensão é automática, formando uma área quadrada. Mudar a
+   * razão cria uma foto mais larga ou mais alta.
+   */
   aspect-ratio: 1 / 1;
+  /*
+   * Arredonda os cantos com var(--radius-button). Aumentar aproxima a caixa de uma cápsula ou
+   * círculo, conforme suas dimensões.
+   */
   border-radius: var(--radius-button);
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
 }
 
+/*
+ * Variação da área de foto para palestrantes. O fundo atual é ilustrativo e não carrega um retrato.
+ */
 .perfil-foto--palestrante {
+  /*
+   * Usa a cor de aviso para preencher a superfície. Trocar altera o contraste com texto e bordas.
+   */
   background: var(--aviso);
 }
 
+/*
+ * Legenda com o nome abaixo da foto. O destaque é tipográfico e não depende de dados de cadastro.
+ */
 .perfil-nome {
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 16px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 16px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
 /*
- * GRUPOS DE AÇÕES — links e botões com medidas padronizadas
+ * Agrupa ações centralizadas e permite que passem para outra linha. gap maior afasta botões;
+ * remover flex-wrap pode fazê-los ultrapassar o cartão em telas pequenas.
  */
 .grupo-acoes {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
+   * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
+   */
   flex-wrap: wrap;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 24px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 24px;
 }
 
+/*
+ * Empilha opções e organiza checkbox, título e detalhes na mesma área clicável. minmax(0,1fr)
+ * permite ao texto quebrar sem empurrar o controle; focus-within destaca a opção quando seu input
+ * recebe foco.
+ */
 .lista-opcoes {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em var(--espacamento-componentes). Aumentar
+   * afasta os filhos e reduz o espaço que sobra para seu conteúdo.
+   */
   gap: var(--espacamento-componentes);
 }
 
 /*
- * Combina a classe já existente .checkbox-label com a nova variação.
+ * Linha clicável que combina checkbox, nome da atividade e detalhes. As duas classes precisam estar
+ * no mesmo elemento.
  */
 .checkbox-label.opcao-selecao {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Reserva a primeira coluna ao checkbox e permite à descrição encolher e quebrar na segunda.
+   * Aumentar o seletor reduz a largura restante para o texto.
+   */
   grid-template-columns: var(--seletor-tamanho) minmax(0, 1fr);
+  /*
+   * Leva os filhos ao início do alinhamento transversal; no flex de linha deste documento, ficam no
+   * topo. Trocar por center os centraliza nesse eixo.
+   */
   align-items: start;
+  /*
+   * Define distância entre colunas em var(--espacamento-componentes). Aumentar afasta os filhos e
+   * reduz o espaço que sobra para seu conteúdo.
+   */
   column-gap: var(--espacamento-componentes);
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Define recuo interno de 10px em cima/embaixo e 0 nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 10px 0;
+  /*
+   * Define borda inferior com 1px solid var(--borda-padrao). Aumentar a espessura reforça o divisor
+   * e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-bottom: 1px solid var(--borda-padrao);
 }
 
+/*
+ * Ajusta o checkbox ao topo do bloco descritivo da atividade, preservando o controle nativo.
+ */
 .opcao-selecao .checkbox-input {
+  /*
+   * Define espaço externo de 3px em cima, 0 nas laterais e 0 embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 3px 0 0;
 }
 
+/*
+ * Agrupa nome e detalhes da atividade em uma coluna de texto ao lado do checkbox.
+ */
 .opcao-info {
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 3px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 3px;
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 15px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 15px;
+  /*
+   * Usa entrelinha de 1.45 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.45;
 }
 
+/*
+ * Nome da atividade na opção de seleção. O peso e a cor o diferenciam dos detalhes.
+ */
 .opcao-titulo {
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
 }
 
+/*
+ * Informação complementar da opção, como palestrante e horário. Usa a hierarquia secundária de
+ * texto.
+ */
 .opcao-detalhe {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
 }
 
+/*
+ * Marca a opção inteira quando algum controle dentro dela recebe foco. O destaque acompanha a
+ * navegação por teclado.
+ */
 .opcao-selecao:focus-within {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 2px;
 }
 
-/* ============================================================
-   CARTÕES DE RECUPERAÇÃO E VERIFICAÇÃO
-   Mesma estrutura em desktop e mesmos ajustes no celular.
-   As páginas definem apenas largura e altura específicas.
-   ============================================================ */
+/*
+ * Compartilha preenchimento e altura mínima de recuperação e verificação. As variáveis de cada
+ * página determinam os valores finais; a regra móvel de 600px adiante retira a altura mínima.
+ */
 .cartao--recuperacao,
 .cartao--verificacao {
+  /*
+   * Define o recuo lateral do cartão de acesso neste escopo; aumentar estreita a área disponível
+   * para os campos.
+   */
   --cartao-acesso-padding-horizontal: 50px;
+  /*
+   * Usa o valor de --cartao-acesso-altura-minima. A caixa pode crescer com o conteúdo; aumentar o
+   * mínimo acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: var(--cartao-acesso-altura-minima);
 }
 
-/* ============================================================
-   PÁGINAS DE EVENTO — ELEMENTOS COMPARTILHADOS
-   ============================================================ */
+/*
+ * Unifica largura e espaço superior dos detalhes e da escolha de atividades. Alterar
+ * --evento-largura ou estes títulos atinge evento.html e as duas telas de inscrição/edição.
+ */
 .pagina-evento,
 .pagina-atividades-evento {
+  /*
+   * Usa o valor de --evento-largura, ou 940px quando a variável não existir. A caixa ainda pode
+   * ficar menor; aumentar o limite só amplia elementos que alcançarem esse máximo.
+   */
   max-width: var(--evento-largura, 940px);
+  /* Reserva 50px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-top: 50px;
 }
 
+/*
+ * Títulos das telas de detalhes e escolha de atividades. O agrupamento compartilha a mesma
+ * hierarquia visual.
+ */
 .pagina-evento-titulo,
 .pagina-atividades-titulo {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 26px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 26px;
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Define o tamanho das letras ou do ícone em 28px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 28px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Compartilha alinhamento e retira a sombra dos painéis de detalhes e atividades. Cada classe
+ * recebe gap e padding próprios; as colunas principais ficam nos CSS de cada página.
+ */
 .cartao--detalhe-evento,
 .formulario-atividades-evento {
+  /*
+   * Leva os filhos ao início do alinhamento transversal; no flex de linha deste documento, ficam no
+   * topo. Trocar por center os centraliza nesse eixo.
+   */
   align-items: start;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Retira a sombra própria, mesmo quando a classe compartilhada define uma. Remover esta
+   * sobrescrita pode devolver a sombra da base.
+   */
   box-shadow: none;
 }
 
+/*
+ * Painel que reúne descrição, capa, palestrantes e ações dos detalhes. Complementa a grade
+ * compartilhada.
+ */
 .cartao--detalhe-evento {
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 28px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 28px;
+  /*
+   * Define recuo interno nos quatro lados (28px). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 28px;
 }
 
+/*
+ * Painel de escolhas de atividades e perfis. O layout é compartilhado pelas telas de inscrição e
+ * edição.
+ */
 .formulario-atividades-evento {
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 30px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 30px;
+  /*
+   * Define recuo interno nos quatro lados (30px). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 30px;
 }
 
+/*
+ * Mostra palestrantes em duas colunas iguais. Alterar repeat(2, ...) muda também o contexto da
+ * regra que centraliza o último perfil ímpar em inscricao-evento.css.
+ */
 .detalhe-evento-palestrantes,
 .painel-palestrantes {
+  /*
+   * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
+   * maiores podem exigir mais largura.
+   */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /*
+   * Centraliza cada item no eixo de leitura das células da grade. Mudar para stretch faz itens de
+   * tamanho automático preencherem mais a célula.
+   */
   justify-items: center;
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 850px, reduz recuos e espaçamentos nos detalhes e nas atividades. Os CSS das páginas
+ * complementam este bloco transformando a grade principal em uma coluna.
  */
 @media (max-width: 850px) {
 
+  /*
+   * Até 850px de largura: recuos comuns das páginas de detalhes e atividades. Alterar o grupo afeta
+   * os dois contextos.
+   */
   .pagina-evento,
   .pagina-atividades-evento {
+    /* Reserva 40px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 40px;
   }
 
+  /*
+   * Até 850px de largura: ajusta em conjunto os recuos dos painéis de detalhes e seleção,
+   * preservando os componentes internos.
+   */
   .cartao--detalhe-evento,
   .formulario-atividades-evento {
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 26px. Aumentar afasta os filhos e
+     * reduz o espaço que sobra para seu conteúdo.
+     */
     gap: 26px;
+    /*
+     * Define recuo interno nos quatro lados (24px). Aumentar reduz a área interna útil quando a
+     * largura externa permanece limitada.
+     */
     padding: 24px;
   }
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 600px, reduz o preenchimento lateral e remove a altura mínima dos cartões de recuperação e
+ * código. Alterar apenas a variável de padding pode não bastar, pois padding-inline é aplicado
+ * explicitamente aqui.
  */
 @media (max-width: 600px) {
 
+  /*
+   * Até 600px de largura: medidas compartilhadas dos cartões de recuperação e código. As variáveis
+   * são limitadas ao escopo desses cartões.
+   */
   .cartao--recuperacao,
   .cartao--verificacao {
+    /*
+     * Define o recuo lateral do cartão de acesso neste escopo; aumentar estreita a área disponível
+     * para os campos.
+     */
     --cartao-acesso-padding-horizontal: 24px;
+    /*
+     * Define o recuo nas bordas do eixo de leitura, que são as laterais neste documento. Aumentar
+     * var(--cartao-acesso-padding-horizontal) aproxima o conteúdo do centro.
+     */
     padding-inline: var(--cartao-acesso-padding-horizontal);
+    /*
+     * Retira uma altura mínima adicional neste estado. A caixa pode acompanhar o conteúdo, embora
+     * outra height ainda possa limitar sua altura.
+     */
     min-height: 0;
   }
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 480px, aproxima o conteúdo das bordas internas sem retirar os blocos da tela. Aumentar o
+ * padding diminui a largura útil de textos, fotos e botões.
  */
 @media (max-width: 480px) {
 
+  /*
+   * Até 480px de largura: recuos comuns das páginas de detalhes e atividades. Alterar o grupo afeta
+   * os dois contextos.
+   */
   .pagina-evento,
   .pagina-atividades-evento {
+    /* Reserva 28px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 28px;
   }
 
+  /*
+   * Até 480px de largura: ajusta em conjunto os recuos dos painéis de detalhes e seleção,
+   * preservando os componentes internos.
+   */
   .cartao--detalhe-evento,
   .formulario-atividades-evento {
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 22px. Aumentar afasta os filhos e
+     * reduz o espaço que sobra para seu conteúdo.
+     */
     gap: 22px;
+    /*
+     * Define recuo interno nos quatro lados (20px). Aumentar reduz a área interna útil quando a
+     * largura externa permanece limitada.
+     */
     padding: 20px;
   }
 }
 
-/* ========================================
-   MODAIS — Sobre, Contato e Termos (footer)
-======================================== */
+/*
+ * Base dos diálogos nativos do cabeçalho e rodapé. Limita a largura, recorta o conteúdo e define a
+ * animação; showModal(), em componente.js, coloca o diálogo na camada modal. Alterar apenas opacity
+ * não abre nem fecha a janela.
+ */
 .modal {
+  /*
+   * Escolhe a menor das larguras indicadas, limitando a caixa ao espaço disponível. Aumentar o
+   * primeiro limite só tem efeito quando o contêiner comportar.
+   */
   width: min(670px, 92vw);
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Arredonda os cantos com 16px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
   border-radius: 16px;
+  /*
+   * Recorta conteúdo que ultrapassa a caixa. Remover permite vazamento; manter pode cortar sombras,
+   * focos ou conteúdo maior que a área reservada.
+   */
   overflow: hidden;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --sombra-elevacao. Mudar os deslocamentos, desfoque ou opacidade altera a
+   * profundidade visual sem reservar espaço no fluxo.
+   */
   box-shadow: var(--sombra-elevacao);
+  /*
+   * Deixa a caixa e seus filhos transparentes, mas não a remove do layout por si só. O estado
+   * [open] e o diálogo nativo definem a abertura.
+   */
   opacity: 0;
+  /*
+   * Desloca o diálogo 16px para baixo e reduz sua escala para 96%. O estado aberto remove essa
+   * transformação; mudar os valores altera a animação.
+   */
   transform: translateY(16px) scale(0.96);
+  /*
+   * Anima as propriedades indicadas por 0.25s e permite transições discretas de display/overlay em
+   * navegadores compatíveis. Mudar a duração altera a entrada/saída, sem abrir o diálogo.
+   */
   transition:
     opacity 0.25s ease,
     transform 0.25s ease,
@@ -953,119 +2915,383 @@
     display 0.25s allow-discrete;
 }
 
+/*
+ * Estado final visível do diálogo aberto. @starting-style fornece o estado inicial de entrada, e
+ * allow-discrete permite transições de display e overlay em navegadores compatíveis; retirar esses
+ * recursos muda a animação, mantendo a abertura nativa.
+ */
 .modal[open] {
+  /*
+   * Mostra a caixa e seus descendentes com opacidade total. Reduzir torna todo o conjunto mais
+   * transparente, incluindo texto e ícones.
+   */
   opacity: 1;
+  /*
+   * Retira a transformação neste estado. A caixa volta à posição e escala originais, mantendo o
+   * espaço reservado no fluxo.
+   */
   transform: none;
 }
 
+/*
+ * Estado inicial da transição do diálogo ou do fundo modal quando aparece. Alterar os valores
+ * internos muda o ponto de partida visual, sem mudar o estado final aberto.
+ */
 @starting-style {
+  /*
+   * No início da transição: estado visual do diálogo aberto. O atributo open é controlado pelo
+   * diálogo nativo e pelas chamadas de abertura. Estes valores dão lugar ao estado aberto durante a
+   * animação.
+   */
   .modal[open] {
+    /*
+     * Deixa a caixa e seus filhos transparentes, mas não a remove do layout por si só. O estado
+     * [open] e o diálogo nativo definem a abertura.
+     */
     opacity: 0;
+    /*
+     * Desloca o diálogo 16px para baixo e reduz sua escala para 96%. O estado aberto remove essa
+     * transformação; mudar os valores altera a animação.
+     */
     transform: translateY(16px) scale(0.96);
   }
 }
 
+/*
+ * Escurece a área atrás de um diálogo aberto com showModal(). A opacidade de 0.5 controla a
+ * intensidade; os blocos @starting-style permitem a entrada gradual do fundo.
+ */
 .modal::backdrop {
+  /*
+   * Mantém o fundo preto totalmente transparente neste estado. Aumentar o último número torna o
+   * escurecimento visível.
+   */
   background: rgba(0, 0, 0, 0);
+  /*
+   * Anima as propriedades indicadas por 0.25s e permite transições discretas de display/overlay em
+   * navegadores compatíveis. Mudar a duração altera a entrada/saída, sem abrir o diálogo.
+   */
   transition:
     background-color 0.25s ease,
     overlay 0.25s allow-discrete,
     display 0.25s allow-discrete;
 }
 
+/*
+ * Fundo atrás do diálogo aberto com showModal(). Sua cor separa a janela do conteúdo da página.
+ */
 .modal[open]::backdrop {
+  /*
+   * Escurece o fundo com preto a 50% de opacidade. Aumentar o último número encobre mais a página
+   * atrás do diálogo.
+   */
   background: rgba(0, 0, 0, 0.5);
 }
 
+/*
+ * Estado inicial da transição do diálogo ou do fundo modal quando aparece. Alterar os valores
+ * internos muda o ponto de partida visual, sem mudar o estado final aberto.
+ */
 @starting-style {
+  /*
+   * No início da transição: fundo atrás do diálogo aberto com showModal(). Sua cor separa a janela
+   * do conteúdo da página. Estes valores dão lugar ao estado aberto durante a animação.
+   */
   .modal[open]::backdrop {
+    /*
+     * Mantém o fundo preto totalmente transparente neste estado. Aumentar o último número torna o
+     * escurecimento visível.
+     */
     background: rgba(0, 0, 0, 0);
   }
 }
 
+/*
+ * Bloqueia a rolagem da página enquanto qualquer diálogo .modal estiver aberto. Remover esta regra
+ * permite que o fundo se desloque durante a leitura do modal.
+ */
 body:has(.modal[open]) {
+  /*
+   * Recorta conteúdo que ultrapassa a caixa. Remover permite vazamento; manter pode cortar sombras,
+   * focos ou conteúdo maior que a área reservada.
+   */
   overflow: hidden;
 }
 
+/*
+ * Distribui título e botão de fechar na faixa colorida. O fechamento vem do form method="dialog" no
+ * HTML; .modal-fechar define apenas aparência e foco.
+ */
 .modal-cabecalho {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 16px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 16px;
+  /*
+   * Define recuo interno de 22px em cima/embaixo e 32px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 22px 32px;
+  /*
+   * Usa a cor principal da marca para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--marca-primaria);
+  /*
+   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
+   * muda o destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-fundo-escuro);
 }
 
+/*
+ * Título dentro da faixa do diálogo. O tamanho e a margem precisam deixar espaço para fechar.
+ */
 .modal-titulo {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Define o tamanho das letras ou do ícone em 32px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 32px;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
 }
 
+/*
+ * Controle X do diálogo. O fechamento é feito pelo formulário method="dialog" no HTML.
+ */
 .modal-fechar {
+  /*
+   * Cria uma grade com caixa externa em linha. place-items centraliza seu conteúdo; trocar o
+   * display pode mudar o alinhamento do ícone.
+   */
   display: inline-grid;
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
   place-items: center;
+  /*
+   * Define recuo interno nos quatro lados (4px). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 4px;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
+   * ou imagem volta a preencher a superfície.
+   */
   background: none;
+  /*
+   * Define a cor do texto em inherit; SVG/ícones com currentColor também podem acompanhá-la. Trocar
+   * o valor muda o destaque e a leitura sobre o fundo.
+   */
   color: inherit;
+  /*
+   * Define o tamanho das letras ou do ícone em 28px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 28px;
 }
 
+/*
+ * Contorno do botão de fechar durante a navegação por teclado. Ajuda a identificar a ação
+ * selecionada.
+ */
 .modal-fechar:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--texto-fundo-escuro), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--texto-fundo-escuro);
+  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 2px;
 }
 
+/*
+ * Organiza o conteúdo dos modais com espaçamento de parágrafos, listas e ações. A regra do último
+ * filho evita uma margem extra na base; mudar padding altera a área útil de leitura.
+ */
 .modal-corpo {
+  /*
+   * Define recuo interno de 28px em cima, 32px nas laterais e 36px embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 28px 32px 36px;
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 18px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Parágrafos no corpo do diálogo. As margens separam as explicações sem alterar seu conteúdo.
+ */
 .modal-corpo p {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 16px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 16px;
 }
 
+/*
+ * Lista dentro do diálogo. O recuo permite acomodar marcadores e texto.
+ */
 .modal-corpo ul {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 16px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 16px;
+  /*
+   * Reserva 22px de espaço interno à esquerda do conteúdo. Aumentar afasta o conteúdo dessa borda.
+   */
   padding-left: 22px;
 }
 
+/*
+ * Itens de lista que vêm imediatamente depois de outro item. Acrescenta distância sem deslocar o
+ * primeiro.
+ */
 .modal-corpo li + li {
+  /*
+   * Define margem superior de 6px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 6px;
 }
 
+/*
+ * Último filho direto do conteúdo do diálogo. Retira a sobra de margem na base independentemente do
+ * tipo de elemento.
+ */
 .modal-corpo > :last-child {
+  /*
+   * Define margem inferior de 0. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 0;
 }
 
+/*
+ * Área de ação ao fim do diálogo, como o acesso à Central de Ajuda.
+ */
 .modal-acoes {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Define margem superior de 28px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 28px;
 }
 
+/*
+ * Até 480px, reduz recuos e fontes das janelas. Os mesmos valores atendem aos diálogos de
+ * localização, Sobre, Contato e Termos.
+ */
 @media (max-width: 480px) {
+  /*
+   * Até 480px de largura: faixa do diálogo com título e fechar. As medidas precisam acomodar os
+   * dois na mesma linha.
+   */
   .modal-cabecalho {
+    /*
+     * Define recuo interno de 18px em cima/embaixo e 20px nas laterais. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 18px 20px;
   }
 
+  /*
+   * Até 480px de largura: título dentro da faixa do diálogo. O tamanho e a margem precisam deixar
+   * espaço para fechar.
+   */
   .modal-titulo {
+    /*
+     * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 24px;
   }
 
+  /*
+   * Até 480px de largura: área de leitura do diálogo. Recuos e tipografia definem o espaço útil
+   * para textos e listas.
+   */
   .modal-corpo {
+    /*
+     * Define recuo interno de 22px em cima, 20px nas laterais e 28px embaixo. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 22px 20px 28px;
+    /*
+     * Define o tamanho das letras ou do ícone em 16px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 16px;
   }
 }
 
+/*
+ * Desativa transições dos diálogos quando o sistema pede menos movimento. Remover o bloco faz as
+ * animações continuarem mesmo com essa preferência ativa.
+ */
 @media (prefers-reduced-motion: reduce) {
+  /*
+   * Aplica a mesma preferência de movimento ao diálogo e ao fundo modal.
+   */
   .modal,
   .modal::backdrop {
+    /*
+     * Desativa transições neste estado, respeitando a preferência por menos movimento. Retirar faz
+     * voltar as animações definidas nas regras anteriores.
+     */
     transition: none;
   }
 }

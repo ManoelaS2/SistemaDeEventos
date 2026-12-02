@@ -1,72 +1,62 @@
 <!doctype html>
+
 <!--
-  Tela de criação de conta do protótipo. Os campos usam validação HTML de preenchimento e o formulário
-  navega para o login. Não cria usuários; a ausência de name nos campos evita incluí-los nos parâmetros
-  desse fluxo demonstrativo.
+  CADASTRO DEMONSTRATIVO — Após preencher os campos obrigatórios, Criar conta navega para login.html
+  por GET. Os inputs não têm name e não compõem os dados da URL. Não há criação de usuário nem
+  comparação das senhas; acrescentar name muda o que o navegador enviará.
 -->
 <html lang="pt-BR">
 
 <!--
-  Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura aos
-  dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts abaixo
-  definem a aparência e as interações desta tela.
+  Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a aba.
+  Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível do
+  conteúdo.
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Criar conta | EAS</title>
 
-  <!-- Estilos compartilhados por todas as páginas -->
   <!--
-    Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece regras
-    gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a estrutura. A
-    ordem de importação existente é preservada, pois regras posteriores podem complementar as
-    anteriores.
+    Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+    um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+    mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
   -->
   <link rel="stylesheet" href="assets/css/variaveis.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/componentes.css">
   <link rel="stylesheet" href="assets/css/layout.css">
 
-  <!-- Estilos exclusivos do Cadastro -->
   <!--
-    Estilos exclusivos desta tela em assets/css/paginas/cadastro.css. Complementam as folhas
-    compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-    página.
+    Ajustes de cadastro.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
+    suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
+    correspondente no CSS.
   -->
   <link rel="stylesheet" href="assets/css/paginas/cadastro.css">
 
   <!--
-    Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-    cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o navegador
-    executa o arquivo após analisar o HTML.
+    Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+    sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+    repetir a inclusão cria listeners adicionais para o mesmo clique.
   -->
   <script src="assets/js/tema.js"></script>
 </head>
 
 <!--
-  Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo desta
-  página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+  page-acesso habilita os links de acesso do cabeçalho; page-cadastro limita os ajustes de cadastro.
+  Retirar uma delas pode afetar o menu ou deixar o cartão com medidas compartilhadas padrão.
 -->
 <body class="page-acesso page-cadastro">
+
   <!--
-    Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-    insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos locais
-    funcione corretamente.
+    Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+    aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+    são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
   -->
   <div id="header-container"></div>
 
-  <!--
-    Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-    principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-    referências para âncoras e scripts.
-  -->
   <main class="area-acesso">
-    <!--
-      Cartão central de acesso. Agrupa o ícone, o título, o formulário e os atalhos relacionados à
-      etapa. aria-labelledby referencia o título visível e as classes permitem reaproveitar o mesmo
-      padrão de cartão nas telas de acesso.
-    -->
+
     <section class="cartao cartao--acesso cartao--cadastro" aria-labelledby="titulo-cadastro">
       <div class="avatar avatar--acesso" aria-hidden="true">
         <ion-icon name="person-add-outline"></ion-icon>
@@ -74,40 +64,36 @@
 
       <h1 class="titulo-acesso" id="titulo-cadastro">Cadastre-se</h1>
 
-      <!-- Demonstração sem backend: valida os campos obrigatórios e navega ao Login.
-           Nenhum campo possui name; portanto nenhum dado (inclusive senha)
-           é enviado na URL pelo método GET. -->
       <!--
-        Formulário com método GET e destino login.html. Os controles com name participam do envio
-        nativo; id identifica elementos e permite associar rótulos. required e os tipos dos campos
-        oferecem validação do navegador, sem executar regras de cadastro ou autenticação.
+        GET para login.html, usando validação nativa de required. Os quatro inputs não têm name e
+        não são serializados; acrescentar name muda os dados enviados na URL. Não existe script para
+        comparar as senhas ou salvar um usuário.
       -->
       <form class="formulario-acesso formulario-acesso--cadastro" action="login.html" method="get" id="form-cadastro">
         <div class="formulario-campos">
           <div class="campo-formulario">
             <label for="cadastro-nome">Nome completo</label>
-            <!--
-              Controle de Nome completo. Recebe texto; o placeholder é apenas uma dica e não substitui o
-              rótulo. required exige o preenchimento no envio que usa a validação nativa.
-            -->
+
             <input id="cadastro-nome" type="text" autocomplete="name" placeholder="Nome completo" required>
           </div>
 
           <div class="campo-formulario">
             <label for="cadastro-identificacao">E-mail ou CPF</label>
+
             <!--
-              Controle de E-mail ou CPF. Recebe texto; o placeholder é apenas uma dica e não substitui o
-              rótulo. required exige o preenchimento no envio que usa a validação nativa.
+              E-mail ou CPF usa type="text", portanto o navegador só verifica required. Alterar para
+              email muda a validação e deixa de aceitar CPF como identificação.
             -->
             <input id="cadastro-identificacao" type="text" autocomplete="username" placeholder="E-mail ou CPF" required>
           </div>
 
           <div class="campo-formulario">
             <label for="cadastro-senha">Crie uma senha</label>
+
             <!--
-              Controle de Crie uma senha. O tipo password oculta visualmente os caracteres digitados;
-              não implementa autenticação. required exige o preenchimento no envio que usa a validação
-              nativa.
+              Senha e confirmação são campos independentes, ambos obrigatórios. Digitar valores
+              diferentes ainda permite o envio; mudar o placeholder não acrescenta comparação. Os
+              IDs precisam permanecer ligados aos label for correspondentes.
             -->
             <input id="cadastro-senha" type="password" autocomplete="new-password" placeholder="Crie uma senha"
               required>
@@ -115,16 +101,16 @@
 
           <div class="campo-formulario">
             <label for="cadastro-confirmar-senha">Confirmar senha</label>
-            <!--
-              Controle de Confirmar senha. O tipo password oculta visualmente os caracteres digitados;
-              não implementa autenticação. required exige o preenchimento no envio que usa a validação
-              nativa.
-            -->
+
             <input id="cadastro-confirmar-senha" type="password" autocomplete="new-password"
               placeholder="Confirmar senha" required>
           </div>
         </div>
 
+        <!--
+          Link direto para informacoes.html#termos, sem modal, pois está fora do rodapé. Renomear o
+          ID da seção institucional exige acompanhar este href.
+        -->
         <p class="texto-auxiliar termos-cadastro">
           Ao criar sua conta, você concorda com os
           <a href="informacoes.html#termos">Termos de Uso</a>.
@@ -135,11 +121,9 @@
 
       <div class="separador-texto" aria-hidden="true"><span>ou</span></div>
 
-      <!-- A integração com o Google será feita futuramente no backend. -->
       <!--
-        Controle apresentado como indisponível. disabled impede o clique e o foco de navegação habitual;
-        o title explica o estado quando informado. No acesso por Google, o botão representa a integração
-        prevista no desenho da interface.
+        Controle demonstrativo desabilitado. Remover disabled permite o clique, mas não registra
+        usuário nem executa OAuth, pois não há listener conectado.
       -->
       <button class="btn-segundario btn-google" type="button" disabled
         title="Cadastro com Google indisponível neste protótipo">
@@ -158,30 +142,29 @@
   </main>
 
   <!--
-    Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-    includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-    compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+    Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+    montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+    rodapé de todas as telas que o carregam.
   -->
   <div id="footer-container"></div>
 
-  <!-- Nenhum JavaScript de cadastro. Este arquivo carrega os componentes globais. -->
   <!--
-    Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-    de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários que
-    declaram um redirecionamento de demonstração.
+    Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no fim
+    do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+    procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
   -->
   <script src="assets/js/componente.js"></script>
-  <!-- Ionicons: apenas apresentação dos ícones já usados no projeto. -->
+
   <!--
-    Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-    usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-    permanecem definidos no HTML.
+    Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+    outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus rótulos
+    acessíveis continuam definidos no HTML.
   -->
   <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+
   <!--
-    Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-    executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-    acrescentar regras de negócio.
+    Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a versão
+    module em navegadores modernos; retirar esse atributo permite carregar ambas.
   -->
   <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>

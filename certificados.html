@@ -1,34 +1,35 @@
 <!doctype html>
+
 <!--
-  Tela de consulta de certificados com campo de pesquisa e tabela de exemplo. O registro é escrito
-  diretamente no HTML e o controle de download é apenas visual. Não há consulta de certificados,
-  filtragem ou geração de arquivos conectada a esta página.
+  CERTIFICADOS DEMONSTRATIVOS — Exibe uma linha de exemplo, uma entrada de consulta sem filtro e uma
+  ação sem arquivo PDF associado. Alterar a linha não gera certificado. Há carregamentos de Ionicons
+  7.1.0 no head e 8.0.13 no fim; os comentários acompanham ambos sem modificar as inclusões.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Certificados | EAS</title>
 
-    <!-- Importação do Ionicons (já utilizado no seu script) -->
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule
@@ -36,10 +37,9 @@
     ></script>
 
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
@@ -47,45 +47,37 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
 
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/certificados.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Ajustes de certificados.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
+      perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o
+      seletor correspondente no CSS.
     -->
     <link rel="stylesheet" href="assets/css/paginas/certificados.css" />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+      repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
   </head>
-  <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
-  -->
+
   <body>
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
 
-    <!--
-      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-      referências para âncoras e scripts.
-    -->
     <main class="certificados-main">
       <div class="certificados-container">
         <h1 class="page-title">Certificados</h1>
 
-        <!-- Barra de Pesquisa -->
         <!--
-          Apresentação do campo de consulta de certificados. O rótulo oculto mantém o nome acessível do
-          controle. Como não há script de filtragem nesta tela, digitar não modifica a tabela de
-          exemplo.
+          Lupa, label e input formam uma consulta visual. Nenhum script procura #filtro-certificado,
+          portanto digitar não filtra linhas. Mudar o ID exige atualizar o label for e a futura
+          lógica que o utilizar.
         -->
         <div class="search-certificados-box">
           <ion-icon name="search-outline" class="search-icon"></ion-icon>
@@ -93,10 +85,7 @@
             <label for="filtro-certificado" class="sr-only"
               >Consultar Certificados</label
             >
-            <!--
-              Controle de Consultar Certificados. Recebe texto; o placeholder é apenas uma dica e não
-              substitui o rótulo.
-            -->
+
             <input
               type="text"
               id="filtro-certificado"
@@ -106,13 +95,11 @@
           </div>
         </div>
 
-        <!-- Tabela de Certificados -->
         <div class="table-responsive">
+
           <!--
-            Tabela de dados organizada em cabeçalho e corpo. As colunas representam: Certificado, Tipo
-            Evento, Data, Baixar. thead reúne os títulos; tbody contém as linhas, cada uma formada por
-            células na mesma ordem. As linhas são exemplos definidos no HTML e não são consultadas de um
-            cadastro.
+            Tabela com um certificado de exemplo. Para inserir outro, acrescente uma linha com as
+            mesmas quatro células; o nome .pdf exibido não indica que exista um arquivo gerado.
           -->
           <table class="certificados-table" id="tabela-certificados">
             <thead>
@@ -129,6 +116,12 @@
                 <td>Evento de Ecologia</td>
                 <td>30/10/2026</td>
                 <td>
+                  <!--
+                    Ação sem href e marcada aria-disabled="true". Esse atributo comunica o estado,
+                    mas não bloqueia um link por si só; a ausência de destino é o que impede
+                    navegação aqui. Adicionar href real permitiria abrir o arquivo, exigindo revisar
+                    também o estado acessível.
+                  -->
                   <a
                     aria-disabled="true"
                     title="Exemplo visual de certificado"
@@ -146,23 +139,31 @@
     </main>
 
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
 
-    <!-- Script compartilhado de cabeçalho, rodapé e interações gerais; a tabela de certificados permanece estática. -->
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+    <!--
+      Inclusão adicional de Ionicons 8.0.13 após a versão 7.1.0 do head. Ambas permanecem no
+      arquivo; ao padronizar a biblioteca em outra manutenção, confira todos os ícones usados na
+      página e nos fragmentos.
+    -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+    <!--
+      Alternativa nomodule da inclusão adicional de ícones. O atributo segue a mesma seleção por
+      suporte a módulos; ele não evita a presença de versões diferentes em outros pontos do HTML.
+    -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

@@ -1,71 +1,62 @@
 <!doctype html>
+
 <!--
-  Etapa visual de digitação de quatro dígitos para recuperação de senha. Os atributos dos inputs limitam
-  o formato aceito pelo navegador. O endereço exibido é ilustrativo; o envio navega à home sem conferir
-  um código ou redefinir credenciais.
+  VERIFICAÇÃO DEMONSTRATIVA — Exibe um e-mail ilustrativo e quatro entradas numéricas de um dígito.
+  O envio verifica o formato pelo navegador e navega para index.html, sem comparar código ou
+  redefinir senha. Alterar o e-mail no título muda somente o texto exibido.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Verificar código | EAS</title>
 
-    <!-- Estilos compartilhados em todas as páginas -->
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!-- Apenas particularidades da página -->
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/verificar-codigo.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Ajustes de verificar-codigo.css sobre os estilos compartilhados. Retirar esta inclusão faz a
+      tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
+      conferir o seletor correspondente no CSS.
     -->
     <link rel="stylesheet" href="assets/css/paginas/verificar-codigo.css" />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+      repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
   </head>
 
   <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+    page-acesso controla os atalhos de acesso; page-verificar-codigo aplica o cartão específico. A
+    quantidade e o tamanho dos dígitos dependem também de componentes.css.
   -->
   <body class="page-acesso page-verificar-codigo">
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
 
-    <!--
-      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-      referências para âncoras e scripts.
-    -->
     <main class="area-acesso" id="section-verificar-codigo">
-      <!--
-        Cartão central de acesso. Agrupa o ícone, o título, o formulário e os atalhos relacionados à
-        etapa. aria-labelledby referencia o título visível e as classes permitem reaproveitar o mesmo
-        padrão de cartão nas telas de acesso.
-      -->
+
       <section
         class="cartao cartao--acesso cartao--verificacao"
         aria-labelledby="titulo-verificacao"
@@ -79,30 +70,30 @@
           <span class="email-enviado">xx*@gmail.com</span>
         </h1>
 
-        <!-- O e-mail exibido é apenas ilustrativo; não há autenticação sem backend. -->
         <!--
-          Formulário com método GET e destino index.html. Os controles com name participam do envio
-          nativo; id identifica elementos e permite associar rótulos. required e os tipos dos campos
-          oferecem validação do navegador, sem executar regras de cadastro ou autenticação.
+          Usa GET por padrão para index.html e valida apenas as restrições dos inputs. Os campos não
+          têm name e o código não é encaminhado na URL. Alterar action só troca o destino, sem
+          validar a combinação nem redefinir senha.
         -->
         <form
           class="formulario-acesso formulario-acesso--centralizado"
           id="form-verificar-codigo"
           action="index.html"
         >
+
           <!--
-            Grupo dos quatro dígitos do código. legend identifica a finalidade do conjunto. inputmode
-            sugere teclado numérico, pattern exige um dígito por campo e maxlength limita o tamanho;
-            essas regras verificam o formato, não a validade de um código recebido.
+            Agrupa quatro entradas, uma por dígito. A grade compartilhada usa repeat(4,...); mudar a
+            quantidade de inputs exige ajustar esse número para preservar a disposição.
           -->
           <fieldset class="grupo-verificacao">
             <legend>Digite o código para redefinir sua senha.</legend>
             <div class="grupo-codigo">
+
               <!--
-                Controle de Primeiro dígito. Recebe texto; o placeholder é apenas uma dica e não
-                substitui o rótulo. required exige o preenchimento no envio que usa a validação nativa.
-                maxlength limita a entrada a 1 caracteres. pattern restringe o conteúdo a um único
-                dígito.
+                inputmode="numeric" sugere teclado numérico; pattern="[0-9]", maxlength="1" e
+                required verificam um dígito por campo. Esses atributos não conferem um código
+                emitido. Não existe avanço automático de foco; aumentar maxlength muda a entrada
+                permitida.
               -->
               <input
                 class="campo-codigo"
@@ -148,6 +139,11 @@
             </div>
           </fieldset>
 
+          <!--
+            Atualizar e-mail e Reenviar código apontam para a recuperação. Não há disparo de envio
+            nem alteração de conta nesses links; mudar seu texto preserva o mesmo comportamento do
+            href.
+          -->
           <div class="opcoes-codigo">
             <p class="texto-auxiliar">
               Mudou de e-mail?
@@ -159,7 +155,6 @@
             </p>
           </div>
 
-          <!-- Sem backend, não podemos validar o código nem afirmar sucesso. -->
           <button type="submit" class="btn-confirmacao">Verificar</button>
         </form>
 
@@ -174,31 +169,32 @@
     </main>
 
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
-    <!-- JavaScript utilizado somente para os componentes de layout existentes -->
+
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule

@@ -1,179 +1,527 @@
 /*
- * Ajustes da página programacao evento. Este arquivo complementa os estilos globais; deve ser
- * carregado depois de variaveis, base, componentes e layout.
+ * PROGRAMAÇÃO — Usado por programacao-evento.html. Organiza a agenda estática e um mapa esquemático
+ * por áreas nomeadas. Não há media queries neste arquivo; as dimensões e os recuos atuais não
+ * recebem adaptação específica para celular.
  */
 
 /*
- * Distribuição do conteúdo: Grid organiza linhas e colunas; Flexbox alinha itens em uma
- * direção. gap cria espaço entre itens sem margens individuais.
+ * Define as áreas menu, titulo, evento, agenda, mapa e informacoes. Alterar uma área exige
+ * acompanhar o grid-area do bloco correspondente; repetir agenda em duas linhas faz esse bloco
+ * ocupar ambas.
  */
 .painel {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Define o desenho das áreas nomeadas, uma linha da grade por string. Cada nome precisa coincidir
+   * com grid-area; mudar só um lado deixa o posicionamento incoerente.
+   */
   grid-template-areas:
     'menu titulo titulo'
     'menu evento evento'
     'menu agenda mapa'
     'menu agenda informacoes'
   ;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 1.5rem. Aumentar afasta os filhos e
+   * reduz o espaço que sobra para seu conteúdo.
+   */
   gap: 1.5rem;
+  /*
+   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
+   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
+   */
   margin: 0 auto;
 }
 
 /*
- * Painel de Adminstração
- */
-/*
- * Navegação: organiza os links e o contexto selecionado. O estado de menu aberto é aplicado
- * pelo JavaScript; as regras determinam como ele aparece.
+ * Posiciona o menu administrativo na área nomeada da grade da página. O fragmento continua sendo
+ * carregado por paineladm.js.
  */
 #painel-adm {
+  /*
+   * Coloca o item na área menu da grade ancestral. Renomear exige atualizar grid-template-areas;
+   * fora de uma grade esse nome não posiciona o elemento.
+   */
   grid-area: menu;
 }
 
-
 /*
- * Titulo do painel
- */
-/*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Cabeçalho geral da programação, posicionado na área titulo da grade.
  */
 .titulo-organizador {
+  /*
+   * Coloca o item na área titulo da grade ancestral. Renomear exige atualizar grid-template-areas;
+   * fora de uma grade esse nome não posiciona o elemento.
+   */
   grid-area: titulo;
 }
 
 /*
- * Nome do evento
+ * Apresenta o nome do evento e os botões de dia em um painel. As datas e a aparência de seleção vêm
+ * do HTML; o CSS não troca a agenda quando outro dia é clicado.
  */
-
 .titulo-evento {
+  /*
+   * Define a largura em 98%, proporcional ao bloco de referência. Aumentar amplia a caixa e pode
+   * comprimir os elementos ao lado.
+   */
   width: 98%;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background-color: var(--fundo-elevado);
+  /*
+   * Define recuo interno de 1rem em cima/embaixo e 1.5rem nas laterais. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 1rem 1.5rem;
+  /*
+   * Coloca o item na área evento da grade ancestral. Renomear exige atualizar grid-template-areas;
+   * fora de uma grade esse nome não posiciona o elemento.
+   */
   grid-area: evento;
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Arredonda os cantos com 10px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
   border-radius: 10px;
 }
 
 /*
- * Controles de ação: estabelece tamanho, alinhamento e aparência dos botões ou links. A classe
- * CSS não muda a função HTML: navegar usa a; enviar usa button type=submit.
+ * Sobrescreve a cor de texto de todos os botões secundários carregados nesta página. O alcance
+ * inclui outros componentes com esta classe, não apenas os seletores de dia.
  */
 .btn-segundario {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
 }
 
 /*
- * Agenda do evento
+ * Posiciona a lista da agenda e alinha horário com descrição em cada atividade. A ordem cronológica
+ * depende da ordem dos blocos .evento no HTML.
  */
 .agenda-evento {
+  /*
+   * Coloca o item na área agenda da grade ancestral. Renomear exige atualizar grid-template-areas;
+   * fora de uma grade esse nome não posiciona o elemento.
+   */
   grid-area: agenda;
+  /*
+   * Arredonda os cantos com 10px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
   border-radius: 10px;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background-color: var(--fundo-elevado);
+  /*
+   * Define recuo interno de 1rem em cima/embaixo e 1.5rem nas laterais. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 1rem 1.5rem;
+  /*
+   * Define margem inferior de 1.5rem. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   margin-bottom: 1.5rem;
 }
 
+/*
+ * Linha individual da agenda com horário e descrição. A ordem cronológica continua definida no
+ * HTML.
+ */
 .evento {
+  /*
+   * Define borda inferior com 2px solid var(--borda-padrao). Aumentar a espessura reforça o divisor
+   * e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-bottom: 2px solid var(--borda-padrao);
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define recuo interno de 1rem em cima/embaixo e 10px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 1rem 10px;
 }
 
+/*
+ * Destaca a faixa de horário. .tipo-evento e .evento-verde distinguem tipos por cor; mudar essas
+ * classes não altera horários, categoria cadastrada ou validação de vagas.
+ */
 .horario-evento {
+  /*
+   * Usa o fundo de destaques administrativos para preencher a superfície. Trocar altera o contraste
+   * com texto e bordas.
+   */
   background-color: var(--fundo-painel-adm);
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Usa peso 800 (mais forte). Aumentar reforça o destaque e pode mudar a largura do texto conforme
+   * a fonte disponível.
+   */
   font-weight: 800;
+  /*
+   * Arredonda os cantos com 6px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 6px;
+  /*
+   * Define recuo interno de .5rem em cima/embaixo e .5rem nas laterais. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: .5rem .5rem;
+  /*
+   * Define espaço externo nos quatro lados (1.5rem). Mudar afasta ou aproxima a caixa dos elementos
+   * vizinhos.
+   */
   margin: 1.5rem;
 }
 
+/*
+ * Etiqueta do tipo de atividade na agenda. Mudar a cor não altera uma categoria cadastrada.
+ */
 .tipo-evento {
+  /*
+   * Usa o fundo de destaques administrativos para preencher a superfície. Trocar altera o contraste
+   * com texto e bordas.
+   */
   background-color: var(--fundo-painel-adm);
+  /*
+   * Usa a cor de aviso para letras e ícones que herdam color. Trocar o valor muda o destaque e a
+   * leitura sobre o fundo.
+   */
   color: var(--aviso);
+  /*
+   * Arredonda os cantos com 100px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
   border-radius: 100px;
+  /*
+   * Define recuo interno de .5rem em cima/embaixo e 1.5rem nas laterais. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: .5rem 1.5rem;
+  /*
+   * Usa peso 800 (mais forte). Aumentar reforça o destaque e pode mudar a largura do texto conforme
+   * a fonte disponível.
+   */
   font-weight: 800;
+  /*
+   * Limita a largura a 200px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
   max-width: 200px;
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
-  text-align: center;
-}
-
-.evento-verde {
-  background-color: var(--fundo-painel-adm);
-  color: var(--marca-hover);
-  border-radius: 100px;
-  padding: .5rem 1.5rem;
-  font-weight: 800;
-  max-width: 200px;
-  display: block;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
   text-align: center;
 }
 
 /*
- * Mapa do evento
+ * Variação verde da etiqueta de atividade, utilizada nas oficinas da demonstração.
+ */
+.evento-verde {
+  /*
+   * Usa o fundo de destaques administrativos para preencher a superfície. Trocar altera o contraste
+   * com texto e bordas.
+   */
+  background-color: var(--fundo-painel-adm);
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
+  color: var(--marca-hover);
+  /*
+   * Arredonda os cantos com 100px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
+  border-radius: 100px;
+  /*
+   * Define recuo interno de .5rem em cima/embaixo e 1.5rem nas laterais. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
+  padding: .5rem 1.5rem;
+  /*
+   * Usa peso 800 (mais forte). Aumentar reforça o destaque e pode mudar a largura do texto conforme
+   * a fonte disponível.
+   */
+  font-weight: 800;
+  /*
+   * Limita a largura a 200px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
+  max-width: 200px;
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
+  display: block;
+  /*
+   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
+   * alinhamento interno, sem centralizar o elemento inteiro.
+   */
+  text-align: center;
+}
+
+/*
+ * Reserva a área do mapa e mostra locais como blocos flex com quebra de linha. Aumentar padding ou
+ * gap reduz a quantidade de blocos que cabem lado a lado.
  */
 .mapa-eventos {
+  /*
+   * Coloca o item na área mapa da grade ancestral. Renomear exige atualizar grid-template-areas;
+   * fora de uma grade esse nome não posiciona o elemento.
+   */
   grid-area: mapa;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background-color: var(--fundo-elevado);
+  /*
+   * Arredonda os cantos com 10px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
   border-radius: 10px;
+  /*
+   * Define recuo interno de 1rem em cima/embaixo e 1.5rem nas laterais. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 1rem 1.5rem;
+  /*
+   * Define a largura em 95%, proporcional ao bloco de referência. Aumentar amplia a caixa e pode
+   * comprimir os elementos ao lado.
+   */
   width: 95%;
 }
 
+/*
+ * Esquema de locais composto por caixas CSS. A regra organiza seus filhos, sem coordenadas ou
+ * interação geográfica.
+ */
 .mapa {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background-color: var(--fundo-cartao);
+  /*
+   * Define contorno inteiro com 2px solid var(--borda-padrao). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border: 2px solid var(--borda-padrao);
+  /*
+   * Arredonda os cantos com 7px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 7px;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 1.5rem. Aumentar afasta os filhos e
+   * reduz o espaço que sobra para seu conteúdo.
+   */
   gap: 1.5rem;
+  /*
+   * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
+   * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
+   */
   flex-wrap: wrap;
+  /*
+   * Define recuo interno nos quatro lados (1.5rem). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 1.5rem;
+  /*
+   * Define margem inferior de 1.5rem. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   margin-bottom: 1.5rem;
 }
 
-.elemento-mapa {  
+/*
+ * Caixa de um local do mapa esquemático. A posição vem do flex, sem associação a coordenadas.
+ */
+.elemento-mapa {
+  /*
+   * Define recuo interno nos quatro lados (1.5rem). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 1.5rem;
+  /*
+   * Usa o fundo de destaques administrativos para preencher a superfície. Trocar altera o contraste
+   * com texto e bordas.
+   */
   background-color: var(--fundo-painel-adm);
+  /*
+   * Arredonda os cantos com 5px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 5px;
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
 }
 
+/*
+ * Amplia o botão de mapa para 90% do contêiner. A classe é apenas visual; o botão atual não possui
+ * ação para abrir outro mapa.
+ */
 .btn-extendido {
+  /*
+   * Define a largura em 90%, proporcional ao bloco de referência. Aumentar amplia a caixa e pode
+   * comprimir os elementos ao lado.
+   */
   width: 90%;
 }
 
 /*
- * Informacoes do evento
+ * Posiciona as orientações e define margens de listas. Os seletores acompanham a estrutura atual do
+ * HTML; corrigir ou reorganizar as tags de lista requer conferir os descendentes alcançados.
  */
 .informacoes-uteis {
+  /*
+   * Coloca o item na área informacoes da grade ancestral. Renomear exige atualizar
+   * grid-template-areas; fora de uma grade esse nome não posiciona o elemento.
+   */
   grid-area: informacoes;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background-color: var(--fundo-elevado);
+  /*
+   * Arredonda os cantos com 10px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
+   * suas dimensões.
+   */
   border-radius: 10px;
+  /*
+   * Define a largura em 95%, proporcional ao bloco de referência. Aumentar amplia a caixa e pode
+   * comprimir os elementos ao lado.
+   */
   width: 95%;
+  /*
+   * Define margem inferior de 1.5rem. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   margin-bottom: 1.5rem;
+  /*
+   * Define recuo interno de 1rem em cima/embaixo e 1.5rem nas laterais. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 1rem 1.5rem;
 }
 
-
+/*
+ * Apresentação dos itens de orientação conforme a estrutura atual de listas no HTML.
+ */
 .informacoes-uteis li {
+  /*
+   * Apresenta o elemento como item de lista. A exibição do marcador também depende de list-style e
+   * da estrutura HTML.
+   */
   display: list-item;
+  /*
+   * Aplica 8px de margem antes e depois no eixo de blocos, vertical neste documento. Aumentar
+   * afasta itens consecutivos.
+   */
   margin-block: 8px;
 }
 
+/*
+ * Lista de orientações com marcadores e cor própria. A estrutura das tags continua sendo definida
+ * no HTML.
+ */
 .informacoes-uteis ul {
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa marcadores circulares nos itens correspondentes. Alterar o estilo muda o símbolo, sem
+   * corrigir ou modificar a hierarquia das listas.
+   */
   list-style-type: disc;
 }
 
+/*
+ * Adiciona margem esquerda a todos os botões e links desta página, incluindo cabeçalho, rodapé e
+ * menu. Uma alteração local exige restringir o seletor à área desejada.
+ */
 button, a {
+  /*
+   * Define margem esquerda de 0.6%. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-left: 0.6%;
-} 
+}

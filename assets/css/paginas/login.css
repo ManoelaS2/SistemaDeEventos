@@ -1,73 +1,162 @@
 /*
- * Ajustes da página login. Este arquivo complementa os estilos globais; deve ser carregado
- * depois de variaveis, base, componentes e layout.
+ * LOGIN — Ajustes exclusivos de login.html sobre .cartao--acesso e .campo-linha. O formulário atual
+ * não tem listener de autenticação; mudar o visual do botão Entrar não cria uma sessão.
  */
-
-/* EAS — Apenas as particularidades visuais da tela de Login.
-   Cartão, campo, avatar, botões, separador e textos: componentes.css. */
 
 /*
- * Cartões e painéis: agrupam informações relacionadas usando fundo, borda e espaçamento. Essas
- * caixas visuais complementam a estrutura semântica do HTML.
+ * Define uma altura mínima de 586px para o cartão e espaço abaixo do título. Aumentar a altura
+ * acrescenta área vazia quando o conteúdo for menor; ela pode crescer para comportar conteúdo
+ * maior.
  */
 .page-login .cartao--login {
+  /*
+   * Reserva ao menos 586px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: 586px;
 }
 
 /*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Título Entrar no cartão de login. A margem inferior o separa da primeira entrada.
  */
 .page-login .cartao--login h1 {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 46px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 46px;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Define o tamanho das letras ou do ícone em 28px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 28px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Destaca e posiciona o link de recuperação. As regras de hover e foco dão retorno visual; o
+ * destino é recuperar-senha.html no HTML.
+ */
 .page-login .link-recuperar {
+  /*
+   * Mantém a caixa na linha de texto, permitindo dimensões e recuos de bloco. Trocar por block faz
+   * o link ocupar uma linha própria no fluxo normal.
+   */
   display: inline-block;
+  /*
+   * Define espaço externo de -5px em cima, 0 nas laterais e 18px embaixo. Mudar afasta ou aproxima
+   * a caixa dos elementos vizinhos.
+   */
   margin: -5px 0 18px;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
 }
 
-.page-login .link-recuperar:hover,
 /*
- * Acessibilidade: preserva rótulos e foco para navegação por teclado ou leitores de tela.
- * Ocultar visualmente um texto não deve removê-lo da informação acessível.
+ * Destaque do link de recuperação para ponteiro e teclado.
  */
+.page-login .link-recuperar:hover,
+
 .page-login .link-recuperar:focus-visible {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Sublinha o texto enquanto esta regra se aplica. Remover reduz essa indicação visual de link ou
+   * estado interativo.
+   */
   text-decoration: underline;
 }
 
 /*
- * Controles de ação: estabelece tamanho, alinhamento e aparência dos botões ou links. A classe
- * CSS não muda a função HTML: navegar usa a; enviar usa button type=submit.
+ * Centraliza os botões Entrar e Google por margens automáticas. As medidas e cores continuam nas
+ * classes compartilhadas; alterar display não muda o tipo de ação.
  */
 .page-login .botao-entrar {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
+   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
+   */
   margin: 0 auto;
 }
 
+/*
+ * Posicionamento da alternativa Google neste cartão. Seu bloqueio e disponibilidade continuam
+ * definidos no HTML.
+ */
 .page-login .btn-google {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Distribui automaticamente as margens laterais no fluxo de leitura. Com largura limitada,
+   * centraliza a caixa; com largura total pode não haver espaço para distribuir.
+   */
   margin-inline: auto;
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 600px, retira a altura mínima e aproxima o título dos campos. Com isso o cartão acompanha o
+ * conteúdo e evita espaço vertical desnecessário.
  */
 @media (max-width: 600px) {
+  /*
+   * Até 600px de largura: altura do cartão de login neste contexto. O mínimo pode ser removido para
+   * acompanhar o conteúdo em telas menores.
+   */
   .page-login .cartao--login {
+    /*
+     * Retira uma altura mínima adicional neste estado. A caixa pode acompanhar o conteúdo, embora
+     * outra height ainda possa limitar sua altura.
+     */
     min-height: 0;
   }
 
+  /*
+   * Até 600px de largura: título Entrar no cartão de login. A margem inferior o separa da primeira
+   * entrada.
+   */
   .page-login .cartao--login h1 {
+    /*
+     * Define margem inferior de 32px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+     * blocos.
+     */
     margin-bottom: 32px;
   }
 }

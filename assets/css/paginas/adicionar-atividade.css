@@ -1,484 +1,1515 @@
 /*
- * Ajustes da página adicionar atividade. Este arquivo complementa os estilos globais; deve ser
- * carregado depois de variaveis, base, componentes e layout.
+ * TELA DE CADASTRO DE ATIVIDADES — Complementa componentes.css no arquivo adicionar-atividade.html.
+ * A grade externa separa menu e conteúdo, e a interna organiza os painéis do formulário. Alterar
+ * colunas, larguras mínimas ou breakpoints muda quando esses painéis passam a ser empilhados.
  */
-
-/* ============================================================
-   EAS — ADICIONAR ATIVIDADE
-   Exclusivamente para adicionar-atividade.html.
-   Todos os valores de cor vêm de variaveis.css.
-   ============================================================ */
 
 /*
- * Distribuição do conteúdo: Grid organiza linhas e colunas; Flexbox alinha itens em uma
- * direção. gap cria espaço entre itens sem margens individuais.
+ * Cria uma coluna de menu entre 175px e 220px e outra flexível para o conteúdo. minmax(0,1fr)
+ * permite à segunda encolher; aumentar a coluna lateral reduz a área útil dos campos.
  */
 .estrutura-adicionar-atividade {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Distribui as colunas usando clamp(175px, 17vw, 220px) minmax(0, 1fr). Unidades fr repartem o
+   * espaço livre; mínimos maiores reservam largura e podem exigir adaptação em telas menores.
+   */
   grid-template-columns: clamp(175px, 17vw, 220px) minmax(0, 1fr);
+  /*
+   * Leva os filhos ao início do alinhamento transversal; no flex de linha deste documento, ficam no
+   * topo. Trocar por center os centraliza nesse eixo.
+   */
   align-items: start;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 30px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 30px;
+  /*
+   * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível. Trocar
+   * por 0 impede esse crescimento automático.
+   */
   flex: 1;
+  /* Reserva 28px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-top: 28px;
+  /* Reserva 72px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-bottom: 72px;
 }
 
 /*
- * Navegação: organiza os links e o contexto selecionado. O estado de menu aberto é aplicado
- * pelo JavaScript; as regras determinam como ele aparece.
+ * Este seletor conserva um nome de contêiner que não aparece no HTML atual. O menu é montado em
+ * #painel-adm; por isso esta regra não altera o menu existente. Para reaproveitá-la, mantenha o ID
+ * do HTML, o seletor CSS e paineladm.js coerentes.
  */
 .page-adicionar-atividade #navbarADM-container {
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Reserva ao menos 1px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: 1px;
 }
 
+/*
+ * Coluna principal do formulário dentro da estrutura com menu. Permite que os painéis utilizem a
+ * largura disponível sem forçar a grade.
+ */
 .conteudo-adicionar-atividade {
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
 }
 
+/*
+ * Organiza a trilha de navegação e gera as barras entre etapas com ::after. aria-current="page"
+ * destaca a etapa atual; trocar apenas os textos não modifica quais etapas recebem o destaque.
+ */
 .trilha-adicionar-atividade {
+  /*
+   * Define margem inferior de 12px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 12px;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
 }
 
+/*
+ * Lista ordenada da trilha de etapas. O flex permite manter as etapas em linha e quebrar quando
+ * faltar largura.
+ */
 .trilha-adicionar-atividade ol {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
+   * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
+   */
   flex-wrap: wrap;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 7px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 7px;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Retira marcadores visuais de lista. A estrutura semântica continua no HTML; mudar para disc
+   * devolve marcadores quando o elemento for exibido como item.
+   */
   list-style: none;
 }
 
+/*
+ * Barra decorativa depois de cada etapa, exceto a última. :not(:last-child) evita um separador
+ * sobrando na etapa atual.
+ */
 .trilha-adicionar-atividade li:not(:last-child)::after {
+  /*
+   * Insere "/" pelo pseudoelemento, sem mudar o texto do HTML. Trocar o valor muda o separador
+   * visual da trilha.
+   */
   content: "/";
+  /*
+   * Define margem esquerda de 7px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-left: 7px;
+  /*
+   * Usa a cor padrão de borda para letras e ícones que herdam color. Trocar o valor muda o destaque
+   * e a leitura sobre o fundo.
+   */
   color: var(--borda-padrao);
 }
 
+/*
+ * Etapa atual da trilha, identificada por aria-current. Alterar apenas o texto não transfere este
+ * destaque para outra etapa.
+ */
 .trilha-adicionar-atividade li[aria-current="page"] {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Distribui título, explicação e selo no topo. clamp limita o título entre 24px e 32px; aumentar
+ * seu máximo pode fazer a linha ocupar mais espaço ou quebrar antes.
+ */
 .cabecalho-adicionar-atividade {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 20px;
+  /*
+   * Define margem inferior de 26px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 26px;
 }
 
 /*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Título principal deste formulário. As medidas se aplicam ao h1 dentro do cabeçalho, preservando
+ * os subtítulos dos painéis.
  */
 .cabecalho-adicionar-atividade h1 {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 7px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 7px;
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Faz o tamanho das letras variar entre os limites de clamp, conforme a largura da janela.
+   * Aumentar pode elevar a linha e exigir mais espaço horizontal.
+   */
   font-size: clamp(24px, 2.5vw, 32px);
+  /*
+   * Usa entrelinha de 1.2 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.2;
 }
 
+/*
+ * Explicação sob o título do formulário. Controla a leitura e a distância até os painéis.
+ */
 .cabecalho-adicionar-atividade p {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Selo que identifica o contexto demonstrativo ou a etapa do formulário. A aparência não controla
+ * publicação ou cadastro.
+ */
 .page-adicionar-atividade .etiqueta-modelo {
+  /*
+   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
+   * os vizinhos, mas pode comprimir o ícone ou controle.
+   */
   flex-shrink: 0;
+  /*
+   * Define recuo interno de 7px em cima/embaixo e 14px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 7px 14px;
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-cartao);
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Define o tamanho das letras ou do ícone em 10px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 10px;
+  /*
+   * Ajusta a distância entre letras em .04em. Aumentar espaça o rótulo e amplia sua largura; esse
+   * ajuste acompanha a fonte quando usa em.
+   */
   letter-spacing: .04em;
+  /*
+   * Exibe as letras em maiúsculas sem modificar o texto armazenado no HTML. Remover volta a mostrar
+   * a capitalização original.
+   */
   text-transform: uppercase;
 }
 
+/*
+ * Divide o formulário em uma coluna principal mais larga e outra auxiliar com mínimo de 260px. As
+ * seções com grid-column:1/-1 atravessam ambas; mudar a grade exige revisar as seções que ocupam
+ * toda a largura.
+ */
 .grade-adicionar-atividade {
+  /*
+   * Distribui as colunas usando minmax(0, 1.9fr) minmax(260px, 1fr). Unidades fr repartem o espaço
+   * livre; mínimos maiores reservam largura e podem exigir adaptação em telas menores.
+   */
   grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
+  /*
+   * Estica os filhos de tamanho automático no eixo transversal do flex ou na altura da célula grid.
+   * Trocar por center deixa a medida depender mais do conteúdo.
+   */
   align-items: stretch;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 18px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 18px;
 }
 
 /*
- * Campos e formulários: organiza rótulos, entradas e opções. Bordas e espaçamentos ajudam a
- * distinguir o campo sem depender somente da cor.
+ * Define fundo, recuo e arredondamento dos painéis e o tamanho de seus cabeçalhos. Os estilos de
+ * campos abaixo substituem o input sublinhado compartilhado por controles com borda completa;
+ * aumentar padding reduz a largura disponível.
  */
 .page-adicionar-atividade .painel-formulario {
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Define recuo interno nos quatro lados (22px). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 22px;
+  /*
+   * Arredonda os cantos com var(--radius-button). Aumentar aproxima a caixa de uma cápsula ou
+   * círculo, conforme suas dimensões.
+   */
   border-radius: var(--radius-button);
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Retira a sombra própria, mesmo quando a classe compartilhada define uma. Remover esta
+   * sobrescrita pode devolver a sombra da base.
+   */
   box-shadow: none;
 }
 
+/*
+ * Cabeçalho interno de um painel do formulário. Sua margem separa título e explicação dos campos.
+ */
 .page-adicionar-atividade .cabecalho-painel {
+  /*
+   * Define margem inferior de 18px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 18px;
 }
 
+/*
+ * Título de um painel de dados. As medidas distinguem a seção sem alterar o nível semântico do h2.
+ */
 .page-adicionar-atividade .cabecalho-painel h2 {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 5px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 5px;
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 18px;
+  /*
+   * Usa entrelinha de 1.3 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.3;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Explicação curta do painel de dados. Os tamanhos menores mantêm o título como referência
+ * principal.
+ */
 .page-adicionar-atividade .cabecalho-painel p {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Grupo vertical de rótulo e controle. O espaçamento entre eles e a largura se aplicam a cada
+ * campo.
+ */
 .page-adicionar-atividade .campo-formulario {
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 6px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 6px;
 }
 
-.page-adicionar-atividade .campo-formulario>label,
 /*
- * Imagens e identificação: medidas e object-fit controlam o enquadramento. cover pode recortar
- * bordas para preencher a área; contain preserva a imagem inteira.
+ * Aparência comum dos rótulos de campo e de uma variante de rótulo de foto. .rotulo-foto não é
+ * usado no HTML atual de atividade.
  */
+.page-adicionar-atividade .campo-formulario>label,
+
 .page-adicionar-atividade .rotulo-foto {
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Usa entrelinha de 1.4 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.4;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Uniformiza entradas, selects e áreas de texto do formulário. O seletor > exige que o controle
+ * seja filho direto do grupo.
+ */
 .page-adicionar-atividade .campo-formulario>input,
 .page-adicionar-atividade .campo-formulario>select,
 .page-adicionar-atividade .campo-formulario>textarea {
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Usa o valor de --campo-altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: var(--campo-altura);
+  /*
+   * Define recuo interno de 9px em cima/embaixo e 11px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 9px 11px;
+  /*
+   * Define contorno inteiro com 1px solid var(--borda-padrao). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border: 1px solid var(--borda-padrao);
+  /*
+   * Arredonda os cantos com var(--radius-card). Aumentar aproxima a caixa de uma cápsula ou
+   * círculo, conforme suas dimensões.
+   */
   border-radius: var(--radius-card);
+  /*
+   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
+   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
+   */
   outline: none;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
+  /*
+   * Usa peso 400 (regular). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 400;
 }
 
+/*
+ * Área de texto livre do formulário. Altura e redimensionamento afetam a descrição ou biografia que
+ * o usuário vê ao editar.
+ */
 .page-adicionar-atividade .campo-formulario>textarea {
+  /*
+   * Reserva ao menos 56px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: 56px;
+  /*
+   * Permite ao visitante redimensionar a textarea só na vertical. Trocar por both libera também a
+   * largura e pode desalinhá-la com a grade.
+   */
   resize: vertical;
+  /*
+   * Usa o fundo dos campos para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-campo);
 }
 
+/*
+ * Exemplos de preenchimento dos campos vazios. O seletor não altera o conteúdo real nem valida os
+ * dados.
+ */
 .page-adicionar-atividade .campo-formulario> :is(input, textarea)::placeholder {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Mostra a caixa e seus descendentes com opacidade total. Reduzir torna todo o conjunto mais
+   * transparente, incluindo texto e ícones.
+   */
   opacity: 1;
 }
 
 /*
- * Acessibilidade: preserva rótulos e foco para navegação por teclado ou leitores de tela.
- * Ocultar visualmente um texto não deve removê-lo da informação acessível.
+ * Mostra o foco de teclado em campos e seletores. O seletor > exige filhos diretos de
+ * .campo-formulario; inserir um contêiner intermediário exige ajustar esta relação para preservar o
+ * destaque.
  */
 .page-adicionar-atividade .campo-formulario> :is(input, select, textarea):focus-visible {
+  /*
+   * Troca a cor das bordas usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-color: var(--marca-primaria);
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-primaria), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-primaria);
+  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 2px;
 }
 
+/*
+ * Asterisco de orientação dos campos exigidos. Só o atributo required ou outra lógica impede o
+ * envio vazio.
+ */
 .indicacao-obrigatorio {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
 }
 
+/*
+ * Mostra os dados principais em duas colunas e permite que .campo-largura-total atravesse toda a
+ * linha. .grade-horarios divide início e término internamente; mudar uma grade não altera
+ * automaticamente a outra.
+ */
 .campos-dados {
+  /*
+   * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
+   * maiores podem exigir mais largura.
+   */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 14px 16px. Aumentar afasta os filhos e
+   * reduz o espaço que sobra para seu conteúdo.
+   */
   gap: 14px 16px;
 }
 
+/*
+ * Campo que pode atravessar todas as colunas da grade. A posição depende do grid-column definido
+ * neste contexto.
+ */
 .campo-largura-total {
+  /*
+   * Faz o item atravessar da primeira à última linha da grade, ocupando todas as colunas. Retirar
+   * devolve a distribuição automática por células.
+   */
   grid-column: 1 / -1;
 }
 
+/*
+ * Grade interna de início e término da atividade. Suas colunas são independentes da grade externa
+ * do formulário.
+ */
 .grade-horarios {
+  /*
+   * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
+   * maiores podem exigir mais largura.
+   */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
 }
 
+/*
+ * Grupo vertical de vagas, exigência de inscrição e certificado da atividade.
+ */
 .campos-vinculacao {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 16px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 16px;
 }
 
 /*
- * Seleção de 1 ou N palestrantes — apenas vínculo na atividade.
+ * Faz a seleção de palestrantes e o painel de ações ocuparem todas as colunas do formulário. No
+ * breakpoint de 950px esse alcance é revertido para acompanhar a grade de uma coluna.
  */
 .painel-palestrantes-selecao,
 .painel-salvamento {
+  /*
+   * Faz o item atravessar da primeira à última linha da grade, ocupando todas as colunas. Retirar
+   * devolve a distribuição automática por células.
+   */
   grid-column: 1 / -1;
 }
 
+/*
+ * Linha que reúne o título da seleção e o atalho de novo palestrante. A direção muda conforme
+ * houver espaço.
+ */
 .cabecalho-palestrantes {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 18px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 18px;
 }
 
 /*
- * Controles de ação: estabelece tamanho, alinhamento e aparência dos botões ou links. A classe
- * CSS não muda a função HTML: navegar usa a; enviar usa button type=submit.
+ * Atalho para cadastrar um palestrante. Sua largura e o alinhamento do ícone precisam caber junto
+ * da explicação.
  */
 .page-adicionar-atividade .botao-novo-palestrante {
+  /*
+   * Deixa a largura ser resolvida pelo layout. Substituir por uma medida fixa pode impedir o ajuste
+   * automático ao conteúdo ou ao espaço disponível.
+   */
   width: auto;
+  /*
+   * Impede a largura de ficar menor que 232px. Aumentar reserva mais espaço, mas pode causar
+   * transbordamento quando a janela for estreita.
+   */
   min-width: 232px;
+  /*
+   * Reserva ao menos 42px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: 42px;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 8px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 8px;
+  /*
+   * Define o recuo nas bordas do eixo de leitura, que são as laterais neste documento. Aumentar
+   * 14px aproxima o conteúdo do centro.
+   */
   padding-inline: 14px;
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Retira a sombra própria, mesmo quando a classe compartilhada define uma. Remover esta
+   * sobrescrita pode devolver a sombra da base.
+   */
   box-shadow: none;
 }
 
+/*
+ * Fieldset que agrupa as escolhas de palestrantes. Retirar a borda visual não retira sua função
+ * acessível.
+ */
 .lista-palestrantes {
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
 }
 
+/*
+ * Título acessível da seleção de palestrantes. O recuo separa a identificação das opções clicáveis.
+ */
 .lista-palestrantes legend {
+  /*
+   * Define margem inferior de 12px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 12px;
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Grade dos cartões selecionáveis de palestrantes. As colunas definem quantas opções aparecem na
+ * mesma linha.
+ */
 .grade-opcoes-palestrantes {
+  /*
+   * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
+   * maiores podem exigir mais largura.
+   */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
 }
 
+/*
+ * Transforma o label inteiro em cartão clicável. :has(input:checked) realça a escolha e
+ * :has(input:focus-visible) mostra foco; retirar essas regras mantém o checkbox funcional, mas
+ * remove o retorno visual no cartão.
+ */
 .opcao-palestrante {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Define recuo interno nos quatro lados (14px). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 14px;
+  /*
+   * Define contorno inteiro com 1px solid var(--borda-padrao). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border: 1px solid var(--borda-padrao);
+  /*
+   * Arredonda os cantos com var(--radius-button). Aumentar aproxima a caixa de uma cápsula ou
+   * círculo, conforme suas dimensões.
+   */
   border-radius: var(--radius-button);
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Exibe o cursor de ação ao apontar. Mudar o cursor altera somente a indicação visual; não cria
+   * comportamento de clique.
+   */
   cursor: pointer;
 }
 
+/*
+ * Destaca o cartão cujo checkbox está marcado. Sem :has(), marcar o input não mudaria a superfície
+ * do label por esta regra.
+ */
 .opcao-palestrante:has(input:checked) {
+  /*
+   * Troca a cor das bordas usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-color: var(--marca-primaria);
+  /*
+   * Usa o fundo dos campos para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-campo);
 }
 
+/*
+ * Marca o cartão quando o checkbox interno recebe foco de teclado. A seleção continua independente
+ * desse contorno.
+ */
 .opcao-palestrante:has(input:focus-visible) {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 2px;
 }
 
+/*
+ * Controle nativo de seleção dentro do cartão do palestrante. As dimensões preservam sua área ao
+ * lado do avatar e nome.
+ */
 .opcao-palestrante input {
+  /* Define a largura em 18px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 18px;
+  /*
+   * Define a altura em 18px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 18px;
+  /*
+   * Fixa a base flexível em 18px e impede crescer ou encolher. Mudar a base altera o espaço
+   * reservado ao ícone ou avatar.
+   */
   flex: 0 0 18px;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa a cor principal da marca no controle nativo marcado. Trocar a variável muda o destaque
+   * visual, sem alterar checked ou o valor enviado.
+   */
   accent-color: var(--marca-primaria);
 }
 
+/*
+ * Reserva um círculo para as iniciais de cada palestrante. O texto continua vindo do HTML; mudar o
+ * nome exibido não recalcula essas iniciais automaticamente.
+ */
 .avatar-iniciais {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
   place-items: center;
+  /*
+   * Fixa a base flexível em 44px e impede crescer ou encolher. Mudar a base altera o espaço
+   * reservado ao ícone ou avatar.
+   */
   flex: 0 0 44px;
+  /* Define a largura em 44px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 44px;
+  /*
+   * Define a altura em 44px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 44px;
+  /*
+   * Arredonda os cantos até o formato oval; com largura e altura iguais, a caixa fica circular.
+   * Mudar para um raio menor em px preserva cantos mais retos.
+   */
   border-radius: 50%;
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-cartao);
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Nome e resumo profissional ao lado das iniciais do palestrante. A coluna mantém esses textos
+ * agrupados.
+ */
 .dados-opcao {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 4px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 4px;
 }
 
+/*
+ * Nome em destaque na opção de palestrante. A regra distingue a identificação do resumo abaixo.
+ */
 .dados-opcao strong {
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
+  /*
+   * Usa entrelinha de 1.4 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.4;
 }
 
+/*
+ * Resumo profissional secundário na opção de palestrante. Cor e entrelinha regulam a leitura em
+ * pouco espaço.
+ */
 .dados-opcao small {
+  /*
+   * Define o tamanho das letras ou do ícone em 11px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 11px;
+  /*
+   * Usa entrelinha de 1.45 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.45;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
 }
 
+/*
+ * Distribui as orientações abaixo da lista e permite quebra de linha. Esses textos são
+ * explicativos: não verificam se algum palestrante foi marcado.
+ */
 .detalhe-selecao {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Alinha os filhos no início transversal do flex. Em linha, ficam no topo; em coluna, ficam à
+   * esquerda neste documento.
+   */
   align-items: flex-start;
+  /*
+   * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
+   * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
+   */
   flex-wrap: wrap;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 8px 16px. Aumentar afasta os filhos e
+   * reduz o espaço que sobra para seu conteúdo.
+   */
   gap: 8px 16px;
+  /* Reserva 14px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-top: 14px;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
 }
 
+/*
+ * Parágrafos de orientação ao fim da lista de palestrantes. As medidas permitem colocar as
+ * explicações lado a lado quando couberem.
+ */
 .detalhe-selecao p {
+  /*
+   * Limita a largura a 460px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
   max-width: 460px;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Define o tamanho das letras ou do ícone em 11px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 11px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Trecho destacado da orientação de seleção. A cor chama atenção para a instrução, sem implementar
+ * uma quantidade mínima.
+ */
 .detalhe-selecao strong {
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
 }
 
+/*
+ * Coloca a orientação e os botões lado a lado. A coluna de ações não encolhe no desktop; os
+ * breakpoints abaixo empilham o conjunto para acomodar os botões.
+ */
 .page-adicionar-atividade .painel-salvamento {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 20px;
 }
 
+/*
+ * Título do resumo antes das ações da atividade. O display em bloco o separa da explicação
+ * seguinte.
+ */
 .painel-salvamento strong {
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
+  /*
+   * Define margem inferior de 6px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 6px;
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
 }
 
+/*
+ * Orientação ao lado das ações da atividade. A largura máxima evita que a explicação ocupe toda a
+ * linha dos botões.
+ */
 .painel-salvamento .texto-auxiliar {
+  /*
+   * Define o tamanho das letras ou do ícone em 11px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 11px;
+  /*
+   * Limita a largura a 460px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
   max-width: 460px;
 }
 
+/*
+ * Grupo Rascunho e Adicionar atividade. A distribuição muda entre alinhamento em linha e
+ * empilhamento conforme a largura.
+ */
 .acoes-atividade {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Leva os itens ao fim do eixo principal do flex. A posição visual depende de flex-direction;
+   * trocar por flex-start leva ao início.
+   */
   justify-content: flex-end;
+  /*
+   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
+   * os vizinhos, mas pode comprimir o ícone ou controle.
+   */
   flex-shrink: 0;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
 }
 
+/*
+ * Indicação de foco nas ações da atividade. O contorno mostra qual botão será acionado pelo
+ * teclado.
+ */
 .page-adicionar-atividade .acoes-atividade button:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /* Afasta o contorno da borda em 3px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 3px;
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 1150px, fixa a lateral em 175px e diminui o mínimo da coluna auxiliar para 230px. Aumentar
+ * esses mínimos deixa menos espaço para os dados principais.
  */
 @media (max-width: 1150px) {
+  /*
+   * Até 1150px de largura: grade externa que distribui menu administrativo e formulário. A
+   * quantidade de colunas e os recuos definem como os dois blocos se acomodam.
+   */
   .estrutura-adicionar-atividade {
+    /*
+     * Distribui as colunas usando 175px minmax(0, 1fr). Unidades fr repartem o espaço livre;
+     * mínimos maiores reservam largura e podem exigir adaptação em telas menores.
+     */
     grid-template-columns: 175px minmax(0, 1fr);
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 24px. Aumentar afasta os filhos e
+     * reduz o espaço que sobra para seu conteúdo.
+     */
     gap: 24px;
   }
 
+  /*
+   * Até 1150px de largura: grade interna que distribui os painéis do formulário. Mudar suas colunas
+   * afeta quais seções ficam lado a lado.
+   */
   .grade-adicionar-atividade {
+    /*
+     * Distribui as colunas usando minmax(0, 1.4fr) minmax(230px, 1fr). Unidades fr repartem o
+     * espaço livre; mínimos maiores reservam largura e podem exigir adaptação em telas menores.
+     */
     grid-template-columns: minmax(0, 1.4fr) minmax(230px, 1fr);
   }
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 950px, empilha menu e formulário e transforma seus painéis em uma coluna. A regra :empty usa
+ * o ID antigo navbarADM-container e não esconde o #painel-adm atual.
  */
 @media (max-width: 950px) {
+  /*
+   * Até 950px de largura: grade externa que distribui menu administrativo e formulário. A
+   * quantidade de colunas e os recuos definem como os dois blocos se acomodam.
+   */
   .estrutura-adicionar-atividade {
+    /*
+     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
+     * lado e reduz a largura disponível para cada um.
+     */
     grid-template-columns: minmax(0, 1fr);
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 18px. Aumentar afasta os filhos e
+     * reduz o espaço que sobra para seu conteúdo.
+     */
     gap: 18px;
+    /* Reserva 24px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 24px;
   }
 
+  /*
+   * Até 950px de largura: seletor de um contêiner antigo sem filhos. O HTML atual usa #painel-adm,
+   * portanto este alvo não está presente.
+   */
   .page-adicionar-atividade #navbarADM-container:empty {
+    /*
+     * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
+     * Trocar o valor volta a reservar espaço para ele.
+     */
     display: none;
   }
 
+  /*
+   * Até 950px de largura: grade interna que distribui os painéis do formulário. Mudar suas colunas
+   * afeta quais seções ficam lado a lado.
+   */
   .grade-adicionar-atividade {
+    /*
+     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
+     * lado e reduz a largura disponível para cada um.
+     */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /*
+   * Até 950px de largura: seções amplas de seleção e ações da atividade. A posição deve acompanhar
+   * a quantidade de colunas do formulário.
+   */
   .painel-palestrantes-selecao,
   .painel-salvamento {
+    /*
+     * Retorna à colocação automática de coluna nesta largura. Retirar a sobrescrita pode manter o
+     * alcance entre colunas definido na versão maior.
+     */
     grid-column: auto;
   }
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 760px, apresenta um palestrante por linha e coloca o painel de salvamento em coluna. Remover
+ * esse bloco mantém cartões e ações mais apertados lado a lado.
  */
 @media (max-width: 760px) {
+  /*
+   * Até 760px de largura: grade dos cartões selecionáveis de palestrantes. As colunas definem
+   * quantas opções aparecem na mesma linha.
+   */
   .grade-opcoes-palestrantes {
+    /*
+     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
+     * lado e reduz a largura disponível para cada um.
+     */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /*
+   * Até 760px de largura: painel final com explicação e ações da atividade. Alinhamentos e direção
+   * acomodam o grupo de botões.
+   */
   .page-adicionar-atividade .painel-salvamento {
+    /*
+     * Estica os filhos de tamanho automático no eixo transversal do flex ou na altura da célula
+     * grid. Trocar por center deixa a medida depender mais do conteúdo.
+     */
     align-items: stretch;
+    /*
+     * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e
+     * muda os eixos usados pelos alinhamentos.
+     */
     flex-direction: column;
   }
 
+  /*
+   * Até 760px de largura: grupo Rascunho e Adicionar atividade. A distribuição muda entre
+   * alinhamento em linha e empilhamento conforme a largura.
+   */
   .acoes-atividade {
+    /*
+     * Mantém os itens no início do eixo principal do flex. Mudar para center ou flex-end
+     * redistribui o espaço livre.
+     */
     justify-content: flex-start;
   }
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 560px, empilha o cabeçalho, dados, convite de cadastro e botões com largura total. A grade
+ * interna de início e término continua em duas colunas, pois não é sobrescrita aqui.
  */
 @media (max-width: 560px) {
+  /*
+   * Até 560px de largura: grade externa que distribui menu administrativo e formulário. A
+   * quantidade de colunas e os recuos definem como os dois blocos se acomodam.
+   */
   .estrutura-adicionar-atividade {
+    /* Reserva 48px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-bottom: 48px;
   }
 
+  /*
+   * Até 560px de largura: cabeçalho geral do formulário, com título, explicação e selo. A
+   * disposição precisa conservar espaço para os três.
+   */
   .cabecalho-adicionar-atividade {
+    /*
+     * Alinha os filhos no início transversal do flex. Em linha, ficam no topo; em coluna, ficam à
+     * esquerda neste documento.
+     */
     align-items: flex-start;
+    /*
+     * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e
+     * muda os eixos usados pelos alinhamentos.
+     */
     flex-direction: column;
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e
+     * reduz o espaço que sobra para seu conteúdo.
+     */
     gap: 12px;
   }
 
+  /*
+   * Até 560px de largura: superfície de um painel do formulário. O recuo separa os controles das
+   * bordas do cartão.
+   */
   .page-adicionar-atividade .painel-formulario {
+    /*
+     * Define recuo interno nos quatro lados (18px). Aumentar reduz a área interna útil quando a
+     * largura externa permanece limitada.
+     */
     padding: 18px;
   }
 
+  /*
+   * Até 560px de largura: grade dos dados principais da atividade. Sua mudança de colunas determina
+   * quais campos compartilham uma linha.
+   */
   .campos-dados {
+    /*
+     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
+     * lado e reduz a largura disponível para cada um.
+     */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /*
+   * Até 560px de largura: campo que pode atravessar todas as colunas da grade. A posição depende do
+   * grid-column definido neste contexto.
+   */
   .campo-largura-total {
+    /*
+     * Retorna à colocação automática de coluna nesta largura. Retirar a sobrescrita pode manter o
+     * alcance entre colunas definido na versão maior.
+     */
     grid-column: auto;
   }
 
+  /*
+   * Até 560px de largura: linha que reúne o título da seleção e o atalho de novo palestrante. A
+   * direção muda conforme houver espaço.
+   */
   .cabecalho-palestrantes {
+    /*
+     * Estica os filhos de tamanho automático no eixo transversal do flex ou na altura da célula
+     * grid. Trocar por center deixa a medida depender mais do conteúdo.
+     */
     align-items: stretch;
+    /*
+     * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e
+     * muda os eixos usados pelos alinhamentos.
+     */
     flex-direction: column;
   }
 
+  /*
+   * Até 560px de largura: atalho para cadastrar um palestrante. Sua largura e o alinhamento do
+   * ícone precisam caber junto da explicação.
+   */
   .page-adicionar-atividade .botao-novo-palestrante {
+    /*
+     * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode
+     * fazer textos ou campos empurrarem a coluna para fora.
+     */
     min-width: 0;
+    /*
+     * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+     * min/max e regras flex ainda podem ajustar o resultado.
+     */
     width: 100%;
   }
 
+  /*
+   * Até 560px de largura: grupo Rascunho e Adicionar atividade. A distribuição muda entre
+   * alinhamento em linha e empilhamento conforme a largura.
+   */
   .acoes-atividade {
+    /*
+     * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e
+     * muda os eixos usados pelos alinhamentos.
+     */
     flex-direction: column;
   }
 
+  /*
+   * Até 560px de largura: medida dos botões finais de atividade neste contexto. A largura total
+   * facilita empilhamento sem ultrapassar o painel.
+   */
   .acoes-atividade button {
+    /*
+     * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+     * min/max e regras flex ainda podem ajustar o resultado.
+     */
     width: 100%;
   }
 }

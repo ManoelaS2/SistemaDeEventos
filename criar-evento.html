@@ -1,14 +1,16 @@
 <!doctype html>
+
 <!--
-  Tela do organizador para apresentar a criação de evento. Agrupa dados principais, identidade visual e
-  opções de publicação. O formulário ilustra a configuração de um evento; não grava nem publica os
-  valores informados neste protótipo.
+  CRIAÇÃO DEMONSTRATIVA — Agrupa identificação, capa, inscrições e ações de evento. O form declara
+  POST para #, sem endpoint nem listener de gravação; um servidor estático não processa o cadastro.
+  Textos, datas e opções não alimentam automaticamente os eventos da home.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
@@ -19,12 +21,10 @@
     />
     <title>Criar novo evento | EAS</title>
 
-    <!-- Componentes e identidade visual já existentes no projeto. -->
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
@@ -32,52 +32,53 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
 
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/criar-evento.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Ajustes de criar-evento.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
+      perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o
+      seletor correspondente no CSS.
     -->
     <link rel="stylesheet" href="assets/css/paginas/criar-evento.css" />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo e conecta a alternância. defer aguarda a análise do HTML sem bloquear sua
+      leitura; remover o atributo antecipa a execução no head. tema.js observa a chegada do
+      cabeçalho para atualizar o botão inserido depois.
     -->
     <script src="assets/js/tema.js" defer></script>
   </head>
 
   <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+    page-home faz o cabeçalho mostrar os mesmos atalhos da home; page-criar-evento limita as
+    sobrescritas do formulário. Essas classes não verificam o papel de organizador.
   -->
   <body class="page-home page-criar-evento">
-    <!-- Cabeçalho compartilhado, injetado por componente.js. -->
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
 
     <div class="secao estrutura-criar-evento">
-      <!-- Contêiner reservado ao menu lateral compartilhado carregado por paineladm.js. -->
+
       <!--
-        Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e
-        destaca o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as
-        telas administrativas, sem aplicar controle de acesso.
+        Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
+        estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
+        depende de href coincidir com o nome do arquivo atual.
       -->
       <div id="painel-adm"></div>
 
       <!--
-        Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-        principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam
-        sendo referências para âncoras e scripts.
+        Conteúdo do evento dentro da grade externa de menu e formulário. Classes de estrutura
+        precisam acompanhar criar-evento.css; mover um painel para fora da grade muda sua posição e
+        o alcance de grid-column.
       -->
       <main class="conteudo-criar-evento" id="conteudo-principal">
+
         <!--
-          Trilha de localização do organizador. A lista ordenada apresenta a sequência de telas do fluxo
-          e aria-current identifica a etapa atual. Estes itens explicam o contexto; apenas elementos que
-          possuem links realizam navegação.
+          Trilha textual das etapas, sem links. aria-current="page" identifica a etapa atual e
+          recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
+          atributo.
         -->
         <nav class="trilha-criar-evento" aria-label="Localização no painel">
           <ol>
@@ -98,13 +99,11 @@
           <span class="etiqueta etiqueta-modelo">Modelo de tela</span>
         </div>
 
-        <!-- Formulário estrutural: gravação e publicação dependem de um backend. -->
         <!--
-          Formulário com método POST e destino #. Os controles com name participam do envio nativo; id
-          identifica elementos e permite associar rótulos. required e os tipos dos campos oferecem
-          validação do navegador, sem executar regras de cadastro ou autenticação. enctype
-          multipart/form-data prepara a estrutura de envio de arquivos, mas não fornece processamento ou
-          armazenamento.
+          Formulário nativo com POST para #, relativo à própria página. name define as chaves dos
+          campos no corpo do envio; id associa labels e outros vínculos. Sem endpoint ou listener de
+          cadastro, o servidor estático não salva o evento. Alterar action deve acompanhar o
+          processamento esperado pelo servidor.
         -->
         <form
           id="form-criar-evento"
@@ -113,10 +112,11 @@
           method="post"
           enctype="multipart/form-data"
         >
+
           <!--
-            Dados principais do evento: nome, categoria, modalidade, período, local e descrição. Os
-            rótulos associam os campos por for e id. As regras HTML controlam formato e preenchimento,
-            mas não comparam as datas entre si nem gravam o evento.
+            Reúne nome, categoria, modalidade, período, local e descrição. Os required impedem
+            vazios em campos específicos; maxlength limita texto. Alterar essas restrições muda o
+            que o navegador permite enviar, sem acrescentar validações de negócio.
           -->
           <section
             class="cartao painel-formulario painel-informacoes"
@@ -132,11 +132,7 @@
             <div class="grade campos-informacoes">
               <div class="campo-formulario campo-largura-total">
                 <label for="nome-evento">Nome do evento</label>
-                <!--
-                  Controle de Nome do evento. Recebe texto; o placeholder é apenas uma dica e não
-                  substitui o rótulo. required exige o preenchimento no envio que usa a validação
-                  nativa. maxlength limita a entrada a 150 caracteres.
-                -->
+
                 <input
                   id="nome-evento"
                   name="nome_evento"
@@ -150,11 +146,7 @@
 
               <div class="campo-formulario">
                 <label for="categoria-evento">Categoria</label>
-                <!--
-                  Controle de Categoria. As opções são escritas no HTML; value define o valor enviado e
-                  selected marca a escolha inicial. required exige o preenchimento no envio que usa a
-                  validação nativa.
-                -->
+
                 <select id="categoria-evento" name="categoria" required>
                   <option value="" selected disabled>
                     Selecione uma categoria
@@ -171,11 +163,7 @@
 
               <div class="campo-formulario">
                 <label for="modalidade-evento">Modalidade</label>
-                <!--
-                  Controle de Modalidade. As opções são escritas no HTML; value define o valor enviado e
-                  selected marca a escolha inicial. required exige o preenchimento no envio que usa a
-                  validação nativa.
-                -->
+
                 <select id="modalidade-evento" name="modalidade" required>
                   <option value="presencial" selected>Presencial</option>
                   <option value="online">Online</option>
@@ -185,10 +173,11 @@
 
               <div class="campo-formulario">
                 <label for="data-inicio">Data de início</label>
+
                 <!--
-                  Controle de Data de início. O tipo date oferece a escolha de uma data; comparar
-                  início, término e prazos exige uma regra adicional. required exige o preenchimento no
-                  envio que usa a validação nativa.
+                  Data inicial e final são obrigatórias, mas não têm comparação entre si nem limites
+                  min/max. A página permite término anterior ao início; acrescentar uma regra
+                  cronológica exigiria coordenar os dois campos.
                 -->
                 <input
                   id="data-inicio"
@@ -200,11 +189,7 @@
 
               <div class="campo-formulario">
                 <label for="data-termino">Data de término</label>
-                <!--
-                  Controle de Data de término. O tipo date oferece a escolha de uma data; comparar
-                  início, término e prazos exige uma regra adicional. required exige o preenchimento no
-                  envio que usa a validação nativa.
-                -->
+
                 <input
                   id="data-termino"
                   name="data_termino"
@@ -215,11 +200,7 @@
 
               <div class="campo-formulario campo-largura-total">
                 <label for="local-evento">Local</label>
-                <!--
-                  Controle de Local. Recebe texto; o placeholder é apenas uma dica e não substitui o
-                  rótulo. required exige o preenchimento no envio que usa a validação nativa. maxlength
-                  limita a entrada a 200 caracteres.
-                -->
+
                 <input
                   id="local-evento"
                   name="local"
@@ -232,10 +213,7 @@
 
               <div class="campo-formulario campo-largura-total">
                 <label for="descricao-evento">Descrição</label>
-                <!--
-                  Controle de Descrição. Aceita texto com várias linhas. rows define a altura inicial e
-                  maxlength, quando presente, limita o comprimento.
-                -->
+
                 <textarea
                   id="descricao-evento"
                   name="descricao"
@@ -248,9 +226,9 @@
           </section>
 
           <!--
-            Configurações de apresentação e publicação. Inclui seleção de capa, identificação do
-            organizador e opções do evento. O input de arquivo permite escolher uma imagem no
-            dispositivo; selecionar um arquivo não implementa seu upload ou armazenamento.
+            Configura capa, organizador e visibilidade como dados de formulário. Escolher Privado ou
+            Online não oculta campos nem altera a página publicada, pois não existe lógica ligada a
+            essas opções.
           -->
           <section
             class="cartao painel-formulario painel-identidade"
@@ -262,11 +240,12 @@
             </div>
 
             <div class="area-imagem-capa">
+
               <!--
-                Controle de Imagem de capa Arraste uma imagem ou selecione Selecionar arquivo. O tipo
-                file abre o seletor de arquivos do dispositivo. A seleção não envia nem salva a imagem
-                automaticamente. accept orienta os formatos mostrados pelo seletor. aria-describedby
-                relaciona o controle ao texto de ajuda indicado pelo ID.
+                Entrada de arquivo ligada ao label por for/id. accept sugere PNG, JPEG ou WEBP, e
+                multipart/form-data permite um envio nativo de arquivo ao endpoint futuro. Não há
+                preview, tratamento de arrastar ou limite de tamanho implementado; mudar accept
+                altera o filtro do seletor.
               -->
               <input
                 class="entrada-capa texto-oculto"
@@ -290,11 +269,7 @@
             <div class="campos-identidade">
               <div class="campo-formulario">
                 <label for="organizador-evento">Organizador</label>
-                <!--
-                  Controle de Organizador. Recebe texto; o placeholder é apenas uma dica e não substitui
-                  o rótulo. required exige o preenchimento no envio que usa a validação nativa.
-                  maxlength limita a entrada a 150 caracteres.
-                -->
+
                 <input
                   id="organizador-evento"
                   name="organizador"
@@ -307,11 +282,7 @@
 
               <div class="campo-formulario">
                 <label for="visibilidade-evento">Visibilidade</label>
-                <!--
-                  Controle de Visibilidade. As opções são escritas no HTML; value define o valor enviado
-                  e selected marca a escolha inicial. required exige o preenchimento no envio que usa a
-                  validação nativa.
-                -->
+
                 <select id="visibilidade-evento" name="visibilidade" required>
                   <option value="publico" selected>Público</option>
                   <option value="privado">Privado</option>
@@ -320,6 +291,11 @@
             </div>
           </section>
 
+          <!--
+            Agrupa vagas, prazo, taxa e certificado. min="1" e step="1" exigem inteiro positivo nas
+            vagas; escolher Pago não abre cobrança e emitir certificado é apenas uma opção de dados.
+            Não há relação automática entre prazo de inscrição e período do evento.
+          -->
           <section
             class="cartao painel-formulario painel-inscricoes"
             aria-labelledby="titulo-inscricoes"
@@ -332,11 +308,7 @@
             <div class="grade campos-inscricoes">
               <div class="campo-formulario">
                 <label for="limite-vagas">Limite de vagas</label>
-                <!--
-                  Controle de Limite de vagas. O tipo number recebe um valor numérico e usa os limites e
-                  incrementos declarados no HTML. required exige o preenchimento no envio que usa a
-                  validação nativa. O mínimo permitido é 1.
-                -->
+
                 <input
                   id="limite-vagas"
                   name="limite_vagas"
@@ -350,10 +322,7 @@
 
               <div class="campo-formulario">
                 <label for="prazo-inscricao">Prazo de inscrição</label>
-                <!--
-                  Controle de Prazo de inscrição. O tipo date oferece a escolha de uma data; comparar
-                  início, término e prazos exige uma regra adicional.
-                -->
+
                 <input
                   id="prazo-inscricao"
                   name="prazo_inscricao"
@@ -363,10 +332,7 @@
 
               <div class="campo-formulario">
                 <label for="taxa-inscricao">Taxa de inscrição</label>
-                <!--
-                  Controle de Taxa de inscrição. As opções são escritas no HTML; value define o valor
-                  enviado e selected marca a escolha inicial.
-                -->
+
                 <select id="taxa-inscricao" name="taxa_inscricao">
                   <option value="gratuito" selected>Gratuito</option>
                   <option value="pago">Pago</option>
@@ -375,10 +341,7 @@
 
               <div class="campo-formulario">
                 <label for="certificados-evento">Certificados</label>
-                <!--
-                  Controle de Certificados. As opções são escritas no HTML; value define o valor enviado
-                  e selected marca a escolha inicial.
-                -->
+
                 <select id="certificados-evento" name="certificados">
                   <option value="apos-evento" selected>
                     Emitir após o evento
@@ -388,8 +351,11 @@
               </div>
             </div>
 
-            <!-- Acesso visual à programação. A persistência do evento e das atividades
-               será implementada na integração com o backend. -->
+            <!--
+              O link abre adicionar-atividade.html sem salvar o formulário ou transferir um
+              identificador de evento. Alterar esse destino muda a próxima tela; não cria uma
+              associação de dados entre elas.
+            -->
             <section
               class="atalho-programacao"
               aria-labelledby="titulo-programacao"
@@ -409,10 +375,12 @@
               <p class="texto-auxiliar">
                 Os campos poderão ser revisados antes da publicação.
               </p>
+
               <!--
-                Agrupamento visual das ações relacionadas ao conteúdo anterior. Links navegam para seus
-                destinos e botões dependem do type e de eventuais scripts. O CSS cuida do alinhamento e
-                do espaçamento sem mudar a função dos elementos.
+                Ambos os botões enviam o form: name="acao" identifica rascunho ou publicar pelo
+                value do botão acionado. formnovalidate permite enviar rascunho com campos inválidos
+                ou vazios; removê-lo aplica a mesma validação de Publicar. Nenhum dos envios
+                persiste o evento neste protótipo.
               -->
               <div class="grupo-acoes acoes-criar-evento">
                 <button
@@ -439,39 +407,40 @@
       </main>
     </div>
 
-    <!-- Rodapé compartilhado, injetado por componente.js. -->
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
 
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e
-      identifica o link da página atual. aria-current e a classe de seleção comunicam a posição no
-      painel.
+      Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
+      Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
+      os href no fragmento.
     -->
     <script src="assets/js/paineladm.js"></script>
+
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule

@@ -1,117 +1,100 @@
 <!DOCTYPE html>
+
 <!--
-  Tela demonstrativa de frequência por atividade. frequencia.js cria as linhas de participantes a partir
-  de uma lista em memória, atualiza os contadores e desenha um QR ilustrativo no canvas. As interações
-  são locais e voltam ao estado inicial ao recarregar a página.
+  FREQUÊNCIA LOCAL — A tabela é criada por frequencia.js a partir de três participantes de exemplo.
+  Os indicadores iniciais 128/94/34 são independentes dessa lista; validação e inclusão rápida só
+  alteram a memória desta página. O canvas pinta um padrão ilustrativo sem conteúdo QR válido.
 -->
 <html lang="pt-BR">
+
 <!--
-  Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura aos
-  dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts abaixo
-  definem a aparência e as interações desta tela.
+  Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a aba.
+  Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível do
+  conteúdo.
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Frequência nas atividades | EAS</title>
 
-  <!-- Estilos compartilhados por todas as páginas (nesta ordem, uma vez só) -->
   <!--
-    Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece regras
-    gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a estrutura. A
-    ordem de importação existente é preservada, pois regras posteriores podem complementar as
-    anteriores.
+    Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+    um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+    mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
   -->
   <link rel="stylesheet" href="assets/css/variaveis.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/componentes.css">
   <link rel="stylesheet" href="assets/css/layout.css">
 
-  <!-- Estilos exclusivos da Frequência -->
   <!--
-    Estilos exclusivos desta tela em assets/css/paginas/frequencia.css. Complementam as folhas
-    compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-    página.
+    Ajustes de frequencia.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
+    perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o
+    seletor correspondente no CSS.
   -->
   <link rel="stylesheet" href="assets/css/paginas/frequencia.css">
 </head>
+
 <!--
-  Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo desta
-  página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+  page-details controla os links do cabeçalho. A grade .freq-pagina separa menu e conteúdo; o script
+  de frequência precisa ser carregado depois de tabela, botões, mensagem e canvas.
 -->
 <body class="page-details">
-  <!-- O cabeçalho (com o botão de tema) é carregado aqui pelo componente.js -->
+
   <!--
-    Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-    insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos locais
-    funcione corretamente.
+    Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+    aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+    são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
   -->
   <div id="header-container"></div>
 
   <div class="freq-pagina">
 
-    <!-- O menu lateral do painel é carregado aqui pelo paineladm.js
-         (o arquivo includes/painel-adm.html é o mesmo para todas as páginas do painel) -->
     <!--
-      Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e destaca
-      o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as telas
-      administrativas, sem aplicar controle de acesso.
+      Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
+      estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link depende
+      de href coincidir com o nome do arquivo atual.
     -->
     <div id="painel-adm"></div>
 
-    <!-- ============ CONTEÚDO PRINCIPAL ============ -->
-    <!--
-      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-      referências para âncoras e scripts.
-    -->
     <main class="freq-conteudo">
       <h5 class="h5-fraco">PAINEL / FREQUÊNCIA</h5>
       <h1>Frequência nas atividades</h1>
       <p class="freq-subtitulo">Valide a participação, gere QR Codes e permita inscrições de última hora.</p>
 
-      <!-- Escolher atividade -->
       <section class="cartao freq-cartao">
         <h2>Escolher atividade</h2>
         <p>Use o filtro para selecionar uma sessão e consultar seus participantes.</p>
+
         <!--
-          Resumo da atividade e de seu horário. Os inputs usam readonly para mostrar os valores de
-          exemplo sem permitir edição. Esta área não consulta uma agenda nem altera a lista de
-          participantes.
+          Atividade e horário são inputs readonly com valores fixos; não funcionam como filtros.
+          Retirar readonly permite editar o texto exibido, mas não troca a lista de participantes
+          nem a atividade usada pelo script.
         -->
         <div class="freq-filtros">
           <div>
             <label for="atividade">Atividade</label>
-            <!--
-              Controle de Atividade. Recebe texto; o placeholder é apenas uma dica e não substitui o
-              rótulo. readonly mantém o valor visível sem permitir edição.
-            -->
+
             <input id="atividade" type="text" value="Oficina: Introdução à Inteligência Artificial" readonly>
           </div>
           <div>
             <label for="horario">Horário</label>
-            <!--
-              Controle de Horário. Recebe texto; o placeholder é apenas uma dica e não substitui o
-              rótulo. readonly mantém o valor visível sem permitir edição.
-            -->
+
             <input id="horario" type="text" value="21/01/2027 • 14h às 17h" readonly>
           </div>
         </div>
       </section>
 
-      <!-- Controle de presença + QR Code lado a lado -->
       <div class="freq-duas-colunas">
 
         <section class="cartao freq-cartao">
           <h2>Controle de presença</h2>
           <p>Inscritos na atividade selecionada.</p>
 
-          <!-- Os números ficam em <strong> com id.
-               O JS troca o texto deles quando alguém é validado. -->
           <!--
-            Indicadores de inscritos, presentes e ausentes. Os IDs dos elementos strong são usados por
-            frequencia.js ao atualizar os totais da demonstração. Os números iniciais fazem parte do
-            protótipo e não são calculados de um cadastro real.
+            IDs dos indicadores atualizados por frequencia.js. Seus números iniciais também existem
+            no objeto totais e são sobrescritos ao iniciar; para mudar a demonstração, ajuste a
+            fonte no JavaScript e mantenha o HTML coerente.
           -->
           <div class="freq-contadores">
             <div class="freq-contador"><strong id="total-inscritos">128</strong><span>Inscritos</span></div>
@@ -120,116 +103,112 @@
           </div>
 
           <div class="freq-rolagem">
+
             <!--
-              Tabela de dados organizada em cabeçalho e corpo. As colunas representam: Participante,
-              Status, Ação. thead reúne os títulos; tbody contém as linhas, cada uma formada por células
-              na mesma ordem. O tbody começa vazio; frequencia.js cria as linhas a partir da lista de
-              participantes em memória e reconstrói a tabela após as interações.
+              Cabeçalho fixo e tbody preenchido pelo script. Alterar a ordem das colunas exige
+              acompanhar desenharTabela(), que cria nome, status e ação nessa sequência.
             -->
             <table class="freq-tabela">
               <thead>
                 <tr><th>Participante</th><th>Status</th><th>Ação</th></tr>
               </thead>
-              <!-- O corpo da tabela começa vazio: o JS desenha as linhas
-                   a partir da lista de participantes (array). -->
+
+              <!--
+                Começa vazio e recebe as linhas de participantes. Inserir linhas manualmente aqui
+                não preserva dados: desenharTabela() limpa o tbody a cada reconstrução.
+              -->
               <tbody id="tabela-participantes"></tbody>
             </table>
           </div>
         </section>
 
-        <!--
-          Demonstração visual da validação por QR Code. frequencia.js desenha um padrão no canvas e o
-          botão o refaz. O desenho é ilustrativo e não contém um código funcional para leitura de
-          credenciamento.
-        -->
         <section class="cartao freq-cartao freq-qr-area">
           <h2>Validação por QR Code</h2>
           <p>Escaneie ou exiba o código na entrada.</p>
-          <!-- <canvas> é uma área de desenho. O script cria um padrão ilustrativo, sem validação real de QR Code. -->
+
           <!--
-            Área de desenho usada por frequencia.js. width e height definem a resolução interna do
-            canvas; o script obtém o contexto 2D para pintar os quadrados. O padrão é uma ilustração e
-            não implementa leitura ou validação de QR Code.
+            Área interna de 200x200 usada pela ilustração, exibida em 160x160 pelo CSS. Alterar
+            width/height muda a resolução e o desenho; mudar só o CSS escala a imagem. O padrão não
+            codifica inscrição nem pode validar presença.
           -->
           <canvas id="qr" width="200" height="200"></canvas>
           <button class="btn-confirmacao" id="btn-qr" type="button">Gerar novo QR Code</button>
         </section>
       </div>
 
-      <!-- Validação manual -->
       <section class="cartao freq-cartao">
         <h2>Validação manual e inscrição de última hora</h2>
         <p>Busque um participante ou cadastre uma nova inscrição com autorização.</p>
+
         <!--
-          Controles locais da demonstração de presença. A busca compara nome ou e-mail na lista de
-          frequencia.js; CPF aparece apenas no texto do campo. A inscrição rápida usa uma entrada de
-          texto e acrescenta um participante somente à memória da página.
+          Validar procura a primeira correspondência parcial de nome ou e-mail, ignorando
+          maiúsculas; CPF não existe nos dados. Inscrição rápida pede um nome e acrescenta uma
+          presença na memória. Renomear os IDs dos botões exige atualizar frequencia.js.
         -->
         <div class="freq-manual">
           <div>
             <label for="busca-manual">Nome, CPF ou e-mail</label>
-            <!--
-              Controle de Nome, CPF ou e-mail. Recebe texto; o placeholder é apenas uma dica e não
-              substitui o rótulo.
-            -->
+
             <input id="busca-manual" type="text" placeholder="Buscar participante...">
           </div>
           <button class="btn-confirmacao" id="btn-validar" type="button">Validar manualmente</button>
           <button class="btn-segundario" id="btn-rapida" type="button">+ Inscrição rápida</button>
         </div>
+
         <!--
-          Região reservada a mensagens da interface. role status permite anunciar alterações sem
-          interromper a leitura. O texto inicial vazio mantém o espaço pronto para os avisos do script
-          correspondente, quando houver.
+          Retorno das ações locais, com role="status" para anunciar alterações. Remover ou renomear
+          este ID interrompe os avisos usados pelo script.
         -->
         <p class="freq-mensagem" id="mensagem" role="status"></p>
       </section>
     </main>
   </div>
 
-  <!-- O rodapé é carregado aqui pelo componente.js -->
   <!--
-    Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-    includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-    compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+    Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+    montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+    rodapé de todas as telas que o carregam.
   -->
   <div id="footer-container"></div>
 
-  <!-- componente.js = cabeçalho e rodapé | paineladm.js = menu do painel
-       tema.js = tema claro/escuro | frequencia.js = esta página -->
   <!--
-    Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-    de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários que
-    declaram um redirecionamento de demonstração.
+    Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no fim
+    do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+    procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
   -->
   <script src="assets/js/componente.js"></script>
+
   <!--
-    Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e identifica
-    o link da página atual. aria-current e a classe de seleção comunicam a posição no painel.
+    Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
+    Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
+    os href no fragmento.
   -->
   <script src="assets/js/paineladm.js"></script>
+
   <!--
-    Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-    cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o navegador
-    executa o arquivo após analisar o HTML.
+    Tema carregado no fim do body: aplica a preferência após os elementos iniciais existirem e
+    acompanha a montagem assíncrona do cabeçalho. Mover a inclusão para o head antecipa a troca
+    visual; mantenha uma única inclusão para não duplicar listeners.
   -->
   <script src="assets/js/tema.js"></script>
+
   <!--
-    Interações locais de frequência. O script monta os participantes de exemplo, valida presenças na
-    lista em memória, atualiza os contadores e redesenha o QR ilustrativo. Recarregar descarta as
-    mudanças feitas nesta visita.
+    Cria tabela, contadores, listeners e ilustração depois do HTML. Sem este arquivo, o tbody
+    permanece vazio e os botões locais não executam as interações. Seu carregamento em outra página
+    exige os mesmos alvos.
   -->
   <script src="assets/js/frequencia.js"></script>
+
   <!--
-    Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-    usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-    permanecem definidos no HTML.
+    Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+    outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus rótulos
+    acessíveis continuam definidos no HTML.
   -->
   <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+
   <!--
-    Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-    executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-    acrescentar regras de negócio.
+    Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a versão
+    module em navegadores modernos; retirar esse atributo permite carregar ambas.
   -->
   <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>

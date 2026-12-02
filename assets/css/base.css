@@ -1,31 +1,64 @@
 /*
- * Estabelece os padrões de elementos HTML. box-sizing inclui bordas e preenchimento na
- * largura; estilos simples de texto e campos tornam a base consistente entre páginas.
+ * BASE GLOBAL — Carregado em todas as páginas, estabelece o comportamento visual dos elementos HTML
+ * antes dos componentes e dos estilos de cada tela. Alterar um seletor simples aqui pode atingir o
+ * site inteiro; use uma classe da página quando o ajuste precisar ser local.
  */
 
 /*
- * EAS — Base global, sem regras específicas de página
+ * Inclui padding e borda na largura e na altura declaradas, também nos pseudoelementos. Trocar
+ * border-box por content-box aumenta o tamanho externo de campos e cartões e pode provocar
+ * transbordamento nas grades.
  */
 *,
 *::before,
 *::after {
+  /*
+   * Inclui padding e borda nas dimensões declaradas. Trocar por content-box acrescenta essas
+   * medidas por fora da largura e altura.
+   */
   box-sizing: border-box;
 }
 
+/*
+ * Faz a navegação por âncoras rolar suavemente, como o acesso a #eventos na home. Remover smooth
+ * mantém o destino dos links, mas torna o deslocamento imediato.
+ */
 html {
+  /*
+   * Anima a rolagem feita por âncoras e comandos que respeitam esta preferência. Trocar smooth por
+   * auto torna o deslocamento imediato.
+   */
   scroll-behavior: smooth;
 }
 
+/*
+ * Remove a margem padrão do navegador e aplica fundo, texto e fonte a partir de variaveis.css.
+ * Mudar estas variáveis afeta os elementos que herdam seus valores; layout.css complementa o body
+ * com a estrutura vertical.
+ */
 body {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa o fundo da página para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-pagina);
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
 }
 
 /*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Usa a fonte de títulos em todos os níveis. A troca altera a aparência e pode mudar a quebra das
+ * linhas; a importância semântica continua definida pelas tags h1 a h6 do HTML.
  */
 h1,
 h2,
@@ -33,45 +66,127 @@ h3,
 h4,
 h5,
 h6 {
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
 }
 
+/*
+ * Faz links herdarem a cor e retira o sublinhado padrão. Componentes específicos acrescentam
+ * destaque e foco; remover esta base muda a apresentação de todos os links sem uma sobrescrita.
+ */
 a {
+  /*
+   * Define a cor do texto em inherit; SVG/ícones com currentColor também podem acompanhá-la. Trocar
+   * o valor muda o destaque e a leitura sobre o fundo.
+   */
   color: inherit;
+  /*
+   * Remove o sublinhado padrão do link. Recolocá-lo muda a identificação visual da navegação, sem
+   * alterar seu destino.
+   */
   text-decoration: none;
 }
 
+/*
+ * Faz botões e campos herdarem a tipografia do contexto. Alterar a fonte somente no body deixa de
+ * produzir um resultado uniforme se esta herança for removida.
+ */
 button,
 input,
 textarea,
 select {
+  /*
+   * Herda a tipografia do elemento pai em vez do padrão nativo do controle. Trocar a fonte do
+   * contêiner passa a refletir aqui; outras regras ainda podem sobrescrever tamanho ou peso.
+   */
   font: inherit;
 }
 
+/*
+ * Exibe o cursor de ação sobre os botões. Isso é apenas indicação visual: o comportamento depende
+ * de type, disabled e dos eventos JavaScript.
+ */
 button {
+  /*
+   * Exibe o cursor de ação ao apontar. Mudar o cursor altera somente a indicação visual; não cria
+   * comportamento de clique.
+   */
   cursor: pointer;
 }
 
+/*
+ * Impede os ícones de encolherem dentro de contêineres flex. Remover esta regra pode comprimir os
+ * símbolos quando houver pouco espaço para textos e controles.
+ */
 ion-icon {
+  /*
+   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
+   * os vizinhos, mas pode comprimir o ícone ou controle.
+   */
   flex-shrink: 0;
 }
 
+/*
+ * Limita a largura das imagens ao espaço disponível. Aumentar ou retirar esse limite pode fazer
+ * logos e fotos ultrapassarem seus contêineres.
+ */
 img {
+  /*
+   * Limita a largura à área disponível. Remover permite que uma largura maior, como a dimensão
+   * natural da imagem, ultrapasse o contêiner.
+   */
   max-width: 100%;
 }
 
 /*
- * Acessibilidade: preserva rótulos e foco para navegação por teclado ou leitores de tela.
- * Ocultar visualmente um texto não deve removê-lo da informação acessível.
+ * Mantém rótulos e entradas de arquivo disponíveis para tecnologias assistivas enquanto os recorta
+ * visualmente em 1px. Usar display:none no lugar desta técnica também os retira da navegação e da
+ * árvore de acessibilidade.
  */
 .texto-oculto {
+  /*
+   * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
+   * top/left/right desloca a caixa sem reservar espaço.
+   */
   position: absolute;
+  /*
+   * Reduz a caixa visual a 1px para ocultação acessível, junto do recorte. Aumentar sem rever o
+   * recorte pode expor o conteúdo.
+   */
   width: 1px;
+  /*
+   * Define a altura em 1px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 1px;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Compensa 1px nas quatro margens na técnica de ocultação acessível. Retirar altera a pequena
+   * caixa recortada, sem substituí-la por display:none.
+   */
   margin: -1px;
+  /*
+   * Recorta conteúdo que ultrapassa a caixa. Remover permite vazamento; manter pode cortar sombras,
+   * focos ou conteúdo maior que a área reservada.
+   */
   overflow: hidden;
+  /*
+   * Impede quebra automática do texto em espaços. Remover permite mais linhas; manter pode exigir
+   * rolagem ou reticências em caixas estreitas.
+   */
   white-space: nowrap;
+  /*
+   * Recorta visualmente a caixa para manter o conteúdo oculto e acessível. Remover o recorte pode
+   * expor o rótulo reduzido usado nesta técnica.
+   */
   clip-path: inset(50%);
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
 }

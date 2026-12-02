@@ -1,14 +1,16 @@
 <!doctype html>
+
 <!--
-  Tela de cadastro de palestrante, organizada em identificação, fotografia e apresentação profissional.
-  O envio de arquivo e os campos fazem parte da interface estática. O link de retorno permite continuar
-  a montagem de uma atividade, sem persistir o cadastro.
+  PALESTRANTE DEMONSTRATIVO — Reúne identificação, foto e apresentação profissional, com POST para #
+  e sem endpoint de cadastro. ?origem=atividade não é lido por nenhum script atual. Salvar ou voltar
+  não acrescenta a pessoa à lista estática de adicionar-atividade.html.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
@@ -18,20 +20,21 @@
       content="Cadastre palestrantes e suas fotos para as atividades do EAS."
     />
     <title>Cadastrar palestrante | EAS</title>
+
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/cadastrar-palestrante.css. Complementam as
-      folhas compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados
-      nesta página.
+      Ajustes de cadastrar-palestrante.css sobre os estilos compartilhados. Retirar esta inclusão
+      faz a tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
+      conferir o seletor correspondente no CSS.
     -->
     <link
       rel="stylesheet"
@@ -39,41 +42,45 @@
     />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo e conecta a alternância. defer aguarda a análise do HTML sem bloquear sua
+      leitura; remover o atributo antecipa a execução no head. tema.js observa a chegada do
+      cabeçalho para atualizar o botão inserido depois.
     -->
     <script src="assets/js/tema.js" defer></script>
   </head>
+
   <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+    page-home mantém os atalhos da home; page-cadastrar-palestrante limita os ajustes desta tela.
+    Mudar essas classes afeta aparência e navegação visível, sem alterar dados cadastrados.
   -->
   <body class="page-home page-cadastrar-palestrante">
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
     <div class="secao estrutura-cadastrar-palestrante">
-      <!-- Área reservada para a inclusão do menu administrativo por JS. -->
+
       <!--
-        Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e
-        destaca o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as
-        telas administrativas, sem aplicar controle de acesso.
+        Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
+        estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
+        depende de href coincidir com o nome do arquivo atual.
       -->
       <div id="painel-adm"></div>
+
       <!--
-        Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-        principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam
-        sendo referências para âncoras e scripts.
+        Conteúdo do palestrante dentro da grade externa de menu e formulário. Classes de estrutura
+        precisam acompanhar cadastrar-palestrante.css; mover um painel para fora da grade muda sua
+        posição e o alcance de grid-column.
       -->
       <main class="conteudo-cadastrar-palestrante" id="conteudo-principal">
+
         <!--
-          Trilha de localização do organizador. A lista ordenada apresenta a sequência de telas do fluxo
-          e aria-current identifica a etapa atual. Estes itens explicam o contexto; apenas elementos que
-          possuem links realizam navegação.
+          Trilha textual das etapas, sem links. aria-current="page" identifica a etapa atual e
+          recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
+          atributo.
         -->
         <nav
           class="trilha-cadastrar-palestrante"
@@ -96,12 +103,12 @@
           </div>
           <span class="etiqueta etiqueta-modelo">Cadastro de palestrantes</span>
         </div>
+
         <!--
-          Formulário com método POST e destino #. Os controles com name participam do envio nativo; id
-          identifica elementos e permite associar rótulos. required e os tipos dos campos oferecem
-          validação do navegador, sem executar regras de cadastro ou autenticação. enctype
-          multipart/form-data prepara a estrutura de envio de arquivos, mas não fornece processamento ou
-          armazenamento.
+          Formulário nativo com POST para #, relativo à própria página. name define as chaves dos
+          campos no corpo do envio; id associa labels e outros vínculos. Sem endpoint ou listener de
+          cadastro, o servidor estático não salva o palestrante. Alterar action deve acompanhar o
+          processamento esperado pelo servidor.
         -->
         <form
           id="form-cadastrar-palestrante"
@@ -110,10 +117,11 @@
           enctype="multipart/form-data"
           class="grade grade-cadastrar-palestrante"
         >
+
           <!--
-            Identificação e contato do palestrante. Nome, especialidade, instituição e e-mail são
-            apresentados em campos rotulados. As restrições de tamanho e formato são validações nativas
-            do navegador.
+            Nome é obrigatório; cargo, instituição e e-mail são opcionais. Um e-mail preenchido
+            precisa atender type="email". Alterar required ou maxlength muda a validação local, sem
+            verificar pessoas duplicadas.
           -->
           <section
             class="cartao painel-formulario painel-dados-palestrante"
@@ -131,11 +139,7 @@
                     >*</span
                   ></label
                 >
-                <!--
-                  Controle de Nome completo. Recebe texto; o placeholder é apenas uma dica e não
-                  substitui o rótulo. required exige o preenchimento no envio que usa a validação
-                  nativa. maxlength limita a entrada a 150 caracteres.
-                -->
+
                 <input
                   type="text"
                   id="nome-palestrante"
@@ -148,10 +152,7 @@
               </div>
               <div class="campo-formulario">
                 <label for="cargo-palestrante">Cargo ou especialidade</label>
-                <!--
-                  Controle de Cargo ou especialidade. Recebe texto; o placeholder é apenas uma dica e
-                  não substitui o rótulo. maxlength limita a entrada a 150 caracteres.
-                -->
+
                 <input
                   type="text"
                   id="cargo-palestrante"
@@ -164,10 +165,7 @@
                 <label for="instituicao-palestrante"
                   >Instituição / organização</label
                 >
-                <!--
-                  Controle de Instituição / organização. Recebe texto; o placeholder é apenas uma dica e
-                  não substitui o rótulo. maxlength limita a entrada a 180 caracteres.
-                -->
+
                 <input
                   type="text"
                   id="instituicao-palestrante"
@@ -178,11 +176,7 @@
               </div>
               <div class="campo-formulario campo-largura-total">
                 <label for="email-palestrante">E-mail para contato</label>
-                <!--
-                  Controle de E-mail para contato. O tipo email permite ao navegador verificar o formato
-                  de um endereço, sem comprovar sua existência. maxlength limita a entrada a 180
-                  caracteres.
-                -->
+
                 <input
                   type="email"
                   id="email-palestrante"
@@ -194,11 +188,7 @@
               </div>
             </div>
           </section>
-          <!--
-            Área de seleção da foto. O input file e seu rótulo permitem abrir o seletor do dispositivo;
-            accept orienta os formatos oferecidos. A área de imagem é visual e o formulário ainda não
-            possui processamento de upload.
-          -->
+
           <section
             class="cartao painel-formulario painel-foto-palestrante"
             aria-labelledby="titulo-foto"
@@ -208,11 +198,12 @@
               <p>Esta imagem poderá aparecer na programação do evento.</p>
             </header>
             <div class="area-imagem-palestrante">
+
               <!--
-                Controle de Selecionar foto JPG, PNG ou WEBP. O tipo file abre o seletor de arquivos do
-                dispositivo. A seleção não envia nem salva a imagem automaticamente. accept orienta os
-                formatos mostrados pelo seletor. aria-describedby relaciona o controle ao texto de ajuda
-                indicado pelo ID.
+                Seleciona um arquivo pelos formatos sugeridos em accept e pelo label associado. A
+                entrada está oculta só visualmente e recebe foco pelo teclado; o CSS realça o label
+                seguinte. O form usa multipart/form-data, mas não há preview nem armazenamento de
+                foto.
               -->
               <input
                 class="texto-oculto entrada-foto"
@@ -246,10 +237,11 @@
               Prefira uma foto nítida, centralizada e com o rosto visível.
             </p>
           </section>
+
           <!--
-            Apresentação profissional do palestrante. Reúne biografia e campos de referência para compor
-            o perfil público. O texto é editável no formulário, mas não é incorporado automaticamente às
-            outras páginas.
+            Biografia limitada a 1500 caracteres e links opcionais de site/LinkedIn. type="url"
+            verifica formato quando há conteúdo, sem confirmar que o endereço existe ou pertence ao
+            palestrante.
           -->
           <section
             class="cartao painel-formulario painel-perfil-profissional"
@@ -265,10 +257,7 @@
             <div class="grade grade-campos-profissionais">
               <div class="campo-formulario campo-largura-total">
                 <label for="biografia-palestrante">Mini biografia</label>
-                <!--
-                  Controle de Mini biografia. Aceita texto com várias linhas. rows define a altura
-                  inicial e maxlength, quando presente, limita o comprimento.
-                -->
+
                 <textarea
                   id="biografia-palestrante"
                   name="biografia"
@@ -281,10 +270,7 @@
                 <label for="site-palestrante"
                   >Site ou portfólio (opcional)</label
                 >
-                <!--
-                  Controle de Site ou portfólio (opcional). O tipo url solicita um endereço em formato
-                  de URL, sem verificar se o recurso está disponível.
-                -->
+
                 <input
                   type="url"
                   id="site-palestrante"
@@ -294,10 +280,7 @@
               </div>
               <div class="campo-formulario">
                 <label for="linkedin-palestrante">LinkedIn (opcional)</label>
-                <!--
-                  Controle de LinkedIn (opcional). O tipo url solicita um endereço em formato de URL,
-                  sem verificar se o recurso está disponível.
-                -->
+
                 <input
                   type="url"
                   id="linkedin-palestrante"
@@ -307,11 +290,7 @@
               </div>
             </div>
           </section>
-          <!--
-            Encerramento do cadastro visual. O link retorna à atividade e o botão submit segue os
-            atributos do formulário. Nenhum destes controles salva palestrantes ou atualiza a lista de
-            exemplos.
-          -->
+
           <section
             class="cartao painel-formulario painel-salvamento-palestrante"
             aria-label="Ações do formulário"
@@ -323,10 +302,11 @@
                 atividades após a integração do cadastro.
               </p>
             </div>
+
             <!--
-              Agrupamento visual das ações relacionadas ao conteúdo anterior. Links navegam para seus
-              destinos e botões dependem do type e de eventuais scripts. O CSS cuida do alinhamento e do
-              espaçamento sem mudar a função dos elementos.
+              Voltar abre adicionar-atividade.html sem salvar ou enviar campos; Salvar faz POST para
+              # após a validação nativa. Nenhuma ação acrescenta um item à lista estática de
+              palestrantes.
             -->
             <div class="grupo-acoes acoes-palestrante">
               <a href="adicionar-atividade.html" class="btn-segundario"
@@ -340,37 +320,41 @@
         </form>
       </main>
     </div>
+
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
+
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e
-      identifica o link da página atual. aria-current e a classe de seleção comunicam a posição no
-      painel.
+      Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
+      Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
+      os href no fragmento.
     -->
     <script src="assets/js/paineladm.js"></script>
+
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule

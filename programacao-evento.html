@@ -1,64 +1,68 @@
 <!doctype html>
+
 <!--
-  Página estática da programação do evento, com datas, horários, locais, responsáveis e mapa
-  esquemático. As atividades são blocos de HTML. Os botões de dias e de mapa compõem o modelo visual,
-  sem trocar a agenda ou carregar mapas externos.
+  PROGRAMAÇÃO ESTÁTICA — Mostra a agenda de 20 de novembro e locais ilustrativos. Botões de dia e
+  mapa não possuem listeners; não mudam os horários exibidos. Alterar esta agenda não atualiza os
+  exemplos de atividades ou presença em outras telas.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Programação</title>
+
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas na ordem atual: base, componentes, layout e variáveis. As variáveis
+      podem ser resolvidas mesmo declaradas depois de seus usos; em regras concorrentes, ordem e
+      especificidade determinam o resultado. O CSS da página vem por último para complementar a
+      base.
     -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/variaveis.css" />
+
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/programacao-evento.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Ajustes de programacao-evento.css sobre os estilos compartilhados. Retirar esta inclusão faz a
+      tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
+      conferir o seletor correspondente no CSS.
     -->
     <link rel="stylesheet" href="assets/css/paginas/programacao-evento.css" />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+      repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
   </head>
-  <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
-  -->
+
   <body>
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
+
     <!--
-      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-      referências para âncoras e scripts.
+      Grade com menu, cabeçalho do evento, agenda, mapa e orientações. Os blocos dependem de
+      grid-area no CSS; renomear uma área exige atualizar grid-template-areas e o seletor
+      correspondente.
     -->
     <main class="painel">
+
       <!--
-        Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e
-        destaca o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as
-        telas administrativas, sem aplicar controle de acesso.
+        Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
+        estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
+        depende de href coincidir com o nome do arquivo atual.
       -->
       <div id="painel-adm"></div>
       <div class="titulo-organizador">
@@ -71,10 +75,11 @@
         <p>
           20 a 22 de novembro • Campus Ceres • Programação sujeita a ajustes
         </p>
+
         <!--
-          Seletores visuais dos dias do evento. As classes dos botões diferenciam o dia em destaque das
-          outras opções. Sem um script específico de agenda, os cliques não substituem as atividades
-          exibidas.
+          Dias de exemplo sem listener de mudança. O primeiro usa a cor de confirmação apenas como
+          indicação visual; trocar a classe de um botão muda seu destaque, sem carregar outra
+          agenda.
         -->
         <div class="buttons-titulo">
           <button class="btn-confirmacao btn-grande">20 NOV • SEX</button>
@@ -82,10 +87,11 @@
           <button class="btn-segundario btn-grande">22 NOV • DOM</button>
         </div>
       </div>
+
       <!--
-        Agenda de exemplo organizada em blocos consecutivos. Cada atividade mostra horário, nome, local,
-        responsável e tipo. Para modificar a programação desta versão, edite os textos dos blocos no
-        próprio HTML.
+        Atividades ordenadas manualmente no HTML. Para alterar uma sessão, revise horário, título,
+        local, palestrante e etiqueta no mesmo bloco; isso não atualiza as escolhas de inscrição ou
+        a tela de frequência.
       -->
       <div class="agenda-evento">
         <h3>Agenda • 20 de novembro</h3>
@@ -131,9 +137,10 @@
           </div>
         </div>
       </div>
+
       <!--
-        Mapa esquemático construído com HTML e CSS. As áreas representam locais do campus sem usar
-        coordenadas ou um serviço de mapas. O botão de mapa completo é parte visual do protótipo.
+        Mapa esquemático feito com rótulos de locais e caixas CSS. Não há arquivo de mapa completo
+        associado ao botão; acrescentar outro espaço muda apenas este esquema.
       -->
       <div class="mapa-eventos">
         <h3>Mapa e locais</h3>
@@ -146,9 +153,11 @@
         </div>
         <button class="btn-confirmacao btn-extendido">Ver mapa completo</button>
       </div>
+
       <!--
-        Orientações de participação apresentadas como conteúdo fixo. Este bloco complementa a agenda com
-        instruções sobre salas, antecedência e vagas.
+        Orientações escritas nesta página, sem consulta a vagas ou alterações de sala. Mudar o texto
+        atualiza somente a instrução; a hierarquia de listas também influencia os seletores
+        descendentes no CSS.
       -->
       <div class="informacoes-uteis">
         <h3>Informações úteis</h3>
@@ -166,38 +175,41 @@
         </li>
       </div>
     </main>
+
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
+
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
 
     <!--
-      Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e
-      identifica o link da página atual. aria-current e a classe de seleção comunicam a posição no
-      painel.
+      Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
+      Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
+      os href no fragmento.
     -->
     <script src="assets/js/paineladm.js"></script>
+
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule

@@ -1,167 +1,400 @@
 /*
- * Ajustes da página central ajuda. Este arquivo complementa os estilos globais; deve ser
- * carregado depois de variaveis, base, componentes e layout.
+ * CENTRAL DE AJUDA — Usado por central-ajuda.html. Os blocos details/summary abrem nativamente;
+ * este CSS troca ícones e organiza as respostas. As setas de paginação têm aparência, mas não há
+ * rotina para trocar de página.
  */
-
-/* ============================================================
-   EAS — AJUDA
-   Somente regras específicas desta página.
-   Cartão, lista, título e cores vêm de componentes.css e variaveis.css.
-   ============================================================ */
 
 /*
- * Perguntas e respostas: usa o estado open de details para apresentar o conteúdo expandido e
- * alternar sinais visuais.
+ * Limita a coluna de perguntas a 780px e cria espaço antes do rodapé. Aumentar a largura permite
+ * respostas com linhas mais longas.
  */
 .pagina-ajuda {
+  /*
+   * Limita a largura a 780px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
   max-width: 780px;
+  /* Reserva 50px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-top: 50px;
+  /* Reserva 50px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-bottom: 50px;
 }
 
 /*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Título da Central de Ajuda. As medidas substituem o padrão dos cartões de acesso nesse contexto.
  */
 .pagina-ajuda .titulo-acesso {
+  /*
+   * Define margem inferior de 32px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 32px;
+  /*
+   * Define o tamanho das letras ou do ícone em 30px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 30px;
 }
 
 /*
- * ACORDEÃO
+ * Recorta o fundo das respostas nos limites do cartão. A aparência de expansão depende do atributo
+ * open, alternado nativamente pelo summary.
  */
 .ajuda-item {
+  /*
+   * Recorta conteúdo que ultrapassa a caixa. Remover permite vazamento; manter pode cortar sombras,
+   * focos ou conteúdo maior que a área reservada.
+   */
   overflow: hidden;
 }
 
+/*
+ * Alinha pergunta e ícone e remove o marcador padrão do summary. O contorno interno de foco
+ * permanece visível apesar de overflow:hidden no cartão.
+ */
 .ajuda-pergunta {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 20px;
+  /*
+   * Define recuo interno de 10px em cima/embaixo e 20px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 10px 20px;
+  /*
+   * Retira marcadores visuais de lista. A estrutura semântica continua no HTML; mudar para disc
+   * devolve marcadores quando o elemento for exibido como item.
+   */
   list-style: none;
+  /*
+   * Exibe o cursor de ação ao apontar. Mudar o cursor altera somente a indicação visual; não cria
+   * comportamento de clique.
+   */
   cursor: pointer;
 }
 
+/*
+ * Marcador nativo do summary nos navegadores que expõem este pseudoelemento. Os ícones mais/menos
+ * do HTML fazem a indicação visual própria.
+ */
 .ajuda-pergunta::-webkit-details-marker {
+  /*
+   * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
+   * Trocar o valor volta a reservar espaço para ele.
+   */
   display: none;
 }
 
 /*
- * Acessibilidade: preserva rótulos e foco para navegação por teclado ou leitores de tela.
- * Ocultar visualmente um texto não deve removê-lo da informação acessível.
+ * Contorno interno da pergunta focada pelo teclado. O recuo negativo impede que o cartão com
+ * recorte esconda a indicação.
  */
 .ajuda-pergunta:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /*
+   * Afasta o contorno da borda em -2px, posicionando-o para dentro. Mudar altera a distância
+   * visual, sem deslocar o elemento.
+   */
   outline-offset: -2px;
 }
 
 /*
- * Pergunta aberta: o corpo da resposta fica um tom mais escuro
+ * Diferencia a resposta com mistura de cores da paleta. Mudar os 7% altera o contraste do fundo,
+ * mantendo a adaptação aos temas claro e escuro.
  */
 .ajuda-resposta {
+  /*
+   * Define recuo interno de 14px em cima, 24px nas laterais e 34px embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 14px 24px 34px;
+  /*
+   * Mistura as cores e proporções indicadas em sRGB. Aumentar a parcela de destaque intensifica a
+   * diferença do selo ou painel em relação à superfície.
+   */
   background: color-mix(in srgb, var(--fundo-cartao), var(--texto-principal) 7%);
 }
 
+/*
+ * Parágrafo da resposta expandida. A apresentação depende do details aberto, sem script de
+ * expansão.
+ */
 .ajuda-resposta p {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Define o tamanho das letras ou do ícone em 15px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 15px;
+  /*
+   * Usa entrelinha de 1.5 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
+   * reduzir demais aproxima ou sobrepõe caracteres.
+   */
   line-height: 1.5;
 }
 
 /*
- * Ícones: + quando fechado, − quando aberto
+ * Dimensão dos símbolos mais e menos ao lado da pergunta.
  */
 .ajuda-icone {
+  /*
+   * Define o tamanho das letras ou do ícone em 34px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 34px;
 }
 
+/*
+ * Mostra mais quando fechado e menos quando details tem open. Renomear essas classes exige
+ * atualizar os dois ícones no HTML; CSS não é responsável por abrir o details.
+ */
 .ajuda-icone--menos,
 .ajuda-item[open] .ajuda-icone--mais {
+  /*
+   * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
+   * Trocar o valor volta a reservar espaço para ele.
+   */
   display: none;
 }
 
+/*
+ * Exibe o símbolo menos quando o details está aberto. O atributo open é alternado nativamente pelo
+ * summary.
+ */
 .ajuda-item[open] .ajuda-icone--menos {
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
 }
 
 /*
- * PAGINAÇÃO
+ * Centraliza as setas e sobrepõe pares de ícones para indicar primeiro/último. :disabled muda a
+ * aparência dos botões indisponíveis; retirar disabled não acrescenta navegação.
  */
 .ajuda-paginacao {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
+   * distribuição do espaço livre desse eixo.
+   */
   justify-content: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 18px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 18px;
+  /*
+   * Define margem superior de 22px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 22px;
 }
 
+/*
+ * Área visual das setas de paginação. A estilização não acrescenta a rotina de trocar perguntas.
+ */
 .ajuda-paginacao button {
+  /*
+   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
+   * a caixa participar como bloco.
+   */
   display: inline-flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define recuo interno nos quatro lados (4px). Aumentar reduz a área interna útil quando a
+   * largura externa permanece limitada.
+   */
   padding: 4px;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
+   * ou imagem volta a preencher a superfície.
+   */
   background: none;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 24px;
 }
 
+/*
+ * Segundo ícone de uma seta dupla. A margem negativa aproxima os dois símbolos para compor
+ * primeiro/último.
+ */
 .ajuda-paginacao button ion-icon+ion-icon {
+  /*
+   * Aplica margem esquerda negativa de -14px, aproximando ou sobrepondo a caixa nessa direção.
+   * Aproximar de zero reduz essa compensação.
+   */
   margin-left: -14px;
 }
 
+/*
+ * Indicação de foco nas setas de paginação. Os botões só mudariam conteúdo se recebessem lógica de
+ * navegação.
+ */
 .ajuda-paginacao button:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
   outline-offset: 2px;
 }
 
+/*
+ * Aparência das setas indisponíveis. O bloqueio real depende de disabled, não da opacidade.
+ */
 .ajuda-paginacao button:disabled {
+  /*
+   * Aplica opacidade 0.4 ao elemento inteiro, incluindo filhos. Reduzir enfraquece a apresentação;
+   * não desabilita cliques por si só.
+   */
   opacity: 0.4;
+  /*
+   * Indica visualmente indisponibilidade. O bloqueio real precisa do atributo disabled ou de
+   * lógica; o cursor sozinho não impede a ação.
+   */
   cursor: not-allowed;
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 850px, reduz os espaços superiores e ajusta pergunta e título à largura disponível.
  */
 @media (max-width: 850px) {
+  /*
+   * Até 850px de largura: contêiner da lista de dúvidas. Os recuos conservam distância do cabeçalho
+   * e do rodapé.
+   */
   .pagina-ajuda {
+    /* Reserva 40px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 40px;
   }
 
+  /*
+   * Até 850px de largura: título da Central de Ajuda. As medidas substituem o padrão dos cartões de
+   * acesso nesse contexto.
+   */
   .pagina-ajuda .titulo-acesso {
+    /*
+     * Define margem inferior de 26px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+     * blocos.
+     */
     margin-bottom: 26px;
+    /*
+     * Define o tamanho das letras ou do ícone em 25px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 25px;
   }
 
+  /*
+   * Até 850px de largura: texto da pergunta no summary. O ajuste específico prevalece sobre o
+   * tamanho genérico de descrição de cartão.
+   */
   .ajuda-pergunta .cartao-descricao {
+    /*
+     * Define o tamanho das letras ou do ícone em 16px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 16px;
   }
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 480px, reduz padding e ícones para evitar que os controles comprimam o texto da pergunta.
  */
 @media (max-width: 480px) {
+  /*
+   * Até 480px de largura: contêiner da lista de dúvidas. Os recuos conservam distância do cabeçalho
+   * e do rodapé.
+   */
   .pagina-ajuda {
+    /* Reserva 28px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 28px;
   }
 
+  /*
+   * Até 480px de largura: área clicável da pergunta. Recuos e alinhamento precisam acomodar texto e
+   * indicador de abertura.
+   */
   .ajuda-pergunta {
+    /*
+     * Define recuo interno de 10px em cima/embaixo e 14px nas laterais. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 10px 14px;
   }
 
+  /*
+   * Até 480px de largura: corpo da explicação dentro do details. O recuo organiza o texto após a
+   * pergunta.
+   */
   .ajuda-resposta {
+    /*
+     * Define recuo interno de 12px em cima, 14px nas laterais e 24px embaixo. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 12px 14px 24px;
   }
 
+  /*
+   * Até 480px de largura: dimensão dos símbolos mais e menos ao lado da pergunta.
+   */
   .ajuda-icone {
+    /*
+     * Define o tamanho das letras ou do ícone em 28px. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal.
+     */
     font-size: 28px;
   }
-
 
 }

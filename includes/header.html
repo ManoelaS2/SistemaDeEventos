@@ -1,66 +1,61 @@
 <!--
-  Fragmento compartilhado: contém cabeçalho, busca e navegação. componente.js o insere no
-  contêiner header-container; não é um documento HTML completo.
+  CABEÇALHO COMPARTILHADO — Fragmento inserido por componente.js em #header-container. Não é um
+  documento completo: usa as folhas e a biblioteca de ícones da página hospedeira. Seus caminhos são
+  resolvidos a partir da página que o recebeu; mover páginas para outra pasta exige revisar esses
+  destinos.
 -->
+
 <!--
-  Fragmento compartilhado de cabeçalho, inserido por componente.js em header-container. Reúne marca,
-  pesquisa, navegação, tema e menu móvel. Como é parte de outra página, não repete doctype, head ou
-  body; seus caminhos são resolvidos a partir da página que o recebe.
+  Cabeçalho fixo no topo por layout.css. O espaçador após o header reserva sua altura no fluxo;
+  mudar a variável de altura do cabeçalho mantém as duas medidas sincronizadas.
 -->
 <header class="site-header">
-  <!--
-    Conteúdo interno do cabeçalho, alinhado pelo layout compartilhado. A marca leva à home; pesquisa,
-    navegação e controles permanecem em grupos próprios para adaptação à largura da tela.
-  -->
+
   <div class="header-inner">
+    <!--
+      Marca que navega para index.html. aria-label já nomeia a ação, por isso a imagem usa alt
+      vazio. Trocar href muda o destino em todas as telas que montam este fragmento.
+    -->
     <a aria-label="EAS - Página inicial" class="brand" href="index.html">
       <img alt="" src="assets/img/logo-icon.png" class="brand-img">
       <span>
         EAS
       </span>
     </a>
+
     <!--
-      Busca com nome acessível. O campo busca pode viajar na URL por GET porque contém um termo
-      de pesquisa, não uma senha.
-    -->
-    <!--
-      Busca do cabeçalho com envio GET para index.html. O name busca transforma o texto em um parâmetro
-      da URL e componente.js o recoloca no input. A home estática não possui uma rotina para filtrar
-      seus cartões a partir desse termo.
+      Busca nativa GET para index.html, com name="busca". componente.js repõe o termo no campo pela
+      URL, mas não filtra os eventos. Alterar name exige atualizar a leitura de URLSearchParams;
+      trocar action muda onde o termo será aberto.
     -->
     <form action="index.html" class="header-search" method="get" role="search">
       <ion-icon aria-hidden="true" name="search-outline"></ion-icon>
-      <!--
-        Controle de Buscar eventos. O tipo search oferece entrada textual para uma busca; o atributo name identifica o parâmetro enviado pelo formulário.
-      -->
+
       <input aria-label="Buscar eventos" name="busca" placeholder="Buscar eventos" type="search">
     </form>
+
     <!--
-      nav reúne links de navegação. aria-label explica a finalidade deste conjunto quando há
-      mais de um menu na página.
-    -->
-    <!--
-      Navegação principal do cabeçalho. As classes home-only e login-only são usadas pelo CSS para
-      selecionar os atalhos visíveis em cada contexto. Os destinos são estáticos; exibir ou ocultar um
-      link não indica uma sessão autenticada.
+      Navegação em linha no desktop e recolhida até 850px. componente.js alterna a classe open neste
+      ID; renomear ID, classe ou o vínculo aria-controls do botão exige atualizar os pontos
+      correspondentes.
     -->
     <nav aria-label="Navegação principal" class="main-nav" id="main-nav">
-      <!--
-        Abre a seleção de cidade e estado. location-toggle é a referência usada pelo JavaScript
-        para registrar o clique; aria-controls identifica o diálogo controlado e aria-haspopup
-        informa às tecnologias assistivas que a ação abre uma janela de diálogo. type button
-        mantém o controle independente do envio de formulários.
 
-        location-label recebe o local confirmado ou o texto inicial Todos os lugares. Apenas esse
-        span é atualizado, preservando os ícones; aria-hidden evita que os ícones decorativos sejam
-        anunciados. O JavaScript também atualiza o nome acessível e o title do botão, permitindo
-        identificar o nome completo quando o CSS limita o texto com reticências.
+      <!--
+        Abre #modal-localizacao após a montagem do fragmento. aria-haspopup informa que a ação abre
+        diálogo e aria-controls aponta ao destino. Renomear o ID do botão exige acompanhar
+        iniciarLocalizacao() em componente.js.
       -->
       <button aria-controls="modal-localizacao" aria-haspopup="dialog" class="nav-location" id="location-toggle" type="button">
         <ion-icon aria-hidden="true" name="location"></ion-icon>
         <span id="location-label">Todos os lugares</span>
         <ion-icon aria-hidden="true" name="chevron-down-outline"></ion-icon>
       </button>
+      <!--
+        Atalhos exibidos nas páginas cujo body tem page-home. Meus Eventos abre a edição
+        demonstrativa, e Usuário abre o login; a visibilidade é uma regra CSS, sem verificação de
+        sessão. Trocar as classes do body muda quais links aparecem.
+      -->
       <a class="home-only" href="editar-atividade-evento.html">
         <ion-icon name="calendar-outline"></ion-icon>
         Meus Eventos
@@ -69,6 +64,11 @@
         <ion-icon name="person-circle-outline"></ion-icon>
         Usuário
       </a>
+      <!--
+        Atalhos de acesso controlados pelas classes do body em layout.css. Criar conta e Entrar
+        navegam pelos seus href; ocultar visualmente esses links não restringe acesso aos
+        documentos.
+      -->
       <a class="login-only" href="cadastro.html">
         <ion-icon name="add-outline"></ion-icon>
         Criar conta
@@ -77,17 +77,21 @@
         <ion-icon name="log-in-outline"></ion-icon>
         Entrar
       </a>
+
       <!--
-        Alternância de tema claro e escuro. tema.js detecta o clique neste botão, atualiza a aparência
-        global e lembra a preferência visual. type button mantém esta ação independente dos formulários.
+        Controle atendido por delegação em tema.js, mesmo inserido por fetch. O script substitui o
+        ion-icon inicial por sol/lua em texto e atualiza aria-label. Renomear a classe exige adaptar
+        o seletor do tema.
       -->
       <button aria-label="Alternar tema" class="theme-button" type="button">
         <ion-icon name="moon"></ion-icon>
       </button>
     </nav>
+
     <!--
-      Controle do menu em telas pequenas. aria-controls aponta para main-nav e aria-expanded informa se
-      o menu está aberto. componente.js alterna esse estado e a classe visual usada pelo layout.
+      Alterna .main-nav.open e aria-expanded. type="button" evita envio de formulário; aria-controls
+      precisa continuar apontando para main-nav. Alterar só o atributo acessível não muda a
+      visibilidade do menu.
     -->
     <button aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button">
       <span aria-hidden="true">
@@ -96,30 +100,23 @@
     </button>
   </div>
 </header>
+
 <!--
-  Espaçador do cabeçalho fixo. layout.css transforma este span em um bloco com a altura necessária
-  para manter o conteúdo da página abaixo do header, que foi retirado do fluxo normal pelo
-  posicionamento fixo.
+  Espaçador com a mesma altura do cabeçalho fixo. A grafia spam-header é usada em layout.css;
+  renomear apenas aqui retira a reserva e pode deixar o início da página encoberto.
 -->
 <span class="spam-header"></span>
 
 <!--
-  Janela nativa para escolher a localização. Fica fora do header fixo e começa fechada, pois não
-  possui o atributo open. componente.js usa showModal para abri-la na camada superior do navegador,
-  com gerenciamento de foco e fechamento pela tecla Escape. aria-labelledby associa a janela ao
-  título visível. A classe modal reutiliza a aparência dos diálogos existentes; location-modal
-  acrescenta limite de altura e rolagem para telas menores.
-
-  As listas vêm da API de Localidades do IBGE e são carregadas ao abrir o seletor. A escolha
-  confirmada é lembrada no navegador. Os cartões de eventos continuam definidos estaticamente:
-  esta janela seleciona a localização exibida no cabeçalho.
+  Diálogo nativo de seleção de local, fechado inicialmente. showModal() abre com fundo e foco modal;
+  a classe modal também é usada pelo CSS e pelo fechamento delegado. Alterar o ID exige acompanhar o
+  botão e componente.js.
 -->
 <dialog aria-labelledby="location-title" class="modal location-modal" id="modal-localizacao">
+
   <!--
-    Cabeçalho visual e fechamento nativo. O formulário com method dialog fecha a janela quando
-    seu botão submit é acionado, sem fazer uma requisição HTTP. Fechar por este botão ou por Escape
-    não confirma alterações feitas nas listas; a seleção salva só muda ao selecionar ou limpar
-    o local. O ícone é decorativo e o aria-label fornece o nome acessível do botão.
+    method="dialog" fecha a janela ao enviar o botão X, sem requisição HTTP e sem confirmar a
+    localização. Trocar esse método muda o comportamento nativo do fechamento.
   -->
   <form class="modal-cabecalho" method="dialog">
     <h2 class="modal-titulo" id="location-title">Pesquisar local</h2>
@@ -127,51 +124,52 @@
       <ion-icon aria-hidden="true" name="close"></ion-icon>
     </button>
   </form>
+
   <!--
-    Formulário de seleção, separado do formulário de fechamento. location-form permite ao
-    JavaScript interceptar o submit, salvar a escolha e atualizar o cabeçalho sem recarregar a
-    página. autocomplete off solicita que o navegador não reaproveite preenchimentos anteriores;
-    a restauração do local confirmado é feita explicitamente pelo script.
+    Formulário interceptado por iniciarLocalizacao(): confirma a escolha, atualiza o rótulo e guarda
+    apenas a preferência. Estado e cidade não filtram os cartões de eventos. Retirar ou renomear o
+    ID exige ajustar o listener.
   -->
   <form autocomplete="off" class="modal-corpo location-form" id="location-form">
     <p>Escolha um estado e, se quiser, selecione uma cidade.</p>
-    <!--
-      Lista nativa de estados. label e for associam o nome visível ao controle. Começa desabilitada
-      até a consulta ao IBGE terminar; o script cria opções com nome e sigla, usando a sigla como
-      value para consultar os municípios. A opção de valor vazio representa todos os estados.
-    -->
+
     <label for="location-state">Estado</label>
+    <!--
+      Começa bloqueado e recebe UFs do IBGE ao abrir a janela. Valor vazio significa todos os
+      estados; trocar UF reinicia a cidade. Remover disabled no HTML não substitui o carregamento
+      dos dados.
+    -->
     <select disabled id="location-state" name="estado">
       <option value="">Todos os estados</option>
     </select>
-    <!--
-      Lista nativa de cidades, usando o mesmo elemento select e os mesmos estilos do campo Estado.
-      Fica desabilitada enquanto não houver uma UF escolhida ou enquanto seus municípios carregam.
-      Após a consulta, o script substitui a opção inicial por Todas as cidades, com valor vazio,
-      e pelas cidades do estado. Cada cidade usa seu nome como texto e value, mantendo compatibilidade
-      com a seleção salva. aria-describedby associa o controle às mensagens abaixo.
-    -->
+
     <label for="location-city">Cidade</label>
+    <!--
+      Município opcional, liberado após carregar a UF. A opção vazia representa todas as cidades do
+      estado; se a consulta falhar, ainda é permitido confirmar somente a UF. O ID e
+      aria-describedby devem acompanhar os vínculos no script e na mensagem.
+    -->
     <select aria-describedby="location-status" disabled id="location-city" name="cidade">
       <option value="">Selecione um estado primeiro</option>
     </select>
+
     <!--
-      Região de mensagens atualizada pelo JavaScript: informa carregamento, quantidade de cidades
-      e falhas da consulta. role status faz as mudanças serem anunciadas de forma não interruptiva
-      pelas tecnologias assistivas, sem precisar mover o foco para este parágrafo.
+      Região de status com progresso, quantidade de cidades ou falha da consulta. role="status"
+      comunica as mudanças sem exigir foco; alterar o ID exige atualizar o script e aria-describedby
+      do select.
     -->
     <p id="location-status" role="status"></p>
+
     <!--
-      Recuperação de falhas da API. hidden mantém o botão fora da exibição e da navegação por
-      teclado até ocorrer um erro. O clique repete a consulta que falhou, de estados ou de cidades;
-      type button evita que essa tentativa também envie o formulário de seleção.
+      Oculto até ocorrer falha; o JavaScript decide se repete estados ou municípios. type="button"
+      evita confirmar o formulário; mudar o ID impede o registro da nova tentativa.
     -->
     <button class="link-destaque" hidden id="location-retry" type="button">Tentar novamente</button>
+
     <!--
-      Ações finais. Todos os lugares remove a preferência salva e restaura os campos. Selecionar
-      local dispara o submit tratado pelo JavaScript, aceitando tanto uma cidade quanto o estado
-      inteiro. O botão de confirmação começa desabilitado e também é bloqueado durante as consultas,
-      para impedir a confirmação de uma lista que ainda está sendo atualizada.
+      Todos os lugares limpa imediatamente a preferência e fecha o diálogo. Selecionar local é
+      submit e fica bloqueado enquanto carrega; ao confirmar, persiste UF e cidade opcional. Alterar
+      os tipos dos botões pode misturar limpeza e envio.
     -->
     <div class="location-actions">
       <button class="btn-segundario" id="location-clear" type="button">Todos os lugares</button>

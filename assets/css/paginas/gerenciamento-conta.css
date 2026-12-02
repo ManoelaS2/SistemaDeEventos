@@ -1,170 +1,486 @@
 /*
- * Ajustes da página gerenciamento conta. Este arquivo complementa os estilos globais; deve ser
- * carregado depois de variaveis, base, componentes e layout.
+ * MINHA CONTA — Usado por gerenciamento-conta.html. Apresenta perfil, campos editáveis e zona de
+ * perigo. gerenciamento-conta.js usa .conta-lapis e data-campo para focar entradas; este CSS não
+ * salva nem exclui contas.
  */
 
-/* =====================================================
-   gerenciamento-conta.css - estilos SÓ da tela Gerenciamento de Conta
-   =====================================================
-   As cores vêm de variaveis.css (e já trocam sozinhas no tema escuro),
-   então aqui NÃO existe mais tema, reset (*) nem botão de tema.
-   Todas as classes começam com "conta-" para não misturar com as
-   classes das outras páginas (ex.: .perfil existe em componentes.css). */
-
-/* -----------------------------------------------------
-   1) CONTEÚDO
-   ----------------------------------------------------- */
+/*
+ * Centraliza o conteúdo e limita sua largura a 560px. Alterar max-width amplia campos e cartões sem
+ * mudar o cabeçalho compartilhado.
+ */
 .conta {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
-  max-width: 560px;     /* largura máxima */
-  margin: 0 auto;       /* "auto" nas laterais centraliza o bloco */
+  /*
+   * Limita a largura a 560px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
+  max-width: 560px;
+  /*
+   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
+   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
+   */
+  margin: 0 auto;
+  /*
+   * Define recuo interno de 40px em cima, 20px nas laterais e 60px embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 40px 20px 60px;
 }
 
+/*
+ * Título Minha Conta. A margem inferior o separa do resumo de perfil.
+ */
 .conta h1 {
+  /*
+   * Define espaço externo de 0 em cima, 0 nas laterais e 18px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 0 0 18px;
 }
 
+/*
+ * Títulos das seções de configuração e zona de perigo. A margem é controlada para combinar com as
+ * descrições.
+ */
 .conta h2 {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
 }
 
+/*
+ * Alinha avatar e resumo do perfil na mesma linha. O avatar é um círculo de 48px; mudar
+ * border-radius transforma sua forma sem alterar o ícone.
+ */
 .conta-perfil {
-  display: flex;        /* coloca ícone e nome lado a lado */
-  align-items: center;  /* alinha os dois no meio, na vertical */
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
+  display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
+  align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
 }
 
+/*
+ * Círculo do ícone de usuário no resumo do perfil. Seu formato depende de largura e altura iguais.
+ */
 .conta-avatar {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
-  place-items: center;  /* centraliza o ícone no meio do círculo */
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
+  place-items: center;
+  /* Define a largura em 48px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 48px;
+  /*
+   * Define a altura em 48px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 48px;
-  border-radius: 50%;   /* 50% transforma o quadrado em círculo */
+  /*
+   * Arredonda os cantos até o formato oval; com largura e altura iguais, a caixa fica circular.
+   * Mudar para um raio menor em px preserva cantos mais retos.
+   */
+  border-radius: 50%;
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-cartao);
+  /*
+   * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 24px;
 }
 
+/*
+ * Link Ver perfil no resumo da conta. O href atual é apenas um placeholder.
+ */
 .conta-perfil-link {
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
 }
 
+/*
+ * Linha horizontal entre partes da conta. O CSS substitui a borda nativa do hr por um divisor
+ * único.
+ */
 .conta-divisor {
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: none;
+  /*
+   * Define borda superior com 1px solid var(--borda-padrao). Aumentar a espessura reforça o divisor
+   * e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-top: 1px solid var(--borda-padrao);
+  /*
+   * Define espaço externo de 18px em cima/embaixo e 0 nas laterais. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 18px 0;
 }
 
+/*
+ * Explicação sob os títulos das configurações e da zona de perigo.
+ */
 .conta-descricao {
+  /*
+   * Define espaço externo de 4px em cima, 0 nas laterais e 14px embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 4px 0 14px;
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
 }
 
-/* -----------------------------------------------------
-   2) CAIXA DE CONFIGURAÇÕES
-   (a cor, a sombra e o arredondamento vêm da classe .cartao)
-   ----------------------------------------------------- */
+/*
+ * Recuo do cartão que contém os campos de perfil.
+ */
 .conta-caixa {
+  /*
+   * Define recuo interno de 22px em cima/embaixo e 18px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 22px 18px;
 }
 
-/* GRID: cada linha vira uma tabela invisível com 3 colunas:
-   110px (rótulo) | 1fr (campo: pega todo o espaço que sobrar) | 24px (lápis) */
+/*
+ * Reserva três colunas: rótulo de 110px, entrada flexível e lápis de 24px. Aumentar os extremos
+ * comprime o input; min-width:0 evita que ele ultrapasse a grade.
+ */
 .conta-linha-campo {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Separa rótulo em 110px, input em uma faixa flexível e lápis em 24px. Aumentar as colunas fixas
+   * reduz a largura restante para digitação.
+   */
   grid-template-columns: 110px 1fr 24px;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 10px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 10px;
+  /*
+   * Define margem inferior de 16px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 16px;
 }
 
+/*
+ * Nome do campo na grade de edição. O alinhamento precisa acompanhar a posição do input e do lápis.
+ */
 .conta-linha-campo label {
+  /*
+   * Alinha texto e conteúdo em linha à direita. Mudar para left/start pode alterar a relação visual
+   * entre rótulo e campo.
+   */
   text-align: right;
+  /*
+   * Usa peso bold (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: bold;
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
 }
 
+/*
+ * Entrada de perfil na grade. O texto permanece editável antes de clicar no lápis.
+ */
 .conta-linha-campo input {
+  /*
+   * Mantém o fundo transparente, deixando aparecer a superfície ancestral. Aplicar uma cor sólida
+   * cria uma área preenchida.
+   */
   background: transparent;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: none;
-  border-bottom: 1px solid var(--borda-padrao); /* só a linha de baixo */
+  /*
+   * Define borda inferior com 1px solid var(--borda-padrao). Aumentar a espessura reforça o divisor
+   * e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
+  border-bottom: 1px solid var(--borda-padrao);
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Define recuo interno de 4px em cima/embaixo e 2px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 4px 2px;
-  min-width: 0;         /* deixa o campo encolher dentro do grid */
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
+  min-width: 0;
 }
 
+/*
+ * Exemplo de preenchimento dos campos da conta. A cor diferencia a orientação do valor digitado.
+ */
 .conta-linha-campo input::placeholder {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
 }
 
-/* :focus = campo onde o cursor está agora (o que está sendo digitado).
-   A linha fica verde para mostrar qual campo está ativo. */
+/*
+ * Indica a edição mudando a borda inferior. O lápis desloca o foco pelo JavaScript, mas o campo já
+ * é editável antes do clique.
+ */
 .conta-linha-campo input:focus {
+  /*
+   * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-bottom-color: var(--marca-primaria);
+  /*
+   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
+   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
+   */
   outline: none;
 }
 
+/*
+ * Ação de focar o campo indicado por data-campo. O desenho do botão não salva nem desbloqueia o
+ * input.
+ */
 .conta-lapis {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Centraliza os itens nos dois eixos da grade, combinando align-items e justify-items. Trocar o
+   * valor move o ícone dentro da própria caixa.
+   */
   place-items: center;
+  /*
+   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
+   * ou imagem volta a preencher a superfície.
+   */
   background: none;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: none;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Exibe o cursor de ação ao apontar. Mudar o cursor altera somente a indicação visual; não cria
+   * comportamento de clique.
+   */
   cursor: pointer;
 }
 
+/*
+ * Reserva 20px para o resultado do salvamento demonstrativo. Mudar min-height afeta o deslocamento
+ * dos elementos abaixo quando a mensagem aparece.
+ */
 .conta-mensagem {
-  min-height: 20px;     /* reserva espaço para a tela não "pular" */
+  /*
+   * Reserva ao menos 20px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
+  min-height: 20px;
+  /*
+   * Define espaço externo de 10px em cima, 0 nas laterais e 0 embaixo. Mudar afasta ou aproxima a
+   * caixa dos elementos vizinhos.
+   */
   margin: 10px 0 0;
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-primaria);
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
 }
 
-/* -----------------------------------------------------
-   3) ZONA DE PERIGO
-   ----------------------------------------------------- */
+/*
+ * Separa título e explicação em duas colunas. Links com href="#" no HTML continuam sem uma ação de
+ * desativação ou exclusão; o destaque verde não implementa essas operações.
+ */
 .conta-perigo-linha {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
-  grid-template-columns: 150px 1fr;  /* título | explicação */
+  /*
+   * Reserva 150px ao título da ação e deixa a explicação no espaço restante. Aumentar a primeira
+   * coluna comprime a orientação.
+   */
+  grid-template-columns: 150px 1fr;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
+  /*
+   * Define margem inferior de 14px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 14px;
 }
 
+/*
+ * Título de cada orientação da zona de perigo. Seu alinhamento acompanha a grade desse bloco.
+ */
 .conta-perigo-linha strong {
+  /*
+   * Alinha texto e conteúdo em linha à direita. Mudar para left/start pode alterar a relação visual
+   * entre rótulo e campo.
+   */
   text-align: right;
 }
 
+/*
+ * Destaque dos links de desativar e apagar conta. Os href atuais não implementam essas operações.
+ */
 .conta-perigo-linha a {
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-primaria);
+  /*
+   * Usa peso bold (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: bold;
 }
 
-/* -----------------------------------------------------
-   4) CELULAR
-   -----------------------------------------------------
-   @media: estas regras só valem em telas de até 480px de largura.
-   O rótulo vai para cima do campo para sobrar espaço. */
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 480px, coloca rótulos acima dos campos, preservando o lápis ao lado da entrada, e empilha as
+ * explicações da zona de perigo.
  */
 @media (max-width: 480px) {
+  /*
+   * Até 480px de largura: grade de rótulo, input e lápis na conta. A disposição precisa acomodar os
+   * três sem comprimir a entrada.
+   */
   .conta-linha-campo {
+    /*
+     * Mantém a entrada em uma faixa flexível e reserva 24px ao lápis. Mudar a segunda medida altera
+     * o espaço da ação ao lado do campo.
+     */
     grid-template-columns: 1fr 24px;
   }
+  /*
+   * Até 480px de largura: nome do campo na grade de edição. O alinhamento precisa acompanhar a
+   * posição do input e do lápis.
+   */
   .conta-linha-campo label {
-    grid-column: 1 / 3;  /* o rótulo ocupa da coluna 1 até a 3 (linha inteira) */
+    /*
+     * Posiciona o item na coluna ou intervalo 1 / 3. Mudar o número exige conferir as linhas
+     * existentes na grade ancestral.
+     */
+    grid-column: 1 / 3;
+    /*
+     * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+     */
     text-align: left;
   }
+  /*
+   * Até 480px de largura: distribuição do título e explicação das ações de perigo. Não há operação
+   * de exclusão ligada a esta classe.
+   */
   .conta-perigo-linha {
+    /*
+     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
+     * lado e reduz a largura disponível para cada um.
+     */
     grid-template-columns: 1fr;
   }
+  /*
+   * Até 480px de largura: título de cada orientação da zona de perigo. Seu alinhamento acompanha a
+   * grade desse bloco.
+   */
   .conta-perigo-linha strong {
+    /*
+     * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+     */
     text-align: left;
   }
 }

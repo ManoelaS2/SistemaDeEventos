@@ -1,80 +1,79 @@
 <!doctype html>
+
 <!--
-  Página de apresentação do evento com descrição, área de capa e palestrantes. Os textos e perfis são
-  estáticos. componente.js usa o parâmetro evento da URL somente para ajustar o nome e o título da aba
-  aos exemplos A a F.
+  DETALHES — Apresenta descrição, capa reservada e palestrantes estáticos. ?evento=A até F altera
+  somente #event-detail-name e a aba por componente.js; os demais dados são iguais em todos os
+  exemplos. Alterar o conteúdo desta tela não modifica os cartões em index.html.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sobre o evento | EAS</title>
 
-    <!-- Estilos compartilhados em todas as páginas -->
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!-- Estilos específicos da página do evento -->
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/evento.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Ajustes de evento.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
+      suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
+      correspondente no CSS.
     -->
     <link rel="stylesheet" href="assets/css/paginas/evento.css" />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+      repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
   </head>
+
   <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+    page-details oculta os links login-only no cabeçalho; page-evento identifica a tela de detalhes.
+    As classes controlam a apresentação e não validam autenticação.
   -->
   <body class="page-details page-evento">
-    <!-- Header e footer carregados pelo componente.js -->
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
 
     <!--
-      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-      referências para âncoras e scripts.
+      Detalhes organizados em duas colunas no desktop e uma até 850px. A largura e o espaçamento são
+      combinados entre componentes.css e evento.css; remover uma classe pode deixar de aplicar parte
+      desse conjunto.
     -->
     <main class="secao pagina-evento" id="conteudo-principal">
       <h1 class="pagina-evento-titulo">Sobre o Evento:</h1>
 
-      <!-- Componentes reutilizados: cartao + grade -->
-      <!--
-        Cartão principal de detalhes. A descrição, a capa reservada e os perfis compartilham uma grade
-        definida pelo CSS. aria-labelledby associa o cartão ao título do evento e os links finais
-        oferecem retorno ao catálogo ou acesso à inscrição.
-      -->
       <article
         class="cartao grade cartao--detalhe-evento"
         aria-labelledby="event-detail-name"
       >
         <div class="detalhe-evento-descricao">
-          <!-- ID preservado para compatibilidade com código existente -->
+
+          <!--
+            Alvo de componente.js e referência de aria-labelledby do article. Alterar o ID exige
+            ajustar os dois vínculos; editar só o texto inicial é temporário, pois o script o
+            substitui conforme ?evento=.
+          -->
           <h2 class="cartao-titulo detalhe-evento-nome" id="event-detail-name">
             Evento A:
           </h2>
@@ -90,17 +89,26 @@
         </div>
 
         <div class="detalhe-evento-midia">
+          <!--
+            Espaço reservado à capa, identificado como imagem para leitura assistiva. Se inserir uma
+            foto real, ajuste também a descrição acessível; a cor de fundo atual não representa um
+            arquivo de imagem.
+          -->
           <div
             class="cartao-imagem detalhe-evento-capa"
             role="img"
             aria-label="Área reservada à imagem de capa do evento"
           ></div>
 
+          <!--
+            Perfis escritos diretamente neste HTML. figure liga a área de foto à legenda; mudar um
+            nome aqui não atualiza os nomes das opções na inscrição.
+          -->
           <div
             class="grade detalhe-evento-palestrantes"
             aria-label="Palestrantes do evento"
           >
-            <!-- Perfil é componente reutilizável em eventos e programação -->
+
             <figure class="perfil">
               <span
                 class="perfil-foto perfil-foto--palestrante"
@@ -120,11 +128,10 @@
           </div>
         </div>
 
-        <!-- Mantidos os destinos do HTML original. -->
         <!--
-          Agrupamento visual das ações relacionadas ao conteúdo anterior. Links navegam para seus
-          destinos e botões dependem do type e de eventuais scripts. O CSS cuida do alinhamento e do
-          espaçamento sem mudar a função dos elementos.
+          Voltar leva à grade da home; Inscrever-se abre a seleção estática sem encaminhar ?evento=.
+          Alterar o evento na URL dos detalhes não muda esse destino nem associa uma inscrição ao
+          exemplo.
         -->
         <div class="grupo-acoes grupo-acoes--evento">
           <a class="btn-segundario" href="index.html#eventos"
@@ -138,32 +145,32 @@
     </main>
 
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
 
-    <!-- JavaScript apenas para componentes compartilhados e tema -->
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule

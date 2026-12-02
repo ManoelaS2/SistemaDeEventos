@@ -1,48 +1,44 @@
 <!--
-  Fragmento do menu do organizador, carregado por paineladm.js em painel-adm. Os links navegam para as
-  telas de gestão e o script destaca o arquivo atualmente aberto. A estrutura existente do fragmento é
-  mantida; o menu não aplica autenticação ou permissões.
+  MENU COMPARTILHADO DO ORGANIZADOR — paineladm.js insere este fragmento em #painel-adm. Os href são
+  relativos à página hospedeira, e o script destaca aquele que coincide exatamente com o nome do
+  arquivo atual. Alterar um destino exige revisar o arquivo, o link e a comparação do script; estes
+  links não verificam permissões.
 -->
+
 <h5 class="h5-fraco">PAINEL DO ORGANIZADOR</h5>
     <li>
+
         <!--
-          Visão geral do painel. O destino cerquilha é um marcador visual, sem uma tela específica
-          associada. O link mantém o mesmo padrão de estilo dos demais atalhos.
+          Visão Geral é um placeholder sem página implementada. href="#" aponta ao próprio
+          documento; trocar o destino por um arquivo existente acrescenta navegação, mas não monta
+          um painel de dados.
         -->
         <ul><a class="link-painel" href="#">Visão Geral</a></ul>
+
         <!--
-          Abre o formulário visual de criação de evento. O caminho relativo parte da página que
-          recebeu o fragmento e mantém a navegação dentro do projeto.
+          Destinos para telas administrativas estáticas. Ao renomear arquivos, atualize seus href;
+          caminhos com ./ ou parâmetros deixam de coincidir com a comparação literal de paineladm.js
+          sem adaptação.
         -->
         <ul><a class="link-painel" href="criar-evento.html">Criar evento</a></ul>
-        <!--
-          Abre o painel com indicadores e tabela de eventos de exemplo. paineladm.js compara este
-          destino ao nome do arquivo aberto para destacar o item atual.
-        -->
+
         <ul><a class="link-painel" href="gerenciamento-evento.html">Gerenciar eventos</a></ul>
-        <!--
-          Abre a apresentação de integrantes, funções e certificados da equipe. O link organiza o
-          acesso à tela e não concede permissões de gerenciamento.
-        -->
+
         <ul><a class="link-painel" href="gerenciamento-equipe.html">Equipe</a></ul>
+
         <!--
-          Abre a tela de frequência. Nela, o script específico demonstra presença e atualização de
-          contadores com participantes guardados apenas em memória.
+          Frequência abre a demonstração interativa de presença em memória. A navegação por este
+          link não transfere evento ou participante de outra tela.
         -->
         <ul><a class="link-painel" href="frequencia.html">Frequência</a></ul>
-        <!--
-          Abre a agenda estática com dias, horários e locais. A classe do link permite manter a
-          identidade visual do menu entre todas as páginas administrativas.
-        -->
+
         <ul><a class="link-painel" href="programacao-evento.html">Programação</a></ul>
-        <!--
-          Abre o modelo de recepção dos participantes, com QR, busca manual e histórico ilustrativos.
-          Navegar até a página não realiza credenciamento.
-        -->
+
         <ul><a class="link-painel" href="credenciamento.html">Credenciamento</a></ul>
+
         <!--
-          Abre o formulário de identificação, foto e apresentação do palestrante. A tela demonstra os
-          campos de cadastro sem persistir os dados informados.
+          Cadastro de palestrante abre um formulário estático. adicionar-atividade.html não tem link
+          próprio neste menu, então essa tela não recebe item selecionado pelo script atual.
         -->
         <ul><a class="link-painel" href="cadastrar-palestrante.html">Cadastrar palestrante</a></ul>
     </li>

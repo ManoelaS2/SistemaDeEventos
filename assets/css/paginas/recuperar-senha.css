@@ -1,44 +1,67 @@
 /*
- * Ajustes da página recuperar senha. Este arquivo complementa os estilos globais; deve ser
- * carregado depois de variaveis, base, componentes e layout.
+ * RECUPERAÇÃO — Usado por recuperar-senha.html. Ajusta a variante compartilhada de cartão; o envio
+ * apenas navega para verificar-codigo.html no protótipo.
  */
 
 /*
- * Recuperar senha — apenas particularidades desta página.
- */
-/*
- * Cartões e painéis: agrupam informações relacionadas usando fundo, borda e espaçamento. Essas
- * caixas visuais complementam a estrutura semântica do HTML.
+ * Usa a largura de recuperação e altura mínima de 465px. componentes.css consome estas variáveis e
+ * remove a altura mínima até 600px; mudar o valor aqui afeta principalmente a apresentação maior.
  */
 .page-recuperar-senha .cartao--recuperacao {
+  /*
+   * Define a largura máxima do cartão de acesso neste escopo; aumentar alarga o cartão até o limite
+   * do contêiner.
+   */
   --cartao-acesso-largura: var(--cartao-recuperacao-largura);
+  /*
+   * Define a altura mínima das variantes de recuperação e código; aumentar acrescenta espaço quando
+   * o conteúdo é menor.
+   */
   --cartao-acesso-altura-minima: 465px;
 }
 
 /*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Separa título, instruções, campo e botão por margens verticais. Aumentar esses intervalos pode
+ * fazer o conteúdo ultrapassar a altura mínima, ampliando o cartão.
  */
 .page-recuperar-senha .mensagem-acesso {
+  /*
+   * Define margem superior de 24px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 24px;
 }
 
 /*
- * Campos e formulários: organiza rótulos, entradas e opções. Bordas e espaçamentos ajudam a
- * distinguir o campo sem depender somente da cor.
+ * Variante que empilha e centraliza os elementos do formulário de recuperação ou verificação.
  */
 .page-recuperar-senha .formulario-acesso--centralizado {
+  /*
+   * Define margem superior de 32px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 32px;
 }
 
 /*
- * Controles de ação: estabelece tamanho, alinhamento e aparência dos botões ou links. A classe
- * CSS não muda a função HTML: navegar usa a; enviar usa button type=submit.
+ * Distância entre a ação principal e o grupo anterior no formulário centralizado.
  */
 .page-recuperar-senha .formulario-acesso--centralizado .btn-confirmacao {
+  /*
+   * Define margem superior de 28px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 28px;
 }
 
+/*
+ * Afasta Voltar para o login da ação de envio. Alterar a margem reposiciona o link, sem mudar seu
+ * destino ou enviar mensagens por e-mail.
+ */
 .page-recuperar-senha .link-retorno {
+  /*
+   * Define margem superior de 26px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 26px;
 }

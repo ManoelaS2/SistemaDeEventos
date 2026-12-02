@@ -1,22 +1,16 @@
 <!DOCTYPE html>
+
 <!--
-  Perguntas frequentes com details e summary: o próprio navegador abre e fecha respostas, sem
-  precisar de JavaScript para o acordeão.
--->
-<!--
-  Central de ajuda com perguntas e respostas escritas no próprio HTML. Cada par details e summary forma
-  uma pergunta expansível, controlada pelo navegador. O texto descreve o fluxo pretendido do sistema; as
-  integrações de cadastro e inscrição não fazem parte desta versão estática.
+  PERGUNTAS FREQUENTES — Os details abrem e fecham nativamente pelo summary; o CSS alterna os
+  ícones. As respostas descrevem o fluxo proposto, enquanto cadastro, e-mail e inscrições continuam
+  demonstrativos. As setas de paginação não trocam o conteúdo, pois não há script para isso.
 -->
 <html lang="pt-BR">
+
   <!--
-    Metadados do documento: UTF-8 permite acentos; viewport adapta a largura ao dispositivo;
-    title identifica a aba e a página para tecnologias assistivas.
-  -->
-  <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="utf-8">
@@ -24,68 +18,56 @@
     <title>
       Ajuda | EAS
     </title>
+
     <!--
-      Estilos em camadas: variáveis, base, componentes, layout e ajustes da página. A ordem
-      importa, pois regras posteriores podem complementar ou substituir regras anteriores.
-    -->
-    <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link href="assets/css/variaveis.css" rel="stylesheet">
     <link href="assets/css/base.css" rel="stylesheet">
     <link href="assets/css/componentes.css" rel="stylesheet">
     <link href="assets/css/layout.css" rel="stylesheet">
+
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/central-ajuda.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Ajustes de central-ajuda.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
+      perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o
+      seletor correspondente no CSS.
     -->
     <link href="assets/css/paginas/central-ajuda.css" rel="stylesheet">
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+      repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
   </head>
+
   <!--
-    Conteúdo visível. Classes no body permitem que o CSS aplique ajustes somente a esta tela.
-  -->
-  <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+    page-details controla os links do cabeçalho e page-ajuda identifica a tela. A interação de abrir
+    respostas depende de details/summary, sem JavaScript específico.
   -->
   <body class="page-details page-ajuda">
 
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
 
-    <!--
-      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-      referências para âncoras e scripts.
-    -->
     <main class="secao pagina-ajuda" id="conteudo-principal">
       <h1 class="titulo-acesso">
         Precisa de ajuda?
       </h1>
       <div class="lista-opcoes">
+
         <!--
-          Acordeão nativo HTML5: summary é o título acionável; o restante de details aparece ao
-          abrir. O navegador já fornece interação por teclado.
-        -->
-        <!--
-          Pergunta expansível do suporte. summary é o controle de abertura, acessível por clique e
-          teclado; o restante do details contém a resposta. O estado open é administrado nativamente
-          pelo navegador e o CSS ajusta os ícones de expansão.
+          Cada details agrupa uma pergunta e sua resposta; summary alterna open com clique ou
+          teclado, sem script. Sem um name comum, vários itens podem permanecer abertos. Adicionar
+          open ao HTML deixa o item inicialmente expandido; as classes de ícone respondem a esse
+          estado.
         -->
         <details class="cartao ajuda-item">
           <summary class="ajuda-pergunta">
@@ -95,6 +77,11 @@
             <ion-icon aria-hidden="true" class="ajuda-icone ajuda-icone--mais" name="add-outline"></ion-icon>
             <ion-icon aria-hidden="true" class="ajuda-icone ajuda-icone--menos" name="remove-outline"></ion-icon>
           </summary>
+          <!--
+            Texto de orientação do fluxo pretendido. E-mail, autenticação e inscrições reais ainda
+            não existem neste protótipo; mudar esta resposta não implementa o processo descrito.
+            Mantenha pergunta e resposta no mesmo details.
+          -->
           <div class="ajuda-resposta">
             <p>
               Na tela de Login, clique em
@@ -193,16 +180,14 @@
           </div>
         </details>
       </div>
+
       <!--
-        nav reúne links de navegação. aria-label explica a finalidade deste conjunto quando há
-        mais de um menu na página.
+        Primeiro e anterior têm disabled, enquanto próximo e último estão ativos visualmente, mas
+        sem listeners. Retirar disabled não cria paginação; acrescentar perguntas ao HTML apenas
+        aumenta a lista atual.
       -->
       <nav aria-label="Paginação das perguntas" class="ajuda-paginacao">
-        <!--
-          Controle apresentado como indisponível. disabled impede o clique e o foco de navegação
-          habitual; o title explica o estado quando informado. No acesso por Google, o botão representa
-          a integração prevista no desenho da interface.
-        -->
+
         <button aria-label="Primeira página" disabled="" type="button">
           <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
           <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
@@ -219,37 +204,31 @@
         </button>
       </nav>
     </main>
+
     <!--
-      Este contêiner recebe includes/footer.html. Assim uma alteração no rodapé compartilhado
-      pode atender todas as páginas.
-    -->
-    <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
 
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Biblioteca externa para os elementos ion-icon. Os ícones são apresentação; informações
-      importantes também precisam de texto ou nome acessível.
-    -->
-    <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js" type="module"></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script nomodule="" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 

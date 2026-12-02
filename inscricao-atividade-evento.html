@@ -1,72 +1,68 @@
 <!doctype html>
+
 <!--
-  Tela demonstrativa de inscrição em atividades de um evento. As opções e os palestrantes estão
-  definidos no HTML. O formulário permite selecionar atividades e navegar à home, mas não cria
-  inscrições nem verifica vagas.
+  INSCRIÇÃO DEMONSTRATIVA — Permite marcar várias atividades e navegar para index.html por GET. Os
+  pares atividades=valor marcados entram na URL, mas não são processados como inscrições. Alterar as
+  opções aqui não atualiza automaticamente a tela de edição.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Inscrever-se no evento | EAS</title>
 
-    <!-- Estilos globais usados em todas as páginas -->
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!-- O mesmo CSS atende às páginas de inscrição e edição -->
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/inscricao-evento.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Estilos compartilhados pelas telas de inscrição e edição de atividades. Alterar as colunas,
+      perfis ou ações neste arquivo muda as duas páginas; dados e seleção inicial continuam
+      definidos em cada HTML.
     -->
     <link rel="stylesheet" href="assets/css/paginas/inscricao-evento.css" />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+      repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
   </head>
+
   <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+    page-details controla os atalhos do cabeçalho; page-atividades-evento compartilha o contexto
+    visual com editar-atividade-evento.html. O CSS de atividades é usado nas duas telas.
   -->
   <body class="page-details page-atividades-evento">
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
 
-    <!--
-      Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-      principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-      referências para âncoras e scripts.
-    -->
     <main class="secao pagina-atividades-evento" id="conteudo-principal">
       <h1 class="pagina-atividades-titulo">Inscrever-se no evento</h1>
 
-      <!-- Formulário demonstrativo: não grava inscrições sem backend. -->
       <!--
-        Formulário com método GET e destino index.html. Os controles com name participam do envio
-        nativo; id identifica elementos e permite associar rótulos. required e os tipos dos campos
-        oferecem validação do navegador, sem executar regras de cadastro ou autenticação.
+        Envia para index.html por GET. Cada checkbox marcado acrescenta atividades=seu-value à URL;
+        desmarcados não entram no envio. Não há required nem verificação de pelo menos uma escolha,
+        então o envio vazio é permitido. Alterar action muda a página de destino, sem criar
+        persistência.
       -->
       <form
         class="cartao grade formulario-atividades-evento"
@@ -74,10 +70,11 @@
         action="index.html"
         method="get"
       >
+
         <!--
-          Grupo das atividades disponíveis. fieldset reúne as opções relacionadas e legend dá um nome
-          acessível ao conjunto. Cada label envolve um checkbox e seus detalhes, ampliando a área
-          clicável; várias atividades podem ser marcadas ao mesmo tempo.
+          Agrupa escolhas independentes sob uma legend acessível. Cada label envolve controle e
+          descrição, tornando o bloco clicável. Transformar checkbox em radio permitiria uma única
+          atividade no mesmo name e mudaria o uso proposto.
         -->
         <fieldset class="grupo-selecao-atividades">
           <legend>Programação e Local do Evento:</legend>
@@ -85,13 +82,14 @@
             Selecione as atividades de que deseja participar.
           </p>
 
-          <!-- Lista genérica de opções: estilos em componentes.css -->
+          <!--
+            Opções com o mesmo name e valores diferentes. Ao editar uma atividade, confira título,
+            palestrante, horário e value; mudar só o texto deixa o identificador enviado com o
+            conteúdo anterior.
+          -->
           <div class="lista-opcoes">
             <label class="checkbox-label opcao-selecao">
-              <!--
-                Controle de atividades. O checkbox permite marcar ou desmarcar esta opção
-                independentemente das outras. checked, quando presente, define a seleção inicial.
-              -->
+
               <input
                 class="checkbox-input"
                 type="checkbox"
@@ -154,11 +152,10 @@
           </div>
         </fieldset>
 
-        <!-- Reutiliza os mesmos perfis da página Sobre o Evento. -->
         <!--
-          Coluna de palestrantes relacionados ao exemplo. Cada figure agrupa o espaço reservado à foto e
-          a legenda com o nome. Os perfis são escritos nesta página e não mudam automaticamente ao
-          marcar uma atividade.
+          Coluna de perfis ilustrativos que não responde às marcações. O CSS centraliza o último
+          perfil quando a quantidade é ímpar; mudar o número de colunas exige revisar essa regra em
+          inscricao-evento.css.
         -->
         <aside
           class="grade painel-palestrantes"
@@ -191,9 +188,8 @@
         </aside>
 
         <!--
-          Agrupamento visual das ações relacionadas ao conteúdo anterior. Links navegam para seus
-          destinos e botões dependem do type e de eventuais scripts. O CSS cuida do alinhamento e do
-          espaçamento sem mudar a função dos elementos.
+          Fazer inscrição envia as opções atuais e abre a home. Trocar type="submit" por button
+          elimina o envio automático e exigiria uma ação JavaScript própria.
         -->
         <div class="grupo-acoes grupo-acoes--atividades">
           <button class="btn-confirmacao" type="submit">Fazer inscrição</button>
@@ -202,32 +198,32 @@
     </main>
 
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
 
-    <!-- Somente carregamento de componentes e alternância de tema -->
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule

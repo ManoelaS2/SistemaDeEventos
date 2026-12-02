@@ -1,85 +1,85 @@
-/* =====================================================
-   gerenciamento-conta.js - comportamento SÓ da tela
-   Gerenciamento de Conta
-   =====================================================
-   O tema claro/escuro agora é feito pelo tema.js (igual nas outras
-   páginas), então aqui só ficam o lápis e o salvar. */
+/*
+ * EDIÇÃO LOCAL DE PERFIL — Usado somente em gerenciamento-conta.html, depois do formulário. Os
+ * lápis focam campos e o envio apresenta uma mensagem; nenhum dado de perfil é enviado ou
+ * persistido. Recarregar restaura os campos do HTML. O tema continua em tema.js.
+ */
 
-/**
- * Interações exclusivas de gerenciamento-conta.html. Este script espera o formulário form-conta,
- * a região mensagem, os campos de perfil e os botões conta-lapis já presentes no DOM. Deve ser
- * carregado depois desses elementos, como ocorre na página atual. A preferência visual é tratada
- * separadamente em tema.js; aqui não existe envio para servidor ou persistência de perfil.
+/*
+ * Referências obrigatórias ao formulário e à região #mensagem. Este script não testa se existem;
+ * carregá-lo em outra página ou renomear os IDs sem adaptar as consultas causa falha ao registrar o
+ * envio ou escrever o resultado.
  */
 const formulario = document.getElementById("form-conta");
-/**
- * Guarda a referência à região de status usada pelos dois resultados do envio. Atribuir
- * textContent muda apenas o texto exibido, permitindo reutilizar o mesmo elemento a cada tentativa.
- * O papel acessível da região é declarado no HTML e não precisa ser recriado neste arquivo.
+
+/*
+ * Referência à região de status do formulário. O mesmo elemento recebe erro de preenchimento ou
+ * confirmação local; mudar seu ID exige acompanhar o HTML.
  */
 const mensagem = document.getElementById("mensagem");
 
-/* =====================================================
-   1) LÁPIS: LEVA O CURSOR ATÉ O CAMPO
-   ===================================================== */
-
-/* querySelectorAll: pega TODOS os lápis da página.
-   forEach: repete o código para cada lápis encontrado. */
-/**
- * Configura cada lápis individualmente. querySelectorAll retorna os controles encontrados no
- * momento da execução e forEach registra um listener em cada um. A variável lapis é preservada
- * na função de clique, permitindo ler a referência de campo específica daquele botão.
+/*
+ * Registra um clique em cada lápis existente no carregamento. data-campo contém o ID do input de
+ * destino, como usuario ou nome-tela. Atualize esse valor junto com o ID e label for; o campo já é
+ * editável, e o lápis apenas desloca o foco.
  */
 document.querySelectorAll(".conta-lapis").forEach(function (lapis) {
+  /*
+   * Registra um clique para cada lápis encontrado. A função mantém a referência lapis daquele botão
+   * para ler seu data-campo correto.
+   */
   lapis.addEventListener("click", function () {
-    /* lapis.dataset.campo lê o atributo data-campo do HTML
-       (ex.: data-campo="usuario"). Ele guarda o id do campo ligado ao lápis. */
-    /**
-     * O atributo data-campo no botão contém o ID do input, por exemplo usuario ou nome-tela.
-     * dataset expõe atributos data-* como propriedades JavaScript. Os IDs e os valores de data-campo
-     * devem permanecer coerentes no HTML, pois o código utiliza o elemento encontrado diretamente.
-     * O foco auxilia a edição, mas não altera o valor digitado nem ativa uma gravação.
+
+    /*
+     * Localiza o campo e chama focus() diretamente. Um data-campo sem correspondência retorna null
+     * e interrompe o clique com erro; mudar o desenho ou a classe do lápis não altera o vínculo
+     * armazenado no atributo.
      */
     const campo = document.getElementById(lapis.dataset.campo);
 
-    // focus(): coloca o cursor dentro do campo, pronto para digitar
+    /*
+     * Move o foco ao input localizado. Não muda seu valor, seu tipo ou sua capacidade de edição; se
+     * data-campo não apontar a um elemento, esta chamada falha.
+     */
     campo.focus();
   });
 });
 
-
-/* =====================================================
-   2) SALVAR
-   ===================================================== */
-
-/* "submit" acontece quando o formulário é enviado
-   (clicando no botão ou apertando Enter). */
-/**
- * Intercepta o envio tanto pelo botão Salvar quanto pela tecla Enter. preventDefault preserva
- * a página atual em vez de executar a navegação nativa do formulário. O processamento é imediato
- * e local: não existe requisição de cadastro, armazenamento ou recuperação de uma conta.
+/*
+ * Intercepta botão Salvar e Enter, impedindo o envio nativo. As restrições HTML continuam valendo
+ * antes do evento: por exemplo, um e-mail opcional preenchido em formato inválido pode bloquear o
+ * submit. Remover preventDefault permite a navegação padrão do formulário.
  */
 formulario.addEventListener("submit", function (evento) {
-  /* Por padrão, enviar um formulário recarrega a página e apaga o que foi
-     digitado. preventDefault() cancela isso, para o JS cuidar de tudo. */
+
+  /*
+   * Impede o envio e a navegação nativos do formulário. Retirar deixa o navegador seguir o método e
+   * o destino padrão em vez de manter o retorno local.
+   */
   evento.preventDefault();
 
-  // .value é o texto que está dentro do campo agora
-  /**
-   * Lê o texto atual do campo Usuário e remove espaços das extremidades para a verificação.
-   * trim produz outra string; não modifica automaticamente o valor que continua no input. Os outros
-   * campos permanecem editáveis na tela, mas não são validados ou salvos por este listener.
+  /*
+   * Lê Usuário e remove espaços apenas nas extremidades da string usada na verificação, sem
+   * modificar o texto do input. Só esse campo é verificado pelo listener; adicionar regras para os
+   * demais exige lê-los e validá-los aqui.
    */
   const usuario = document.getElementById("usuario").value.trim();
 
-  /**
-   * A string vazia leva à orientação de preenchimento; um usuário não vazio leva à confirmação
-   * visual já prevista no protótipo. A mensagem de alterações salvas é apenas um retorno de interface:
-   * nenhum valor é persistido e recarregar a página restaura o estado inicial do formulário.
+  /*
+   * Usuário vazio exibe orientação; qualquer valor não vazio exibe Alterações salvas como retorno
+   * demonstrativo. Essa mensagem não comprova gravação: nenhuma chamada de servidor ou
+   * armazenamento existe. Mudar só o texto não implementa a persistência.
    */
   if (usuario === "") {
+    /*
+     * Orienta a preencher Usuário quando o texto aparado estiver vazio. Nenhum outro campo é salvo
+     * ou alterado neste ramo.
+     */
     mensagem.textContent = "Preencha pelo menos o campo Usuário.";
   } else {
+    /*
+     * Exibe a confirmação demonstrativa para Usuário não vazio. A mensagem não corresponde a
+     * gravação, pois não há requisição ou persistência neste script.
+     */
     mensagem.textContent = "Alterações salvas.";
   }
 });

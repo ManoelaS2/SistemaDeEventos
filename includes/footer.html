@@ -1,17 +1,15 @@
 <!--
-  Fragmento compartilhado de rodapé e modais. componente.js abre os diálogos na página atual;
-  os links mantêm informacoes.html como destino alternativo.
+  RODAPÉ E DIÁLOGOS COMPARTILHADOS — Inserido por componente.js em #footer-container. Editar este
+  fragmento atualiza todas as telas que o carregam. Sobre, Contato e Termos possuem textos próprios
+  aqui, independentes de informacoes.html; o fragmento usa CSS e Ionicons da página hospedeira.
 -->
+
 <!--
-  Fragmento compartilhado de rodapé e diálogos institucionais. componente.js o insere em
-  footer-container e intercepta os links Sobre, Contato e Termos para abrir os modais locais. Os textos
-  são demonstrativos e não representam autenticação ou armazenamento ativo.
+  Rodapé com marca, navegação e copyright. layout.css permite que chegue ao fim da janela em páginas
+  curtas; mudar .site-footer exige acompanhar também o seletor delegado de cliques no script.
 -->
 <footer class="site-footer">
-  <!--
-    Conteúdo principal do rodapé: marca, links institucionais e identificação do projeto. Os diálogos
-    ficam fora deste contêiner, no mesmo fragmento, para poderem ser abertos na página atual.
-  -->
+
   <div class="footer-inner">
     <a aria-label="EAS - Página inicial" class="brand brand-footer" href="index.html">
       <img alt="" height="83" src="assets/img/logo-eas-transparente.png" width="76">
@@ -19,14 +17,11 @@
         EAS
       </span>
     </a>
+
     <!--
-      nav reúne links de navegação. aria-label explica a finalidade deste conjunto quando há
-      mais de um menu na página.
-    -->
-    <!--
-      Links institucionais do rodapé. componente.js abre Sobre, Contato e Termos como diálogos na página
-      atual. Os href também conservam as âncoras da página de informações como destinos; Ajuda navega
-      para a Central de Ajuda.
+      Sobre, Contato e Termos apontam a âncoras de informacoes.html. componente.js intercepta seus
+      hashes somente dentro de .site-footer e abre os modais locais quando existem; Ajuda mantém
+      navegação normal. Alterar href exige acompanhar o mapa MODAIS_FOOTER.
     -->
     <nav aria-label="Links do rodapé" class="footer-nav">
       <a href="informacoes.html#sobre">
@@ -48,16 +43,17 @@
   </div>
 </footer>
 
-<!-- Modais abertos pelos links Sobre, Contato e Termos -->
 <!--
-  Diálogo com a apresentação institucional. componente.js chama showModal quando o link Sobre é
-  acionado. aria-labelledby associa a janela ao seu título e o formulário com method dialog permite
-  fechá-la nativamente.
+  Descrição institucional aberta pelo hash #sobre no rodapé. O ID é usado em MODAIS_FOOTER e
+  aria-labelledby aponta ao título; renomear esses valores exige manter todos os vínculos. Os textos
+  descrevem o protótipo e não criam funções de cadastro ou persistência.
 -->
 <dialog class="modal" id="modal-sobre" aria-labelledby="modal-sobre-titulo">
+
   <!--
-    Formulário de fechamento do diálogo. method dialog faz o botão submit encerrar a janela, sem enviar
-    dados por HTTP. O título e o botão pertencem ao cabeçalho visual do modal.
+    Cabeçalho de fechamento repetido nos três diálogos. method="dialog" faz o submit do X fechar a
+    janela nativamente, sem enviar dados. Trocar para outro método exige uma nova rotina de
+    fechamento.
   -->
   <form method="dialog" class="modal-cabecalho">
     <h2 class="modal-titulo" id="modal-sobre-titulo">Sobre o EAS</h2>
@@ -87,14 +83,12 @@
 </dialog>
 
 <!--
-  Diálogo de contato institucional. O link mailto solicita a abertura do aplicativo de e-mail do
-  visitante; não envia uma mensagem automaticamente. O outro atalho abre a Central de Ajuda.
+  Conteúdo próprio do diálogo Contato. mailto abre o aplicativo de e-mail configurado e não envia
+  mensagem automaticamente; ao alterar o endereço, ajuste o href e o texto visível. O botão de ajuda
+  navega para central-ajuda.html.
 -->
 <dialog class="modal" id="modal-contato" aria-labelledby="modal-contato-titulo">
-  <!--
-    Formulário de fechamento do diálogo. method dialog faz o botão submit encerrar a janela, sem enviar
-    dados por HTTP. O título e o botão pertencem ao cabeçalho visual do modal.
-  -->
+
   <form method="dialog" class="modal-cabecalho">
     <h2 class="modal-titulo" id="modal-contato-titulo">Contato</h2>
     <button class="modal-fechar" aria-label="Fechar" type="submit">
@@ -117,14 +111,13 @@
 </dialog>
 
 <!--
-  Diálogo de termos do protótipo. A janela mostra o texto informativo do fragmento e pode ser fechada
-  pelo botão próprio ou pela interação com o fundo controlada em componente.js.
+  Termos do protótipo exibidos em modal. Apesar da referência textual a dados neste navegador, os
+  scripts de conta e frequência mantêm exemplos apenas em memória; só tema e localização são
+  persistidos em localStorage. Editar este conteúdo não implementa armazenamento nem sincroniza
+  informacoes.html.
 -->
 <dialog class="modal" id="modal-termos" aria-labelledby="modal-termos-titulo">
-  <!--
-    Formulário de fechamento do diálogo. method dialog faz o botão submit encerrar a janela, sem enviar
-    dados por HTTP. O título e o botão pertencem ao cabeçalho visual do modal.
-  -->
+
   <form method="dialog" class="modal-cabecalho">
     <h2 class="modal-titulo" id="modal-termos-titulo">Termos</h2>
     <button class="modal-fechar" aria-label="Fechar" type="submit">

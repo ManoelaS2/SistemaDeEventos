@@ -1,129 +1,413 @@
 /*
- * Define as fontes, medidas e cores compartilhadas. As propriedades iniciadas por -- são
- * variáveis: var(--nome) reutiliza o valor. O seletor data-theme troca a paleta sem duplicar
- * todas as regras.
+ * VALORES COMPARTILHADOS — As propriedades --nome são consumidas com var(--nome) em todos os CSS.
+ * Alterar um valor em :root alcança seus consumidores; redefini-lo em uma classe restringe o efeito
+ * aos descendentes. Este arquivo também importa as fontes e fornece a paleta usada por tema.js.
  */
 
+/*
+ * Carrega DM Sans, Poppins e Sora pelo Google Fonts. Se retirar uma família daqui, ajuste as
+ * variáveis correspondentes; sem a fonte disponível, o navegador usa o fallback sans-serif, o que
+ * pode mudar medidas e quebras de texto.
+ */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@400;600;700;900&family=Sora:wght@400;500;600;700;800&display=swap");
 
 /*
- * Tema e valores compartilhados: variáveis de cor podem mudar no elemento ancestral e ser
- * herdadas pelos componentes abaixo dele.
+ * Define os valores padrão, incluindo o tema claro. Variáveis só produzem efeito onde são
+ * utilizadas: criar ou alterar uma propriedade sem consumidores não muda a interface. Procure
+ * var(--nome) antes de avaliar o alcance de uma alteração.
  */
 :root {
+
   /*
-   * Fontes: manter as 3 famílias escolhidas
+   * Sora é usada em títulos, DM Sans em conteúdo e Poppins na marca. Os nomes --font-title,
+   * --font-body e --font-brand são aliases: continuam apontando para os valores em português quando
+   * estes forem alterados.
+   */
+  /*
+   * Define a família dos títulos; trocar Sora muda o desenho das letras e pode mudar as quebras de
+   * linha.
    */
   --fonte-titulo: "Sora", sans-serif;
+  /*
+   * Define a família do texto e dos controles; trocar DM Sans altera a leitura e as medidas dos
+   * componentes.
+   */
   --fonte-corpo: "DM Sans", sans-serif;
+  /* Define a família da marca EAS; trocar Poppins altera sua largura e aparência. */
   --fonte-marca: "Poppins", sans-serif;
+  /*
+   * Define um alias da fonte de títulos, mantendo compatibilidade com o nome em inglês. Não há uso
+   * por var() nos CSS atuais; mudar o valor sozinho não altera a interface.
+   */
   --font-title: var(--fonte-titulo);
+  /*
+   * Define um alias da fonte do corpo, mantendo compatibilidade com o nome em inglês. Não há uso
+   * por var() nos CSS atuais; mudar o valor sozinho não altera a interface.
+   */
   --font-body: var(--fonte-corpo);
+  /*
+   * Define um alias da fonte da marca, mantendo compatibilidade com o nome em inglês. Não há uso
+   * por var() nos CSS atuais; mudar o valor sozinho não altera a interface.
+   */
   --font-brand: var(--fonte-marca);
 
   /*
-   * Estrutura
+   * Limites de largura e alturas do cabeçalho e rodapé. --header-height é usado tanto no cabeçalho
+   * fixo quanto no espaçador .spam-header; alterá-lo mantém os dois sincronizados. Larguras máximas
+   * maiores deixam o conteúdo mais amplo em telas grandes.
+   */
+  /*
+   * Define a largura máxima das linhas internas de cabeçalho, destaque e rodapé; aumentar amplia
+   * essas áreas em telas grandes.
    */
   --container: 1440px;
+  /*
+   * Define um limite de largura disponível para reutilização. Não há uso por var() nos CSS atuais;
+   * mudar o valor sozinho não altera a interface.
+   */
   --content-width: 1120px;
+  /* Define a largura máxima das seções .secao; aumentar afasta suas bordas em telas largas. */
   --largura-secao: 1290px;
+  /*
+   * Define a altura do cabeçalho fixo e do espaçador .spam-header; mudar atualiza as duas medidas
+   * que evitam sobreposição.
+   */
   --header-height: 75px;
+  /*
+   * Define a altura mínima do rodapé e da sua linha interna; aumentar reserva mais espaço vertical.
+   */
   --footer-height: 200px;
 
   /*
-   * Raio e sombra
+   * Controla arredondamento e sombras dos componentes que usam estas variáveis. Aumentar os raios
+   * deixa cantos mais arredondados; aumentar deslocamento, desfoque ou opacidade das sombras
+   * intensifica a separação visual.
+   */
+  /*
+   * Define o raio dos cantos dos cartões e campos que usam esta variável; aumentar arredonda mais.
    */
   --radius-card: 5px;
+  /*
+   * Define o raio dos botões, painéis e fotos que usam esta variável; aumentar suaviza os cantos.
+   */
   --radius-button: 10px;
+  /*
+   * Define a sombra dos cartões e de alguns painéis; aumentar deslocamentos ou opacidade destaca
+   * mais o elemento.
+   */
   --sombra-card: 4px 4px 4px rgba(0, 0, 0, 0.4);
+  /*
+   * Define a sombra dos botões compartilhados; aumentar o desfoque deixa a sombra mais espalhada.
+   */
   --sombra-button: 0 2px 4px rgba(0, 0, 0, 0.25);
+  /*
+   * Define a sombra dos cartões de categoria da home; mudar altera a profundidade visual desses
+   * atalhos.
+   */
   --sombra-categoria: 0 4px 4px rgba(0, 0, 0, 0.22);
+  /*
+   * Define a sombra dos elementos elevados, como modais e cartões em destaque; mudar altera sua
+   * separação visual.
+   */
   --sombra-elevacao: 0 5px 18px rgba(0, 0, 0, 0.12);
 
   /*
-   * Dimensões compartilhadas
+   * Dimensões de botões, campos, grades, capa e fotos. Por exemplo, --botao-largura amplia ações
+   * compartilhadas e --espacamento-grade afasta itens das grades que o utilizam; regras locais ou
+   * responsivas podem substituir esses valores.
+   */
+  /*
+   * Define a largura padrão das quatro famílias de botão; aumentar pode exigir quebra em grupos de
+   * ações.
    */
   --botao-largura: 200px;
+  /*
+   * Define a altura mínima das quatro famílias de botão; aumentar torna as áreas de ação mais
+   * altas.
+   */
   --botao-altura: 50px;
+  /* Define o espaço interno lateral dos botões; aumentar reduz a largura útil para seu texto. */
   --botao-padding-horizontal: 20px;
+  /*
+   * Define o tamanho do texto dos botões compartilhados; aumentar pode quebrar rótulos em mais
+   * linhas.
+   */
   --botao-fonte-tamanho: 15px;
+  /*
+   * Define a altura mínima de campos compartilhados; aumentar torna entradas e formulários mais
+   * altos.
+   */
   --campo-altura: 45px;
+  /*
+   * Define o tamanho base do texto dos campos; aumentar amplia letras e pode reduzir o texto
+   * visível.
+   */
   --campo-fonte-tamanho: 16px;
+  /*
+   * Define a largura e a altura de checkboxes e radios compartilhados; aumentar amplia o controle e
+   * sua coluna.
+   */
   --seletor-tamanho: 23px;
+  /*
+   * Define a distância entre ícones, textos e opções que consomem esta variável; aumentar afasta
+   * esses itens.
+   */
   --espacamento-componentes: 10px;
+  /*
+   * Define a distância padrão entre itens .grade; aumentar separa os componentes e reduz sua
+   * largura útil.
+   */
   --espacamento-grade: 24px;
+  /*
+   * Define a largura máxima das telas de detalhes e seleção de atividades; aumentar alarga ambas em
+   * telas grandes.
+   */
   --evento-largura: 940px;
+  /*
+   * Define a altura da capa nos detalhes; aumentar alonga a mídia sem alterar o arquivo de imagem.
+   */
   --evento-capa-altura: 260px;
+  /*
+   * Define o tamanho máximo das fotos de perfil; aumentar amplia as fotos se houver espaço na
+   * coluna.
+   */
   --perfil-foto-tamanho: 140px;
 
-
   /*
-   * Acesso: Login, Cadastro e Recuperação de senha
+   * Medidas do conjunto de acesso: largura e preenchimento dos cartões, avatar, ícones e linhas de
+   * campos. Aumentar o avatar também altera sua posição sobre o cartão pelo cálculo em
+   * componentes.css; confira o espaço superior de .area-acesso.
+   */
+  /*
+   * Define a largura máxima do cartão de acesso neste escopo; aumentar alarga o cartão até o limite
+   * do contêiner.
    */
   --cartao-acesso-largura: 561px;
+  /*
+   * Define a altura mínima das variantes de recuperação e código; aumentar acrescenta espaço quando
+   * o conteúdo é menor.
+   */
   --cartao-acesso-altura-minima: 0px;
+  /*
+   * Define o recuo lateral do cartão de acesso neste escopo; aumentar estreita a área disponível
+   * para os campos.
+   */
   --cartao-acesso-padding-horizontal: 64px;
+  /*
+   * Define o recuo superior do cartão de acesso; aumentar afasta o conteúdo do avatar sobreposto.
+   */
   --cartao-acesso-padding-superior: 66px;
+  /* Define o recuo inferior do cartão de acesso; aumentar afasta a última informação da base. */
   --cartao-acesso-padding-inferior: 36px;
+  /*
+   * Define o diâmetro do avatar e a referência de sua posição e ícone; aumentar exige espaço acima
+   * do cartão.
+   */
   --avatar-acesso-tamanho: 104px;
+  /*
+   * Define o tamanho dos ícones nas linhas de acesso; aumentar consome mais espaço antes do input.
+   */
   --campo-acesso-icone-tamanho: 38px;
+  /*
+   * Define o tamanho do texto nas entradas de acesso; aumentar amplia as letras e pode comprimir o
+   * conteúdo.
+   */
   --campo-acesso-fonte-tamanho: 19px;
+  /*
+   * Define a distância entre ícone e input nas linhas de acesso; aumentar reduz a largura restante
+   * para digitação.
+   */
   --campo-acesso-gap: 14px;
+  /*
+   * Define a margem abaixo das linhas de acesso; aumentar separa os campos e alonga o formulário.
+   */
   --campo-acesso-espacamento: 27px;
 
   /*
-   * Recuperação e confirmação (dimensões reutilizáveis)
+   * Define as larguras de recuperação e verificação e as dimensões dos quatro campos de código. Se
+   * mudar a quantidade de dígitos no HTML, ajuste também repeat(4, ...) em componentes.css; alterar
+   * somente estas medidas não cria novos campos.
+   */
+  /*
+   * Define a largura usada pela variante de recuperação; aumentar não modifica a largura do cartão
+   * de verificação.
    */
   --cartao-recuperacao-largura: 470px;
+  /*
+   * Define a largura usada pela variante de código; aumentar não modifica a largura do cartão de
+   * recuperação.
+   */
   --cartao-verificacao-largura: 440px;
+  /*
+   * Define a largura de cada entrada de dígito e de sua coluna; aumentar exige mais espaço para os
+   * quatro campos.
+   */
   --codigo-campo-largura: 44px;
+  /*
+   * Define a altura de cada entrada de dígito; aumentar alonga os campos sem aumentar o tamanho do
+   * texto.
+   */
   --codigo-campo-altura: 50px;
+  /*
+   * Define a distância entre os dígitos; aumentar alarga o conjunto e pode exigir ajuste em telas
+   * pequenas.
+   */
   --codigo-gap: 14px;
 
   /*
-   * Tema claro: cores mantidas
+   * Paleta padrão do tema claro. color-scheme informa o tema dos controles nativos; as variáveis
+   * distinguem marca, texto, bordas e superfícies. Alterar uma cor pode afetar muitos componentes,
+   * por isso confira a leitura do texto sobre os fundos que a utilizam.
+   */
+  /*
+   * Informa ao navegador que os controles nativos usam tema claro. Mudar só esta propriedade não
+   * troca as variáveis de cores dos componentes.
    */
   color-scheme: light;
+  /* Define a cor principal de ações, selos e foco; trocar altera todos os usos desta variável. */
   --marca-primaria: #05ad92;
+  /*
+   * Define a segunda cor dos gradientes institucionais; trocar muda a outra extremidade dessas
+   * faixas.
+   */
   --marca-secundaria: #01e8a2;
+  /*
+   * Define a cor de realce de links, ações e foco; trocar muda os estados e componentes que a
+   * reutilizam.
+   */
   --marca-hover: #078788;
+  /*
+   * Define a cor do texto sobre fundos de marca; trocar exige conferir sua leitura sobre esses
+   * fundos.
+   */
   --texto-fundo-escuro: #f1f1f1;
+  /*
+   * Define a cor principal de texto e de algumas bordas; trocar afeta todos os componentes que a
+   * reutilizam.
+   */
   --texto-principal: #222222;
+  /*
+   * Define a cor de descrições, orientações e placeholders; trocar altera a hierarquia visual
+   * desses textos.
+   */
   --texto-secundario: #666666;
+  /*
+   * Define a cor dos contornos e divisores; trocar muda a separação entre campos, cartões e linhas.
+   */
   --borda-padrao: #c5cbc8;
+  /*
+   * Define a cor de avisos e de algumas áreas ilustrativas; trocar também muda etiquetas de
+   * pendência.
+   */
   --aviso: #fe9a00;
+  /*
+   * Define a cor das ações de alerta; trocar muda os botões e indicadores que consomem essa
+   * variável.
+   */
   --erro: #fb2c36;
+  /* Define a superfície geral da página; trocar afeta também áreas que reutilizam esse fundo. */
   --fundo-pagina: #f1f1f1;
+  /*
+   * Define a superfície de cartões, etiquetas e áreas secundárias; trocar muda o contraste com a
+   * página.
+   */
   --fundo-cartao: #e2e2e2;
+  /*
+   * Define a superfície dos campos e áreas de preenchimento; trocar muda seu contraste com os
+   * painéis.
+   */
   --fundo-campo: #f1f1f1;
+  /*
+   * Define a superfície dos painéis elevados e diálogos; trocar muda o contraste de seus textos e
+   * bordas.
+   */
   --fundo-elevado: #ffffff;
+  /*
+   * Define a superfície de destaques administrativos; trocar altera links selecionados e etiquetas
+   * que a utilizam.
+   */
   --fundo-painel-adm: #eAf7e2;
 }
 
+/*
+ * Sobrescreve a paleta nos descendentes do elemento que recebeu data-theme="dark". tema.js coloca
+ * esse atributo em html. Trocar dark por outro nome exige atualizar o script e os demais seletores;
+ * cores não redefinidas continuam vindo de :root.
+ */
 [data-theme="dark"] {
+  /*
+   * Informa ao navegador que os controles nativos usam tema escuro. Mudar só esta propriedade não
+   * troca as variáveis de cores dos componentes.
+   */
   color-scheme: dark;
+  /*
+   * Define a cor principal de texto e de algumas bordas; trocar afeta todos os componentes que a
+   * reutilizam.
+   */
   --texto-principal: #f1f1f1;
+  /*
+   * Define a cor de descrições, orientações e placeholders; trocar altera a hierarquia visual
+   * desses textos.
+   */
   --texto-secundario: #b5bfbb;
+  /*
+   * Define a cor dos contornos e divisores; trocar muda a separação entre campos, cartões e linhas.
+   */
   --borda-padrao: #46514d;
+  /*
+   * Define a cor de avisos e de algumas áreas ilustrativas; trocar também muda etiquetas de
+   * pendência.
+   */
   --aviso: #fead32;
+  /*
+   * Define a cor das ações de alerta; trocar muda os botões e indicadores que consomem essa
+   * variável.
+   */
   --erro: #ff5961;
+  /* Define a superfície geral da página; trocar afeta também áreas que reutilizam esse fundo. */
   --fundo-pagina: #171c1b;
+  /*
+   * Define a superfície de cartões, etiquetas e áreas secundárias; trocar muda o contraste com a
+   * página.
+   */
   --fundo-cartao: #242b29;
+  /*
+   * Define a superfície dos campos e áreas de preenchimento; trocar muda seu contraste com os
+   * painéis.
+   */
   --fundo-campo: #202624;
+  /*
+   * Define a superfície dos painéis elevados e diálogos; trocar muda o contraste de seus textos e
+   * bordas.
+   */
   --fundo-elevado: #2d3532;
+  /*
+   * Define a superfície de destaques administrativos; trocar altera links selecionados e etiquetas
+   * que a utilizam.
+   */
   --fundo-painel-adm: #21231f;
 }
 
 /*
- * Dimensões responsivas compartilhadas pelo cabeçalho e rodapé.
- */
-/*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 850px, troca as alturas compartilhadas para o cabeçalho e o rodapé compactos. Alterar esse
+ * limite sem acompanhar o breakpoint de layout.css pode deixar o espaçador com uma altura diferente
+ * do cabeçalho visível.
  */
 @media (max-width: 850px) {
+  /*
+   * Até 850px de largura: valores globais usados pelo cabeçalho e pelo rodapé nesta largura. Só os
+   * consumidores das variáveis redefinidas mudam.
+   */
   :root {
+    /*
+     * Define a altura do cabeçalho fixo e do espaçador .spam-header; mudar atualiza as duas medidas
+     * que evitam sobreposição.
+     */
     --header-height: 76px;
+    /*
+     * Define a altura mínima do rodapé e da sua linha interna; aumentar reserva mais espaço
+     * vertical.
+     */
     --footer-height: 130px;
   }
 }

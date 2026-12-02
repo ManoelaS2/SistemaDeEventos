@@ -1,72 +1,69 @@
 <!doctype html>
+
 <!--
-  Painel demonstrativo de recepção dos participantes. Apresenta indicadores, área visual de leitura de
-  QR Code, busca manual e histórico de chegadas. Os números e os participantes são estáticos; câmera,
-  busca e confirmação não estão integradas a um serviço.
+  CREDENCIAMENTO DEMONSTRATIVO — Exibe números, participante e histórico escritos no HTML. Não há
+  script de leitura de câmera, busca ou confirmação; os botões correspondentes são visuais. Alterar
+  esses textos não registra chegada nem recalcula estatísticas.
 -->
 <html lang="pt-BR">
+
   <!--
-    Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura
-    aos dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts
-    abaixo definem a aparência e as interações desta tela.
+    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
+    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
+    do conteúdo.
   -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Credenciamento | EAS</title>
 
-    <!-- Estilos compartilhados por todas as páginas -->
     <!--
-      Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece
-      regras gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a
-      estrutura. A ordem de importação existente é preservada, pois regras posteriores podem
-      complementar as anteriores.
+      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!-- Estilos exclusivos do Credenciamento -->
     <!--
-      Estilos exclusivos desta tela em assets/css/paginas/credenciamento.css. Complementam as folhas
-      compartilhadas com medidas, disposição e ajustes responsivos dos componentes apresentados nesta
-      página.
+      Ajustes de credenciamento.css sobre os estilos compartilhados. Retirar esta inclusão faz a
+      tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
+      conferir o seletor correspondente no CSS.
     -->
     <link rel="stylesheet" href="assets/css/paginas/credenciamento.css" />
 
     <!--
-      Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-      cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o
-      navegador executa o arquivo após analisar o HTML.
+      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+      repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
   </head>
+
   <!--
-    Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo
-    desta página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+    page-details controla os atalhos do cabeçalho e page-painel identifica o contexto
+    administrativo. Essas classes não concedem permissão para credenciar participantes.
   -->
   <body class="page-details page-painel">
+
     <!--
-      Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-      insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos
-      locais funcione corretamente.
+      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
 
     <div class="painel-organizador">
+
       <!--
-        Ponto de montagem do menu do organizador. paineladm.js carrega includes/painel-adm.html e
-        destaca o link correspondente ao arquivo aberto. Este contêiner compartilha a navegação entre as
-        telas administrativas, sem aplicar controle de acesso.
+        Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
+        estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
+        depende de href coincidir com o nome do arquivo atual.
       -->
       <div id="painel-adm"></div>
 
-      <!--
-        Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-        principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam
-        sendo referências para âncoras e scripts.
-      -->
       <main class="painel-conteudo" id="conteudo-principal">
         <p class="painel-trilha">Painel / Credenciamento</p>
 
@@ -81,7 +78,11 @@
           <span class="painel-selo">Protótipo</span>
         </header>
 
-        <!-- Resumo -->
+        <!--
+          Quatro números independentes escritos no HTML. Trocar uma inscrição no histórico não
+          recalcula estes indicadores; qualquer ajuste demonstrativo precisa ser feito nos textos
+          correspondentes.
+        -->
         <section
           class="grade painel-estatisticas"
           aria-label="Resumo do credenciamento"
@@ -112,13 +113,8 @@
           </article>
         </section>
 
-        <!-- Leitura de QR Code + credenciamento manual -->
         <div class="grade painel-paineis">
-          <!--
-            Painel de Leitura de QR Code. aria-labelledby usa o título interno como nome acessível da
-            seção. Os dados e controles ilustram o fluxo de credenciamento; não há serviço de câmera,
-            busca ou gravação conectado a este bloco.
-          -->
+
           <section class="cartao" aria-labelledby="titulo-qr">
             <div class="cartao-conteudo">
               <h2 class="cartao-titulo" id="titulo-qr">Leitura de QR Code</h2>
@@ -126,16 +122,16 @@
                 Posicione o código do inscrito diante do leitor.
               </p>
 
+              <!--
+                Simulação visual de leitor feita com uma div e pseudoelementos CSS, sem vídeo ou
+                acesso à câmera. Iniciar leitura é type="button" sem listener; mudar a aparência não
+                habilita escaneamento.
+              -->
               <div class="leitor-qr">
                 <span class="leitor-linha"></span>
                 <span class="texto-auxiliar">Área ilustrativa de leitura</span>
               </div>
 
-              <!--
-                Agrupamento visual das ações relacionadas ao conteúdo anterior. Links navegam para seus
-                destinos e botões dependem do type e de eventuais scripts. O CSS cuida do alinhamento e
-                do espaçamento sem mudar a função dos elementos.
-              -->
               <div class="grupo-acoes grupo-acoes--painel">
                 <button class="btn-confirmacao" type="button">
                   Iniciar leitura
@@ -147,11 +143,6 @@
             </div>
           </section>
 
-          <!--
-            Painel de Credenciamento manual. aria-labelledby usa o título interno como nome acessível da
-            seção. Os dados e controles ilustram o fluxo de credenciamento; não há serviço de câmera,
-            busca ou gravação conectado a este bloco.
-          -->
           <section class="cartao" aria-labelledby="titulo-manual">
             <div class="cartao-conteudo">
               <h2 class="cartao-titulo" id="titulo-manual">
@@ -165,9 +156,11 @@
                 <label for="busca-participante"
                   >Buscar nome, CPF ou e-mail</label
                 >
+
                 <!--
-                  Controle de Buscar nome, CPF ou e-mail. Recebe texto; o placeholder é apenas uma dica
-                  e não substitui o rótulo.
+                  Campo editável sem rotina de pesquisa. O participante exibido abaixo é sempre
+                  Lucas Yuji, independentemente do termo. Alterar o ID não muda a busca atual, mas
+                  exige conferir label for e uma futura integração.
                 -->
                 <input
                   id="busca-participante"
@@ -176,6 +169,11 @@
                 />
               </div>
 
+              <!--
+                Resultado ilustrativo fixo com inscrição e estado Aguardando. Confirmar
+                credenciamento não tem ação implementada; alterar o selo só muda o texto de
+                apresentação.
+              -->
               <div class="participante-encontrado">
                 <div>
                   <strong class="participante-nome">Lucas Yuji</strong>
@@ -193,12 +191,6 @@
           </section>
         </div>
 
-        <!-- Histórico -->
-        <!--
-          Painel de Últimos credenciamentos. aria-labelledby usa o título interno como nome acessível da
-          seção. Os dados e controles ilustram o fluxo de credenciamento; não há serviço de câmera,
-          busca ou gravação conectado a este bloco.
-        -->
         <section class="cartao" aria-labelledby="titulo-ultimos">
           <div class="cartao-conteudo">
             <h2 class="cartao-titulo" id="titulo-ultimos">
@@ -209,11 +201,11 @@
             </p>
 
             <div class="tabela-rolagem">
+
               <!--
-                Tabela de dados organizada em cabeçalho e corpo. As colunas representam: Horário,
-                Participante, Inscrição, Método. thead reúne os títulos; tbody contém as linhas, cada
-                uma formada por células na mesma ordem. As linhas são exemplos definidos no HTML e não
-                são consultadas de um cadastro.
+                Histórico estático com cabeçalhos de coluna identificados por scope="col". Ao
+                acrescentar ou remover uma coluna, mantenha a mesma ordem de células em todas as
+                linhas; as ações acima não acrescentam registros aqui.
               -->
               <table class="tabela-painel">
                 <thead>
@@ -252,39 +244,39 @@
     </div>
 
     <!--
-      Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-      includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-      compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+      rodapé de todas as telas que o carregam.
     -->
     <div id="footer-container"></div>
 
-    <!-- Somente componentes compartilhados e tema -->
     <!--
-      Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-      de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários
-      que declaram um redirecionamento de demonstração.
+      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
+      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
     <!--
-      Menu compartilhado do organizador. O script carrega seu fragmento em um escopo próprio e
-      identifica o link da página atual. aria-current e a classe de seleção comunicam a posição no
-      painel.
+      Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
+      Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
+      os href no fragmento.
     -->
     <script src="assets/js/paineladm.js"></script>
 
     <!--
-      Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-      usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-      permanecem definidos no HTML.
+      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
+      rótulos acessíveis continuam definidos no HTML.
     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
+
     <!--
-      Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-      executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-      acrescentar regras de negócio.
+      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
+      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
     -->
     <script
       nomodule

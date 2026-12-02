@@ -1,72 +1,71 @@
 <!doctype html>
+
 <!--
-  Página inicial do EAS. Reúne o destaque, os atalhos de categorias e os seis cartões de eventos
-  definidos neste HTML. Os dados são exemplos estáticos; alterar um evento exige editar seu cartão e os
-  detalhes correspondentes.
+  HOME — Catálogo estático com destaque, cinco categorias e seis cartões A a F. Cada cartão navega
+  para evento.html?evento=LETRA; componente.js só usa a letra para trocar nome e título da aba.
+  Alterar títulos, locais ou períodos aqui não atualiza a descrição da página de detalhes.
 -->
 <html lang="pt-BR">
 
 <!--
-  Configuração do documento. charset UTF-8 permite acentos; viewport ajusta a referência de largura aos
-  dispositivos móveis. title identifica a aba e o histórico. As folhas de estilo e os scripts abaixo
-  definem a aparência e as interações desta tela.
+  Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a aba.
+  Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível do
+  conteúdo.
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EAS</title>
 
-  <!-- CSS compartilhado, nesta ordem -->
   <!--
-    Folhas de estilo compartilhadas. variaveis.css define os valores de tema, base.css estabelece regras
-    gerais, componentes.css estiliza os elementos reutilizáveis e layout.css organiza a estrutura. A
-    ordem de importação existente é preservada, pois regras posteriores podem complementar as
-    anteriores.
+    Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
+    um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
+    mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
   -->
   <link rel="stylesheet" href="assets/css/variaveis.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/componentes.css">
   <link rel="stylesheet" href="assets/css/layout.css">
 
-  <!-- Somente o layout exclusivo da Home -->
   <!--
-    Estilos exclusivos desta tela em assets/css/paginas/home.css. Complementam as folhas compartilhadas
-    com medidas, disposição e ajustes responsivos dos componentes apresentados nesta página.
+    Ajustes de home.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
+    suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
+    correspondente no CSS.
   -->
   <link rel="stylesheet" href="assets/css/paginas/home.css">
 
   <!--
-    Tema compartilhado. tema.js aplica o atributo data-theme no elemento html, atualiza o botão do
-    cabeçalho e usa localStorage para lembrar apenas a preferência visual. Se houver defer, o navegador
-    executa o arquivo após analisar o HTML.
+    Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
+    sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
+    repetir a inclusão cria listeners adicionais para o mesmo clique.
   -->
   <script src="assets/js/tema.js"></script>
 </head>
 
 <!--
-  Início do conteúdo visível. As classes do body, quando presentes, delimitam os ajustes de estilo desta
-  página. Cabeçalho, conteúdo e rodapé mantêm a ordem de leitura do documento.
+  page-home exibe os atalhos home-only de includes/header.html. Renomear essa classe exige atualizar
+  layout.css; ela representa o contexto visual da home e não um usuário autenticado.
 -->
 <body class="page-home">
-  <!-- Injetados por assets/js/componente.js -->
+
   <!--
-    Ponto de montagem do cabeçalho compartilhado. componente.js busca includes/header.html por fetch e
-    insere o fragmento neste elemento. Use um servidor HTTP para que o carregamento dos arquivos locais
-    funcione corretamente.
+    Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
+    aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
+    são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
   -->
   <div id="header-container"></div>
 
   <!--
-    Conteúdo principal desta tela. A organização em blocos facilita a leitura e oferece a região
-    principal às tecnologias assistivas. Classes controlam o layout; os IDs existentes continuam sendo
-    referências para âncoras e scripts.
+    Conteúdo próprio da home. Cabeçalho e rodapé chegam de fragmentos separados; mover estes blocos
+    para um include exigiria adaptar seus caminhos e a montagem. IDs de títulos dão nome às seções
+    por aria-labelledby.
   -->
   <main>
-    <!-- Destaque: estrutura exclusiva da Home -->
+
     <!--
-      Área de destaque da home. A imagem é representada pelo espaço reservado no link; o parâmetro
-      evento=A aponta para um exemplo da página de detalhes. As setas são controles visuais e não
-      possuem uma rotina de carrossel nesta versão.
+      Destaque com um link para o evento A e duas setas sem ação de carrossel. Alterar href troca o
+      exemplo aberto; colocar outra imagem no CSS muda a capa, sem acrescentar slides ou fazer as
+      setas funcionarem.
     -->
     <section class="destaque" aria-labelledby="hero-title">
       <h1 class="destaque-titulo" id="hero-title">Eventos em destaque</h1>
@@ -81,10 +80,10 @@
       </div>
     </section>
 
-    <!-- Componentes reutilizáveis: seção + cabeçalho + grade + cartão -->
     <!--
-      Atalhos das categorias apresentadas na home. Os links usam a âncora eventos para rolar até a
-      grade. As categorias não filtram os cartões: cada nome e ícone está definido diretamente no HTML.
+      Cada categoria leva à mesma âncora #eventos, sem filtrar o catálogo. Para mudar o destino,
+      ajuste href; renomear o ID eventos exige atualizar todos os atalhos desta página e os links
+      externos que o usam.
     -->
     <section class="secao secao--categorias" aria-labelledby="categories-title">
       <div class="secao-cabecalho">
@@ -119,9 +118,9 @@
     </section>
 
     <!--
-      Catálogo estático dos eventos A a F. Cada cartão contém indicação de gratuidade, espaço de imagem,
-      nome, local e período ilustrativo. O cartão inteiro é um link; o parâmetro da URL identifica o
-      exemplo aberto na tela de detalhes.
+      Seis cartões estáticos A a F. O cartão inteiro é um link; título, local, período e selo
+      precisam ser editados no seu próprio bloco. Novas letras fora de A a F continuam usando A nos
+      detalhes até que componente.js seja adaptado.
     -->
     <section class="secao secao--eventos" id="eventos" aria-labelledby="events-title">
       <div class="secao-cabecalho">
@@ -130,6 +129,11 @@
       </div>
       <div class="grade grade--eventos">
         <a href="evento.html?evento=A" class="cartao cartao--evento">
+          <!--
+            Área ilustrativa do cartão, com texto de imagem reservada e selo Gratuito. Alterar só
+            esse texto ou a cor não carrega uma imagem nem configura preço; os tamanhos e o
+            posicionamento estão em home.css.
+          -->
           <div class="cartao-imagem">
             <span class="etiqueta etiqueta--evento"><ion-icon name="star" aria-hidden="true"></ion-icon> Gratuito</span>
             <span>Imagem<br>Evento A</span>
@@ -207,29 +211,29 @@
   </main>
 
   <!--
-    Ponto de montagem do rodapé e dos diálogos institucionais. componente.js carrega
-    includes/footer.html neste contêiner e registra a abertura dos modais. Alterar o fragmento
-    compartilhado atualiza seu conteúdo em todas as telas que o utilizam.
+    Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
+    montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
+    rodapé de todas as telas que o carregam.
   -->
   <div id="footer-container"></div>
 
-  
   <!--
-    Interações compartilhadas. componente.js carrega cabeçalho e rodapé, controla menu móvel, exibição
-    de senha e diálogos institucionais. Também adapta o título do exemplo de evento e os formulários que
-    declaram um redirecionamento de demonstração.
+    Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no fim
+    do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
+    procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
   -->
   <script src="./assets/js/componente.js"></script>
+
   <!--
-    Biblioteca visual Ionicons carregada pela CDN. O arquivo module registra os elementos ion-icon
-    usados na interface. Os ícones dependem dessa biblioteca; seus nomes e atributos de acessibilidade
-    permanecem definidos no HTML.
+    Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
+    outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus rótulos
+    acessíveis continuam definidos no HTML.
   -->
   <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+
   <!--
-    Versão alternativa do Ionicons para navegadores sem suporte a módulos. O atributo nomodule evita
-    executá-la em navegadores que utilizam a versão module. Este carregamento fornece ícones, sem
-    acrescentar regras de negócio.
+    Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a versão
+    module em navegadores modernos; retirar esse atributo permite carregar ambas.
   -->
   <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>

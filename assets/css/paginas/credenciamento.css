@@ -1,410 +1,1124 @@
 /*
- * Ajustes da página credenciamento. Este arquivo complementa os estilos globais; deve ser
- * carregado depois de variaveis, base, componentes e layout.
+ * CREDENCIAMENTO — Usado por credenciamento.html. Apresenta estatísticas, leitor ilustrativo, busca
+ * manual e histórico. A página não carrega um script de credenciamento: campos e botões são uma
+ * demonstração visual.
  */
-
-/* ============================================================
-   EAS — CREDENCIAMENTO (painel do organizador)
-   Somente regras específicas desta página.
-   Cartão, grade, botões, campo e etiqueta vêm de componentes.css.
-   Todas as cores vêm de variaveis.css.
-   ============================================================ */
 
 /*
- * ESTRUTURA: menu lateral + conteúdo
+ * Divide menu e conteúdo em 190px mais coluna flexível. A largura máxima de 1040px centraliza o
+ * painel; aumentar a lateral deixa menos espaço para os cartões.
  */
 .painel-organizador {
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Distribui as colunas usando 190px minmax(0, 1fr). Unidades fr repartem o espaço livre; mínimos
+   * maiores reservam largura e podem exigir adaptação em telas menores.
+   */
   grid-template-columns: 190px minmax(0, 1fr);
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Limita a largura a 1040px. A caixa ainda pode ficar menor; aumentar o limite só amplia
+   * elementos que alcançarem esse máximo.
+   */
   max-width: 1040px;
+  /*
+   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
+   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
+   */
   margin: 0 auto;
-  
+
 }
 
+/*
+ * Coluna principal do credenciamento. Seu min-width e seus recuos mantêm tabelas e cartões dentro
+ * da grade.
+ */
 .painel-conteudo {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 20px;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
+  /*
+   * Define recuo interno de 24px em cima/embaixo e 28px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 24px 28px;
 }
 
 /*
- * MENU LATERAL
+ * Estilos de uma variante de menu com .painel-lateral e .painel-menu, classes ausentes no fragmento
+ * atual. O menu presente usa #painel-adm, estilizado em layout.css; alterar esta variante não muda
+ * os links carregados.
  */
 .painel-lateral {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 14px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 14px;
+  /*
+   * Define recuo interno de 26px em cima, 0 nas laterais e 18px embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 26px 0 18px;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
 }
 
 /*
- * Textos e hierarquia visual: tamanho, peso e espaçamento diferenciam títulos e explicações. O
- * nível semântico do título deve vir do HTML, não do tamanho da fonte.
+ * Título da variante de menu lateral de credenciamento. Essa estrutura não está no fragmento
+ * administrativo atual.
  */
 .painel-lateral-titulo {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Define recuo interno de 0 em cima/embaixo e 20px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 0 20px;
+  /*
+   * Define o tamanho das letras ou do ícone em 11px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 11px;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
+  /*
+   * Ajusta a distância entre letras em 0.04em. Aumentar espaça o rótulo e amplia sua largura; esse
+   * ajuste acompanha a fonte quando usa em.
+   */
   letter-spacing: 0.04em;
+  /*
+   * Exibe as letras em maiúsculas sem modificar o texto armazenado no HTML. Remover volta a mostrar
+   * a capitalização original.
+   */
   text-transform: uppercase;
 }
 
 /*
- * Navegação: organiza os links e o contexto selecionado. O estado de menu aberto é aplicado
- * pelo JavaScript; as regras determinam como ele aparece.
+ * Lista da variante de menu lateral desta folha. O menu montado hoje usa a estrutura de
+ * #painel-adm.
  */
 .painel-menu {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 4px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 4px;
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Retira marcadores visuais de lista. A estrutura semântica continua no HTML; mudar para disc
+   * devolve marcadores quando o elemento for exibido como item.
+   */
   list-style: none;
 }
 
+/*
+ * Áreas de navegação da variante .painel-menu. A borda transparente reserva o espaço do destaque de
+ * seleção.
+ */
 .painel-menu a {
+  /*
+   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
+   * regra devolve o display definido pelas demais folhas ou pelo navegador.
+   */
   display: block;
+  /*
+   * Define recuo interno de 12px em cima/embaixo e 20px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 12px 20px;
+  /*
+   * Define borda esquerda com 3px solid transparent. Aumentar a espessura reforça o divisor e ocupa
+   * mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-left: 3px solid transparent;
+  /*
+   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 14px;
 }
 
+/*
+ * Retorno visual do link da variante de menu sob o ponteiro.
+ */
 .painel-menu a:hover {
+  /*
+   * Mistura as cores e proporções indicadas em sRGB. Aumentar a parcela de destaque intensifica a
+   * diferença do selo ou painel em relação à superfície.
+   */
   background: color-mix(in srgb, var(--marca-primaria) 8%, transparent);
 }
 
 /*
- * Acessibilidade: preserva rótulos e foco para navegação por teclado ou leitores de tela.
- * Ocultar visualmente um texto não deve removê-lo da informação acessível.
+ * Contorno de foco do link na variante de menu de credenciamento.
  */
 .painel-menu a:focus-visible {
+  /*
+   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
+   * Aumentar a espessura torna o estado ativo mais evidente.
+   */
   outline: 2px solid var(--marca-hover);
+  /*
+   * Afasta o contorno da borda em -2px, posicionando-o para dentro. Mudar altera a distância
+   * visual, sem deslocar o elemento.
+   */
   outline-offset: -2px;
 }
 
+/*
+ * Destaque da página atual na variante .painel-menu. Depende do atributo aria-current; essa lista
+ * não está no fragmento atual.
+ */
 .painel-menu a[aria-current="page"] {
+  /*
+   * Troca a cor da borda esquerda usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-left-color: var(--marca-primaria);
+  /*
+   * Mistura as cores e proporções indicadas em sRGB. Aumentar a parcela de destaque intensifica a
+   * diferença do selo ou painel em relação à superfície.
+   */
   background: color-mix(in srgb, var(--marca-primaria) 12%, var(--fundo-elevado));
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
 }
 
 /*
- * Rodapé: mantém marca e links de apoio alinhados e permite reorganizá-los conforme a largura
- * da tela.
+ * Informação inferior da variante de menu lateral, separada por uma borda.
  */
 .painel-lateral-rodape {
+  /*
+   * Absorve espaço livre pela margem superior. Em um contêiner flex, pode empurrar a caixa para a
+   * extremidade oposta; trocar por medida fixa perde esse ajuste.
+   */
   margin-top: auto;
+  /*
+   * Define recuo interno de 14px em cima, 20px nas laterais e 0 embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 14px 20px 0;
+  /*
+   * Define borda superior com 1px solid var(--borda-padrao). Aumentar a espessura reforça o divisor
+   * e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-top: 1px solid var(--borda-padrao);
+  /*
+   * Define o tamanho das letras ou do ícone em 11px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 11px;
 }
 
 /*
- * CABEÇALHO DA PÁGINA
+ * Identificação textual Painel/Credenciamento. A tipografia a distingue do título principal.
  */
 .painel-trilha {
+  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Define o tamanho das letras ou do ícone em 11px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 11px;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
+  /*
+   * Ajusta a distância entre letras em 0.04em. Aumentar espaça o rótulo e amplia sua largura; esse
+   * ajuste acompanha a fonte quando usa em.
+   */
   letter-spacing: 0.04em;
+  /*
+   * Exibe as letras em maiúsculas sem modificar o texto armazenado no HTML. Remover volta a mostrar
+   * a capitalização original.
+   */
   text-transform: uppercase;
 }
 
+/*
+ * Alinha título, explicação e selo. O selo identifica a apresentação do protótipo; não controla
+ * permissões de uso.
+ */
 .painel-cabecalho {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Alinha os filhos no início transversal do flex. Em linha, ficam no topo; em coluna, ficam à
+   * esquerda neste documento.
+   */
   align-items: flex-start;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 16px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 16px;
 }
 
+/*
+ * Título do credenciamento dentro da linha de cabeçalho. O recuo é ajustado para a explicação que
+ * vem abaixo.
+ */
 .painel-cabecalho .pagina-evento-titulo {
+  /*
+   * Define margem inferior de 6px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-bottom: 6px;
 }
 
+/*
+ * Selo Protótipo no cabeçalho do credenciamento. Não representa um estado consultado no servidor.
+ */
 .painel-selo {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Define o tamanho das letras ou do ícone em 11px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 11px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
+  /*
+   * Ajusta a distância entre letras em 0.04em. Aumentar espaça o rótulo e amplia sua largura; esse
+   * ajuste acompanha a fonte quando usa em.
+   */
   letter-spacing: 0.04em;
+  /*
+   * Exibe as letras em maiúsculas sem modificar o texto armazenado no HTML. Remover volta a mostrar
+   * a capitalização original.
+   */
   text-transform: uppercase;
 }
 
 /*
- * CARTÕES DO PAINEL: fundo claro em vez do cinza padrão
- */
-/*
- * Cartões e painéis: agrupam informações relacionadas usando fundo, borda e espaçamento. Essas
- * caixas visuais complementam a estrutura semântica do HTML.
+ * Define superfície e sombra para cartões somente dentro do conteúdo. As estatísticas retiram a
+ * sombra em uma regra mais específica; alterar a sombra base não modifica esses cartões.
  */
 .painel-conteudo .cartao {
+  /*
+   * Arredonda os cantos com 8px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 8px;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Usa o valor de --sombra-elevacao. Mudar os deslocamentos, desfoque ou opacidade altera a
+   * profundidade visual sem reservar espaço no fluxo.
+   */
   box-shadow: var(--sombra-elevacao);
 }
 
+/*
+ * Conteúdo interno dos cartões do credenciamento. Recuos e crescimento permitem alinhar as áreas de
+ * ações.
+ */
 .painel-conteudo .cartao-conteudo {
+  /*
+   * Tenta ocupar a altura de referência; a porcentagem precisa de uma altura resolvida no
+   * contêiner. Trocar por medida fixa força outra altura.
+   */
   height: 100%;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
+  /*
+   * Define recuo interno de 18px em cima/embaixo e 20px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 18px 20px;
 }
 
+/*
+ * Subtítulos dos painéis do credenciamento. O seletor exige a tag h2 com a classe de título.
+ */
 .painel-conteudo h2.cartao-titulo {
+  /*
+   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 18px;
 }
 
 /*
- * RESUMO
+ * Apresenta quatro indicadores na mesma linha. repeat(4,...) define a quantidade de colunas e não a
+ * quantidade de dados; os totais continuam escritos no HTML.
  */
 .painel-estatisticas {
+  /*
+   * Cria 4 colunas com a medida repetida. Alterar 4 muda quantos itens cabem por linha; mínimos
+   * maiores podem exigir mais largura.
+   */
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 16px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 16px;
 }
 
+/*
+ * Variação de cartão para cada indicador. A borda e a ausência de sombra o diferenciam dos demais
+ * painéis.
+ */
 .painel-conteudo .cartao--estatistica {
+  /*
+   * Define contorno inteiro com 1px solid var(--borda-padrao). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border: 1px solid var(--borda-padrao);
+  /*
+   * Retira a sombra própria, mesmo quando a classe compartilhada define uma. Remover esta
+   * sobrescrita pode devolver a sombra da base.
+   */
   box-shadow: none;
 }
 
+/*
+ * Distância entre o rótulo e o número em cada indicador do credenciamento.
+ */
 .cartao--estatistica .cartao-conteudo {
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 6px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 6px;
 }
 
+/*
+ * Nome do indicador, como Inscritos ou Aguardando. O tamanho conserva hierarquia abaixo do número.
+ */
 .cartao--estatistica .cartao-legenda {
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
 }
 
+/*
+ * Número principal do indicador. A cor e o tamanho o destacam, sem calcular seu conteúdo.
+ */
 .cartao--estatistica .cartao-dado {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Define o tamanho das letras ou do ícone em 26px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 26px;
 }
 
 /*
- * QR CODE + MANUAL
+ * Coloca leitor e confirmação manual em duas colunas. .leitor-qr e seus pseudoelementos desenham um
+ * cenário de leitura; nenhuma câmera ou decodificação é ativada por estas regras.
  */
 .painel-paineis {
+  /*
+   * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
+   * maiores podem exigir mais largura.
+   */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 16px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 16px;
 }
 
+/*
+ * Área ilustrativa de câmera feita com caixas CSS. Sua grade separa o espaço do leitor da legenda.
+ */
 .leitor-qr {
+  /*
+   * Mantém o espaço do elemento no fluxo e cria referência para descendentes absolutos. Remover
+   * pode deslocar avatares, selos ou decoração posicionada.
+   */
   position: relative;
+  /*
+   * Cria uma grade para os filhos diretos. As colunas, áreas e distâncias abaixo definem suas
+   * posições; trocar display desativa esse posicionamento.
+   */
   display: grid;
+  /*
+   * Separa uma linha flexível e outra dimensionada pelo conteúdo. Alterar a ordem troca qual área
+   * cresce e qual mantém a altura necessária ao texto.
+   */
   grid-template-rows: 1fr auto;
+  /*
+   * Reserva ao menos 170px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
+   * acrescenta espaço quando houver pouco conteúdo.
+   */
   min-height: 170px;
+  /*
+   * Define recuo interno de 16px em cima/embaixo e 20px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 16px 20px;
+  /*
+   * Arredonda os cantos com 8px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 8px;
+  /*
+   * Usa o fundo da página para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-pagina);
 }
 
 /*
- * Marcadores do topo e linha de leitura (ilustrativos)
+ * Traços decorativos do leitor ilustrativo. Ambos dependem de content e usam o leitor como
+ * referência de posição.
  */
 .leitor-qr::before,
 .leitor-qr::after {
+  /*
+   * Cria o pseudoelemento vazio usado como decoração. Retirar content impede a geração desse
+   * ::before/::after.
+   */
   content: "";
+  /*
+   * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
+   * top/left/right desloca a caixa sem reservar espaço.
+   */
   position: absolute;
+  /*
+   * Define o afastamento do topo em 24px, conforme a referência de position. Aumentar desloca a
+   * caixa a partir dessa borda; em position:static a propriedade não atua.
+   */
   top: 24px;
+  /* Define a largura em 20px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 20px;
+  /*
+   * Define a altura em 3px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 3px;
+  /*
+   * Arredonda os cantos com 2px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 2px;
-  background: var(--marca-primaria);
-}
-
-.leitor-qr::before {
-  left: 26%;
-}
-
-.leitor-qr::after {
-  left: 64%;
-}
-
-.leitor-linha {
-  align-self: center;
-  justify-self: center;
-  width: 60%;
-  height: 2px;
+  /*
+   * Usa a cor principal da marca para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--marca-primaria);
 }
 
 /*
- * Campos e formulários: organiza rótulos, entradas e opções. Bordas e espaçamentos ajudam a
- * distinguir o campo sem depender somente da cor.
+ * Posição do primeiro traço da ilustração. O percentual desloca a marca dentro da largura do
+ * leitor.
+ */
+.leitor-qr::before {
+  /*
+   * Define o afastamento da borda esquerda em 26%, conforme a referência de position. Aumentar
+   * desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
+   */
+  left: 26%;
+}
+
+/*
+ * Posição do segundo traço da ilustração. O percentual o mantém afastado da marca inicial.
+ */
+.leitor-qr::after {
+  /*
+   * Define o afastamento da borda esquerda em 64%, conforme a referência de position. Aumentar
+   * desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
+   */
+  left: 64%;
+}
+
+/*
+ * Linha horizontal que sugere a área de leitura. É decoração estática e não acompanha uma câmera.
+ */
+.leitor-linha {
+  /*
+   * Alinha somente este item em center no eixo de blocos da grade ou transversal do flex. Só tem
+   * efeito quando o pai estabelece um desses layouts.
+   */
+  align-self: center;
+  /*
+   * Alinha somente esta caixa em center no eixo de leitura de uma célula de grade. Não reposiciona
+   * itens de um contêiner flex.
+   */
+  justify-self: center;
+  /*
+   * Define a largura em 60%, proporcional ao bloco de referência. Aumentar amplia a caixa e pode
+   * comprimir os elementos ao lado.
+   */
+  width: 60%;
+  /*
+   * Define a altura em 2px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
+  height: 2px;
+  /*
+   * Usa a cor principal da marca para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
+  background: var(--marca-primaria);
+}
+
+/*
+ * Rótulo da consulta manual dentro do credenciamento. Este ajuste não alcança campos de outras
+ * telas.
  */
 .painel-conteudo .campo-formulario>label {
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
+/*
+ * Entrada da consulta manual com fundo preenchido e cantos suaves. Não existe filtro implementado
+ * nessa tela.
+ */
 .painel-conteudo .campo-formulario>input {
+  /*
+   * Define recuo interno de 10px em cima/embaixo e 12px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 10px 12px;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
+  /*
+   * Arredonda os cantos com 6px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 6px;
+  /*
+   * Usa o fundo da página para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-pagina);
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
 }
 
+/*
+ * Apresenta o participante de exemplo e o selo de espera lado a lado. A cor de
+ * .etiqueta--aguardando vem de uma mistura da paleta; não corresponde a uma consulta da busca.
+ */
 .participante-encontrado {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Alinha os filhos no início transversal do flex. Em linha, ficam no topo; em coluna, ficam à
+   * esquerda neste documento.
+   */
   align-items: flex-start;
+  /*
+   * Distribui o espaço livre entre os itens, mantendo os extremos nas bordas. Aumentar o conteúdo
+   * reduz esses intervalos; mudar para center agrupa os itens.
+   */
   justify-content: space-between;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 12px;
+  /*
+   * Define recuo interno de 14px em cima/embaixo e 16px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 14px 16px;
+  /*
+   * Arredonda os cantos com 8px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
+   */
   border-radius: 8px;
+  /*
+   * Usa o fundo da página para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background: var(--fundo-pagina);
 }
 
+/*
+ * Nome do participante ilustrativo encontrado. A regra altera só a apresentação do texto.
+ */
 .participante-nome {
+  /*
+   * Define o tamanho das letras ou do ícone em 15px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 15px;
 }
 
+/*
+ * Número e situação da inscrição exibidos abaixo do nome. O recuo mantém os dois níveis separados.
+ */
 .participante-encontrado .texto-auxiliar {
+  /*
+   * Define margem superior de 4px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
+   */
   margin-top: 4px;
 }
 
+/*
+ * Selo de espera no resultado demonstrativo. A mistura de cores preserva a superfície do tema
+ * ativo.
+ */
 .etiqueta--aguardando {
+  /*
+   * Mistura as cores e proporções indicadas em sRGB. Aumentar a parcela de destaque intensifica a
+   * diferença do selo ou painel em relação à superfície.
+   */
   background: color-mix(in srgb, var(--aviso) 22%, var(--fundo-elevado));
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
 }
 
 /*
- * Botões ocupam a largura do cartão e ficam no rodapé dele
- */
-/*
- * Controles de ação: estabelece tamanho, alinhamento e aparência dos botões ou links. A classe
- * CSS não muda a função HTML: navegar usa a; enviar usa button type=submit.
+ * Distribui as ações por larguras iguais e mantém os controles na mesma linha. O bloco até 480px
+ * libera quebra para que cada ação possa ocupar a linha inteira.
  */
 .grupo-acoes--painel {
+  /*
+   * Mantém todos os itens em uma única linha de flex. Liberar wrap permite quebra e pode aumentar a
+   * altura do grupo.
+   */
   flex-wrap: nowrap;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 10px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
   gap: 10px;
+  /*
+   * Absorve espaço livre pela margem superior. Em um contêiner flex, pode empurrar a caixa para a
+   * extremidade oposta; trocar por medida fixa perde esse ajuste.
+   */
   margin-top: auto;
 }
 
+/*
+ * Todos os controles diretamente no grupo de ações do credenciamento. Compartilham a divisão do
+ * espaço, sejam links ou botões.
+ */
 .grupo-acoes--painel>* {
+  /*
+   * Usa 1 1 0 como crescimento, encolhimento e tamanho base no eixo principal. Mudar os fatores
+   * redistribui espaço; a quebra depende também de flex-wrap.
+   */
   flex: 1 1 0;
+  /*
+   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
+   * textos ou campos empurrarem a coluna para fora.
+   */
   min-width: 0;
 }
 
 /*
- * TABELA
- */
-/*
- * Dados tabulares: separa cabeçalhos, células e linhas para facilitar a leitura. O contêiner
- * com overflow permite rolar tabelas largas em telas pequenas.
+ * Mantém a rolagem horizontal do histórico dentro do cartão. white-space:nowrap preserva cada
+ * célula em uma linha, podendo exigir rolagem em telas menores.
  */
 .tabela-rolagem {
+  /*
+   * Oferece rolagem horizontal somente quando o conteúdo excede a largura. Retirar pode fazer a
+   * tabela ou menu ultrapassar a página.
+   */
   overflow-x: auto;
 }
 
+/*
+ * Estrutura da tabela de últimos credenciamentos. A rolagem fica no contêiner externo.
+ */
 .tabela-painel {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Une bordas vizinhas das células da tabela. Trocar collapse por separate separa contornos e
+   * permite espaçamento entre células.
+   */
   border-collapse: collapse;
+  /*
+   * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 13px;
+  /*
+   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+   */
   text-align: left;
 }
 
+/*
+ * Bordas e recuos comuns às células do histórico. nowrap pode exigir rolagem horizontal.
+ */
 .tabela-painel th,
 .tabela-painel td {
+  /*
+   * Define recuo interno de 10px em cima/embaixo e 8px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 10px 8px;
+  /*
+   * Define borda inferior com 1px solid var(--borda-padrao). Aumentar a espessura reforça o divisor
+   * e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border-bottom: 1px solid var(--borda-padrao);
+  /*
+   * Impede quebra automática do texto em espaços. Remover permite mais linhas; manter pode exigir
+   * rolagem ou reticências em caixas estreitas.
+   */
   white-space: nowrap;
 }
 
+/*
+ * Rótulos de coluna do histórico. A tipografia secundária os diferencia dos registros.
+ */
 .tabela-painel th {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal.
+   */
   font-size: 12px;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
 }
 
+/*
+ * Última linha de dados do histórico. Retira seu divisor para não repetir a borda na base do
+ * cartão.
+ */
 .tabela-painel tbody tr:last-child td {
+  /*
+   * Remove a borda inferior. Definir espessura e estilo devolve o contorno e pode reduzir a área
+   * interna útil.
+   */
   border-bottom: 0;
 }
 
+/*
+ * Horário do registro no histórico. O destaque visual não representa atualização em tempo real.
+ */
 .tabela-hora {
+  /*
+   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--marca-hover);
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
 /*
- * Destaque de eventos: dimensiona a área principal e seus controles. Camadas posicionadas
- * permitem colocar título sobre a imagem sem alterar o conteúdo salvo.
+ * Célula com texto que deve ter mais ênfase, como o participante no histórico.
  */
 .tabela-destaque {
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
 }
 
 /*
- * RESPONSIVO
- */
-/*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 850px, empilha menu e conteúdo, reduz estatísticas a duas colunas e empilha os painéis. As
+ * regras móveis de .painel-menu abaixo só afetam a variante de menu, ausente no HTML atual.
  */
 @media (max-width: 850px) {
+  /*
+   * Até 850px de largura: grade externa do credenciamento, responsável pela relação entre menu e
+   * área principal.
+   */
   .painel-organizador {
+    /*
+     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
+     * lado e reduz a largura disponível para cada um.
+     */
     grid-template-columns: minmax(0, 1fr);
+    /* Reserva 30px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-bottom: 30px;
   }
 
+  /*
+   * Até 850px de largura: coluna principal do credenciamento. Seu min-width e seus recuos mantêm
+   * tabelas e cartões dentro da grade.
+   */
   .painel-conteudo {
+    /*
+     * Define recuo interno de 20px em cima, 18px nas laterais e 0 embaixo. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 20px 18px 0;
   }
 
   /*
-   * Menu lateral vira uma faixa horizontal rolável
+   * Até 850px de largura: variante do menu de credenciamento. As regras só atuam se o HTML incluir
+   * esta classe.
    */
   .painel-lateral {
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 8px. Aumentar afasta os filhos e reduz
+     * o espaço que sobra para seu conteúdo.
+     */
     gap: 8px;
+    /*
+     * Define recuo interno de 14px em cima, 0 nas laterais e 0 embaixo. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 14px 0 0;
   }
 
+  /*
+   * Até 850px de largura: lista da variante de menu lateral desta folha. O menu montado hoje usa a
+   * estrutura de #painel-adm.
+   */
   .painel-menu {
+    /*
+     * Organiza os filhos no eixo principal horizontal deste documento. Trocar por column empilha os
+     * itens e muda a orientação dos alinhamentos.
+     */
     flex-direction: row;
+    /*
+     * Define distância entre linhas/colunas ou itens flex em 0. Aumentar afasta os filhos e reduz o
+     * espaço que sobra para seu conteúdo.
+     */
     gap: 0;
+    /*
+     * Oferece rolagem horizontal somente quando o conteúdo excede a largura. Retirar pode fazer a
+     * tabela ou menu ultrapassar a página.
+     */
     overflow-x: auto;
   }
 
+  /*
+   * Até 850px de largura: áreas de navegação da variante .painel-menu. A borda transparente reserva
+   * o espaço do destaque de seleção.
+   */
   .painel-menu a {
+    /*
+     * Define recuo interno de 10px em cima/embaixo e 16px nas laterais. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 10px 16px;
+    /*
+     * Remove a borda esquerda. Definir espessura e estilo devolve o contorno e pode reduzir a área
+     * interna útil.
+     */
     border-left: 0;
+    /*
+     * Define borda inferior com 3px solid transparent. Aumentar a espessura reforça o divisor e
+     * ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+     */
     border-bottom: 3px solid transparent;
+    /*
+     * Impede quebra automática do texto em espaços. Remover permite mais linhas; manter pode exigir
+     * rolagem ou reticências em caixas estreitas.
+     */
     white-space: nowrap;
   }
 
+  /*
+   * Até 850px de largura: destaque da página atual na variante .painel-menu. Depende do atributo
+   * aria-current; essa lista não está no fragmento atual.
+   */
   .painel-menu a[aria-current="page"] {
+    /*
+     * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
+     * espessura/estilo; mudar afeta o realce deste estado.
+     */
     border-bottom-color: var(--marca-primaria);
   }
 
+  /*
+   * Até 850px de largura: informação inferior da variante de menu lateral, separada por uma borda.
+   */
   .painel-lateral-rodape {
+    /*
+     * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
+     * Trocar o valor volta a reservar espaço para ele.
+     */
     display: none;
   }
 
+  /*
+   * Até 850px de largura: grade dos indicadores de credenciamento. A quantidade de colunas depende
+   * do contexto de largura.
+   */
   .painel-estatisticas {
+    /*
+     * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
+     * maiores podem exigir mais largura.
+     */
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /*
+   * Até 850px de largura: distribuição entre a ilustração do leitor e a confirmação manual.
+   */
   .painel-paineis {
+    /*
+     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
+     * lado e reduz a largura disponível para cada um.
+     */
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Até 480px, permite quebra das ações e dá uma linha inteira a cada controle. Alterar flex-basis
+ * para um valor menor volta a permitir botões lado a lado.
  */
 @media (max-width: 480px) {
+  /*
+   * Até 480px de largura: grupo de ações do credenciamento. O layout determina se cada controle
+   * compartilha uma linha ou ocupa a sua.
+   */
   .grupo-acoes--painel {
+    /*
+     * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
+     * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
+     */
     flex-wrap: wrap;
   }
 
+  /*
+   * Até 480px de largura: todos os controles diretamente no grupo de ações do credenciamento.
+   * Compartilham a divisão do espaço, sejam links ou botões.
+   */
   .grupo-acoes--painel>* {
+    /*
+     * Usa 100% do eixo principal como base do item, fazendo cada ação buscar uma linha no flex
+     * horizontal atual. Diminuir pode voltar a permitir ações lado a lado.
+     */
     flex-basis: 100%;
   }
 }

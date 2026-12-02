@@ -1,228 +1,574 @@
 /*
- * Ajustes da página certificados. Este arquivo complementa os estilos globais; deve ser
- * carregado depois de variaveis, base, componentes e layout.
+ * CERTIFICADOS — Usado por certificados.html. Estiliza busca e tabela demonstrativas; não há
+ * JavaScript de filtro nem arquivo PDF associado à ação de download atual.
  */
-
-/* ============================================================
-   EAS — CERTIFICADOS
-   Visual limpo, flat e adaptado para Modo Claro/Escuro.
-   ============================================================ */
 
 /*
- * Layout principal
+ * Faz o conteúdo crescer dentro da coluna do body e reserva recuo ao redor da tabela.
+ * .certificados-container limita a largura a 800px; aumentar esse máximo amplia busca e tabela
+ * juntas.
  */
 .certificados-main {
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
+   * os eixos usados pelos alinhamentos.
+   */
   flex-direction: column;
+  /*
+   * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível. Trocar
+   * por 0 impede esse crescimento automático.
+   */
   flex: 1;
+  /*
+   * Define recuo interno de 40px em cima, 20px nas laterais e 60px embaixo. Aumentar reduz a área
+   * interna útil quando a largura externa permanece limitada.
+   */
   padding: 40px 20px 60px;
 }
 
+/*
+ * Coluna que mantém busca e tabela com a mesma largura e alinhamento.
+ */
 .certificados-container {
-  width: 100%;
-  max-width: 800px;
   /*
-   * Um pouco mais estreito para ficar igual ao print
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
+  width: 100%;
+  /*
+   * Limita a largura a 800px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
+   * que alcançarem esse máximo.
+   */
+  max-width: 800px;
+
+  /*
+   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
+   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
    */
   margin: 0 auto;
 }
 
 /*
- * Título principal
+ * Título da listagem de certificados. Seu espaço inferior o separa da caixa de consulta.
  */
 .page-title {
+  /*
+   * Define o tamanho das letras ou do ícone em 1.3rem. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   font-size: 1.3rem;
+  /*
+   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 700;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Define espaço externo de 0 em cima, 0 à direita, 24px embaixo e 0 à esquerda. Mudar afasta ou
+   * aproxima a caixa dos elementos vizinhos.
+   */
   margin: 0 0 24px 0;
 }
 
 /*
- * Caixa de busca cinza arredondada (Estilo Flat)
+ * Organiza lupa e entrada na mesma caixa. focus-within colore a borda quando o input recebe foco; a
+ * borda transparente inicial reserva a mesma espessura e evita deslocamento ao focar.
  */
 .search-certificados-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background-color: var(--fundo-elevado);
   /*
-   * Cinza claro no modo claro, escuro no dark
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
+  display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
+  align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
+   * o espaço que sobra para seu conteúdo.
+   */
+  gap: 12px;
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
+  background-color: var(--fundo-elevado);
+
+  /*
+   * Arredonda os cantos com 6px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
+   * dimensões.
    */
   border-radius: 6px;
+
   /*
-   * Borda mais sutil que o cartão
+   * Define recuo interno de 8px em cima/embaixo e 16px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
    */
   padding: 8px 16px;
-  margin-bottom: 24px;
-  border: 1px solid transparent;
   /*
-   * Reserva espaço para borda no modo escuro
+   * Define margem inferior de 24px. Aumentar afasta os elementos nessa direção; zerar aproxima os
+   * blocos.
    */
+  margin-bottom: 24px;
+  /*
+   * Define contorno inteiro com 1px solid transparent. Aumentar a espessura reforça o divisor e
+   * ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
+  border: 1px solid transparent;
+
 }
 
 /*
- * Efeito ao clicar na busca
- */
-/*
- * Acessibilidade: preserva rótulos e foco para navegação por teclado ou leitores de tela.
- * Ocultar visualmente um texto não deve removê-lo da informação acessível.
+ * Realça a caixa externa quando a entrada de consulta recebe foco. O elemento externo não precisa
+ * receber foco diretamente.
  */
 .search-certificados-box:focus-within {
+  /*
+   * Troca a cor das bordas usando a cor principal da marca. Não cria uma borda sem
+   * espessura/estilo; mudar afeta o realce deste estado.
+   */
   border-color: var(--marca-primaria);
 }
 
+/*
+ * Lupa da consulta de certificados. Mantém o tamanho enquanto a entrada usa o espaço restante.
+ */
 .search-icon {
+  /*
+   * Define o tamanho das letras ou do ícone em 1.3rem. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   font-size: 1.3rem;
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
+   * os vizinhos, mas pode comprimir o ícone ou controle.
+   */
   flex-shrink: 0;
 }
 
+/*
+ * Área flexível que envolve a entrada de consulta e seu rótulo acessível.
+ */
 .search-input-wrapper {
+  /*
+   * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível. Trocar
+   * por 0 impede esse crescimento automático.
+   */
   flex: 1;
+  /*
+   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
+   * depender das propriedades flex.
+   */
   display: flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
 }
 
+/*
+ * Retira a borda própria da entrada e usa a caixa externa para indicar o foco. Modificar o texto
+ * digitado não filtra a tabela na implementação atual.
+ */
 .search-input-wrapper input {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: none;
+  /*
+   * Mantém o fundo transparente, deixando aparecer a superfície ancestral. Aplicar uma cor sólida
+   * cria uma área preenchida.
+   */
   background: transparent;
+  /*
+   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
+   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
+   */
   outline: none;
+  /*
+   * Define o tamanho das letras ou do ícone em 0.95rem. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   font-size: 0.95rem;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
 }
 
+/*
+ * Orientação da consulta enquanto a entrada estiver vazia. A cor não implementa filtro da tabela.
+ */
 .search-input-wrapper input::placeholder {
+  /*
+   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-secundario);
+  /*
+   * Mostra a caixa e seus descendentes com opacidade total. Reduzir torna todo o conjunto mais
+   * transparente, incluindo texto e ícones.
+   */
   opacity: 1;
 }
 
 /*
- * Acessibilidade
+ * Oculta o rótulo somente na apresentação visual, mantendo seu texto para leitores de tela. Trocar
+ * por display:none remove essa identificação da árvore acessível.
  */
 .sr-only {
+  /*
+   * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
+   * top/left/right desloca a caixa sem reservar espaço.
+   */
   position: absolute;
+  /*
+   * Reduz a caixa visual a 1px para ocultação acessível, junto do recorte. Aumentar sem rever o
+   * recorte pode expor o conteúdo.
+   */
   width: 1px;
+  /*
+   * Define a altura em 1px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
+   * ultrapassar esse limite.
+   */
   height: 1px;
+  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
+  /*
+   * Compensa 1px nas quatro margens na técnica de ocultação acessível. Retirar altera a pequena
+   * caixa recortada, sem substituí-la por display:none.
+   */
   margin: -1px;
+  /*
+   * Recorta conteúdo que ultrapassa a caixa. Remover permite vazamento; manter pode cortar sombras,
+   * focos ou conteúdo maior que a área reservada.
+   */
   overflow: hidden;
+  /*
+   * Recorta a caixa posicionada na técnica .sr-only. Retirar junto das outras medidas de ocultação
+   * pode tornar o rótulo visível; display:none teria outro efeito na acessibilidade.
+   */
   clip: rect(0, 0, 0, 0);
+  /*
+   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
+   * útil.
+   */
   border: 0;
 }
 
 /*
- * Responsividade da tabela
- */
-/*
- * Dados tabulares: separa cabeçalhos, células e linhas para facilitar a leitura. O contêiner
- * com overflow permite rolar tabelas largas em telas pequenas.
+ * Oferece rolagem horizontal se a tabela não couber na coluna. Retirar overflow-x:auto pode fazer a
+ * tabela alargar toda a página.
  */
 .table-responsive {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Oferece rolagem horizontal somente quando o conteúdo excede a largura. Retirar pode fazer a
+   * tabela ou menu ultrapassar a página.
+   */
   overflow-x: auto;
 }
 
 /*
- * Tabela de Certificados (Estilo Clássico com Bordas Finas)
+ * Une as bordas das células e define fundos e tipografia. O hover destaca a linha sob o ponteiro,
+ * sem selecionar nem abrir o certificado.
  */
 .certificados-table {
+  /*
+   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
+   * min/max e regras flex ainda podem ajustar o resultado.
+   */
   width: 100%;
+  /*
+   * Une bordas vizinhas das células da tabela. Trocar collapse por separate separa contornos e
+   * permite espaçamento entre células.
+   */
   border-collapse: collapse;
+  /*
+   * Define o tamanho das letras ou do ícone em 0.9rem. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   font-size: 0.9rem;
+  /*
+   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
+   * mudar quebras de linha.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
+   * bordas.
+   */
   background-color: var(--fundo-cartao);
 }
 
 /*
- * Linha do Cabeçalho
+ * Faixa dos cabeçalhos de certificados. A superfície diferencia os nomes das colunas das linhas de
+ * dados.
  */
 .certificados-table thead {
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background-color: var(--fundo-elevado);
 }
 
+/*
+ * Cabeçalhos das colunas de certificados. Tamanho, alinhamento e recuo afetam a largura mínima da
+ * tabela.
+ */
 .certificados-table th {
+  /*
+   * Define o tamanho das letras ou do ícone em 1rem. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   font-size: 1rem;
+  /*
+   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
+   * conforme a fonte disponível.
+   */
   font-weight: 600;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Define recuo interno de 10px em cima/embaixo e 12px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 10px 12px;
+  /*
+   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+   */
   text-align: left;
+  /*
+   * Define contorno inteiro com 1px solid var(--borda-padrao). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border: 1px solid var(--borda-padrao);
 }
 
 /*
- * Células da Tabela
+ * Células dos dados de certificados. Bordas e recuos mantêm a separação entre informações.
  */
 .certificados-table td {
+  /*
+   * Define recuo interno de 10px em cima/embaixo e 12px nas laterais. Aumentar reduz a área interna
+   * útil quando a largura externa permanece limitada.
+   */
   padding: 10px 12px;
+  /*
+   * Define o tamanho das letras ou do ícone em 0.85rem. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   font-size: 0.85rem;
+  /*
+   * Usa peso 400 (regular). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 400;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
+   */
   text-align: left;
+  /*
+   * Define contorno inteiro com 1px solid var(--borda-padrao). Aumentar a espessura reforça o
+   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
+   */
   border: 1px solid var(--borda-padrao);
 }
 
 /*
- * Hover sutil nas linhas
+ * Prepara a animação de fundo das linhas de certificado. A mudança efetiva acontece no estado
+ * hover.
  */
 .certificados-table tbody tr {
+  /*
+   * Anima mudanças nas propriedades indicadas (background-color 0.2s ease). Aumentar a duração
+   * torna a resposta mais lenta; remover torna a troca imediata.
+   */
   transition: background-color 0.2s ease;
 }
 
+/*
+ * Destaca a linha de certificado sob o ponteiro. Isso não seleciona nem abre um arquivo.
+ */
 .certificados-table tbody tr:hover {
+  /*
+   * Usa o fundo dos painéis elevados para preencher a superfície. Trocar altera o contraste com
+   * texto e bordas.
+   */
   background-color: var(--fundo-elevado);
 }
 
 /*
- * Link / Botão de Download
- */
-/*
- * Controles de ação: estabelece tamanho, alinhamento e aparência dos botões ou links. A classe
- * CSS não muda a função HTML: navegar usa a; enviar usa button type=submit.
+ * Alinha o ícone ao nome de arquivo e altera ambos no hover. Uma classe de download não transfere
+ * arquivos: o link precisa de um href real para ter um destino.
  */
 .btn-download {
+  /*
+   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
+   * a caixa participar como bloco.
+   */
   display: inline-flex;
+  /*
+   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
+   * no eixo de blocos. Trocar o valor muda essa posição.
+   */
   align-items: center;
+  /*
+   * Define distância entre linhas/colunas ou itens flex em 6px. Aumentar afasta os filhos e reduz o
+   * espaço que sobra para seu conteúdo.
+   */
   gap: 6px;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
+  /*
+   * Remove o sublinhado padrão do link. Recolocá-lo muda a identificação visual da navegação, sem
+   * alterar seu destino.
+   */
   text-decoration: none;
+  /*
+   * Usa peso 500 (médio). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
+   * fonte disponível.
+   */
   font-weight: 500;
+  /*
+   * Anima mudanças nas propriedades indicadas (color 0.2s ease). Aumentar a duração torna a
+   * resposta mais lenta; remover torna a troca imediata.
+   */
   transition: color 0.2s ease;
 }
 
+/*
+ * Ícone da ação visual de baixar certificado. A cor precisa acompanhar os estados do link.
+ */
 .btn-download ion-icon {
+  /*
+   * Define o tamanho das letras ou do ícone em 1.1rem. Aumentar pode elevar a linha e exigir mais
+   * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+   */
   font-size: 1.1rem;
+  /*
+   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
   color: var(--texto-principal);
 }
 
-.btn-download:hover {
-  color: var(--marca-primaria);
-}
-
-.btn-download:hover ion-icon {
-  color: var(--marca-primaria);
-}
-
 /*
- * Ajustes para telas menores
+ * Realce do nome de arquivo sob o ponteiro. Um href válido ainda é necessário para abrir um
+ * documento.
  */
+.btn-download:hover {
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
+  color: var(--marca-primaria);
+}
+
 /*
- * Responsividade: estas regras só valem quando a condição de largura ou impressão abaixo é
- * atendida. Elas ajustam o layout, preservando o conteúdo.
+ * Faz o ícone acompanhar o realce do link de download. Sem esta regra, a cor explícita do ícone
+ * poderia prevalecer.
+ */
+.btn-download:hover ion-icon {
+  /*
+   * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
+   * destaque e a leitura sobre o fundo.
+   */
+  color: var(--marca-primaria);
+}
+
+/*
+ * Até 600px, reduz recuos e fontes da tabela. A rolagem externa continua disponível caso as colunas
+ * ainda ultrapassem a largura.
  */
 @media (max-width: 600px) {
+  /*
+   * Até 600px de largura: recuo do conteúdo de certificados em relação às bordas da página.
+   */
   .certificados-main {
+    /*
+     * Define recuo interno de 25px em cima, 15px nas laterais e 40px embaixo. Aumentar reduz a área
+     * interna útil quando a largura externa permanece limitada.
+     */
     padding: 25px 15px 40px;
   }
 
+  /*
+   * Até 600px de largura: cabeçalhos das colunas de certificados. Tamanho, alinhamento e recuo
+   * afetam a largura mínima da tabela.
+   */
   .certificados-table th {
+    /*
+     * Define o tamanho das letras ou do ícone em 0.9rem. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+     */
     font-size: 0.9rem;
+    /*
+     * Define recuo interno nos quatro lados (8px). Aumentar reduz a área interna útil quando a
+     * largura externa permanece limitada.
+     */
     padding: 8px;
   }
 
+  /*
+   * Até 600px de largura: células dos dados de certificados. Bordas e recuos mantêm a separação
+   * entre informações.
+   */
   .certificados-table td {
+    /*
+     * Define recuo interno nos quatro lados (8px). Aumentar reduz a área interna útil quando a
+     * largura externa permanece limitada.
+     */
     padding: 8px;
+    /*
+     * Define o tamanho das letras ou do ícone em 0.8rem. Aumentar pode elevar a linha e exigir mais
+     * espaço horizontal. A unidade rem acompanha o tamanho da fonte raiz.
+     */
     font-size: 0.8rem;
   }
 }
