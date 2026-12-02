@@ -30,6 +30,7 @@
     <link href="assets/css/base.css" rel="stylesheet" />
     <link href="assets/css/componentes.css" rel="stylesheet" />
     <link href="assets/css/layout.css" rel="stylesheet" />
+    <link href="assets/css/admin.css" rel="stylesheet" />
 
     <!--
       Ajustes de adicionar-atividade.css sobre os estilos compartilhados. Retirar esta inclusão faz
@@ -59,11 +60,8 @@
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <!--
-    page-home mantém os atalhos da home no cabeçalho; page-adicionar-atividade aplica os estilos
-    próprios. Ao renomear esta última classe, atualize os seletores do CSS da página.
-  -->
-  <body class="page-home page-adicionar-atividade">
+  <!-- page-admin aplica a estrutura compartilhada; a classe da página identifica seus ajustes locais. -->
+  <body class="page-details page-admin page-adicionar-atividade">
 
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
@@ -71,7 +69,7 @@
       são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
-    <div class="secao estrutura-adicionar-atividade">
+    <div class="admin-layout">
 
       <!--
         Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
@@ -81,28 +79,27 @@
       <div id="painel-adm"></div>
 
       <!--
-        Conteúdo do atividade dentro da grade externa de menu e formulário. Classes de estrutura
-        precisam acompanhar adicionar-atividade.css; mover um painel para fora da grade muda sua
+        Conteúdo do atividade dentro da grade externa de menu e formulário. classes de estrutura
+        precisam acompanhar admin.css; mover um painel para fora da grade muda sua
         posição e o alcance de grid-column.
       -->
-      <main class="conteudo-adicionar-atividade" id="conteudo-principal">
+      <main class="admin-content" id="conteudo-principal">
 
         <!--
-          Trilha textual das etapas, sem links. aria-current="page" identifica a etapa atual e
+          Trilha das etapas, com links de retorno. aria-current="page" identifica a etapa atual e
           recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
           atributo.
         -->
         <nav
           aria-label="Localização no painel"
-          class="trilha-adicionar-atividade"
+          class="admin-breadcrumb"
         >
           <ol>
-            <li>Painel do organizador</li>
-            <li>Criar evento</li>
+            <li><a href="gerenciamento-evento.html">Painel do organizador</a></li>
             <li aria-current="page">Adicionar atividade</li>
           </ol>
         </nav>
-        <div class="cabecalho-adicionar-atividade">
+        <div class="admin-header">
           <div>
             <h1>Adicionar atividade</h1>
             <p>
@@ -110,7 +107,7 @@
               cadastrados.
             </p>
           </div>
-          <span class="etiqueta etiqueta-modelo"> Etapa: programação </span>
+          <span class="admin-badge"> Etapa: programação </span>
         </div>
 
         <!--
@@ -121,7 +118,7 @@
         -->
         <form
           action="#"
-          class="grade grade-adicionar-atividade"
+          class="grade admin-form-grid"
           id="form-adicionar-atividade"
           method="post"
         >
@@ -442,7 +439,7 @@
 
           <section
             aria-label="Ações do formulário"
-            class="cartao painel-formulario painel-salvamento"
+            class="cartao painel-formulario admin-save-panel"
           >
             <div>
               <strong> Atividade do evento em criação </strong>

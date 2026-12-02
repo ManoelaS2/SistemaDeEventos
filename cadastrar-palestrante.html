@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
 
     <!--
       Ajustes de cadastrar-palestrante.css sobre os estilos compartilhados. Retirar esta inclusão
@@ -62,11 +63,8 @@
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <!--
-    page-home mantém os atalhos da home; page-cadastrar-palestrante limita os ajustes desta tela.
-    Mudar essas classes afeta aparência e navegação visível, sem alterar dados cadastrados.
-  -->
-  <body class="page-home page-cadastrar-palestrante">
+  <!-- page-admin aplica a estrutura compartilhada; a classe da página identifica seus ajustes locais. -->
+  <body class="page-details page-admin page-cadastrar-palestrante">
 
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
@@ -74,7 +72,7 @@
       são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
     -->
     <div id="header-container"></div>
-    <div class="secao estrutura-cadastrar-palestrante">
+    <div class="admin-layout">
 
       <!--
         Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
@@ -84,29 +82,27 @@
       <div id="painel-adm"></div>
 
       <!--
-        Conteúdo do palestrante dentro da grade externa de menu e formulário. Classes de estrutura
-        precisam acompanhar cadastrar-palestrante.css; mover um painel para fora da grade muda sua
+        Conteúdo do palestrante dentro da grade externa de menu e formulário. classes de estrutura
+        precisam acompanhar admin.css; mover um painel para fora da grade muda sua
         posição e o alcance de grid-column.
       -->
-      <main class="conteudo-cadastrar-palestrante" id="conteudo-principal">
+      <main class="admin-content" id="conteudo-principal">
 
         <!--
-          Trilha textual das etapas, sem links. aria-current="page" identifica a etapa atual e
+          Trilha das etapas, com links de retorno. aria-current="page" identifica a etapa atual e
           recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
           atributo.
         -->
         <nav
-          class="trilha-cadastrar-palestrante"
+          class="admin-breadcrumb"
           aria-label="Localização no painel"
         >
           <ol>
-            <li>Painel do organizador</li>
-            <li>Criar evento</li>
-            <li>Adicionar atividade</li>
+            <li><a href="gerenciamento-evento.html">Painel do organizador</a></li>
             <li aria-current="page">Cadastrar palestrante</li>
           </ol>
         </nav>
-        <div class="cabecalho-cadastrar-palestrante">
+        <div class="admin-header">
           <div>
             <h1>Cadastrar palestrante</h1>
             <p>
@@ -114,7 +110,7 @@
               do evento.
             </p>
           </div>
-          <span class="etiqueta etiqueta-modelo">Cadastro de palestrantes</span>
+          <span class="admin-badge">Cadastro de palestrantes</span>
         </div>
 
         <!--
@@ -128,7 +124,7 @@
           action="#"
           method="post"
           enctype="multipart/form-data"
-          class="grade grade-cadastrar-palestrante"
+          class="grade admin-form-grid"
         >
 
           <!--
@@ -305,7 +301,7 @@
           </section>
 
           <section
-            class="cartao painel-formulario painel-salvamento-palestrante"
+            class="cartao painel-formulario admin-save-panel"
             aria-label="Ações do formulário"
           >
             <div>

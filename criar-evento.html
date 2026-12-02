@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
 
     <!--
       Ajustes de criar-evento.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
@@ -59,11 +60,8 @@
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <!--
-    page-home faz o cabeçalho mostrar os mesmos atalhos da home; page-criar-evento limita as
-    sobrescritas do formulário. Essas classes não verificam o papel de organizador.
-  -->
-  <body class="page-home page-criar-evento">
+  <!-- page-admin aplica a estrutura compartilhada; a classe da página identifica seus ajustes locais. -->
+  <body class="page-details page-admin page-criar-evento">
 
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
@@ -72,7 +70,7 @@
     -->
     <div id="header-container"></div>
 
-    <div class="secao estrutura-criar-evento">
+    <div class="admin-layout">
 
       <!--
         Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
@@ -82,26 +80,25 @@
       <div id="painel-adm"></div>
 
       <!--
-        Conteúdo do evento dentro da grade externa de menu e formulário. Classes de estrutura
-        precisam acompanhar criar-evento.css; mover um painel para fora da grade muda sua posição e
+        Conteúdo do evento dentro da grade externa de menu e formulário. classes de estrutura
+        precisam acompanhar admin.css; mover um painel para fora da grade muda sua posição e
         o alcance de grid-column.
       -->
-      <main class="conteudo-criar-evento" id="conteudo-principal">
+      <main class="admin-content" id="conteudo-principal">
 
         <!--
-          Trilha textual das etapas, sem links. aria-current="page" identifica a etapa atual e
+          Trilha das etapas, com links de retorno. aria-current="page" identifica a etapa atual e
           recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
           atributo.
         -->
-        <nav class="trilha-criar-evento" aria-label="Localização no painel">
+        <nav class="admin-breadcrumb" aria-label="Localização no painel">
           <ol>
-            <li>Painel do organizador</li>
-            <li>Eventos</li>
-            <li aria-current="page">Novo evento</li>
+            <li><a href="gerenciamento-evento.html">Painel do organizador</a></li>
+            <li aria-current="page">Criar evento</li>
           </ol>
         </nav>
 
-        <div class="cabecalho-criar-evento">
+        <div class="admin-header">
           <div>
             <h1>Criar novo evento</h1>
             <p>
@@ -109,7 +106,7 @@
               publicação.
             </p>
           </div>
-          <span class="etiqueta etiqueta-modelo">Modelo de tela</span>
+          <span class="admin-badge">Modelo de tela</span>
         </div>
 
         <!--
@@ -120,7 +117,7 @@
         -->
         <form
           id="form-criar-evento"
-          class="grade grade-criar-evento"
+          class="grade admin-form-grid"
           action="#"
           method="post"
           enctype="multipart/form-data"
@@ -384,7 +381,7 @@
               >
             </section>
 
-            <div class="rodape-formulario">
+            <div class="admin-form-footer">
               <p class="texto-auxiliar">
                 Os campos poderão ser revisados antes da publicação.
               </p>

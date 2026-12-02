@@ -39,6 +39,26 @@ Para mudar os eventos da home, edite os cartões em `index.html`. Para alterar
 atividades, participantes ou certificados, edite o HTML da tela correspondente.
 Ícones e fontes são carregados de CDN.
 
+## Interfaces de administração
+
+As telas de eventos, equipe, criação de evento, atividades, palestrantes,
+frequência, credenciamento e programação compartilham `assets/css/admin.css`. Carregue essa
+folha depois de `layout.css` e antes do CSS específico da página.
+
+- `page-admin`, `admin-layout` e `admin-content` definem o contexto e a estrutura.
+- `admin-breadcrumb` e `admin-header` padronizam a localização, o título e as ações.
+- `cartao`, `cabecalho-painel`, `campo-formulario` e `grupo-acoes` mantêm a mesma
+  aparência de painéis, campos e botões.
+- `admin-stats`, `admin-panel-grid` e `admin-form-grid` organizam os indicadores,
+  painéis e formulários; os ajustes particulares ficam em `assets/css/paginas/`.
+- `tabela-painel` fica dentro de `tabela-rolagem`, com região nomeada e acessível
+  pelo teclado, para consultar todas as colunas em telas menores.
+
+O menu compartilhado usa uma lista de links em `includes/painel-adm.html`,
+respeita as permissões e destaca a página atual. Até 900px, aparece acima do
+conteúdo com rolagem horizontal. Os temas claro e escuro usam a paleta existente,
+com destaque e contraste próprios para os componentes administrativos.
+
 ## Contas de exemplo
 
 O mesmo formulário aceita o e-mail ou o CPF, com ou sem pontuação. O perfil é

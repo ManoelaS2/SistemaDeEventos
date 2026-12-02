@@ -429,11 +429,11 @@
      * O href é substituído pelo destino de cada perfil: gerência para administrador e frequência
      * para colaborador. O usuário comum recebe o elemento oculto, sem um novo painel criado.
      */
-    const painel = conteiner.querySelector("[data-painel-evento]");
-    if (painel) {
+    // Cabeçalho e trilha administrativa podem conter o mesmo atalho por perfil.
+    conteiner.querySelectorAll("[data-painel-evento]").forEach((painel) => {
       painel.hidden = !temPermissao("frequencia");
       painel.href = paginaInicial();
-    }
+    });
     // title complementa Minha conta com nome e perfil; atribuição textual não interpreta HTML do JSON.
     const conta = conteiner.querySelector("[data-conta-usuario]");
     if (conta && usuarioAtual) {

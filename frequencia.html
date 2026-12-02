@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/componentes.css">
   <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
 
   <!--
     Ajustes de frequencia.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
@@ -49,11 +50,11 @@
 </head>
 
 <!--
-  page-details preserva o contexto visual compartilhado; a grade .freq-pagina separa menu e conteúdo.
+  page-details preserva o contexto visual compartilhado; a grade .admin-layout separa menu e conteúdo.
   autenticacao.js exige frequencia e ajusta o cabeçalho para a sessão do administrador ou colaborador.
   frequencia.js deve permanecer depois de tabela, botões, mensagem e canvas para encontrar seus alvos.
 -->
-<body class="page-details">
+<body class="page-details page-admin page-frequencia">
 
   <!--
     Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
@@ -62,7 +63,7 @@
   -->
   <div id="header-container"></div>
 
-  <div class="freq-pagina">
+  <div class="admin-layout">
 
     <!--
       Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
@@ -71,14 +72,22 @@
     -->
     <div id="painel-adm"></div>
 
-    <main class="freq-conteudo">
-      <h5 class="h5-fraco">PAINEL / FREQUÊNCIA</h5>
-      <h1>Frequência nas atividades</h1>
-      <p class="freq-subtitulo">Valide a participação, gere QR Codes e permita inscrições de última hora.</p>
+    <main class="admin-content" id="conteudo-principal">
+      <nav class="admin-breadcrumb" aria-label="Localização no painel">
+        <ol><li><a data-painel-evento href="gerenciamento-evento.html">Painel do evento</a></li><li aria-current="page">Frequência</li></ol>
+      </nav>
+      <header class="admin-header">
+        <div>
+          <h1>Frequência nas atividades</h1>
+          <p>Valide a participação, gere QR Codes e permita inscrições de última hora.</p>
+        </div>
+      </header>
 
-      <section class="cartao freq-cartao">
-        <h2>Escolher atividade</h2>
-        <p>Use o filtro para selecionar uma sessão e consultar seus participantes.</p>
+      <section class="cartao painel-formulario">
+        <header class="cabecalho-painel">
+          <h2>Escolher atividade</h2>
+          <p>Use o filtro para selecionar uma sessão e consultar seus participantes.</p>
+        </header>
 
         <!--
           Atividade e horário são inputs readonly com valores fixos; não funcionam como filtros.
@@ -86,12 +95,12 @@
           nem a atividade usada pelo script.
         -->
         <div class="freq-filtros">
-          <div>
+          <div class="campo-formulario">
             <label for="atividade">Atividade</label>
 
             <input id="atividade" type="text" value="Oficina: Introdução à Inteligência Artificial" readonly>
           </div>
-          <div>
+          <div class="campo-formulario">
             <label for="horario">Horário</label>
 
             <input id="horario" type="text" value="21/01/2027 • 14h às 17h" readonly>
@@ -99,11 +108,13 @@
         </div>
       </section>
 
-      <div class="freq-duas-colunas">
+      <div class="grade admin-panel-grid freq-duas-colunas">
 
-        <section class="cartao freq-cartao">
-          <h2>Controle de presença</h2>
-          <p>Inscritos na atividade selecionada.</p>
+        <section class="cartao painel-formulario">
+          <header class="cabecalho-painel">
+            <h2>Controle de presença</h2>
+            <p>Inscritos na atividade selecionada.</p>
+          </header>
 
           <!--
             IDs dos indicadores atualizados por frequencia.js. Seus números iniciais também existem
@@ -116,15 +127,15 @@
             <div class="freq-contador"><strong id="total-ausentes">34</strong><span>Ausentes</span></div>
           </div>
 
-          <div class="freq-rolagem">
+          <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Participantes da atividade">
 
             <!--
               Cabeçalho fixo e tbody preenchido pelo script. Alterar a ordem das colunas exige
               acompanhar desenharTabela(), que cria nome, status e ação nessa sequência.
             -->
-            <table class="freq-tabela">
+            <table class="tabela-painel">
               <thead>
-                <tr><th>Participante</th><th>Status</th><th>Ação</th></tr>
+                <tr><th scope="col">Participante</th><th scope="col">Status</th><th scope="col">Ação</th></tr>
               </thead>
 
               <!--
@@ -136,12 +147,14 @@
           </div>
         </section>
 
-        <section class="cartao freq-cartao freq-qr-area">
-          <h2>Validação por QR Code</h2>
-          <p>Escaneie ou exiba o código na entrada.</p>
+        <section class="cartao painel-formulario freq-qr-area">
+          <header class="cabecalho-painel">
+            <h2>Validação por QR Code</h2>
+            <p>Escaneie ou exiba o código na entrada.</p>
+          </header>
 
           <!--
-            Área interna de 200x200 usada pela ilustração, exibida em 160x160 pelo CSS. Alterar
+            Área interna de 200x200 usada pela ilustração, exibida em até 200x200 pelo CSS. Alterar
             width/height muda a resolução e o desenho; mudar só o CSS escala a imagem. O padrão não
             codifica inscrição nem pode validar presença.
           -->
@@ -150,9 +163,11 @@
         </section>
       </div>
 
-      <section class="cartao freq-cartao">
-        <h2>Validação manual e inscrição de última hora</h2>
-        <p>Busque um participante ou cadastre uma nova inscrição com autorização.</p>
+      <section class="cartao painel-formulario">
+        <header class="cabecalho-painel">
+          <h2>Validação manual e inscrição de última hora</h2>
+          <p>Busque um participante ou cadastre uma nova inscrição com autorização.</p>
+        </header>
 
         <!--
           Validar procura a primeira correspondência parcial de nome ou e-mail, ignorando
@@ -160,7 +175,7 @@
           presença na memória. Renomear os IDs dos botões exige atualizar frequencia.js.
         -->
         <div class="freq-manual">
-          <div>
+          <div class="campo-formulario">
             <label for="busca-manual">Nome, CPF ou e-mail</label>
 
             <input id="busca-manual" type="text" placeholder="Buscar participante...">

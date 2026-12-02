@@ -1,61 +1,14 @@
-<!--
-  MENU COMPARTILHADO DO ORGANIZADOR — paineladm.js insere este fragmento em #painel-adm. Os href são
-  relativos à página hospedeira, e o script destaca aquele que coincide exatamente com o nome do
-  arquivo atual. Alterar um destino exige revisar o arquivo, o link e a comparação do script; estes
-  links recebem data-permissao e são filtrados por autenticacao.js depois do carregamento.
-
-  O marcador fica no agrupamento ul para ocultar o item completo, sem deixar recuos ou uma área
-  vazia de navegação. hidden é o estado inicial, reforçado pela regra global de base.css.
-  paineladm.js aguarda EASAutenticacao.pronta e atualiza o fragmento já inserido no DOM.
-  eventos é exclusivo do administrador; frequencia e credenciamento pertencem ao administrador
-  e ao colaborador; usuario é compartilhado pelos três perfis. A restrição do HTML de destino
-  também é consultada ao abrir sua URL, independentemente de o link estar visível neste menu.
--->
-
-<!-- O texto inicial é substituído pelo título do colaborador ou de programação quando aplicável. -->
-<h5 class="h5-fraco" data-titulo-painel>PAINEL DO ORGANIZADOR</h5>
-    <li>
-
-        <!--
-          Visão Geral é um placeholder sem página implementada. href="#" aponta ao próprio
-          documento; trocar o destino por um arquivo existente acrescenta navegação, mas não monta
-          um painel de dados.
-          Apesar de ser apenas um placeholder, acompanha o grupo eventos e aparece só ao administrador.
-        -->
-        <ul data-permissao="eventos" hidden><a class="link-painel" href="#">Visão Geral</a></ul>
-
-        <!--
-          Destinos para telas administrativas estáticas. Ao renomear arquivos, atualize seus href;
-          caminhos com ./ ou parâmetros deixam de coincidir com a comparação literal de paineladm.js
-          sem adaptação.
-        -->
-        <ul data-permissao="eventos" hidden><a class="link-painel" href="criar-evento.html">Criar evento</a></ul>
-
-        <!-- Gerência é também o destino inicial do administrador; exige eventos no menu e na URL. -->
-        <ul data-permissao="eventos" hidden><a class="link-painel" href="gerenciamento-evento.html">Gerenciar eventos</a></ul>
-
-        <!-- A equipe é uma tela administrativa de exemplo; não gerencia as contas do arquivo JSON. -->
-        <ul data-permissao="eventos" hidden><a class="link-painel" href="gerenciamento-equipe.html">Equipe</a></ul>
-
-        <!--
-          Frequência abre a demonstração interativa de presença em memória. A navegação por este
-          link não transfere evento ou participante de outra tela.
-          data-permissao="frequencia" libera o grupo tanto para administrador quanto para colaborador.
-        -->
-        <ul data-permissao="frequencia" hidden><a class="link-painel" href="frequencia.html">Frequência</a></ul>
-
-        <!-- Consulta comum aos três perfis; não concede ações de criação ou edição de eventos. -->
-        <ul data-permissao="usuario" hidden><a class="link-painel" href="programacao-evento.html">Programação</a></ul>
-
-        <!-- O colaborador recebe credenciamento junto com frequência; o administrador também possui ambos. -->
-        <ul data-permissao="credenciamento" hidden><a class="link-painel" href="credenciamento.html">Credenciamento</a></ul>
-
-        <!--
-          Cadastro de palestrante abre um formulário estático. adicionar-atividade.html não tem link
-          próprio neste menu, então essa tela não recebe item selecionado pelo script atual.
-          A permissão eventos controla o acesso a essa tela; o formulário não cria um usuário de login.
-        -->
-        <ul data-permissao="eventos" hidden><a class="link-painel" href="cadastrar-palestrante.html">Cadastrar palestrante</a></ul>
-    </li>
+<!-- Menu compartilhado. A autenticação revela somente os itens permitidos ao perfil. -->
+<nav aria-labelledby="titulo-menu-admin">
+  <h2 class="admin-menu-titulo" id="titulo-menu-admin" data-titulo-painel>PAINEL DO ORGANIZADOR</h2>
+  <ul class="admin-menu">
+    <li data-permissao="eventos" hidden><a class="link-painel" href="gerenciamento-evento.html">Gerenciar eventos</a></li>
+    <li data-permissao="eventos" hidden><a class="link-painel" href="criar-evento.html">Criar evento</a></li>
+    <li data-permissao="eventos" hidden><a class="link-painel" href="adicionar-atividade.html">Adicionar atividade</a></li>
+    <li data-permissao="eventos" hidden><a class="link-painel" href="gerenciamento-equipe.html">Equipe</a></li>
+    <li data-permissao="frequencia" hidden><a class="link-painel" href="frequencia.html">Frequência</a></li>
+    <li data-permissao="usuario" hidden><a class="link-painel" href="programacao-evento.html">Programação</a></li>
+    <li data-permissao="credenciamento" hidden><a class="link-painel" href="credenciamento.html">Credenciamento</a></li>
+    <li data-permissao="eventos" hidden><a class="link-painel" href="cadastrar-palestrante.html">Cadastrar palestrante</a></li>
   </ul>
 </nav>

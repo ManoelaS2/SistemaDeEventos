@@ -15,18 +15,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Programação</title>
+    <title>Programação do evento | EAS</title>
 
     <!--
-      Folhas compartilhadas na ordem atual: base, componentes, layout e variáveis. As variáveis
-      podem ser resolvidas mesmo declaradas depois de seus usos; em regras concorrentes, ordem e
-      especificidade determinam o resultado. O CSS da página vem por último para complementar a
-      base.
+      O padrão do painel vem de admin.css, carregado depois da base e do layout.
+      programacao-evento.css contém somente os ajustes da agenda, do mapa e das orientações.
     -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
-    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
 
     <!--
       Ajustes de programacao-evento.css sobre os estilos compartilhados. Retirar esta inclusão faz a
@@ -56,7 +55,7 @@
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <body>
+  <body class="page-details page-admin page-programacao-evento">
 
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
@@ -66,128 +65,120 @@
     <div id="header-container"></div>
 
     <!--
-      Grade com menu, cabeçalho do evento, agenda, mapa e orientações. Os blocos dependem de
-      grid-area no CSS; renomear uma área exige atualizar grid-template-areas e o seletor
-      correspondente.
+      A mesma estrutura das demais telas do painel mantém menu, localização e cabeçalho.
+      A agenda e os locais continuam sendo exemplos estáticos, disponíveis aos três perfis.
     -->
-    <main class="painel">
-
-      <!--
-        Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
-        estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
-        depende de href coincidir com o nome do arquivo atual.
-      -->
+    <div class="admin-layout">
       <div id="painel-adm"></div>
-      <div class="titulo-organizador">
-        <h5 class="h5-fraco">PAINEL/PROGRAMAÇÃO</h5>
-        <h2>Programação do evento</h2>
-        <p>Consulte horários, locais, palestrantes e o mapa das atividades.</p>
-      </div>
-      <div class="titulo-evento">
-        <h3>Semana de Tecnologia e Inovação 2026</h3>
-        <p>
-          20 a 22 de novembro • Campus Ceres • Programação sujeita a ajustes
-        </p>
+      <main class="admin-content" id="conteudo-principal">
+        <nav class="admin-breadcrumb" aria-label="Localização no painel">
+          <ol>
+            <li><a href="index.html">Eventos</a></li>
+            <li aria-current="page">Programação</li>
+          </ol>
+        </nav>
+        <header class="admin-header">
+          <div>
+            <h1>Programação do evento</h1>
+            <p>Consulte horários, locais, palestrantes e o mapa das atividades.</p>
+          </div>
+        </header>
 
-        <!--
-          Dias de exemplo sem listener de mudança. O primeiro usa a cor de confirmação apenas como
-          indicação visual; trocar a classe de um botão muda seu destaque, sem carregar outra
-          agenda.
-        -->
-        <div class="buttons-titulo">
-          <button class="btn-confirmacao btn-grande">20 NOV • SEX</button>
-          <button class="btn-segundario btn-grande">21 NOV • SÁB</button>
-          <button class="btn-segundario btn-grande">22 NOV • DOM</button>
-        </div>
-      </div>
+        <section class="cartao" aria-labelledby="titulo-evento">
+          <div class="cartao-conteudo">
+            <h2 class="cartao-titulo" id="titulo-evento">Semana de Tecnologia e Inovação 2026</h2>
+            <p class="texto-auxiliar">20 a 22 de novembro • Campus Ceres • Programação sujeita a ajustes</p>
+            <!-- Os botões de dia mantêm a demonstração estática da programação. -->
+            <div class="grupo-acoes" role="group" aria-label="Dias do evento">
+              <button class="btn-confirmacao" type="button">20 NOV • SEX</button>
+              <button class="btn-segundario" type="button">21 NOV • SÁB</button>
+              <button class="btn-segundario" type="button">22 NOV • DOM</button>
+            </div>
+          </div>
+        </section>
 
-      <!--
-        Atividades ordenadas manualmente no HTML. Para alterar uma sessão, revise horário, título,
-        local, palestrante e etiqueta no mesmo bloco; isso não atualiza as escolhas de inscrição ou
-        a tela de frequência.
-      -->
-      <div class="agenda-evento">
-        <h3>Agenda • 20 de novembro</h3>
-        <p>Atividades confirmadas para o primeiro dia.</p>
-        <div class="evento">
-          <span class="horario-evento">08:00 – 09:00</span>
-          <div class="descricao-evento">
-            <h4>Credenciamento e recepção</h4>
-            <p>Hall de entrada • Equipe EAS</p>
-            <span class="tipo-evento">Credenciamento</span>
-          </div>
-        </div>
-        <div class="evento">
-          <span class="horario-evento">09:00 – 10:30</span>
-          <div class="descricao-evento">
-            <h4>Abertura: Tecnologia e Sociedade</h4>
-            <p>Auditório central • Prof. André Luiz Nascente Ferreira</p>
-            <span class="tipo-evento">Palestra</span>
-          </div>
-        </div>
-        <div class="evento">
-          <span class="horario-evento">10:45 – 12:00</span>
-          <div class="descricao-evento">
-            <h4>Inovação na Educação</h4>
-            <p>Auditório central • Prof. Sarah Elayne de Freitas Rezende</p>
-            <span class="tipo-evento">Mesa-redonda</span>
-          </div>
-        </div>
-        <div class="evento">
-          <span class="horario-evento">14:00 – 17:00</span>
-          <div class="descricao-evento">
-            <h4>Introdução à Inteligência Artificial</h4>
-            <p>Laboratório 02 • Prof. Davi de Faria</p>
-            <span class="evento-verde">Oficina</span>
-          </div>
-        </div>
-        <div class="evento">
-          <span class="horario-evento">17:15 – 18:00</span>
-          <div class="descricao-evento">
-            <h4>Networking e encerramento do dia</h4>
-            <p>Área de convivência • Equipe EAS</p>
-            <span class="tipo-evento">Encontro</span>
-          </div>
-        </div>
-      </div>
+        <div class="grade admin-panel-grid programacao-paineis">
+          <section class="cartao" aria-labelledby="titulo-agenda">
+            <div class="cartao-conteudo">
+              <h2 class="cartao-titulo" id="titulo-agenda">Agenda • 20 de novembro</h2>
+              <p class="texto-auxiliar">Atividades confirmadas para o primeiro dia.</p>
+              <ol class="agenda-lista" aria-label="Atividades do dia">
+                  <li class="agenda-atividade">
+                    <span class="agenda-horario">08:00 – 09:00</span>
+                    <div class="agenda-descricao">
+                      <h3>Credenciamento e recepção</h3>
+                      <p class="texto-auxiliar">Hall de entrada • Equipe EAS</p>
+                      <span class="etiqueta">Credenciamento</span>
+                    </div>
+                  </li>
+                  <li class="agenda-atividade">
+                    <span class="agenda-horario">09:00 – 10:30</span>
+                    <div class="agenda-descricao">
+                      <h3>Abertura: Tecnologia e Sociedade</h3>
+                      <p class="texto-auxiliar">Auditório central • Prof. André Luiz Nascente Ferreira</p>
+                      <span class="etiqueta">Palestra</span>
+                    </div>
+                  </li>
+                  <li class="agenda-atividade">
+                    <span class="agenda-horario">10:45 – 12:00</span>
+                    <div class="agenda-descricao">
+                      <h3>Inovação na Educação</h3>
+                      <p class="texto-auxiliar">Auditório central • Prof. Sarah Elayne de Freitas Rezende</p>
+                      <span class="etiqueta">Mesa-redonda</span>
+                    </div>
+                  </li>
+                  <li class="agenda-atividade">
+                    <span class="agenda-horario">14:00 – 17:00</span>
+                    <div class="agenda-descricao">
+                      <h3>Introdução à Inteligência Artificial</h3>
+                      <p class="texto-auxiliar">Laboratório 02 • Prof. Davi de Faria</p>
+                      <span class="etiqueta">Oficina</span>
+                    </div>
+                  </li>
+                  <li class="agenda-atividade">
+                    <span class="agenda-horario">17:15 – 18:00</span>
+                    <div class="agenda-descricao">
+                      <h3>Networking e encerramento do dia</h3>
+                      <p class="texto-auxiliar">Área de convivência • Equipe EAS</p>
+                      <span class="etiqueta">Encontro</span>
+                    </div>
+                  </li>
+              </ol>
+            </div>
+          </section>
 
-      <!--
-        Mapa esquemático feito com rótulos de locais e caixas CSS. Não há arquivo de mapa completo
-        associado ao botão; acrescentar outro espaço muda apenas este esquema.
-      -->
-      <div class="mapa-eventos">
-        <h3>Mapa e locais</h3>
-        <p>Visualização esquemática dos espaços.</p>
-        <div class="mapa">
-          <span class="elemento-mapa">AUDITÓRIO</span>
-          <span class="elemento-mapa">LAB 02</span>
-          <span class="elemento-mapa">HALL</span>
-          <span class="elemento-mapa">CONVIVÊNCIA</span>
-        </div>
-        <button class="btn-confirmacao btn-extendido">Ver mapa completo</button>
-      </div>
+          <div class="programacao-apoio">
+            <section class="cartao" aria-labelledby="titulo-mapa">
+              <div class="cartao-conteudo">
+                <h2 class="cartao-titulo" id="titulo-mapa">Mapa e locais</h2>
+                <p class="texto-auxiliar">Visualização esquemática dos espaços.</p>
+                <div class="programacao-mapa" role="img" aria-label="Mapa esquemático: Auditório, Laboratório 02, Hall e Convivência">
+                  <span>AUDITÓRIO</span>
+                  <span>LAB 02</span>
+                  <span>HALL</span>
+                  <span>CONVIVÊNCIA</span>
+                </div>
+                <div class="grupo-acoes">
+                  <button class="btn-confirmacao" type="button">Ver mapa completo</button>
+                </div>
+              </div>
+            </section>
 
-      <!--
-        Orientações escritas nesta página, sem consulta a vagas ou alterações de sala. Mudar o texto
-        atualiza somente a instrução; a hierarquia de listas também influencia os seletores
-        descendentes no CSS.
-      -->
-      <div class="informacoes-uteis">
-        <h3>Informações úteis</h3>
-        <p>Orientações para participantes.</p>
-        <li>
-          <ul class="elemento-lista">
-            • Confirme a sala antes de cada atividade.
-          </ul>
-          <ul class="elemento-lista">
-            • Chegue 15 minutos antes do início.
-          </ul>
-          <ul class="elemento-lista">
-            • Vagas de oficinas são limitadas.
-          </ul>
-        </li>
-      </div>
-    </main>
+            <section class="cartao" aria-labelledby="titulo-orientacoes">
+              <div class="cartao-conteudo">
+                <h2 class="cartao-titulo" id="titulo-orientacoes">Informações úteis</h2>
+                <p class="texto-auxiliar">Orientações para participantes.</p>
+                <ul class="programacao-orientacoes">
+                  <li>Confirme a sala antes de cada atividade.</li>
+                  <li>Chegue 15 minutos antes do início.</li>
+                  <li>Vagas de oficinas são limitadas.</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
 
     <!--
       Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a

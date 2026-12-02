@@ -32,14 +32,35 @@
 }
 
 /*
- * Título Minha Conta. A margem inferior o separa do resumo de perfil.
+ * Título Minha Conta. O espaçamento até o perfil fica no cabeçalho da conta.
  */
 .conta h1 {
   /*
-   * Define espaço externo de 0 em cima, 0 nas laterais e 18px embaixo. Mudar afasta ou aproxima a
-   * caixa dos elementos vizinhos.
+   * Remove margens para alinhar o título ao botão de certificados.
    */
-  margin: 0 0 18px;
+  margin: 0;
+}
+
+/* Acesso aos certificados junto ao título, com quebra de linha em telas menores. */
+.conta-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.conta-certificados {
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  padding: 10px 16px;
+}
+
+.conta-certificados:focus-visible {
+  outline: 2px solid var(--marca-hover);
+  outline-offset: 3px;
 }
 
 /*
@@ -436,6 +457,10 @@
  * explicações da zona de perigo.
  */
 @media (max-width: 480px) {
+  .conta-certificados {
+    width: 100%;
+  }
+
   /*
    * Até 480px de largura: grade de rótulo, input e lápis na conta. A disposição precisa acomodar os
    * três sem comprimir a entrada.

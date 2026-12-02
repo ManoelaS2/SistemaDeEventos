@@ -60,9 +60,8 @@
 
   /*
    * Marca o link correspondente com painel-selecionado e aria-current="page". A classe produz
-   * destaque em layout.css; o atributo informa a posição a leitores de tela. Se a página não
-   * estiver entre os destinos do fragmento, como adicionar-atividade.html, nenhum item é
-   * selecionado.
+   * destaque em admin.css; o atributo informa a posição a leitores de tela. Todas as telas
+   * administrativas têm um destino no fragmento, incluindo adicionar-atividade.html.
    */
   painel.querySelectorAll('a').forEach(a => {
     /*
@@ -80,6 +79,12 @@
        * precisa acompanhar a mesma decisão de seleção.
        */
       a.setAttribute('aria-current', 'page');
+
+      // No menu horizontal, mantém o destino atual visível sem rolar a página.
+      const menu = a.closest('.admin-menu');
+      if (menu && menu.scrollWidth > menu.clientWidth) {
+        menu.scrollLeft += a.getBoundingClientRect().left - menu.getBoundingClientRect().left;
+      }
     }
   });
 })();

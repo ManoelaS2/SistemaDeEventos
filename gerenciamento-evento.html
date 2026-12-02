@@ -15,7 +15,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Programação</title>
+    <title>Gerenciar eventos | EAS</title>
 
     <!--
       Folhas compartilhadas na ordem atual: base, componentes, layout e variáveis. As variáveis
@@ -23,10 +23,11 @@
       especificidade determinam o resultado. O CSS da página vem por último para complementar a
       base.
     -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
-    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
 
     <!--
       Ajustes de gerenciamento-evento.css sobre os estilos compartilhados. Retirar esta inclusão faz
@@ -56,7 +57,7 @@
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <body>
+  <body class="page-details page-admin page-gerenciamento-evento">
 
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
@@ -65,152 +66,104 @@
     -->
     <div id="header-container"></div>
 
-    <main class="painel">
 
-      <!--
-        Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
-        estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
-        depende de href coincidir com o nome do arquivo atual.
-      -->
+    <div class="admin-layout">
       <div id="painel-adm"></div>
-      <!--
-        Ação Novo evento sem listener nem href. O formulário de criação existe em criar-evento.html,
-        mas este botão não navega até ele; trocar apenas o texto preserva essa ausência de ação.
-      -->
-      <div class="titulo-painel">
-        <div class="texto-painel">
-          <h5 class="h5-fraco">PAINEL / EVENTOS / GERENCIAMENTO</h5>
-          <h1>Gerenciar eventos</h1>
-          <p>
-            Acompanhe inscrições, pagamentos, mapas e atividades em um só lugar.
-          </p>
-        </div>
-        <button class="btn-confirmacao btn-painel">+ Novo evento</button>
-      </div>
-
-      <!--
-        Quatro indicadores demonstrativos. Não são calculados pela quantidade de linhas nem pelo
-        período atual; alterar eventos na tabela exige ajustar estes textos separadamente.
-      -->
-      <div class="card-informativos">
-        <div class="card-informacao">
-          <h5 class="h5-fraco">Eventos ativos</h5>
-          <h2>04</h2>
-          <h5 class="h5-fraco">2 com inscrições abertas</h5>
-        </div>
-        <div class="card-informacao">
-          <h5 class="h5-fraco">Inscritos</h5>
-          <h2>1.248</h2>
-          <h5 class="h5-fraco">+84 nos últimos 7 dias</h5>
-        </div>
-        <div class="card-informacao">
-          <h5 class="h5-fraco">Pagamentos</h5>
-          <h2>87%</h2>
-          <h5 class="h5-fraco">Das inscrições pagas</h5>
-        </div>
-        <div class="card-informacao">
-          <h5 class="h5-fraco">Credenciados</h5>
-          <h2>642</h2>
-          <h5 class="h5-fraco">Atualizado hoje</h5>
-        </div>
-      </div>
-
-      <!--
-        Apesar do nome da classe, contém eventos cadastrados. Cada linha reúne dados estáticos e um
-        link #; mudar uma situação não publica evento, e Gerenciar/Editar não abre um registro real.
-      -->
-      <div class="integrantes-equipe">
-        <h3>Eventos cadastrados</h3>
-        <h5 class="h5-fraco">
-          Selecione um evento para consultar ou gerenciar.
-        </h5>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Evento</th>
-              <th>Período</th>
-              <th>Inscritos</th>
-              <th>Pagamento</th>
-              <th>Situação</th>
-              <th>Ação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><h5>Semana de Tecnologia 2026</h5></td>
-              <td><p>20–22 nov</p></td>
-              <td><p>428 / 500</p></td>
-              <td><span class="elemento-table">Gratuito</span></td>
-              <td><span class="elemento-table">Publicado</span></td>
-              <td><a href="#">Gerenciar →</a></td>
-            </tr>
-            <tr>
-              <td><h5>Simpósio de Pesquisa</h5></td>
-              <td><p>04–05 dez</p></td>
-              <td><p>172 / 300</p></td>
-              <td><span class="elemento-table table-amrelo">Conferir</span></td>
-              <td><span class="elemento-table">Publicado</span></td>
-              <td><a href="#">Gerenciar →</a></td>
-            </tr>
-            <tr>
-              <td><h5>Oficina de Robótica</h5></td>
-              <td><p>13 dez</p></td>
-              <td><p>48 / 60</p></td>
-              <td><span class="elemento-table">Concluído</span></td>
-              <td><span class="elemento-table">Rascunho</span></td>
-              <td><a href="#">Editar →</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!--
-        Resumo fixo do evento indicado no subtítulo. O total e os dois números de apoio não
-        respondem à tabela; Ver lista de inscritos não tem listener nesta versão.
-      -->
-      <div class="inscricoes">
-        <h3>Inscritos e pagamentos</h3>
-        <h5 class="h5-fraco">Evento selecionado: Semana de Tecnologia 2026</h5>
-        <h1 class="numero-inscritos">428</h1>
-        <h5 class="h5-fraco texto-inscritos">participantes inscritos</h5>
-        <span class="micro-table"
-          ><p>Validar entrada dos inscritos</p>
-          <span class="inscricoes-elemt">382</span></span
-        >
-        <span class="micro-table"
-          ><p>Criar e gerenciar eventos</p>
-          <span class="inscricoes-elemt elemt-amrelo">46</span></span
-        >
-        <button class="btn-segundario">Ver lista de inscritos</button>
-      </div>
-
-      <!--
-        Painel final com título de certificados e conteúdo ilustrativo de atividades/locais. Tudo é
-        estático; editar o título não transforma o mapa em emissão de certificado e Gerenciar
-        atividades não possui ação.
-      -->
-      <div class="mapa-atividades">
-        <h3>Certificados da equipe</h3>
-        <h5 class="h5-fraco">
-          Emita certificados para quem cumpriu as funções.
-        </h5>
-        <div class="mapa-container">
-          <div class="mapa">
-            <span class="elemento-mapa">AUDITÓRIO</span>
-            <span class="elemento-mapa">LAB 02</span>
+      <main class="admin-content" id="conteudo-principal">
+        <nav class="admin-breadcrumb" aria-label="Localização no painel">
+          <ol><li><a href="gerenciamento-evento.html">Painel do organizador</a></li><li aria-current="page">Gerenciar eventos</li></ol>
+        </nav>
+        <header class="admin-header">
+          <div>
+            <h1>Gerenciar eventos</h1>
+            <p>Acompanhe inscrições, pagamentos, mapas e atividades em um só lugar.</p>
           </div>
-          <div class="informacoes-extra">
-            <h4>12 atividades programadas</h4>
-            <h5 class="h5-fraco">4 locais cadastrados</h5>
-            <h5 class="h5-fraco">8 palestrantes confirmados</h5>
-            <button class="btn-confirmacao btn-cetificado">
-              Gerenciar atividades
-            </button>
+          <a class="btn-confirmacao" href="criar-evento.html">+ Novo evento</a>
+        </header>
+        <section class="grade admin-stats" aria-label="Resumo dos eventos">
+          <article class="cartao"><div class="cartao-conteudo">
+            <span class="cartao-legenda">Eventos ativos</span>
+            <strong class="cartao-dado">04</strong>
+            <span class="texto-auxiliar">2 com inscrições abertas</span>
+          </div></article>
+          <article class="cartao"><div class="cartao-conteudo">
+            <span class="cartao-legenda">Inscritos</span>
+            <strong class="cartao-dado">1.248</strong>
+            <span class="texto-auxiliar">+84 nos últimos 7 dias</span>
+          </div></article>
+          <article class="cartao"><div class="cartao-conteudo">
+            <span class="cartao-legenda">Pagamentos</span>
+            <strong class="cartao-dado">87%</strong>
+            <span class="texto-auxiliar">Das inscrições pagas</span>
+          </div></article>
+          <article class="cartao"><div class="cartao-conteudo">
+            <span class="cartao-legenda">Credenciados</span>
+            <strong class="cartao-dado">642</strong>
+            <span class="texto-auxiliar">Atualizado hoje</span>
+          </div></article>
+        </section>
+        <section class="cartao" aria-labelledby="titulo-eventos">
+          <div class="cartao-conteudo">
+            <h2 class="cartao-titulo" id="titulo-eventos">Eventos cadastrados</h2>
+            <p class="texto-auxiliar">Selecione um evento para consultar ou gerenciar.</p>
+            <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Eventos cadastrados">
+              <table class="tabela-painel">
+                <thead><tr>
+                  <th scope="col">Evento</th><th scope="col">Período</th><th scope="col">Inscritos</th>
+                  <th scope="col">Pagamento</th><th scope="col">Situação</th><th scope="col">Ação</th>
+                </tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="tabela-destaque">Semana de Tecnologia 2026</td><td>20–22 nov</td><td>428 / 500</td>
+                    <td><span class="etiqueta">Gratuito</span></td><td><span class="etiqueta">Publicado</span></td>
+                    <td><a href="#">Gerenciar →</a></td>
+                  </tr>
+                  <tr>
+                    <td class="tabela-destaque">Simpósio de Pesquisa</td><td>04–05 dez</td><td>172 / 300</td>
+                    <td><span class="etiqueta etiqueta--aguardando">Conferir</span></td><td><span class="etiqueta">Publicado</span></td>
+                    <td><a href="#">Gerenciar →</a></td>
+                  </tr>
+                  <tr>
+                    <td class="tabela-destaque">Oficina de Robótica</td><td>13 dez</td><td>48 / 60</td>
+                    <td><span class="etiqueta">Concluído</span></td><td><span class="etiqueta etiqueta--neutra">Rascunho</span></td>
+                    <td><a href="#">Editar →</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
+        </section>
+        <div class="grade admin-panel-grid">
+          <section class="cartao" aria-labelledby="titulo-inscricoes">
+            <div class="cartao-conteudo">
+              <h2 class="cartao-titulo" id="titulo-inscricoes">Inscritos e pagamentos</h2>
+              <p class="texto-auxiliar">Evento selecionado: Semana de Tecnologia 2026</p>
+              <div><strong class="admin-total">428</strong><p class="texto-auxiliar">participantes inscritos</p></div>
+              <div class="admin-summary-row"><p>Inscrições confirmadas</p><span class="etiqueta">382</span></div>
+              <div class="admin-summary-row"><p>Aguardando confirmação</p><span class="etiqueta etiqueta--aguardando">46</span></div>
+              <div class="grupo-acoes"><button class="btn-segundario" type="button">Ver lista de inscritos</button></div>
+            </div>
+          </section>
+          <section class="cartao" aria-labelledby="titulo-atividades">
+            <div class="cartao-conteudo">
+              <h2 class="cartao-titulo" id="titulo-atividades">Mapa e atividades</h2>
+              <p class="texto-auxiliar">Acompanhe os locais e a programação do evento.</p>
+              <div class="mapa-container">
+                <div class="mapa" role="img" aria-label="Mapa ilustrativo: Auditório e Laboratório 02">
+                  <span class="elemento-mapa">AUDITÓRIO</span><span class="elemento-mapa">LAB 02</span>
+                </div>
+                <div class="informacoes-extra">
+                  <strong>12 atividades programadas</strong>
+                  <p class="texto-auxiliar">4 locais cadastrados</p>
+                  <p class="texto-auxiliar">8 palestrantes confirmados</p>
+                </div>
+              </div>
+              <div class="grupo-acoes"><a class="btn-confirmacao" href="adicionar-atividade.html">Adicionar atividade</a></div>
+            </div>
+          </section>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
 
     <!--
       Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
