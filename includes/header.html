@@ -45,10 +45,21 @@
       link não indica uma sessão autenticada.
     -->
     <nav aria-label="Navegação principal" class="main-nav" id="main-nav">
-      <button class="nav-location" type="button">
-        <ion-icon name="location"></ion-icon>
-        Todos os lugares
-        <ion-icon name="chevron-down-outline"></ion-icon>
+      <!--
+        Abre a seleção de cidade e estado. location-toggle é a referência usada pelo JavaScript
+        para registrar o clique; aria-controls identifica o diálogo controlado e aria-haspopup
+        informa às tecnologias assistivas que a ação abre uma janela de diálogo. type button
+        mantém o controle independente do envio de formulários.
+
+        location-label recebe o local confirmado ou o texto inicial Todos os lugares. Apenas esse
+        span é atualizado, preservando os ícones; aria-hidden evita que os ícones decorativos sejam
+        anunciados. O JavaScript também atualiza o nome acessível e o title do botão, permitindo
+        identificar o nome completo quando o CSS limita o texto com reticências.
+      -->
+      <button aria-controls="modal-localizacao" aria-haspopup="dialog" class="nav-location" id="location-toggle" type="button">
+        <ion-icon aria-hidden="true" name="location"></ion-icon>
+        <span id="location-label">Todos os lugares</span>
+        <ion-icon aria-hidden="true" name="chevron-down-outline"></ion-icon>
       </button>
       <a class="home-only" href="editar-atividade-evento.html">
         <ion-icon name="calendar-outline"></ion-icon>
@@ -91,3 +102,80 @@
   posicionamento fixo.
 -->
 <span class="spam-header"></span>
+
+<!--
+  Janela nativa para escolher a localização. Fica fora do header fixo e começa fechada, pois não
+  possui o atributo open. componente.js usa showModal para abri-la na camada superior do navegador,
+  com gerenciamento de foco e fechamento pela tecla Escape. aria-labelledby associa a janela ao
+  título visível. A classe modal reutiliza a aparência dos diálogos existentes; location-modal
+  acrescenta limite de altura e rolagem para telas menores.
+
+  As listas vêm da API de Localidades do IBGE e são carregadas ao abrir o seletor. A escolha
+  confirmada é lembrada no navegador. Os cartões de eventos continuam definidos estaticamente:
+  esta janela seleciona a localização exibida no cabeçalho.
+-->
+<dialog aria-labelledby="location-title" class="modal location-modal" id="modal-localizacao">
+  <!--
+    Cabeçalho visual e fechamento nativo. O formulário com method dialog fecha a janela quando
+    seu botão submit é acionado, sem fazer uma requisição HTTP. Fechar por este botão ou por Escape
+    não confirma alterações feitas nas listas; a seleção salva só muda ao selecionar ou limpar
+    o local. O ícone é decorativo e o aria-label fornece o nome acessível do botão.
+  -->
+  <form class="modal-cabecalho" method="dialog">
+    <h2 class="modal-titulo" id="location-title">Pesquisar local</h2>
+    <button aria-label="Fechar" class="modal-fechar" type="submit">
+      <ion-icon aria-hidden="true" name="close"></ion-icon>
+    </button>
+  </form>
+  <!--
+    Formulário de seleção, separado do formulário de fechamento. location-form permite ao
+    JavaScript interceptar o submit, salvar a escolha e atualizar o cabeçalho sem recarregar a
+    página. autocomplete off solicita que o navegador não reaproveite preenchimentos anteriores;
+    a restauração do local confirmado é feita explicitamente pelo script.
+  -->
+  <form autocomplete="off" class="modal-corpo location-form" id="location-form">
+    <p>Escolha um estado e, se quiser, selecione uma cidade.</p>
+    <!--
+      Lista nativa de estados. label e for associam o nome visível ao controle. Começa desabilitada
+      até a consulta ao IBGE terminar; o script cria opções com nome e sigla, usando a sigla como
+      value para consultar os municípios. A opção de valor vazio representa todos os estados.
+    -->
+    <label for="location-state">Estado</label>
+    <select disabled id="location-state" name="estado">
+      <option value="">Todos os estados</option>
+    </select>
+    <!--
+      Lista nativa de cidades, usando o mesmo elemento select e os mesmos estilos do campo Estado.
+      Fica desabilitada enquanto não houver uma UF escolhida ou enquanto seus municípios carregam.
+      Após a consulta, o script substitui a opção inicial por Todas as cidades, com valor vazio,
+      e pelas cidades do estado. Cada cidade usa seu nome como texto e value, mantendo compatibilidade
+      com a seleção salva. aria-describedby associa o controle às mensagens abaixo.
+    -->
+    <label for="location-city">Cidade</label>
+    <select aria-describedby="location-status" disabled id="location-city" name="cidade">
+      <option value="">Selecione um estado primeiro</option>
+    </select>
+    <!--
+      Região de mensagens atualizada pelo JavaScript: informa carregamento, quantidade de cidades
+      e falhas da consulta. role status faz as mudanças serem anunciadas de forma não interruptiva
+      pelas tecnologias assistivas, sem precisar mover o foco para este parágrafo.
+    -->
+    <p id="location-status" role="status"></p>
+    <!--
+      Recuperação de falhas da API. hidden mantém o botão fora da exibição e da navegação por
+      teclado até ocorrer um erro. O clique repete a consulta que falhou, de estados ou de cidades;
+      type button evita que essa tentativa também envie o formulário de seleção.
+    -->
+    <button class="link-destaque" hidden id="location-retry" type="button">Tentar novamente</button>
+    <!--
+      Ações finais. Todos os lugares remove a preferência salva e restaura os campos. Selecionar
+      local dispara o submit tratado pelo JavaScript, aceitando tanto uma cidade quanto o estado
+      inteiro. O botão de confirmação começa desabilitado e também é bloqueado durante as consultas,
+      para impedir a confirmação de uma lista que ainda está sendo atualizada.
+    -->
+    <div class="location-actions">
+      <button class="btn-segundario" id="location-clear" type="button">Todos os lugares</button>
+      <button class="btn-confirmacao" disabled id="location-apply" type="submit">Selecionar local</button>
+    </div>
+  </form>
+</dialog>

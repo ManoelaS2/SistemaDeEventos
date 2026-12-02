@@ -194,6 +194,124 @@ body>.site-footer {
   font-size: 26px;
 }
 
+/*
+ * Limita a largura do nome escolhido para uma cidade extensa não ocupar todo o cabeçalho.
+ * white-space: nowrap é herdado da navegação; com overflow hidden e text-overflow ellipsis,
+ * o texto que ultrapassa 200px termina em reticências. O nome completo continua no title e
+ * no aria-label do botão, atualizados pelo JavaScript.
+ */
+.nav-location span {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * Adapta a janela de localização à altura disponível. A unidade dvh acompanha mudanças na
+ * área visível, como a barra do navegador no celular; os 32px reservam espaço vertical ao
+ * redor do diálogo. overflow-y auto permite rolar seu conteúdo quando ele ultrapassa esse
+ * limite. Largura, cores, bordas e animação vêm da classe modal em componentes.css.
+ */
+.location-modal {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+/*
+ * Organiza explicação, rótulos, listas, mensagens e ações em uma coluna. O gap mantém 12px
+ * entre os filhos do formulário sem atribuir margens individuais a cada campo; o padding
+ * externo já é fornecido pela classe compartilhada modal-corpo.
+ */
+.location-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/*
+ * Destaca visualmente os rótulos Estado e Cidade. A associação acessível com cada controle
+ * é definida pelos atributos for e id no HTML, independentemente deste peso de fonte.
+ */
+.location-form label {
+  font-weight: 600;
+}
+
+/*
+ * Aplica a mesma aparência às duas listas suspensas nativas. width 100% ocupa a coluna;
+ * min-width 0 permite que o campo encolha em telas estreitas e min-height usa a altura global
+ * dos campos. O padding afasta o texto das bordas. As variáveis de borda, fundo e texto
+ * acompanham automaticamente os temas claro e escuro. A abertura das opções permanece sob
+ * controle do navegador, preservando a interação nativa por mouse, toque e teclado.
+ */
+.location-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--campo-altura);
+  padding: 10px 12px;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  background: var(--fundo-campo);
+  color: var(--texto-principal);
+}
+
+/*
+ * Indica o foco nos controles do formulário quando o navegador considera necessário,
+ * especialmente durante a navegação por teclado. O contorno fica 2px afastado do elemento
+ * e não altera suas dimensões nem desloca os demais controles.
+ */
+.location-form :focus-visible {
+  outline: 2px solid var(--marca-hover);
+  outline-offset: 2px;
+}
+
+/*
+ * Apresenta as mensagens da consulta em uma hierarquia secundária. margin 0 substitui a
+ * margem dos parágrafos de modal-corpo, deixando o espaçamento a cargo do gap do formulário.
+ * A cor usa a variável do tema; o anúncio das mensagens é definido por role status no HTML.
+ */
+.location-form #location-status {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+/*
+ * Exibe a nova tentativa como uma ação textual, aproveitando a cor de link-destaque.
+ * align-self flex-start impede que o botão se estique na largura da coluna. A remoção de
+ * borda, fundo e padding elimina a aparência padrão de botão; font inherit mantém a fonte
+ * do formulário. A visibilidade continua sendo controlada pelo atributo hidden no HTML/JS.
+ */
+.location-form #location-retry {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+/*
+ * Agrupa limpar e confirmar em uma linha quando há espaço. flex-wrap permite levar um botão
+ * para a linha seguinte em telas menores, com o mesmo gap de 12px entre linhas e colunas.
+ * A margem superior separa as ações das mensagens e dos controles anteriores.
+ */
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/*
+ * Os dois botões crescem igualmente e usam 180px como largura inicial para a distribuição
+ * no flex. Quando não cabem lado a lado, a quebra definida no contêiner permite que ocupem
+ * linhas separadas. width auto substitui a largura fixa das classes globais de botão;
+ * cores, altura e aparência dos estados desabilitados continuam nessas classes.
+ */
+.location-actions button {
+  flex: 1 1 180px;
+  width: auto;
+}
+
 .main-nav .theme-button {
   display: inline-flex;
   align-items: center;
