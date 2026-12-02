@@ -749,23 +749,6 @@ async function iniciar() {
   });
 
   /*
-   * Lê ?busca=... da URL e repõe o termo no campo compartilhado. O formulário do header usa
-   * name="busca"; mudar esse nome exige atualizar esta leitura e paginas-eventos.js,
-   * responsável por aplicar o termo ao catálogo de eventos.
-   */
-  const busca = document.querySelector(".header-search input");
-  /*
-   * Extrai somente o parâmetro busca da query da página. Alterar o name da busca no HTML exige
-   * atualizar essa chave.
-   */
-  const termo = new URLSearchParams(window.location.search).get("busca");
-  /*
-   * Preenche apenas se houver campo e termo não vazio. Retirar a verificação do campo pode causar
-   * erro em páginas que não montam essa busca.
-   */
-  if (busca && termo) busca.value = termo;
-
-  /*
    * Registra um controle de visibilidade no primeiro .password-toggle e procura #senha no clique. A
    * função tradicional preserva this como botão; mudar para arrow function exige substituir esse
    * uso. type alterna password/text sem mudar o valor, enquanto aria-label e ícone descrevem a

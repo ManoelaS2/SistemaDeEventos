@@ -63,7 +63,7 @@ body>.site-footer {
 
 /*
  * Padroniza marca e logo compartilhados. object-fit:contain preserva a imagem sem corte; alterar
- * fonte ou dimensões pode reduzir o espaço restante para busca e navegação.
+ * fonte ou dimensões pode reduzir o espaço restante para a navegação.
  */
 .site-header .brand,
 .site-footer .brand {
@@ -223,10 +223,12 @@ body>.site-footer {
 }
 
 /*
- * Limita a largura da linha de cabeçalho e distribui marca, busca, menu e navegação. gap e padding
+ * Limita a largura da linha de cabeçalho e distribui marca, menu e navegação. gap e padding
  * consomem espaço horizontal; valores maiores antecipam o aperto dos controles.
  */
 .header-inner {
+  /* Distribui a marca e os controles de navegação pela largura do cabeçalho. */
+  justify-content: space-between;
   /*
    * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
    * depender das propriedades flex.
@@ -267,138 +269,6 @@ body>.site-footer {
    * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
    */
   margin: 0 auto;
-}
-
-/*
- * Apresenta a busca como uma cápsula que pode encolher no flex. O HTML envia o parâmetro busca para
- * index.html; este CSS não filtra os eventos. Retirar min-width:0 do input pode impedir o
- * encolhimento da linha.
- */
-.header-search {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
-  display: flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
-  align-items: center;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
-  gap: 12px;
-  /*
-   * Permite que o item ceda espaço quando faltar largura no eixo principal. Aumentar o fator faz
-   * esse item encolher proporcionalmente mais que os demais.
-   */
-  flex-shrink: 1;
-  /* Define a largura em 336px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
-  width: 336px;
-  /*
-   * Define a altura em 38px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
-  height: 38px;
-  /*
-   * Define recuo interno de 0 em cima/embaixo e 16px nas laterais. Aumentar reduz a área interna
-   * útil quando a largura externa permanece limitada.
-   */
-  padding: 0 16px;
-  /*
-   * Absorve espaço livre pela margem direita. Em um contêiner flex, pode empurrar a caixa para a
-   * extremidade oposta; trocar por medida fixa perde esse ajuste.
-   */
-  margin-right: auto;
-  /*
-   * Arredonda os cantos com 50px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme
-   * suas dimensões.
-   */
-  border-radius: 50px;
-  /*
-   * Usa a cor de realce da marca para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
-  background: var(--marca-hover);
-}
-
-/*
- * Lupa da busca compartilhada. Sua medida e a restrição de encolhimento conservam o símbolo ao lado
- * do campo.
- */
-.header-search ion-icon {
-  /*
-   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
-   * os vizinhos, mas pode comprimir o ícone ou controle.
-   */
-  flex-shrink: 0;
-  /*
-   * Define o tamanho das letras ou do ícone em 27px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
-  font-size: 27px;
-}
-
-/*
- * Entrada da busca no cabeçalho. A caixa externa fornece o fundo; o input pode encolher para
- * acomodar a navegação.
- */
-.header-search input {
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
-  width: 100%;
-  /*
-   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
-   * textos ou campos empurrarem a coluna para fora.
-   */
-  min-width: 0;
-  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
-  padding: 0;
-  /*
-   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
-   * útil.
-   */
-  border: 0;
-  /*
-   * Remove o contorno nativo. A indicação de foco precisa continuar disponível em uma regra de
-   * borda ou :focus-visible; retirar também essa indicação dificulta o uso com teclado.
-   */
-  outline: none;
-  /*
-   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
-   * ou imagem volta a preencher a superfície.
-   */
-  background: none;
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
-  color: var(--texto-fundo-escuro);
-  /*
-   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
-  font-family: var(--fonte-corpo);
-  /*
-   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
-  font-size: 18px;
-}
-
-/*
- * Orientação da busca enquanto não houver termo. A cor acompanha o texto claro da faixa de marca.
- */
-.header-search input::placeholder {
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
-  color: var(--texto-fundo-escuro);
 }
 
 /*
@@ -1159,12 +1029,12 @@ ul {
 }
 
 /*
- * Até 1200px, comprime busca, fontes e espaçamentos do cabeçalho e rodapé. O menu ainda permanece
+ * Até 1200px, comprime fontes e espaçamentos do cabeçalho e rodapé. O menu ainda permanece
  * em linha; aumentar esse limite aplica a compactação em janelas mais largas.
  */
 @media (max-width: 1200px) {
   /*
-   * Até 1200px de largura: linha que acomoda marca, busca, navegação e menu. Seus intervalos
+   * Até 1200px de largura: linha que acomoda marca, navegação e menu. Seus intervalos
    * consomem parte da largura disponível.
    */
   .header-inner {
@@ -1203,15 +1073,6 @@ ul {
      * útil quando a largura externa permanece limitada.
      */
     padding: 0 10px;
-  }
-
-  /*
-   * Até 1200px de largura: caixa da consulta no cabeçalho. Seu espaço disputa largura com marca e
-   * controles.
-   */
-  .header-search {
-    /* Define a largura em 260px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
-    width: 260px;
   }
 
   /*
@@ -1258,7 +1119,7 @@ ul {
  */
 @media (max-width: 850px) {
   /*
-   * Até 850px de largura: linha que acomoda marca, busca, navegação e menu. Seus intervalos
+   * Até 850px de largura: linha que acomoda marca, navegação e menu. Seus intervalos
    * consomem parte da largura disponível.
    */
   .header-inner {
@@ -1270,7 +1131,7 @@ ul {
   }
 
   /*
-   * Até 850px de largura: marca na faixa superior. As dimensões devem conservar espaço para busca e
+   * Até 850px de largura: marca na faixa superior. As dimensões devem conservar espaço para o
    * menu.
    */
   .site-header .brand {
@@ -1298,45 +1159,6 @@ ul {
      * ultrapassar esse limite.
      */
     height: 42px;
-  }
-
-  /*
-   * Até 850px de largura: caixa da consulta no cabeçalho. Seu espaço disputa largura com marca e
-   * controles.
-   */
-  .header-search {
-    /*
-     * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível.
-     * Trocar por 0 impede esse crescimento automático.
-     */
-    flex: 1;
-    /*
-     * Deixa a largura ser resolvida pelo layout. Substituir por uma medida fixa pode impedir o
-     * ajuste automático ao conteúdo ou ao espaço disponível.
-     */
-    width: auto;
-    /*
-     * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode
-     * fazer textos ou campos empurrarem a coluna para fora.
-     */
-    min-width: 0;
-    /*
-     * Define margem direita de 0. Aumentar afasta os elementos nessa direção; zerar aproxima os
-     * blocos.
-     */
-    margin-right: 0;
-  }
-
-  /*
-   * Até 850px de largura: entrada da busca no cabeçalho. A caixa externa fornece o fundo; o input
-   * pode encolher para acomodar a navegação.
-   */
-  .header-search input {
-    /*
-     * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
-    font-size: 14px;
   }
 
   /*
@@ -1573,22 +1395,9 @@ ul {
 }
 
 /*
- * Até 480px, oculta a busca do cabeçalho e deixa os links do rodapé ocuparem uma linha própria.
- * Retirar display:none mantém a busca disponível, mas exige rever o espaço para marca e menu.
+ * Até 480px, alinha o menu à direita e deixa os links do rodapé ocuparem uma linha própria.
  */
 @media (max-width: 480px) {
-  /*
-   * Até 480px de largura: caixa da consulta no cabeçalho. Seu espaço disputa largura com marca e
-   * controles.
-   */
-  .header-search {
-    /*
-     * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
-     * Trocar o valor volta a reservar espaço para ele.
-     */
-    display: none;
-  }
-
   /*
    * Até 480px de largura: controle que mostra ou recolhe a navegação móvel. O posicionamento visual
    * não substitui o listener de clique.

@@ -21,22 +21,6 @@
     </a>
 
     <!--
-      Busca nativa GET para index.html, com name="busca". componente.js repõe o termo no campo pela
-      URL; paginas-eventos.js filtra o catálogo com esse termo. Alterar name exige atualizar a leitura de URLSearchParams;
-      trocar action muda onde o termo será aberto.
-    -->
-    <form action="index.html" class="header-search" method="get" role="search">
-      <ion-icon aria-hidden="true" name="search-outline"></ion-icon>
-
-      <input
-        aria-label="Buscar eventos"
-        name="busca"
-        placeholder="Buscar eventos"
-        type="search"
-      />
-    </form>
-
-    <!--
       Navegação em linha no desktop e recolhida até 850px. componente.js alterna a classe open neste
       ID; renomear ID, classe ou o vínculo aria-controls do botão exige atualizar os pontos
       correspondentes.

@@ -552,7 +552,6 @@
     );
 
     function filtrar(local) {
-      const busca = new URLSearchParams(location.search).get("busca") || "";
       const normalizar = (valor) =>
         String(valor || "")
           .normalize("NFD")
@@ -562,22 +561,13 @@
       const disponiveis = publicos.filter((evento) =>
         ["abertas", "futuras"].includes(E.situacaoInscricoes(evento)),
       );
-      encontrados = disponiveis.filter((evento) => {
-        const textoBusca = [
-          evento.nome_evento,
-          evento.descricao,
-          evento.local,
-          evento.cidade,
-          E.rotulo(evento.categoria),
-        ].join(" ");
-        return (
-          normalizar(textoBusca).includes(normalizar(busca)) &&
-          (!local ||
-            (normalizar(evento.estado) === normalizar(local.uf) &&
-              (!local.cidade ||
-                normalizar(evento.cidade) === normalizar(local.cidade))))
-        );
-      });
+      encontrados = disponiveis.filter(
+        (evento) =>
+          !local ||
+          (normalizar(evento.estado) === normalizar(local.uf) &&
+            (!local.cidade ||
+              normalizar(evento.cidade) === normalizar(local.cidade))),
+      );
       lista.replaceChildren();
       for (const evento of encontrados) {
         const cartao = elemento("a", "cartao cartao--evento");
@@ -616,7 +606,7 @@
       texto(
         "#catalogo-vazio",
         disponiveis.length
-          ? "Nenhum evento com inscrições abertas ou futuras para a busca ou localização selecionada."
+          ? "Nenhum evento com inscrições abertas ou futuras para a localização selecionada."
           : "Nenhum evento com inscrições abertas ou futuras no momento.",
       );
       raiz.querySelector("#catalogo-vazio").hidden = encontrados.length > 0;

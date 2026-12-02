@@ -35,9 +35,9 @@ Os detalhes de cada registro ficam em `evento.html?evento=ID_DO_EVENTO`.
   [API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/docs/localidades).
   A cidade é opcional e aparece em uma lista após escolher o estado.
   A seleção fica salva neste navegador e filtra os cartões e o carrossel da home
-  usando `cidade` e `estado` do JSON. A busca do cabeçalho também consulta os dados
-  dos eventos. A home mostra apenas eventos públicos e publicados com inscrições
-  abertas ou futuras, considerando o fuso de cada evento. O destaque troca a cada
+  usando `cidade` e `estado` do JSON. A home mostra apenas eventos públicos e
+  publicados com inscrições abertas ou futuras, considerando o fuso de cada
+  evento. O destaque troca a cada
   5 segundos, com setas e controle de pausa; o foco no carrossel e a preferência
   por movimento reduzido pausam a troca automática.
 - `assets/js/paineladm.js` carrega o menu do organizador e destaca a página atual.
