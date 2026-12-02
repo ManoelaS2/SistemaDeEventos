@@ -1,12 +1,7 @@
 <!doctype html>
 
-<!--
-  PALESTRANTE DEMONSTRATIVO — Reúne identificação, foto e apresentação profissional, com POST para #
-  e sem endpoint de cadastro. ?origem=atividade não é lido por nenhum script atual. Salvar ou voltar
-  não acrescenta a pessoa à lista estática de adicionar-atividade.html.
--->
+<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -61,11 +56,14 @@
       pertencem ao protótipo no navegador e não substituem autorização em um servidor.
     -->
     <script src="assets/js/autenticacao.js"></script>
+    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
   <!-- page-admin aplica a estrutura compartilhada; a classe da página identifica seus ajustes locais. -->
   <body class="page-details page-admin page-cadastrar-palestrante">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -73,7 +71,6 @@
     -->
     <div id="header-container"></div>
     <div class="admin-layout">
-
       <!--
         Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
         estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
@@ -86,247 +83,274 @@
         precisam acompanhar admin.css; mover um painel para fora da grade muda sua
         posição e o alcance de grid-column.
       -->
-      <main class="admin-content" id="conteudo-principal">
-
-        <!--
+      <main
+        class="admin-content"
+        id="conteudo-principal"
+        data-eventos-pagina="contexto"
+        aria-busy="true"
+      >
+        <div
+          class="eventos-estado"
+          data-eventos-estado
+          role="status"
+          aria-live="polite"
+        >
+          <p>Carregando dados do evento…</p>
+          <button
+            class="btn-segundario"
+            data-eventos-tentar
+            type="button"
+            hidden
+          >
+            Tentar novamente
+          </button>
+        </div>
+        <noscript
+          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        >
+        <div data-eventos-conteudo hidden>
+          <!--
           Trilha das etapas, com links de retorno. aria-current="page" identifica a etapa atual e
           recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
           atributo.
         -->
-        <nav
-          class="admin-breadcrumb"
-          aria-label="Localização no painel"
-        >
-          <ol>
-            <li><a href="gerenciamento-evento.html">Painel do organizador</a></li>
-            <li aria-current="page">Cadastrar palestrante</li>
-          </ol>
-        </nav>
-        <div class="admin-header">
-          <div>
-            <h1>Cadastrar palestrante</h1>
-            <p>
-              Adicione um palestrante à sua lista para vinculá-lo às atividades
-              do evento.
-            </p>
+          <nav class="admin-breadcrumb" aria-label="Localização no painel">
+            <ol>
+              <li>
+                <a href="gerenciamento-evento.html">Painel do organizador</a>
+              </li>
+              <li aria-current="page">Cadastrar palestrante</li>
+            </ol>
+          </nav>
+          <div class="admin-header">
+            <div>
+              <h1>Cadastrar palestrante</h1>
+              <p>
+                Adicione um palestrante à sua lista para vinculá-lo às
+                atividades do evento.
+              </p>
+            </div>
+            <span class="admin-badge">Cadastro de palestrantes</span>
           </div>
-          <span class="admin-badge">Cadastro de palestrantes</span>
-        </div>
 
-        <!--
+          <!--
           Formulário nativo com POST para #, relativo à própria página. name define as chaves dos
           campos no corpo do envio; id associa labels e outros vínculos. Sem endpoint ou listener de
           cadastro, o servidor estático não salva o palestrante. Alterar action deve acompanhar o
           processamento esperado pelo servidor.
         -->
-        <form
-          id="form-cadastrar-palestrante"
-          action="#"
-          method="post"
-          enctype="multipart/form-data"
-          class="grade admin-form-grid"
-        >
+          <p class="evento-resumo" data-evento-resumo></p>
+          <form
+            id="form-cadastrar-palestrante"
+            action="#"
+            method="post"
+            enctype="multipart/form-data"
+            class="grade admin-form-grid"
+          >
+            <input type="hidden" name="evento" />
 
-          <!--
+            <!--
             Nome é obrigatório; cargo, instituição e e-mail são opcionais. Um e-mail preenchido
             precisa atender type="email". Alterar required ou maxlength muda a validação local, sem
             verificar pessoas duplicadas.
           -->
-          <section
-            class="cartao painel-formulario painel-dados-palestrante"
-            aria-labelledby="titulo-pessoais"
-          >
-            <header class="cabecalho-painel">
-              <h2 id="titulo-pessoais">Informações do palestrante</h2>
-              <p>Preencha os dados de identificação e contato.</p>
-            </header>
-            <div class="grade grade-campos-palestrante">
-              <div class="campo-formulario campo-largura-total">
-                <label for="nome-palestrante"
-                  >Nome completo
-                  <span class="indicacao-obrigatorio" aria-hidden="true"
-                    >*</span
-                  ></label
-                >
+            <section
+              class="cartao painel-formulario painel-dados-palestrante"
+              aria-labelledby="titulo-pessoais"
+            >
+              <header class="cabecalho-painel">
+                <h2 id="titulo-pessoais">Informações do palestrante</h2>
+                <p>Preencha os dados de identificação e contato.</p>
+              </header>
+              <div class="grade grade-campos-palestrante">
+                <div class="campo-formulario campo-largura-total">
+                  <label for="nome-palestrante"
+                    >Nome completo
+                    <span class="indicacao-obrigatorio" aria-hidden="true"
+                      >*</span
+                    ></label
+                  >
 
-                <input
-                  type="text"
-                  id="nome-palestrante"
-                  name="nome"
-                  maxlength="150"
-                  placeholder="Ex.: Ana Paula Ribeiro"
-                  autocomplete="name"
-                  required
-                />
+                  <input
+                    type="text"
+                    id="nome-palestrante"
+                    name="nome"
+                    maxlength="150"
+                    placeholder="Ex.: Ana Paula Ribeiro"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="campo-formulario">
+                  <label for="cargo-palestrante">Cargo ou especialidade</label>
+
+                  <input
+                    type="text"
+                    id="cargo-palestrante"
+                    name="cargo"
+                    maxlength="150"
+                    placeholder="Ex.: Professora de Computação"
+                  />
+                </div>
+                <div class="campo-formulario">
+                  <label for="instituicao-palestrante"
+                    >Instituição / organização</label
+                  >
+
+                  <input
+                    type="text"
+                    id="instituicao-palestrante"
+                    name="instituicao"
+                    maxlength="180"
+                    placeholder="Ex.: IF Goiano"
+                  />
+                </div>
+                <div class="campo-formulario campo-largura-total">
+                  <label for="email-palestrante">E-mail para contato</label>
+
+                  <input
+                    type="email"
+                    id="email-palestrante"
+                    name="email"
+                    maxlength="180"
+                    placeholder="nome@exemplo.com"
+                    autocomplete="email"
+                  />
+                </div>
               </div>
-              <div class="campo-formulario">
-                <label for="cargo-palestrante">Cargo ou especialidade</label>
+            </section>
 
-                <input
-                  type="text"
-                  id="cargo-palestrante"
-                  name="cargo"
-                  maxlength="150"
-                  placeholder="Ex.: Professora de Computação"
-                />
-              </div>
-              <div class="campo-formulario">
-                <label for="instituicao-palestrante"
-                  >Instituição / organização</label
-                >
-
-                <input
-                  type="text"
-                  id="instituicao-palestrante"
-                  name="instituicao"
-                  maxlength="180"
-                  placeholder="Ex.: IF Goiano"
-                />
-              </div>
-              <div class="campo-formulario campo-largura-total">
-                <label for="email-palestrante">E-mail para contato</label>
-
-                <input
-                  type="email"
-                  id="email-palestrante"
-                  name="email"
-                  maxlength="180"
-                  placeholder="nome@exemplo.com"
-                  autocomplete="email"
-                />
-              </div>
-            </div>
-          </section>
-
-          <section
-            class="cartao painel-formulario painel-foto-palestrante"
-            aria-labelledby="titulo-foto"
-          >
-            <header class="cabecalho-painel">
-              <h2 id="titulo-foto">Foto do palestrante</h2>
-              <p>Esta imagem poderá aparecer na programação do evento.</p>
-            </header>
-            <div class="area-imagem-palestrante">
-
-              <!--
+            <section
+              class="cartao painel-formulario painel-foto-palestrante"
+              aria-labelledby="titulo-foto"
+            >
+              <header class="cabecalho-painel">
+                <h2 id="titulo-foto">Foto do palestrante</h2>
+                <p>Esta imagem poderá aparecer na programação do evento.</p>
+              </header>
+              <div class="area-imagem-palestrante">
+                <!--
                 Seleciona um arquivo pelos formatos sugeridos em accept e pelo label associado. A
                 entrada está oculta só visualmente e recebe foco pelo teclado; o CSS realça o label
                 seguinte. O form usa multipart/form-data, mas não há preview nem armazenamento de
                 foto.
               -->
-              <input
-                class="texto-oculto entrada-foto"
-                id="foto-palestrante"
-                name="foto"
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                aria-describedby="orientacao-foto"
-              />
-              <label class="rotulo-upload" for="foto-palestrante">
-                <span class="icone-upload" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 60 60"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                <input
+                  class="texto-oculto entrada-foto"
+                  id="foto-palestrante"
+                  name="foto"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  aria-describedby="orientacao-foto"
+                />
+                <label class="rotulo-upload" for="foto-palestrante">
+                  <span class="icone-upload" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 60 60"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="30" cy="21" r="10"></circle>
+                      <path d="M10 51v-4c0-11 9-20 20-20s20 9 20 20v4"></path>
+                    </svg>
+                  </span>
+                  <span class="btn-segundario acao-upload"
+                    >Selecionar foto</span
                   >
-                    <circle cx="30" cy="21" r="10"></circle>
-                    <path d="M10 51v-4c0-11 9-20 20-20s20 9 20 20v4"></path>
-                  </svg>
-                </span>
-                <span class="btn-segundario acao-upload">Selecionar foto</span>
-                <span class="texto-auxiliar" id="orientacao-foto"
-                  >JPG, PNG ou WEBP</span
-                >
-              </label>
-            </div>
-            <p class="nota-foto">
-              Prefira uma foto nítida, centralizada e com o rosto visível.
-            </p>
-          </section>
+                  <span class="texto-auxiliar" id="orientacao-foto"
+                    >JPG, PNG ou WEBP</span
+                  >
+                </label>
+              </div>
+              <p class="nota-foto">
+                Prefira uma foto nítida, centralizada e com o rosto visível.
+              </p>
+            </section>
 
-          <!--
+            <!--
             Biografia limitada a 1500 caracteres e links opcionais de site/LinkedIn. type="url"
             verifica formato quando há conteúdo, sem confirmar que o endereço existe ou pertence ao
             palestrante.
           -->
-          <section
-            class="cartao painel-formulario painel-perfil-profissional"
-            aria-labelledby="titulo-profissional"
-          >
-            <header class="cabecalho-painel">
-              <h2 id="titulo-profissional">Apresentação profissional</h2>
-              <p>
-                Essas informações poderão aparecer no perfil público do
-                palestrante.
-              </p>
-            </header>
-            <div class="grade grade-campos-profissionais">
-              <div class="campo-formulario campo-largura-total">
-                <label for="biografia-palestrante">Mini biografia</label>
+            <section
+              class="cartao painel-formulario painel-perfil-profissional"
+              aria-labelledby="titulo-profissional"
+            >
+              <header class="cabecalho-painel">
+                <h2 id="titulo-profissional">Apresentação profissional</h2>
+                <p>
+                  Essas informações poderão aparecer no perfil público do
+                  palestrante.
+                </p>
+              </header>
+              <div class="grade grade-campos-profissionais">
+                <div class="campo-formulario campo-largura-total">
+                  <label for="biografia-palestrante">Mini biografia</label>
 
-                <textarea
-                  id="biografia-palestrante"
-                  name="biografia"
-                  maxlength="1500"
-                  rows="4"
-                  placeholder="Apresente a experiência, formação e principais áreas de atuação do palestrante."
-                ></textarea>
+                  <textarea
+                    id="biografia-palestrante"
+                    name="biografia"
+                    maxlength="1500"
+                    rows="4"
+                    placeholder="Apresente a experiência, formação e principais áreas de atuação do palestrante."
+                  ></textarea>
+                </div>
+                <div class="campo-formulario">
+                  <label for="site-palestrante"
+                    >Site ou portfólio (opcional)</label
+                  >
+
+                  <input
+                    type="url"
+                    id="site-palestrante"
+                    name="site"
+                    placeholder="https://exemplo.com"
+                  />
+                </div>
+                <div class="campo-formulario">
+                  <label for="linkedin-palestrante">LinkedIn (opcional)</label>
+
+                  <input
+                    type="url"
+                    id="linkedin-palestrante"
+                    name="linkedin"
+                    placeholder="https://linkedin.com/in/perfil"
+                  />
+                </div>
               </div>
-              <div class="campo-formulario">
-                <label for="site-palestrante"
-                  >Site ou portfólio (opcional)</label
-                >
+            </section>
 
-                <input
-                  type="url"
-                  id="site-palestrante"
-                  name="site"
-                  placeholder="https://exemplo.com"
-                />
+            <section
+              class="cartao painel-formulario admin-save-panel"
+              aria-label="Ações do formulário"
+            >
+              <div>
+                <strong>Pronto para vincular às atividades</strong>
+                <p class="texto-auxiliar">
+                  O mesmo palestrante poderá participar de uma ou várias
+                  atividades após a integração do cadastro.
+                </p>
               </div>
-              <div class="campo-formulario">
-                <label for="linkedin-palestrante">LinkedIn (opcional)</label>
 
-                <input
-                  type="url"
-                  id="linkedin-palestrante"
-                  name="linkedin"
-                  placeholder="https://linkedin.com/in/perfil"
-                />
-              </div>
-            </div>
-          </section>
-
-          <section
-            class="cartao painel-formulario admin-save-panel"
-            aria-label="Ações do formulário"
-          >
-            <div>
-              <strong>Pronto para vincular às atividades</strong>
-              <p class="texto-auxiliar">
-                O mesmo palestrante poderá participar de uma ou várias
-                atividades após a integração do cadastro.
-              </p>
-            </div>
-
-            <!--
+              <!--
               Voltar abre adicionar-atividade.html sem salvar ou enviar campos; Salvar faz POST para
               # após a validação nativa. Nenhuma ação acrescenta um item à lista estática de
               palestrantes.
             -->
-            <div class="grupo-acoes acoes-palestrante">
-              <a href="adicionar-atividade.html" class="btn-segundario"
-                >Voltar à atividade</a
-              >
-              <button type="submit" class="btn-confirmacao">
-                Salvar palestrante
-              </button>
-            </div>
-          </section>
-        </form>
+              <div class="grupo-acoes acoes-palestrante">
+                <a href="adicionar-atividade.html" class="btn-segundario"
+                  >Voltar à atividade</a
+                >
+                <button type="submit" class="btn-confirmacao">
+                  Salvar palestrante
+                </button>
+              </div>
+            </section>
+          </form>
+        </div>
       </main>
     </div>
 

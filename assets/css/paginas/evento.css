@@ -1,13 +1,126 @@
 /*
  * DETALHES DO EVENTO — Usado por evento.html. Complementa a estrutura compartilhada de
- * componentes.css com descrição, capa, palestrantes e ações. Alterar estes seletores muda os
+ * componentes.css com descrição, capa, carrossel de palestrantes, programação e ações. Alterar estes seletores muda os
  * detalhes, sem atualizar os cartões da home.
  */
 
 /*
- * Reserva espaço entre os detalhes e o rodapé. A largura e o espaço superior vêm de
- * componentes.css; mudar apenas este padding não amplia o cartão.
+ * Os palestrantes deslizam automaticamente, com controles para navegar e pausar.
  */
+.palestrantes-carrossel {
+  min-width: 0;
+  border-radius: var(--radius-button);
+}
+
+.palestrantes-carrossel h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.palestrantes-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.palestrantes-janela {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.palestrantes-slides {
+  display: flex;
+  align-items: flex-start;
+  min-height: 250px;
+  padding-block: 16px;
+  touch-action: pan-y;
+  transition: transform 450ms ease-in-out;
+}
+
+.palestrantes-slides > .perfil {
+  flex: 0 0 100%;
+}
+
+.palestrantes-slides .perfil-foto {
+  width: min(160px, 100%);
+}
+
+.palestrantes-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.palestrante-controle {
+  min-height: 44px;
+  min-width: 88px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  color: var(--texto-principal);
+  background: var(--fundo-elevado);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.palestrante-controle:hover {
+  border-color: var(--marca-hover);
+  color: var(--marca-hover);
+}
+
+.palestrante-controle:focus-visible,
+.palestrantes-carrossel:focus-visible {
+  outline: 2px solid var(--marca-hover);
+  outline-offset: 4px;
+}
+
+.palestrantes-posicao {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palestrantes-slides { transition: none; }
+}
+
+/* A agenda atravessa as duas colunas e reutiliza os estilos da programação. */
+.detalhe-evento-programacao {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--borda-padrao);
+}
+
+.detalhe-evento-programacao h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.detalhe-evento-programacao .evento-dias {
+  justify-content: flex-start;
+  margin: 0 0 24px;
+}
+
+.detalhe-evento-programacao > h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.detalhe-evento-programacao .agenda-descricao h3 {
+  font-size: 16px;
+}
+
+.detalhe-evento-programacao .agenda-horario {
+  color: var(--texto-principal);
+  font-size: 14px;
+}
+
+/* Reserva espaço entre os detalhes e o rodapé, mantendo a largura compartilhada. */
 .pagina-evento {
   /* Reserva 50px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-bottom: 50px;
@@ -38,8 +151,8 @@
 }
 
 /*
- * Distingue o nome do evento e a descrição por tamanho e espaçamento. componente.js muda o texto de
- * #event-detail-name; o estilo não determina qual exemplo A a F está aberto.
+ * Distingue o nome do evento e a descrição por tamanho e espaçamento. paginas-eventos.js preenche
+ * #event-detail-name a partir do registro selecionado no JSON.
  */
 .detalhe-evento-nome {
   /*

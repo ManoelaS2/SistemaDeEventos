@@ -6,7 +6,6 @@
  */
 
 (() => {
-
   /*
    * Nome da preferência salva no navegador e referência à tag html. Trocar a chave deixa de
    * recuperar escolhas antigas; trocar o elemento que recebe data-theme limita o tema aos seus
@@ -29,9 +28,7 @@
      * Normaliza o atributo atual: apenas o texto exato dark retorna escuro; qualquer outro valor
      * retorna light. Alterar as opções exige acompanhar CSS, alternância e persistência.
      */
-    return html.getAttribute("data-theme") === "dark" ?
-      "dark" :
-      "light";
+    return html.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   /*
@@ -75,7 +72,7 @@
      */
     botao.setAttribute(
       "aria-label",
-      escuro ? "Ativar tema claro" : "Ativar tema escuro"
+      escuro ? "Ativar tema claro" : "Ativar tema escuro",
     );
   }
 
@@ -148,9 +145,7 @@
      * a troca continua nesta página e pode ser perdida ao navegar. Remover aplicarTema deixa a
      * preferência salva sem retorno visual imediato.
      */
-    const novoTema = temaAtual() === "dark" ?
-      "light" :
-      "dark";
+    const novoTema = temaAtual() === "dark" ? "light" : "dark";
 
     /*
      * Aplica a nova paleta antes de tentar gravar a preferência. Uma falha posterior no
@@ -211,7 +206,7 @@
        * Estende a observação aos descendentes internos. Retirar subtree deixa mudanças abaixo do
        * primeiro nível sem acompanhamento.
        */
-      subtree: true
+      subtree: true,
     });
 
     /*

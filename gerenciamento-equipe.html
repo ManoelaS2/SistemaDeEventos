@@ -1,12 +1,7 @@
 <!doctype html>
 
-<!--
-  GESTÃO ESTÁTICA DE EQUIPE — Mostra membros, funções, permissões e aptidão em textos do HTML.
-  Adicionar membro, Editar e Emitir certificados não têm implementação. Alterar um perfil não
-  concede acesso nem atualiza contadores ou certificados.
--->
+<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -55,10 +50,13 @@
       pertencem ao protótipo no navegador e não substituem autorização em um servidor.
     -->
     <script src="assets/js/autenticacao.js"></script>
+    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
   <body class="page-details page-admin page-gerenciamento-equipe">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -66,102 +64,227 @@
     -->
     <div id="header-container"></div>
 
-
     <div class="admin-layout">
       <div id="painel-adm"></div>
-      <main class="admin-content" id="conteudo-principal">
-        <nav class="admin-breadcrumb" aria-label="Localização no painel">
-          <ol><li><a href="gerenciamento-evento.html">Painel do organizador</a></li><li aria-current="page">Equipe</li></ol>
-        </nav>
-        <header class="admin-header">
-          <div>
-            <h1>Gerenciamento de equipe</h1>
-            <p>Defina funções, permissões e certificados da equipe organizadora.</p>
-          </div>
-          <button class="btn-confirmacao" type="button">+ Adicionar membro</button>
-        </header>
-        <section class="grade admin-stats" aria-label="Resumo da equipe">
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Membros ativos</span>
-            <strong class="cartao-dado">18</strong>
-            <span class="texto-auxiliar">Equipe vinculada ao evento</span>
-          </div></article>
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Funções</span>
-            <strong class="cartao-dado">05</strong>
-            <span class="texto-auxiliar">Perfis de acesso definidos</span>
-          </div></article>
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Certificados</span>
-            <strong class="cartao-dado">14</strong>
-            <span class="texto-auxiliar">Prontos para emissão</span>
-          </div></article>
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Pendências</span>
-            <strong class="cartao-dado">04</strong>
-            <span class="texto-auxiliar">Aguardando validação</span>
-          </div></article>
-        </section>
-        <section class="cartao" aria-labelledby="titulo-equipe">
-          <div class="cartao-conteudo">
-            <h2 class="cartao-titulo" id="titulo-equipe">Integrantes da equipe</h2>
-            <p class="texto-auxiliar">Organize cargos e permissões de cada participante.</p>
-            <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Integrantes da equipe">
-              <table class="tabela-painel">
-                <thead><tr>
-                  <th scope="col">Integrante</th><th scope="col">Função</th><th scope="col">Permissões</th>
-                  <th scope="col">Certificado</th><th scope="col">Ações</th>
-                </tr></thead>
-                <tbody>
-                  <tr>
-                    <td><div class="integrante"><span class="foto-integrante" aria-hidden="true">MA</span><strong>Manoela Amaral</strong></div></td>
-                    <td>Coordenação geral</td><td><span class="etiqueta">Acesso total</span></td>
-                    <td><span class="etiqueta">Apto</span></td><td><a href="#">Editar →</a></td>
-                  </tr>
-                  <tr>
-                    <td><div class="integrante"><span class="foto-integrante" aria-hidden="true">GC</span><strong>Gustavo Crisóstono</strong></div></td>
-                    <td>Credenciamento</td><td><span class="etiqueta">Validar presença</span></td>
-                    <td><span class="etiqueta">Apto</span></td><td><a href="#">Editar →</a></td>
-                  </tr>
-                  <tr>
-                    <td><div class="integrante"><span class="foto-integrante" aria-hidden="true">HS</span><strong>Heitor de Souza</strong></div></td>
-                    <td>Monitora de sala</td><td><span class="etiqueta">Atividades</span></td>
-                    <td><span class="etiqueta etiqueta--aguardando">Pendente</span></td><td><a href="#">Editar →</a></td>
-                  </tr>
-                  <tr>
-                    <td><div class="integrante"><span class="foto-integrante" aria-hidden="true">FJ</span><strong>Fernando José</strong></div></td>
-                    <td>Apoio e logística</td><td><span class="etiqueta">Consulta</span></td>
-                    <td><span class="etiqueta">Apto</span></td><td><a href="#">Editar →</a></td>
-                  </tr>
-                </tbody>
-              </table>
+      <main
+        class="admin-content"
+        id="conteudo-principal"
+        data-eventos-pagina="contexto"
+        aria-busy="true"
+      >
+        <div
+          class="eventos-estado"
+          data-eventos-estado
+          role="status"
+          aria-live="polite"
+        >
+          <p>Carregando dados do evento…</p>
+          <button
+            class="btn-segundario"
+            data-eventos-tentar
+            type="button"
+            hidden
+          >
+            Tentar novamente
+          </button>
+        </div>
+        <noscript
+          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        >
+        <div data-eventos-conteudo hidden>
+          <nav class="admin-breadcrumb" aria-label="Localização no painel">
+            <ol>
+              <li>
+                <a href="gerenciamento-evento.html">Painel do organizador</a>
+              </li>
+              <li aria-current="page">Equipe</li>
+            </ol>
+          </nav>
+          <header class="admin-header">
+            <div>
+              <h1>Gerenciamento de equipe</h1>
+              <p>
+                Defina funções, permissões e certificados da equipe
+                organizadora.
+              </p>
             </div>
-          </div>
-        </section>
-        <div class="grade admin-panel-grid">
-          <section class="cartao" aria-labelledby="titulo-funcoes">
+            <button class="btn-confirmacao" type="button">
+              + Adicionar membro
+            </button>
+          </header>
+          <p class="evento-resumo" data-evento-resumo></p>
+          <p class="texto-auxiliar">
+            Os membros abaixo são exemplos de equipe.
+          </p>
+          <section class="grade admin-stats" aria-label="Resumo da equipe">
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Membros ativos</span>
+                <strong class="cartao-dado">18</strong>
+                <span class="texto-auxiliar">Equipe vinculada ao evento</span>
+              </div>
+            </article>
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Funções</span>
+                <strong class="cartao-dado">05</strong>
+                <span class="texto-auxiliar">Perfis de acesso definidos</span>
+              </div>
+            </article>
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Certificados</span>
+                <strong class="cartao-dado">14</strong>
+                <span class="texto-auxiliar">Prontos para emissão</span>
+              </div>
+            </article>
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Pendências</span>
+                <strong class="cartao-dado">04</strong>
+                <span class="texto-auxiliar">Aguardando validação</span>
+              </div>
+            </article>
+          </section>
+          <section class="cartao" aria-labelledby="titulo-equipe">
             <div class="cartao-conteudo">
-              <h2 class="cartao-titulo" id="titulo-funcoes">Funções e acessos</h2>
-              <p class="texto-auxiliar">Responsabilidades definidas por perfil.</p>
-              <div class="admin-summary-row"><strong>Coordenação</strong><p>Criar e gerenciar eventos</p></div>
-              <div class="admin-summary-row"><strong>Credenciamento</strong><p>Validar entrada dos inscritos</p></div>
-              <div class="admin-summary-row"><strong>Coordenação</strong><p>Criar e gerenciar eventos</p></div>
+              <h2 class="cartao-titulo" id="titulo-equipe">
+                Integrantes da equipe
+              </h2>
+              <p class="texto-auxiliar">
+                Organize cargos e permissões de cada participante.
+              </p>
+              <div
+                class="tabela-rolagem"
+                tabindex="0"
+                role="region"
+                aria-label="Integrantes da equipe"
+              >
+                <table class="tabela-painel">
+                  <thead>
+                    <tr>
+                      <th scope="col">Integrante</th>
+                      <th scope="col">Função</th>
+                      <th scope="col">Permissões</th>
+                      <th scope="col">Certificado</th>
+                      <th scope="col">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="integrante">
+                          <span class="foto-integrante" aria-hidden="true"
+                            >MA</span
+                          ><strong>Manoela Amaral</strong>
+                        </div>
+                      </td>
+                      <td>Coordenação geral</td>
+                      <td><span class="etiqueta">Acesso total</span></td>
+                      <td><span class="etiqueta">Apto</span></td>
+                      <td><a href="#">Editar →</a></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="integrante">
+                          <span class="foto-integrante" aria-hidden="true"
+                            >GC</span
+                          ><strong>Gustavo Crisóstono</strong>
+                        </div>
+                      </td>
+                      <td>Credenciamento</td>
+                      <td><span class="etiqueta">Validar presença</span></td>
+                      <td><span class="etiqueta">Apto</span></td>
+                      <td><a href="#">Editar →</a></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="integrante">
+                          <span class="foto-integrante" aria-hidden="true"
+                            >HS</span
+                          ><strong>Heitor de Souza</strong>
+                        </div>
+                      </td>
+                      <td>Monitora de sala</td>
+                      <td><span class="etiqueta">Atividades</span></td>
+                      <td>
+                        <span class="etiqueta etiqueta--aguardando"
+                          >Pendente</span
+                        >
+                      </td>
+                      <td><a href="#">Editar →</a></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="integrante">
+                          <span class="foto-integrante" aria-hidden="true"
+                            >FJ</span
+                          ><strong>Fernando José</strong>
+                        </div>
+                      </td>
+                      <td>Apoio e logística</td>
+                      <td><span class="etiqueta">Consulta</span></td>
+                      <td><span class="etiqueta">Apto</span></td>
+                      <td><a href="#">Editar →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </section>
-          <section class="cartao" aria-labelledby="titulo-certificados">
-            <div class="cartao-conteudo">
-              <h2 class="cartao-titulo" id="titulo-certificados">Certificados da equipe</h2>
-              <p class="texto-auxiliar">Emita certificados para quem cumpriu as funções.</p>
-              <div class="descricao-certificado">
-                <div><strong class="admin-total">14</strong><p class="texto-auxiliar">Aptos</p></div>
-                <div>
-                  <p class="texto-auxiliar">4 participantes precisam de validação.</p>
-                  <p class="texto-auxiliar">Confira cargo, horas e período de atuação.</p>
+          <div class="grade admin-panel-grid">
+            <section class="cartao" aria-labelledby="titulo-funcoes">
+              <div class="cartao-conteudo">
+                <h2 class="cartao-titulo" id="titulo-funcoes">
+                  Funções e acessos
+                </h2>
+                <p class="texto-auxiliar">
+                  Responsabilidades definidas por perfil.
+                </p>
+                <div class="admin-summary-row">
+                  <strong>Coordenação</strong>
+                  <p>Criar e gerenciar eventos</p>
+                </div>
+                <div class="admin-summary-row">
+                  <strong>Credenciamento</strong>
+                  <p>Validar entrada dos inscritos</p>
+                </div>
+                <div class="admin-summary-row">
+                  <strong>Coordenação</strong>
+                  <p>Criar e gerenciar eventos</p>
                 </div>
               </div>
-              <div class="grupo-acoes"><button class="btn-confirmacao" type="button">Emitir certificados</button></div>
-            </div>
-          </section>
+            </section>
+            <section class="cartao" aria-labelledby="titulo-certificados">
+              <div class="cartao-conteudo">
+                <h2 class="cartao-titulo" id="titulo-certificados">
+                  Certificados da equipe
+                </h2>
+                <p class="texto-auxiliar">
+                  Emita certificados para quem cumpriu as funções.
+                </p>
+                <div class="descricao-certificado">
+                  <div>
+                    <strong class="admin-total">14</strong>
+                    <p class="texto-auxiliar">Aptos</p>
+                  </div>
+                  <div>
+                    <p class="texto-auxiliar">
+                      4 participantes precisam de validação.
+                    </p>
+                    <p class="texto-auxiliar">
+                      Confira cargo, horas e período de atuação.
+                    </p>
+                  </div>
+                </div>
+                <div class="grupo-acoes">
+                  <button class="btn-confirmacao" type="button">
+                    Emitir certificados
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </main>
     </div>

@@ -1,12 +1,7 @@
 <!doctype html>
 
-<!--
-  DETALHES — Apresenta descrição, capa reservada e palestrantes estáticos. ?evento=A até F altera
-  somente #event-detail-name e a aba por componente.js; os demais dados são iguais em todos os
-  exemplos. Alterar o conteúdo desta tela não modifica os cartões em index.html.
--->
+<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -32,6 +27,7 @@
       suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
       correspondente no CSS.
     -->
+    <link rel="stylesheet" href="assets/css/paginas/programacao-evento.css" />
     <link rel="stylesheet" href="assets/css/paginas/evento.css" />
 
     <!--
@@ -53,6 +49,10 @@
       pertencem ao protótipo no navegador e não substituem autorização em um servidor.
     -->
     <script src="assets/js/autenticacao.js"></script>
+    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
   <!--
@@ -61,7 +61,6 @@
     A consulta destes detalhes é pública e não depende de uma conta autenticada.
   -->
   <body class="page-details page-evento">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -74,88 +73,140 @@
       combinados entre componentes.css e evento.css; remover uma classe pode deixar de aplicar parte
       desse conjunto.
     -->
-    <main class="secao pagina-evento" id="conteudo-principal">
-      <h1 class="pagina-evento-titulo">Sobre o Evento:</h1>
-
-      <article
-        class="cartao grade cartao--detalhe-evento"
-        aria-labelledby="event-detail-name"
+    <main
+      class="secao pagina-evento"
+      id="conteudo-principal"
+      data-eventos-pagina="detalhes"
+      aria-busy="true"
+    >
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
       >
-        <div class="detalhe-evento-descricao">
+        <p>Carregando dados do evento…</p>
+        <button class="btn-segundario" data-eventos-tentar type="button" hidden>
+          Tentar novamente
+        </button>
+      </div>
+      <noscript
+        ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+      >
 
-          <!--
-            Alvo de componente.js e referência de aria-labelledby do article. Alterar o ID exige
-            ajustar os dois vínculos; editar só o texto inicial é temporário, pois o script o
-            substitui conforme ?evento=.
-          -->
-          <h2 class="cartao-titulo detalhe-evento-nome" id="event-detail-name">
-            Evento A:
-          </h2>
-          <p class="cartao-descricao detalhe-evento-texto">
-            O maior encontro de tecnologia e inovação do campus está de volta!
-            Este evento foi desenhado para conectar estudantes, pesquisadores e
-            profissionais do mercado em uma imersão completa sobre as tendências
-            que estão moldando o futuro da nossa sociedade. Durante toda a
-            programação, os participantes terão a oportunidade de explorar temas
-            como Inteligência Artificial, Desenvolvimento Web, UX/UI Design e a
-            importância da sustentabilidade no ecossistema tecnológico.
-          </p>
-        </div>
-
-        <div class="detalhe-evento-midia">
-          <!--
-            Espaço reservado à capa, identificado como imagem para leitura assistiva. Se inserir uma
-            foto real, ajuste também a descrição acessível; a cor de fundo atual não representa um
-            arquivo de imagem.
-          -->
-          <div
-            class="cartao-imagem detalhe-evento-capa"
-            role="img"
-            aria-label="Área reservada à imagem de capa do evento"
-          ></div>
-
-          <!--
-            Perfis escritos diretamente neste HTML. figure liga a área de foto à legenda; mudar um
-            nome aqui não atualiza os nomes das opções na inscrição.
-          -->
-          <div
-            class="grade detalhe-evento-palestrantes"
-            aria-label="Palestrantes do evento"
-          >
-
-            <figure class="perfil">
-              <span
-                class="perfil-foto perfil-foto--palestrante"
-                role="img"
-                aria-label="Área reservada à foto do palestrante 1"
-              ></span>
-              <figcaption class="perfil-nome">Palestrante 1</figcaption>
-            </figure>
-            <figure class="perfil">
-              <span
-                class="perfil-foto perfil-foto--palestrante"
-                role="img"
-                aria-label="Área reservada à foto do palestrante 2"
-              ></span>
-              <figcaption class="perfil-nome">Palestrante 2</figcaption>
-            </figure>
+      <div data-eventos-conteudo hidden>
+        <h1 class="pagina-evento-titulo">Sobre o evento</h1>
+        <article
+          class="cartao grade cartao--detalhe-evento"
+          aria-labelledby="event-detail-name"
+        >
+          <div class="detalhe-evento-descricao">
+            <h2
+              class="cartao-titulo detalhe-evento-nome evento-titulo-dinamico"
+              id="event-detail-name"
+            ></h2>
+            <p
+              class="cartao-descricao detalhe-evento-texto"
+              id="evento-descricao"
+            ></p>
+            <dl class="evento-ficha" id="evento-ficha"></dl>
           </div>
-        </div>
-
-        <!--
-          Voltar leva à grade da home; Inscrever-se abre a seleção estática sem encaminhar ?evento=.
-          Alterar o evento na URL dos detalhes não muda esse destino nem associa uma inscrição ao
-          exemplo.
-        -->
-        <div class="grupo-acoes grupo-acoes--evento">
-          <a class="btn-segundario" href="index.html#eventos"
-            >Voltar aos eventos</a
+          <div class="detalhe-evento-midia">
+            <img
+              class="cartao-imagem detalhe-evento-capa"
+              id="evento-capa"
+              alt=""
+            />
+            <section
+              class="palestrantes-carrossel"
+              id="palestrantes-carrossel"
+              aria-labelledby="titulo-palestrantes"
+              aria-roledescription="carrossel"
+            >
+              <div class="palestrantes-cabecalho">
+                <h3 id="titulo-palestrantes">Palestrantes</h3>
+                <button
+                  class="palestrante-controle"
+                  id="palestrantes-rotacao"
+                  type="button"
+                  aria-label="Pausar troca automática de palestrantes"
+                  aria-controls="evento-palestrantes"
+                  hidden
+                >
+                  Pausar
+                </button>
+              </div>
+              <p class="texto-oculto" id="palestrantes-instrucoes" hidden>
+                Use as teclas esquerda e direita para alternar entre os
+                palestrantes.
+              </p>
+              <div class="palestrantes-janela">
+                <div
+                  class="palestrantes-slides"
+                  id="evento-palestrantes"
+                  aria-live="off"
+                  aria-atomic="true"
+                ></div>
+              </div>
+              <div
+                class="palestrantes-controles"
+                id="palestrantes-controles"
+                hidden
+              >
+                <button
+                  class="palestrante-controle"
+                  id="palestrante-anterior"
+                  type="button"
+                  aria-label="Palestrante anterior"
+                  aria-controls="evento-palestrantes"
+                >
+                  Anterior
+                </button>
+                <span
+                  class="palestrantes-posicao"
+                  id="palestrantes-posicao"
+                ></span>
+                <button
+                  class="palestrante-controle"
+                  id="palestrante-proximo"
+                  type="button"
+                  aria-label="Próximo palestrante"
+                  aria-controls="evento-palestrantes"
+                >
+                  Próximo
+                </button>
+              </div>
+            </section>
+          </div>
+          <section
+            class="detalhe-evento-programacao"
+            aria-labelledby="titulo-programacao-evento"
           >
-          <a class="btn-confirmacao" href="inscricao-atividade-evento.html"
-            >Inscrever-se</a
-          >
-        </div>
-      </article>
+            <h2 id="titulo-programacao-evento">Programação do evento</h2>
+            <div
+              class="grupo-acoes evento-dias"
+              id="programacao-dias"
+              role="group"
+              aria-label="Filtrar programação por dia"
+            ></div>
+            <h3 id="titulo-agenda">Agenda completa</h3>
+            <ol
+              class="agenda-lista"
+              id="programacao-agenda"
+              aria-label="Atividades do evento"
+              aria-live="polite"
+            ></ol>
+          </section>
+          <div class="grupo-acoes grupo-acoes--evento">
+            <a class="btn-segundario" href="index.html#eventos"
+              >Voltar aos eventos</a
+            >
+            <a class="btn-confirmacao" href="inscricao-atividade-evento.html"
+              >Inscrever-se</a
+            >
+          </div>
+        </article>
+      </div>
     </main>
 
     <!--

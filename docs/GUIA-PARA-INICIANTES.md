@@ -1,14 +1,15 @@
 # Como estudar o projeto EAS
 
 Comece por `index.html`, leia os estilos que ele importa e depois examine
-`assets/js/componente.js`. O projeto é um protótipo estático: o conteúdo das telas
-fica nos próprios arquivos HTML.
+`assets/js/componente.js`. O projeto é um protótipo sem servidor de aplicação:
+o HTML define as telas e `assets/dados/eventos.json` fornece os eventos.
 
 ## A responsabilidade de cada parte
 
 | Parte | O que faz | Exemplo |
 | --- | --- | --- |
-| HTML | Define conteúdo, links e controles | Cartões dos eventos na home |
+| HTML | Define estrutura, links e controles | Região da listagem de eventos |
+| JSON | Guarda os dados de demonstração | Evento, atividades e palestrantes |
 | CSS | Define cores, disposição e responsividade | Grade dos eventos |
 | JavaScript | Controla interações da interface | Menu, tema e modais |
 
@@ -22,9 +23,11 @@ fica nos próprios arquivos HTML.
 - Tabelas usam `thead`, `tbody`, `tr`, `th` e `td` para organizar seus dados.
 - `alt` descreve imagens informativas; imagens decorativas podem usar `alt=""`.
 
-Para alterar os eventos exibidos, edite os elementos `.cartao--evento` de
-`index.html`. Detalhes, programação, inscrições e certificados também usam
-conteúdo de exemplo no HTML de cada página.
+Para alterar os eventos exibidos, edite `assets/dados/eventos.json`.
+`assets/js/eventos.js` lê a lista e resolve datas, imagens e links;
+`assets/js/paginas-eventos.js` cria os cartões, detalhes, atividades e palestrantes
+nas regiões marcadas com `data-eventos-*`. Participantes e certificados ainda são
+exemplos separados dos eventos.
 
 Os fragmentos em `includes/` são partes compartilhadas. `componente.js` carrega
 cabeçalho e rodapé; `paineladm.js` carrega o menu do organizador.
@@ -45,7 +48,8 @@ da tela.
 - `querySelector` e `getElementById` localizam elementos do HTML.
 - `addEventListener` reage a cliques, digitação e envio de formulários.
 - `textContent` insere texto sem interpretá-lo como marcação HTML.
-- `fetch` carrega os fragmentos estáticos de `includes/`.
+- `fetch` carrega os fragmentos de `includes/` e os dados dos arquivos JSON.
+- `?evento=evento-teste-1` identifica o registro usado em cada página do evento.
 - `tema.js` usa `localStorage` somente para lembrar a preferência de tema.
 - `frequencia.js` usa uma lista de participantes de exemplo em memória.
 - `gerenciamento-conta.js` demonstra foco nos campos e mensagens do formulário.
@@ -57,4 +61,4 @@ página, os exemplos voltam ao estado inicial.
 
 Abra pelo Live Server ou pelo servidor HTTP indicado no README. Confira os links,
 os fragmentos compartilhados, o tema e o layout em telas largas e pequenas.
-Recarregue para confirmar que o conteúdo estático continua aparecendo.
+Recarregue para confirmar que os dados do JSON e as imagens continuam aparecendo.

@@ -457,6 +457,8 @@
         ? "PAINEL DO COLABORADOR" : usuarioAtual?.perfil === "usuario"
           ? "PROGRAMAÇÃO DO EVENTO" : "PAINEL DO ORGANIZADOR";
     }
+    // Mantém o evento selecionado nos links dos fragmentos, inclusive após ajustar o painel por perfil.
+    window.EASEventos?.preservarContexto(conteiner);
   }
 
   /*

@@ -28,7 +28,6 @@ document.querySelectorAll(".conta-lapis").forEach(function (lapis) {
    * para ler seu data-campo correto.
    */
   lapis.addEventListener("click", function () {
-
     /*
      * Localiza o campo e chama focus() diretamente. Um data-campo sem correspondência retorna null
      * e interrompe o clique com erro; mudar o desenho ou a classe do lápis não altera o vínculo
@@ -50,7 +49,6 @@ document.querySelectorAll(".conta-lapis").forEach(function (lapis) {
  * submit. Remover preventDefault permite a navegação padrão do formulário.
  */
 formulario.addEventListener("submit", function (evento) {
-
   /*
    * Impede o envio e a navegação nativos do formulário. Retirar deixa o navegador seguir o método e
    * o destino padrão em vez de manter o retorno local.

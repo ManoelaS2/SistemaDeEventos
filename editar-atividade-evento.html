@@ -1,12 +1,7 @@
 <!doctype html>
 
-<!--
-  EDIÇÃO DEMONSTRATIVA — Apresenta as atividades da inscrição com Carreiras na Área de TI
-  inicialmente marcada. Essa seleção vem de checked no HTML, sem leitura de inscrição salva. O envio
-  por GET navega para a home; alterar as opções aqui não sincroniza a tela de nova inscrição.
--->
+<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -53,6 +48,10 @@
       pertencem ao protótipo no navegador e não substituem autorização em um servidor.
     -->
     <script src="assets/js/autenticacao.js"></script>
+    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
   <!--
@@ -60,7 +59,6 @@
     afeta ambas; mudar checked neste HTML altera somente a seleção inicial da edição.
   -->
   <body class="page-details page-atividades-evento">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -68,150 +66,61 @@
     -->
     <div id="header-container"></div>
 
-    <main class="secao pagina-atividades-evento" id="conteudo-principal">
-      <h1 class="pagina-atividades-titulo">Atualizar inscrição no evento</h1>
-
-      <!--
-        Envia para index.html por GET. Cada checkbox marcado acrescenta atividades=seu-value à URL;
-        desmarcados não entram no envio. Não há required nem verificação de pelo menos uma escolha,
-        então o envio vazio é permitido. Alterar action muda a página de destino, sem criar
-        persistência.
-      -->
-      <form
-        class="cartao grade formulario-atividades-evento"
-        id="form-inscricao"
-        action="index.html"
-        method="get"
+    <main
+      class="secao pagina-atividades-evento"
+      id="conteudo-principal"
+      data-eventos-pagina="editar-inscricao"
+      aria-busy="true"
+    >
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
+      >
+        <p>Carregando dados do evento…</p>
+        <button class="btn-segundario" data-eventos-tentar type="button" hidden>
+          Tentar novamente
+        </button>
+      </div>
+      <noscript
+        ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
       >
 
-        <!--
-          Agrupa escolhas independentes sob uma legend acessível. Cada label envolve controle e
-          descrição, tornando o bloco clicável. Transformar checkbox em radio permitiria uma única
-          atividade no mesmo name e mudaria o uso proposto.
-        -->
-        <fieldset class="grupo-selecao-atividades">
-          <legend>Programação e Local do Evento:</legend>
-          <p class="pagina-atividades-instrucao">
-            Escolha quais atividades deseja manter na sua inscrição.
-          </p>
-
-          <!--
-            Opções com o mesmo name e valores diferentes. Ao editar uma atividade, confira título,
-            palestrante, horário e value; mudar só o texto deixa o identificador enviado com o
-            conteúdo anterior.
-          -->
-          <div class="lista-opcoes">
-            <label class="checkbox-label opcao-selecao">
-
-              <input
-                class="checkbox-input"
-                type="checkbox"
-                name="atividades"
-                value="seguranca-digital"
-              />
-              <span class="opcao-info">
-                <strong class="opcao-titulo"
-                  >Palestra: Segurança Digital</strong
-                >
-                <span class="opcao-detalhe">Palestrante: Fulano 1</span>
-                <span class="opcao-detalhe">Horário: das 8h às 9h</span>
-              </span>
-            </label>
-            <label class="checkbox-label opcao-selecao">
-              <input
-                class="checkbox-input"
-                type="checkbox"
-                name="atividades"
-                value="inteligencia-artificial"
-              />
-              <span class="opcao-info">
-                <strong class="opcao-titulo"
-                  >Palestra: Inteligência Artificial no Dia a Dia</strong
-                >
-                <span class="opcao-detalhe">Palestrante: Fulano 2</span>
-                <span class="opcao-detalhe">Horário: das 9h30 às 10h30</span>
-              </span>
-            </label>
-            <label class="checkbox-label opcao-selecao">
-              <input
-                class="checkbox-input"
-                type="checkbox"
-                name="atividades"
-                value="workshop-web"
-              />
-              <span class="opcao-info">
-                <strong class="opcao-titulo"
-                  >Workshop: Introdução ao Desenvolvimento Web</strong
-                >
-                <span class="opcao-detalhe">Palestrante: Fulano 1</span>
-                <span class="opcao-detalhe">Horário: das 14h às 17h</span>
-              </span>
-            </label>
-            <label class="checkbox-label opcao-selecao">
-              <input
-                class="checkbox-input"
-                type="checkbox"
-                name="atividades"
-                value="carreiras-ti"
-                checked
-              />
-              <span class="opcao-info">
-                <strong class="opcao-titulo"
-                  >Palestra e Debate: Carreiras na Área de TI</strong
-                >
-                <span class="opcao-detalhe">Palestrante: Fulano 3</span>
-                <span class="opcao-detalhe">Horário: das 20h às 22h</span>
-              </span>
-            </label>
-          </div>
-        </fieldset>
-
-        <!--
-          Coluna de perfis ilustrativos que não responde às marcações. O CSS centraliza o último
-          perfil quando a quantidade é ímpar; mudar o número de colunas exige revisar essa regra em
-          inscricao-evento.css.
-        -->
-        <aside
-          class="grade painel-palestrantes"
-          aria-label="Palestrantes do evento"
+      <div data-eventos-conteudo hidden>
+        <h1 class="pagina-atividades-titulo">Atualizar inscrição no evento</h1>
+        <p class="evento-resumo" data-evento-resumo></p>
+        <!-- O GET transporta os IDs selecionados; não grava uma inscrição no JSON. -->
+        <form
+          class="cartao grade formulario-atividades-evento"
+          id="form-inscricao"
+          action="index.html"
+          method="get"
         >
-          <figure class="perfil">
-            <span
-              class="perfil-foto perfil-foto--palestrante"
-              role="img"
-              aria-label="Espaço reservado à foto do palestrante 1"
-            ></span>
-            <figcaption class="perfil-nome">Fulano 1</figcaption>
-          </figure>
-          <figure class="perfil">
-            <span
-              class="perfil-foto perfil-foto--palestrante"
-              role="img"
-              aria-label="Espaço reservado à foto do palestrante 2"
-            ></span>
-            <figcaption class="perfil-nome">Fulano 2</figcaption>
-          </figure>
-          <figure class="perfil">
-            <span
-              class="perfil-foto perfil-foto--palestrante"
-              role="img"
-              aria-label="Espaço reservado à foto do palestrante 3"
-            ></span>
-            <figcaption class="perfil-nome">Fulano 3</figcaption>
-          </figure>
-        </aside>
-
-        <!--
-          Atualizar inscrição faz o envio nativo das escolhas atuais. checked no último checkbox
-          define Carreiras na Área de TI como seleção inicial; retirar checked só muda o estado ao
-          abrir, sem cancelar uma inscrição salva.
-        -->
-        <div class="grupo-acoes grupo-acoes--atividades">
-          <button class="btn-confirmacao" type="submit">
-            Atualizar inscrição
-          </button>
-        </div>
-      </form>
+          <input type="hidden" name="evento" />
+          <fieldset class="grupo-selecao-atividades">
+            <legend>Programação e local do evento</legend>
+            <p class="pagina-atividades-instrucao">
+              Escolha as atividades da sua seleção.
+            </p>
+            <div class="lista-opcoes" id="atividades-inscricao"></div>
+          </fieldset>
+          <aside
+            class="grade painel-palestrantes"
+            id="inscricao-palestrantes"
+            aria-label="Palestrantes do evento"
+          ></aside>
+          <p class="evento-formulario-nota">
+            Seleção demonstrativa de atividades.
+          </p>
+          <div class="grupo-acoes grupo-acoes--atividades">
+            <a class="btn-segundario" href="evento.html">Voltar ao evento</a>
+            <button class="btn-confirmacao" type="submit">
+              Atualizar inscrição
+            </button>
+          </div>
+        </form>
+      </div>
     </main>
 
     <!--

@@ -1,46 +1,41 @@
 <!doctype html>
 
-<!--
-  HOME — Catálogo estático com destaque, cinco categorias e seis cartões A a F. Cada cartão navega
-  para evento.html?evento=LETRA; componente.js só usa a letra para trocar nome e título da aba.
-  Alterar títulos, locais ou períodos aqui não atualiza a descrição da página de detalhes.
--->
+<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
 <html lang="pt-BR">
-
-<!--
+  <!--
   Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a aba.
   Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível do
   conteúdo.
 -->
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EAS</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EAS</title>
 
-  <!--
+    <!--
     Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
     um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
     mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
   -->
-  <link rel="stylesheet" href="assets/css/variaveis.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/componentes.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
 
-  <!--
+    <!--
     Ajustes de home.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
     suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
     correspondente no CSS.
   -->
-  <link rel="stylesheet" href="assets/css/paginas/home.css">
+    <link rel="stylesheet" href="assets/css/paginas/home.css" />
 
-  <!--
+    <!--
     Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
     sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
     repetir a inclusão cria listeners adicionais para o mesmo clique.
   -->
-  <script src="assets/js/tema.js"></script>
-  <!--
+    <script src="assets/js/tema.js"></script>
+    <!--
     AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
     a conferência de acesso antes de os controles da tela serem apresentados.
     A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
@@ -52,204 +47,163 @@
     Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
     pertencem ao protótipo no navegador e não substituem autorização em um servidor.
   -->
-  <script src="assets/js/autenticacao.js"></script>
-</head>
+    <script src="assets/js/autenticacao.js"></script>
+    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
+  </head>
 
-<!--
+  <!--
   page-home identifica o contexto visual da página inicial e permanece independente da sessão.
   Os atalhos de includes/header.html usam marcadores data-permissao/data-autenticado/data-visitante
   e são ajustados por autenticacao.js. A classe do body não identifica um usuário autenticado.
 -->
-<body class="page-home">
-
-  <!--
+  <body class="page-home">
+    <!--
     Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
     aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
     são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
   -->
-  <div id="header-container"></div>
+    <div id="header-container"></div>
 
-  <!--
+    <!--
     Conteúdo próprio da home. Cabeçalho e rodapé chegam de fragmentos separados; mover estes blocos
     para um include exigiria adaptar seus caminhos e a montagem. IDs de títulos dão nome às seções
     por aria-labelledby.
   -->
-  <main>
-
-    <!--
-      Destaque com um link para o evento A e duas setas sem ação de carrossel. Alterar href troca o
-      exemplo aberto; colocar outra imagem no CSS muda a capa, sem acrescentar slides ou fazer as
-      setas funcionarem.
-    -->
-    <section class="destaque" aria-labelledby="hero-title">
-      <h1 class="destaque-titulo" id="hero-title">Eventos em destaque</h1>
-      <div class="destaque-carrossel">
-        <button class="botao-icone botao-icone--carrossel" type="button" aria-label="Evento anterior">
-          <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+    <main
+      class=""
+      id="conteudo-principal"
+      data-eventos-pagina="home"
+      aria-busy="true"
+    >
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
+      >
+        <p>Carregando dados do evento…</p>
+        <button class="btn-segundario" data-eventos-tentar type="button" hidden>
+          Tentar novamente
         </button>
-        <a class="destaque-imagem" href="evento.html?evento=A" aria-label="Conhecer o evento em destaque"></a>
-        <button class="botao-icone botao-icone--carrossel" type="button" aria-label="Próximo evento">
-          <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
-        </button>
       </div>
-    </section>
+      <noscript
+        ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+      >
+
+      <div data-eventos-conteudo hidden>
+        <section class="destaque" aria-labelledby="hero-title">
+          <h1 class="destaque-titulo" id="hero-title">Eventos em destaque</h1>
+          <div class="destaque-carrossel">
+            <button
+              class="botao-icone botao-icone--carrossel"
+              type="button"
+              aria-label="Evento anterior"
+              disabled
+            >
+              <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+            </button>
+            <a
+              class="destaque-imagem"
+              id="evento-destaque"
+              aria-label="Conhecer o evento em destaque"
+            ></a>
+            <button
+              class="botao-icone botao-icone--carrossel"
+              type="button"
+              aria-label="Próximo evento"
+              disabled
+            >
+              <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
+        </section>
+        <section
+          class="secao secao--categorias"
+          aria-labelledby="categories-title"
+        >
+          <div class="secao-cabecalho">
+            <h2 id="categories-title">Conheça nossas categorias</h2>
+            <a class="link-destaque" href="#eventos">Ver tudo</a>
+          </div>
+          <div class="grade grade--categorias">
+            <a href="#eventos" class="cartao cartao--categoria">
+              <ion-icon name="mic-outline" aria-hidden="true"></ion-icon>
+              <span>Palestras e Seminários</span>
+            </a>
+            <a href="#eventos" class="cartao cartao--categoria">
+              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+              <span>Minicursos e Workshops</span>
+            </a>
+            <a href="#eventos" class="cartao cartao--categoria">
+              <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
+              <span>Atléticas e Esportes</span>
+            </a>
+            <a href="#eventos" class="cartao cartao--categoria">
+              <ion-icon name="wine-outline" aria-hidden="true"></ion-icon>
+              <span>Festas Universitárias</span>
+            </a>
+            <a href="#eventos" class="cartao cartao--categoria">
+              <ion-icon name="laptop-outline" aria-hidden="true"></ion-icon>
+              <span>Hackathons e Maratonas</span>
+            </a>
+            <a
+              class="botao-icone botao-icone--proximo categorias-proximo"
+              href="#eventos"
+              aria-label="Mais categorias"
+            >
+              <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+            </a>
+          </div>
+        </section>
+        <section
+          class="secao secao--eventos"
+          id="eventos"
+          aria-labelledby="events-title"
+        >
+          <div class="secao-cabecalho">
+            <h2 id="events-title">Eventos disponíveis</h2>
+            <a class="link-destaque" href="index.html#eventos">Ver tudo</a>
+          </div>
+          <div class="grade grade--eventos" id="catalogo-eventos"></div>
+          <p class="evento-resumo" id="catalogo-vazio" role="status" hidden></p>
+        </section>
+      </div>
+    </main>
 
     <!--
-      Cada categoria leva à mesma âncora #eventos, sem filtrar o catálogo. Para mudar o destino,
-      ajuste href; renomear o ID eventos exige atualizar todos os atalhos desta página e os links
-      externos que o usam.
-    -->
-    <section class="secao secao--categorias" aria-labelledby="categories-title">
-      <div class="secao-cabecalho">
-        <h2 id="categories-title">Conheça nossas categorias</h2>
-        <a class="link-destaque" href="#eventos">Ver tudo</a>
-      </div>
-      <div class="grade grade--categorias">
-        <a href="#eventos" class="cartao cartao--categoria">
-          <ion-icon name="mic-outline" aria-hidden="true"></ion-icon>
-          <span>Palestras e Seminários</span>
-        </a>
-        <a href="#eventos" class="cartao cartao--categoria">
-          <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
-          <span>Minicursos e Workshops</span>
-        </a>
-        <a href="#eventos" class="cartao cartao--categoria">
-          <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
-          <span>Atléticas e Esportes</span>
-        </a>
-        <a href="#eventos" class="cartao cartao--categoria">
-          <ion-icon name="wine-outline" aria-hidden="true"></ion-icon>
-          <span>Festas Universitárias</span>
-        </a>
-        <a href="#eventos" class="cartao cartao--categoria">
-          <ion-icon name="laptop-outline" aria-hidden="true"></ion-icon>
-          <span>Hackathons e Maratonas</span>
-        </a>
-        <a class="botao-icone botao-icone--proximo categorias-proximo" href="#eventos" aria-label="Mais categorias">
-          <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
-        </a>
-      </div>
-    </section>
-
-    <!--
-      Seis cartões estáticos A a F. O cartão inteiro é um link; título, local, período e selo
-      precisam ser editados no seu próprio bloco. Novas letras fora de A a F continuam usando A nos
-      detalhes até que componente.js seja adaptado.
-    -->
-    <section class="secao secao--eventos" id="eventos" aria-labelledby="events-title">
-      <div class="secao-cabecalho">
-        <h2 id="events-title">Eventos em andamento</h2>
-        <a class="link-destaque" href="#eventos">Ver tudo</a>
-      </div>
-      <div class="grade grade--eventos">
-        <a href="evento.html?evento=A" class="cartao cartao--evento">
-          <!--
-            Área ilustrativa do cartão, com texto de imagem reservada e selo Gratuito. Alterar só
-            esse texto ou a cor não carrega uma imagem nem configura preço; os tamanhos e o
-            posicionamento estão em home.css.
-          -->
-          <div class="cartao-imagem">
-            <span class="etiqueta etiqueta--evento"><ion-icon name="star" aria-hidden="true"></ion-icon> Gratuito</span>
-            <span>Imagem<br>Evento A</span>
-          </div>
-          <div class="cartao-conteudo">
-            <h3 class="cartao-titulo">Título Evento A</h3>
-            <p class="cartao-descricao">Local Evento A</p>
-            <span class="cartao-legenda">Inscreva-se de:</span>
-            <strong class="cartao-dado">DD/MM/AA a DD/MM/AA</strong>
-          </div>
-        </a>
-        <a href="evento.html?evento=B" class="cartao cartao--evento">
-          <div class="cartao-imagem">
-            <span class="etiqueta etiqueta--evento">
-              <ion-icon name="star" aria-hidden="true"></ion-icon> Gratuito</span>
-            <span>Imagem<br>Evento B</span>
-          </div>
-          <div class="cartao-conteudo">
-            <h3 class="cartao-titulo">Título Evento B</h3>
-            <p class="cartao-descricao">Local Evento B</p>
-            <span class="cartao-legenda">Inscreva-se de:</span>
-            <strong class="cartao-dado">DD/MM/AA a DD/MM/AA</strong>
-          </div>
-        </a>
-        <a href="evento.html?evento=C" class="cartao cartao--evento">
-          <div class="cartao-imagem">
-            <span class="etiqueta etiqueta--evento"><ion-icon name="star" aria-hidden="true"></ion-icon> Gratuito</span>
-            <span>Imagem<br>Evento C</span>
-          </div>
-          <div class="cartao-conteudo">
-            <h3 class="cartao-titulo">Título Evento C</h3>
-            <p class="cartao-descricao">Local Evento C</p>
-            <span class="cartao-legenda">Inscreva-se de:</span>
-            <strong class="cartao-dado">DD/MM/AA a DD/MM/AA</strong>
-          </div>
-        </a>
-        <a href="evento.html?evento=D" class="cartao cartao--evento">
-          <div class="cartao-imagem">
-            <span class="etiqueta etiqueta--evento"><ion-icon name="star" aria-hidden="true"></ion-icon> Gratuito</span>
-            <span>Imagem<br>Evento D</span>
-          </div>
-          <div class="cartao-conteudo">
-            <h3 class="cartao-titulo">Título Evento D</h3>
-            <p class="cartao-descricao">Local Evento D</p>
-            <span class="cartao-legenda">Inscreva-se de:</span>
-            <strong class="cartao-dado">DD/MM/AA a DD/MM/AA</strong>
-          </div>
-        </a>
-        <a href="evento.html?evento=E" class="cartao cartao--evento">
-          <div class="cartao-imagem">
-            <span class="etiqueta etiqueta--evento"><ion-icon name="star" aria-hidden="true"></ion-icon> Pago</span>
-            <span>Imagem<br>Evento E</span>
-          </div>
-          <div class="cartao-conteudo">
-            <h3 class="cartao-titulo">Título Evento E</h3>
-            <p class="cartao-descricao">Local Evento E</p>
-            <span class="cartao-legenda">Inscreva-se de:</span>
-            <strong class="cartao-dado">DD/MM/AA a DD/MM/AA</strong>
-          </div>
-        </a>
-        <a href="evento.html?evento=F" class="cartao cartao--evento">
-          <div class="cartao-imagem">
-            <span class="etiqueta etiqueta--evento"><ion-icon name="star" aria-hidden="true"></ion-icon> Pago</span>
-            <span>Imagem<br>Evento F</span>
-          </div>
-          <div class="cartao-conteudo">
-            <h3 class="cartao-titulo">Título Evento F</h3>
-            <p class="cartao-descricao">Local Evento F</p>
-            <span class="cartao-legenda">Inscreva-se de:</span>
-            <strong class="cartao-dado">DD/MM/AA a DD/MM/AA</strong>
-          </div>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!--
     Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
     montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
     rodapé de todas as telas que o carregam.
   -->
-  <div id="footer-container"></div>
+    <div id="footer-container"></div>
 
-  <!--
+    <!--
     Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no fim
     do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
     procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
   -->
-  <script src="./assets/js/componente.js"></script>
+    <script src="./assets/js/componente.js"></script>
 
-  <!--
+    <!--
     Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
     outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus rótulos
     acessíveis continuam definidos no HTML.
   -->
-  <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
 
-  <!--
+    <!--
     Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a versão
     module em navegadores modernos; retirar esse atributo permite carregar ambas.
   -->
-  <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
-</body>
-
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
 </html>

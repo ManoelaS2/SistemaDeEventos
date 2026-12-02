@@ -1,7 +1,8 @@
 # EAS — protótipo estático
 
-Projeto de interface em HTML, CSS e JavaScript. Eventos, atividades, participantes
-e certificados são exemplos definidos diretamente nas páginas. Os formulários
+Projeto de interface em HTML, CSS e JavaScript. Eventos, atividades e palestrantes
+são carregados de `assets/dados/eventos.json`; participantes, equipes e certificados
+continuam sendo exemplos nas páginas ou nos scripts de demonstração. Os formulários
 servem para demonstrar a interface. O login consulta três usuários predefinidos
 em JSON e mantém uma sessão por aba. Cadastros, edições de usuários, recuperação
 de senha e inscrições continuam estáticos e não alteram esse arquivo.
@@ -18,16 +19,21 @@ Em sistemas que usam o comando `python`, substitua `py` por `python`.
 Abra **http://localhost:8000/login.html**. O uso de HTTP é necessário para carregar
 os fragmentos e o JSON com `fetch`; o cálculo do hash funciona em `localhost` ou HTTPS.
 
-- Os arquivos HTML na raiz contêm o conteúdo estático de cada tela.
+Para visualizar os eventos do JSON, abra **http://localhost:8000/index.html**.
+Os detalhes de cada registro ficam em `evento.html?evento=ID_DO_EVENTO`.
+
+- Os arquivos HTML na raiz definem a estrutura das telas e os pontos de montagem dos dados.
 - `includes/` reúne cabeçalho, rodapé e menu do organizador.
 - `assets/css/` contém os estilos compartilhados e os ajustes de cada página.
 - `assets/img/` contém marcas, ícones e imagens ilustrativas.
 - `assets/js/componente.js` carrega os fragmentos e controla menu, senha e modais.
+- `assets/js/eventos.js` lê o JSON, formata os dados e preserva o ID do evento nos links.
+- `assets/js/paginas-eventos.js` preenche as telas principais com essa fonte compartilhada.
 - No cabeçalho, **Todos os lugares** consulta estados e cidades na
   [API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/docs/localidades).
   A cidade é opcional e aparece em uma lista após escolher o estado.
-  A seleção fica salva neste navegador; os cartões de eventos continuam estáticos,
-  pois ainda não possuem cidades e estados cadastrados.
+  A seleção fica salva neste navegador e filtra os cartões da home usando `cidade`
+  e `estado` do JSON. A busca do cabeçalho também consulta os dados dos eventos.
 - `assets/js/paineladm.js` carrega o menu do organizador e destaca a página atual.
 - `assets/js/autenticacao.js` valida o login, restaura a sessão, confere o acesso às
   páginas e adapta os links do cabeçalho e do painel conforme as permissões.
@@ -35,8 +41,9 @@ os fragmentos e o JSON com `fetch`; o cálculo do hash funciona em `localhost` o
 - Os scripts de conta e frequência demonstram interações locais da interface;
   alterações são descartadas ao recarregar a página.
 
-Para mudar os eventos da home, edite os cartões em `index.html`. Para alterar
-atividades, participantes ou certificados, edite o HTML da tela correspondente.
+Para mudar os eventos, atividades ou palestrantes exibidos, edite
+`assets/dados/eventos.json`. Participantes e certificados continuam demonstrativos;
+seus exemplos ficam no HTML ou no script da tela correspondente.
 Ícones e fontes são carregados de CDN.
 
 ## Interfaces de administração
@@ -103,6 +110,83 @@ continuam com seu comportamento original; este trabalho acrescenta login e
 controle de acesso às telas, sem implementar novos cadastros ou edições.
 
 ## Dados em JSON
+
+### Eventos de teste
+
+[`assets/dados/eventos.json`](assets/dados/eventos.json) contém a lista `eventos`
+com sete registros fictícios. Cada um reúne os dados do cartão, os detalhes,
+as configurações de inscrição, seus palestrantes e suas atividades.
+
+| ID | Evento | Período | Localização | Inscrição | Atividades |
+| --- | --- | --- | --- | --- | --- |
+| `evento-teste-1` | Semana de Tecnologia e Inovação 2026 — Evento de Teste | 15 a 16/12/2026 | Ceres/GO | Gratuito | 2 |
+| `evento-teste-2` | Encontro de Desenvolvimento Web 2026 — Evento de Teste | 18 a 20/12/2026 | São Paulo/SP | R$ 35,00 (demonstrativo) | 3 |
+| `evento-teste-3` | Oficina de Robótica e Automação 2027 — Evento de Teste | 12 a 13/01/2027 | Campinas/SP | Gratuito | 2 |
+| `evento-teste-4` | Jornada de Design e Experiência do Usuário 2027 — Evento de Teste | 15 a 16/01/2027 | Curitiba/PR | R$ 45,00 (demonstrativo) | 2 |
+| `evento-teste-5` | Fórum de Ciência e Sustentabilidade 2027 — Evento de Teste | 19 a 20/01/2027 | Goiânia/GO | Gratuito | 2 |
+| `evento-teste-6` | Encontro de Empreendedorismo Criativo 2027 — Evento de Teste | 22 a 23/01/2027 | Belo Horizonte/MG | R$ 30,00 (demonstrativo) | 2 |
+| `evento-teste-7` | Seminário de Segurança Digital e Privacidade 2027 — Evento de Teste | 26 a 27/01/2027 | Recife/PE | Gratuito | 2 |
+
+Ana e Carlos participam dos dois primeiros eventos. Beatriz Souza, Lucas Fernandes,
+Mariana Costa, Rafael Mendes e Camila Nunes são os cinco novos palestrantes fictícios,
+com retratos próprios e participação nos eventos de 2027. O painel conta pessoas
+distintas por ID: o catálogo totaliza 7 palestrantes, 15 atividades e 880 vagas.
+Os nomes dos campos seguem os formulários existentes quando há correspondência.
+
+As imagens estão organizadas em `assets/dados/img/img-evento/` (capa) e
+`assets/dados/img/img-palestrante/` (retratos). As imagens dos dois primeiros eventos
+vieram das [mídias de demonstração](assets/img/demonstracao/README.md). As cinco novas
+capas e os cinco retratos de 2027 foram criados com a ferramenta integrada `image_gen`;
+seus prompts estão em [`assets/dados/img/prompts.json`](assets/dados/img/prompts.json).
+Todos os retratos representam personagens fictícios.
+
+Os caminhos de imagem no JSON são relativos à raiz do projeto, onde estão as
+páginas HTML. As datas usam `AAAA-MM-DD`, os horários usam `HH:mm` no fuso
+`America/Sao_Paulo` e `estado` guarda a sigla da UF. `taxa_inscricao` indica
+`gratuito` ou `pago`, enquanto `valor_inscricao` é um número na moeda informada
+em `moeda`. Cada atividade referencia seus palestrantes pelos IDs da lista
+`palestrantes` do mesmo evento.
+
+Para acrescentar outro evento, adicione um objeto ao array `eventos` seguindo a
+estrutura dos exemplos e use um `id` de evento novo. Os IDs das atividades devem
+ser únicos dentro do evento, e cada ID citado em `atividades[].palestrantes` deve
+existir na lista `palestrantes` desse mesmo registro. Reutilize o ID de uma pessoa
+quando ela participar de mais de um evento. Para novas imagens, salve os arquivos
+nas pastas correspondentes e indique seus caminhos no JSON.
+
+Defina `status: "publicado"` e `visibilidade: "publico"` para aparecer na home.
+Recarregue a página após salvar o JSON: cartões, destaque, detalhes, carrossel de
+palestrantes, filtros de dias, seleção de atividades, frequência e totais do painel
+são calculados pela lista, sem cadastrar IDs ou conteúdos novos em HTML ou JavaScript.
+Para abrir um registro diretamente, use `evento.html?evento=ID_DO_EVENTO`.
+
+As páginas principais carregam esse JSON com `fetch` e resolvem
+as imagens a partir da raiz do projeto. Na home aparecem os registros com
+`status: "publicado"` e `visibilidade: "publico"`. O destaque e os cartões usam
+o ID do registro em `?evento=...`; o mesmo ID acompanha os links de detalhes,
+inscrição, atualização, programação e painel do evento, inclusive após o login.
+
+Detalhes mostram capa, descrição, local, datas, condições de inscrição e a programação
+do evento na própria página pública, com filtro por dia. Os palestrantes aparecem em
+um carrossel que desliza a cada cinco segundos, com botão Pausar/Retomar, controles,
+teclado e gesto horizontal no celular. O foco no carrossel pausa a troca; abas ocultas
+também interrompem o temporizador. Com preferência por movimento reduzido, ele começa
+pausado e sem animação de deslizamento. Inscrição
+e atualização listam as atividades e os palestrantes reais do JSON. A programação
+permite filtrar os dias e mostra os locais informados nas atividades. O gerenciamento
+calcula totais de eventos, vagas, atividades e palestrantes a partir dos registros,
+sem inventar quantidades de inscritos ou pagamentos. Adicionar atividade usa a lista
+de palestrantes do evento; frequência permite escolher a atividade e consultar seu horário,
+aceitando também `?evento=evento-teste-1&atividade=atividade-web`.
+
+As telas exibem carregamento, mensagem para evento inexistente ou dados vazios e
+nova tentativa após falha de leitura. O envio de inscrição continua sendo um GET
+demonstrativo com `evento` e os IDs de `atividades`; não grava participantes nem
+modifica o JSON. Cadastro de eventos, atividades e palestrantes também permanece
+demonstrativo. Equipe, credenciamento, presença e certificados dependem de fontes
+próprias, que ainda não foram integradas aos eventos.
+
+### Usuários de demonstração
 
 `assets/dados/usuarios.json` contém um objeto na raiz com a propriedade `usuarios`,
 que é uma lista não vazia de contas predefinidas. `carregarUsuarios()` interpreta

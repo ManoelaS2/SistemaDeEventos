@@ -1,12 +1,7 @@
 <!doctype html>
 
-<!--
-  GESTÃO ESTÁTICA DE EVENTOS — Indicadores, eventos, inscrições e mapa são exemplos independentes.
-  Botões não têm listeners e links com # não abrem uma edição real. Alterar uma linha da tabela não
-  recalcula números nem atualiza os cartões da home.
--->
+<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -55,10 +50,13 @@
       pertencem ao protótipo no navegador e não substituem autorização em um servidor.
     -->
     <script src="assets/js/autenticacao.js"></script>
+    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
   <body class="page-details page-admin page-gerenciamento-evento">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -66,101 +64,139 @@
     -->
     <div id="header-container"></div>
 
-
     <div class="admin-layout">
       <div id="painel-adm"></div>
-      <main class="admin-content" id="conteudo-principal">
-        <nav class="admin-breadcrumb" aria-label="Localização no painel">
-          <ol><li><a href="gerenciamento-evento.html">Painel do organizador</a></li><li aria-current="page">Gerenciar eventos</li></ol>
-        </nav>
-        <header class="admin-header">
-          <div>
-            <h1>Gerenciar eventos</h1>
-            <p>Acompanhe inscrições, pagamentos, mapas e atividades em um só lugar.</p>
-          </div>
-          <a class="btn-confirmacao" href="criar-evento.html">+ Novo evento</a>
-        </header>
-        <section class="grade admin-stats" aria-label="Resumo dos eventos">
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Eventos ativos</span>
-            <strong class="cartao-dado">04</strong>
-            <span class="texto-auxiliar">2 com inscrições abertas</span>
-          </div></article>
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Inscritos</span>
-            <strong class="cartao-dado">1.248</strong>
-            <span class="texto-auxiliar">+84 nos últimos 7 dias</span>
-          </div></article>
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Pagamentos</span>
-            <strong class="cartao-dado">87%</strong>
-            <span class="texto-auxiliar">Das inscrições pagas</span>
-          </div></article>
-          <article class="cartao"><div class="cartao-conteudo">
-            <span class="cartao-legenda">Credenciados</span>
-            <strong class="cartao-dado">642</strong>
-            <span class="texto-auxiliar">Atualizado hoje</span>
-          </div></article>
-        </section>
-        <section class="cartao" aria-labelledby="titulo-eventos">
-          <div class="cartao-conteudo">
-            <h2 class="cartao-titulo" id="titulo-eventos">Eventos cadastrados</h2>
-            <p class="texto-auxiliar">Selecione um evento para consultar ou gerenciar.</p>
-            <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Eventos cadastrados">
-              <table class="tabela-painel">
-                <thead><tr>
-                  <th scope="col">Evento</th><th scope="col">Período</th><th scope="col">Inscritos</th>
-                  <th scope="col">Pagamento</th><th scope="col">Situação</th><th scope="col">Ação</th>
-                </tr></thead>
-                <tbody>
-                  <tr>
-                    <td class="tabela-destaque">Semana de Tecnologia 2026</td><td>20–22 nov</td><td>428 / 500</td>
-                    <td><span class="etiqueta">Gratuito</span></td><td><span class="etiqueta">Publicado</span></td>
-                    <td><a href="#">Gerenciar →</a></td>
-                  </tr>
-                  <tr>
-                    <td class="tabela-destaque">Simpósio de Pesquisa</td><td>04–05 dez</td><td>172 / 300</td>
-                    <td><span class="etiqueta etiqueta--aguardando">Conferir</span></td><td><span class="etiqueta">Publicado</span></td>
-                    <td><a href="#">Gerenciar →</a></td>
-                  </tr>
-                  <tr>
-                    <td class="tabela-destaque">Oficina de Robótica</td><td>13 dez</td><td>48 / 60</td>
-                    <td><span class="etiqueta">Concluído</span></td><td><span class="etiqueta etiqueta--neutra">Rascunho</span></td>
-                    <td><a href="#">Editar →</a></td>
-                  </tr>
-                </tbody>
-              </table>
+      <main
+        class="admin-content"
+        id="conteudo-principal"
+        data-eventos-pagina="gerenciamento"
+        aria-busy="true"
+      >
+        <div
+          class="eventos-estado"
+          data-eventos-estado
+          role="status"
+          aria-live="polite"
+        >
+          <p>Carregando dados do evento…</p>
+          <button
+            class="btn-segundario"
+            data-eventos-tentar
+            type="button"
+            hidden
+          >
+            Tentar novamente
+          </button>
+        </div>
+        <noscript
+          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        >
+
+        <div data-eventos-conteudo hidden>
+          <nav class="admin-breadcrumb" aria-label="Localização no painel">
+            <ol>
+              <li><a href="index.html">Eventos</a></li>
+              <li aria-current="page">Gerenciar eventos</li>
+            </ol>
+          </nav>
+          <header class="admin-header">
+            <div>
+              <h1>Gerenciar eventos</h1>
+              <p>Consulte os eventos e organize sua programação.</p>
             </div>
-          </div>
-        </section>
-        <div class="grade admin-panel-grid">
-          <section class="cartao" aria-labelledby="titulo-inscricoes">
+            <a class="btn-confirmacao" href="criar-evento.html"
+              >+ Novo evento</a
+            >
+          </header>
+          <section class="grade admin-stats" aria-label="Resumo dos eventos">
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Eventos cadastrados</span
+                ><strong class="cartao-dado" id="total-eventos"></strong
+                ><span class="texto-auxiliar" id="total-abertos"></span>
+              </div>
+            </article>
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Vagas ofertadas</span
+                ><strong class="cartao-dado" id="total-vagas"></strong>
+              </div>
+            </article>
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Atividades</span
+                ><strong class="cartao-dado" id="total-atividades"></strong>
+              </div>
+            </article>
+            <article class="cartao">
+              <div class="cartao-conteudo">
+                <span class="cartao-legenda">Palestrantes</span
+                ><strong class="cartao-dado" id="total-palestrantes"></strong>
+              </div>
+            </article>
+          </section>
+          <section class="cartao" aria-labelledby="titulo-eventos">
             <div class="cartao-conteudo">
-              <h2 class="cartao-titulo" id="titulo-inscricoes">Inscritos e pagamentos</h2>
-              <p class="texto-auxiliar">Evento selecionado: Semana de Tecnologia 2026</p>
-              <div><strong class="admin-total">428</strong><p class="texto-auxiliar">participantes inscritos</p></div>
-              <div class="admin-summary-row"><p>Inscrições confirmadas</p><span class="etiqueta">382</span></div>
-              <div class="admin-summary-row"><p>Aguardando confirmação</p><span class="etiqueta etiqueta--aguardando">46</span></div>
-              <div class="grupo-acoes"><button class="btn-segundario" type="button">Ver lista de inscritos</button></div>
+              <h2 class="cartao-titulo" id="titulo-eventos">
+                Eventos cadastrados
+              </h2>
+              <div
+                class="tabela-rolagem"
+                tabindex="0"
+                role="region"
+                aria-label="Eventos cadastrados"
+              >
+                <table class="tabela-painel">
+                  <thead>
+                    <tr>
+                      <th scope="col">Evento</th>
+                      <th scope="col">Período</th>
+                      <th scope="col">Vagas</th>
+                      <th scope="col">Inscrição</th>
+                      <th scope="col">Situação</th>
+                      <th scope="col">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eventos-cadastrados"></tbody>
+                </table>
+              </div>
             </div>
           </section>
-          <section class="cartao" aria-labelledby="titulo-atividades">
-            <div class="cartao-conteudo">
-              <h2 class="cartao-titulo" id="titulo-atividades">Mapa e atividades</h2>
-              <p class="texto-auxiliar">Acompanhe os locais e a programação do evento.</p>
-              <div class="mapa-container">
-                <div class="mapa" role="img" aria-label="Mapa ilustrativo: Auditório e Laboratório 02">
-                  <span class="elemento-mapa">AUDITÓRIO</span><span class="elemento-mapa">LAB 02</span>
-                </div>
-                <div class="informacoes-extra">
-                  <strong>12 atividades programadas</strong>
-                  <p class="texto-auxiliar">4 locais cadastrados</p>
-                  <p class="texto-auxiliar">8 palestrantes confirmados</p>
+          <p class="evento-resumo" data-evento-resumo></p>
+          <div class="grade admin-panel-grid">
+            <section class="cartao" aria-labelledby="titulo-selecionado">
+              <div class="cartao-conteudo">
+                <h2 class="cartao-titulo" id="titulo-selecionado">
+                  Informações do evento selecionado
+                </h2>
+                <dl class="evento-ficha" id="gerenciamento-ficha"></dl>
+                <div class="grupo-acoes">
+                  <a class="btn-segundario" href="evento.html">Ver evento</a
+                  ><a class="btn-confirmacao" href="programacao-evento.html"
+                    >Programação</a
+                  >
                 </div>
               </div>
-              <div class="grupo-acoes"><a class="btn-confirmacao" href="adicionar-atividade.html">Adicionar atividade</a></div>
-            </div>
-          </section>
+            </section>
+            <section class="cartao" aria-labelledby="titulo-atividades">
+              <div class="cartao-conteudo">
+                <h2 class="cartao-titulo" id="titulo-atividades">
+                  Locais e atividades
+                </h2>
+                <ul class="programacao-locais" id="gerenciamento-locais"></ul>
+                <div class="informacoes-extra">
+                  <strong id="atividades-selecionadas"></strong>
+                  <p class="texto-auxiliar" id="locais-selecionados"></p>
+                  <p class="texto-auxiliar" id="palestrantes-selecionados"></p>
+                </div>
+                <div class="grupo-acoes">
+                  <a class="btn-confirmacao" href="adicionar-atividade.html"
+                    >Adicionar atividade</a
+                  >
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </main>
     </div>

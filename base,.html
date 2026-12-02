@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <!--
   MODELO DE PÁGINA — Estrutura mínima com cabeçalho e rodapé, sem main ou eventos. Carrega home.css
@@ -7,41 +7,40 @@
   index.html.
 -->
 <html lang="pt-BR">
-
-<!--
+  <!--
   Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a aba.
   Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível do
   conteúdo.
 -->
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EAS</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EAS</title>
 
-  <!--
+    <!--
     Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
     um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
     mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
   -->
-  <link rel="stylesheet" href="assets/css/variaveis.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/componentes.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
 
-  <!--
+    <!--
     Ajustes de home.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
     suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
     correspondente no CSS.
   -->
-  <link rel="stylesheet" href="assets/css/paginas/home.css">
+    <link rel="stylesheet" href="assets/css/paginas/home.css" />
 
-  <!--
+    <!--
     Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
     sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
     repetir a inclusão cria listeners adicionais para o mesmo clique.
   -->
-  <script src="assets/js/tema.js"></script>
-  <!--
+    <script src="assets/js/tema.js"></script>
+    <!--
     AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
     a conferência de acesso antes de os controles da tela serem apresentados.
     A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
@@ -53,48 +52,52 @@
     Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
     pertencem ao protótipo no navegador e não substituem autorização em um servidor.
   -->
-  <script src="assets/js/autenticacao.js"></script>
-</head>
+    <script src="assets/js/autenticacao.js"></script>
+  </head>
 
-<!--
+  <!--
   page-home aplica os mesmos atalhos do cabeçalho da home. Trocar essa classe muda a visibilidade
   dos links controlados por layout.css.
 -->
-<body class="page-home">
-
-  <!--
+  <body class="page-home">
+    <!--
     Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
     aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
     são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
   -->
-  <div id="header-container"></div>
+    <div id="header-container"></div>
 
-  <!--
+    <!--
     Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
     montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
     rodapé de todas as telas que o carregam.
   -->
-  <div id="footer-container"></div>
+    <div id="footer-container"></div>
 
-  <!--
+    <!--
     Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no fim
     do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
     procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
   -->
-  <script src="./assets/js/componente.js"></script>
+    <script src="./assets/js/componente.js"></script>
 
-  <!--
+    <!--
     Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
     outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus rótulos
     acessíveis continuam definidos no HTML.
   -->
-  <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
 
-  <!--
+    <!--
     Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a versão
     module em navegadores modernos; retirar esse atributo permite carregar ambas.
   -->
-  <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
-</body>
-
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
 </html>

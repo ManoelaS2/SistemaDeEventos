@@ -6,7 +6,6 @@
   Textos, datas e opções não alimentam automaticamente os eventos da home.
 -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -62,7 +61,6 @@
 
   <!-- page-admin aplica a estrutura compartilhada; a classe da página identifica seus ajustes locais. -->
   <body class="page-details page-admin page-criar-evento">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -71,7 +69,6 @@
     <div id="header-container"></div>
 
     <div class="admin-layout">
-
       <!--
         Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
         estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
@@ -85,7 +82,6 @@
         o alcance de grid-column.
       -->
       <main class="admin-content" id="conteudo-principal">
-
         <!--
           Trilha das etapas, com links de retorno. aria-current="page" identifica a etapa atual e
           recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
@@ -93,7 +89,9 @@
         -->
         <nav class="admin-breadcrumb" aria-label="Localização no painel">
           <ol>
-            <li><a href="gerenciamento-evento.html">Painel do organizador</a></li>
+            <li>
+              <a href="gerenciamento-evento.html">Painel do organizador</a>
+            </li>
             <li aria-current="page">Criar evento</li>
           </ol>
         </nav>
@@ -122,7 +120,6 @@
           method="post"
           enctype="multipart/form-data"
         >
-
           <!--
             Reúne nome, categoria, modalidade, período, local e descrição. Os required impedem
             vazios em campos específicos; maxlength limita texto. Alterar essas restrições muda o
@@ -250,7 +247,6 @@
             </div>
 
             <div class="area-imagem-capa">
-
               <!--
                 Entrada de arquivo ligada ao label por for/id. accept sugere PNG, JPEG ou WEBP, e
                 multipart/form-data permite um envio nativo de arquivo ao endpoint futuro. Não há

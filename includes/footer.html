@@ -9,13 +9,19 @@
   curtas; mudar .site-footer exige acompanhar também o seletor delegado de cliques no script.
 -->
 <footer class="site-footer">
-
   <div class="footer-inner">
-    <a aria-label="EAS - Página inicial" class="brand brand-footer" href="index.html">
-      <img alt="" height="83" src="assets/img/logo-eas-transparente.png" width="76">
-      <span>
-        EAS
-      </span>
+    <a
+      aria-label="EAS - Página inicial"
+      class="brand brand-footer"
+      href="index.html"
+    >
+      <img
+        alt=""
+        height="83"
+        src="assets/img/logo-eas-transparente.png"
+        width="76"
+      />
+      <span> EAS </span>
     </a>
 
     <!--
@@ -24,22 +30,12 @@
       navegação normal. Alterar href exige acompanhar o mapa MODAIS_FOOTER.
     -->
     <nav aria-label="Links do rodapé" class="footer-nav">
-      <a href="informacoes.html#sobre">
-        Sobre
-      </a>
-      <a href="informacoes.html#contato">
-        Contato
-      </a>
-      <a href="informacoes.html#termos">
-        Termos
-      </a>
-      <a href="central-ajuda.html">
-        Ajuda
-      </a>
+      <a href="informacoes.html#sobre"> Sobre </a>
+      <a href="informacoes.html#contato"> Contato </a>
+      <a href="informacoes.html#termos"> Termos </a>
+      <a href="central-ajuda.html"> Ajuda </a>
     </nav>
-    <small>
-      © EAS 2026
-    </small>
+    <small> © EAS 2026 </small>
   </div>
 </footer>
 
@@ -49,7 +45,6 @@
   descrevem o protótipo e não criam funções de cadastro ou persistência.
 -->
 <dialog class="modal" id="modal-sobre" aria-labelledby="modal-sobre-titulo">
-
   <!--
     Cabeçalho de fechamento repetido nos três diálogos. method="dialog" faz o submit do X fechar a
     janela nativamente, sem enviar dados. Trocar para outro método exige uma nova rotina de
@@ -63,9 +58,9 @@
   </form>
   <div class="modal-corpo">
     <p>
-      O EAS é um protótipo acadêmico de sistema para organização,
-      divulgação e participação em eventos, pensado para aproximar quem
-      organiza de quem participa.
+      O EAS é um protótipo acadêmico de sistema para organização, divulgação e
+      participação em eventos, pensado para aproximar quem organiza de quem
+      participa.
     </p>
     <p>Com ele, você pode:</p>
     <ul>
@@ -75,9 +70,9 @@
       <li>atualizar sua inscrição em <strong>Meus Eventos</strong>.</li>
     </ul>
     <p>
-      Esta é uma versão de demonstração com login e inscrições simulados
-      neste navegador. Não há pagamentos reais. Explore as telas para
-      conhecer as funcionalidades.
+      Esta é uma versão de demonstração com login e inscrições simulados neste
+      navegador. Não há pagamentos reais. Explore as telas para conhecer as
+      funcionalidades.
     </p>
   </div>
 </dialog>
@@ -88,7 +83,6 @@
   navega para central-ajuda.html.
 -->
 <dialog class="modal" id="modal-contato" aria-labelledby="modal-contato-titulo">
-
   <form method="dialog" class="modal-cabecalho">
     <h2 class="modal-titulo" id="modal-contato-titulo">Contato</h2>
     <button class="modal-fechar" aria-label="Fechar" type="submit">
@@ -98,14 +92,18 @@
   <div class="modal-corpo">
     <p>
       Canal de atendimento institucional:
-      <a class="link-destaque" href="mailto:equipe.eas10@gmail.com">equipe.eas10@gmail.com</a>.
+      <a class="link-destaque" href="mailto:equipe.eas10@gmail.com"
+        >equipe.eas10@gmail.com</a
+      >.
     </p>
     <p>
-      Antes de escrever, confira as dúvidas mais comuns na Central de
-      Ajuda: muitas respostas já estão lá.
+      Antes de escrever, confira as dúvidas mais comuns na Central de Ajuda:
+      muitas respostas já estão lá.
     </p>
     <div class="modal-acoes">
-      <a class="btn-confirmacao" href="central-ajuda.html">Abrir Central de Ajuda</a>
+      <a class="btn-confirmacao" href="central-ajuda.html"
+        >Abrir Central de Ajuda</a
+      >
     </div>
   </div>
 </dialog>
@@ -119,7 +117,6 @@
   Nenhuma ação de abrir ou fechar este diálogo grava, exclui ou atualiza os usuários do JSON.
 -->
 <dialog class="modal" id="modal-termos" aria-labelledby="modal-termos-titulo">
-
   <form method="dialog" class="modal-cabecalho">
     <h2 class="modal-titulo" id="modal-termos-titulo">Termos</h2>
     <button class="modal-fechar" aria-label="Fechar" type="submit">
@@ -128,9 +125,9 @@
   </form>
   <div class="modal-corpo">
     <p>
-      Esta versão é uma demonstração acadêmica. O login e as inscrições
-      são simulados, e os dados fictícios são armazenados somente neste
-      navegador. Não há pagamentos reais.
+      Esta versão é uma demonstração acadêmica. O login e as inscrições são
+      simulados, e os dados fictícios são armazenados somente neste navegador.
+      Não há pagamentos reais.
     </p>
   </div>
 </dialog>

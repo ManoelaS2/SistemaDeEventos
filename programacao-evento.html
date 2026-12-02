@@ -1,12 +1,7 @@
 <!doctype html>
 
-<!--
-  PROGRAMAÇÃO ESTÁTICA — Mostra a agenda de 20 de novembro e locais ilustrativos. Botões de dia e
-  mapa não possuem listeners; não mudam os horários exibidos. Alterar esta agenda não atualiza os
-  exemplos de atividades ou presença em outras telas.
--->
+<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -53,10 +48,13 @@
       pertencem ao protótipo no navegador e não substituem autorização em um servidor.
     -->
     <script src="assets/js/autenticacao.js"></script>
+    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
   <body class="page-details page-admin page-programacao-evento">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -66,115 +64,97 @@
 
     <!--
       A mesma estrutura das demais telas do painel mantém menu, localização e cabeçalho.
-      A agenda e os locais continuam sendo exemplos estáticos, disponíveis aos três perfis.
+      A agenda e os locais são lidos do JSON e continuam disponíveis aos três perfis.
     -->
     <div class="admin-layout">
       <div id="painel-adm"></div>
-      <main class="admin-content" id="conteudo-principal">
-        <nav class="admin-breadcrumb" aria-label="Localização no painel">
-          <ol>
-            <li><a href="index.html">Eventos</a></li>
-            <li aria-current="page">Programação</li>
-          </ol>
-        </nav>
-        <header class="admin-header">
-          <div>
-            <h1>Programação do evento</h1>
-            <p>Consulte horários, locais, palestrantes e o mapa das atividades.</p>
-          </div>
-        </header>
+      <main
+        class="admin-content"
+        id="conteudo-principal"
+        data-eventos-pagina="programacao"
+        aria-busy="true"
+      >
+        <div
+          class="eventos-estado"
+          data-eventos-estado
+          role="status"
+          aria-live="polite"
+        >
+          <p>Carregando dados do evento…</p>
+          <button
+            class="btn-segundario"
+            data-eventos-tentar
+            type="button"
+            hidden
+          >
+            Tentar novamente
+          </button>
+        </div>
+        <noscript
+          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        >
 
-        <section class="cartao" aria-labelledby="titulo-evento">
-          <div class="cartao-conteudo">
-            <h2 class="cartao-titulo" id="titulo-evento">Semana de Tecnologia e Inovação 2026</h2>
-            <p class="texto-auxiliar">20 a 22 de novembro • Campus Ceres • Programação sujeita a ajustes</p>
-            <!-- Os botões de dia mantêm a demonstração estática da programação. -->
-            <div class="grupo-acoes" role="group" aria-label="Dias do evento">
-              <button class="btn-confirmacao" type="button">20 NOV • SEX</button>
-              <button class="btn-segundario" type="button">21 NOV • SÁB</button>
-              <button class="btn-segundario" type="button">22 NOV • DOM</button>
+        <div data-eventos-conteudo hidden>
+          <nav class="admin-breadcrumb" aria-label="Localização no painel">
+            <ol>
+              <li><a href="index.html">Eventos</a></li>
+              <li aria-current="page">Programação</li>
+            </ol>
+          </nav>
+          <header class="admin-header">
+            <div>
+              <h1>Programação do evento</h1>
+              <p>Consulte horários, locais e palestrantes das atividades.</p>
             </div>
-          </div>
-        </section>
-
-        <div class="grade admin-panel-grid programacao-paineis">
-          <section class="cartao" aria-labelledby="titulo-agenda">
+          </header>
+          <p class="evento-resumo" data-evento-resumo></p>
+          <section class="cartao" aria-labelledby="titulo-evento">
             <div class="cartao-conteudo">
-              <h2 class="cartao-titulo" id="titulo-agenda">Agenda • 20 de novembro</h2>
-              <p class="texto-auxiliar">Atividades confirmadas para o primeiro dia.</p>
-              <ol class="agenda-lista" aria-label="Atividades do dia">
-                  <li class="agenda-atividade">
-                    <span class="agenda-horario">08:00 – 09:00</span>
-                    <div class="agenda-descricao">
-                      <h3>Credenciamento e recepção</h3>
-                      <p class="texto-auxiliar">Hall de entrada • Equipe EAS</p>
-                      <span class="etiqueta">Credenciamento</span>
-                    </div>
-                  </li>
-                  <li class="agenda-atividade">
-                    <span class="agenda-horario">09:00 – 10:30</span>
-                    <div class="agenda-descricao">
-                      <h3>Abertura: Tecnologia e Sociedade</h3>
-                      <p class="texto-auxiliar">Auditório central • Prof. André Luiz Nascente Ferreira</p>
-                      <span class="etiqueta">Palestra</span>
-                    </div>
-                  </li>
-                  <li class="agenda-atividade">
-                    <span class="agenda-horario">10:45 – 12:00</span>
-                    <div class="agenda-descricao">
-                      <h3>Inovação na Educação</h3>
-                      <p class="texto-auxiliar">Auditório central • Prof. Sarah Elayne de Freitas Rezende</p>
-                      <span class="etiqueta">Mesa-redonda</span>
-                    </div>
-                  </li>
-                  <li class="agenda-atividade">
-                    <span class="agenda-horario">14:00 – 17:00</span>
-                    <div class="agenda-descricao">
-                      <h3>Introdução à Inteligência Artificial</h3>
-                      <p class="texto-auxiliar">Laboratório 02 • Prof. Davi de Faria</p>
-                      <span class="etiqueta">Oficina</span>
-                    </div>
-                  </li>
-                  <li class="agenda-atividade">
-                    <span class="agenda-horario">17:15 – 18:00</span>
-                    <div class="agenda-descricao">
-                      <h3>Networking e encerramento do dia</h3>
-                      <p class="texto-auxiliar">Área de convivência • Equipe EAS</p>
-                      <span class="etiqueta">Encontro</span>
-                    </div>
-                  </li>
-              </ol>
+              <h2
+                class="cartao-titulo evento-titulo-dinamico"
+                id="titulo-evento"
+              ></h2>
+              <div
+                class="grupo-acoes evento-dias"
+                id="programacao-dias"
+                role="group"
+                aria-label="Dias do evento"
+              ></div>
             </div>
           </section>
-
-          <div class="programacao-apoio">
-            <section class="cartao" aria-labelledby="titulo-mapa">
+          <div class="grade admin-panel-grid programacao-paineis">
+            <section class="cartao" aria-labelledby="titulo-agenda">
               <div class="cartao-conteudo">
-                <h2 class="cartao-titulo" id="titulo-mapa">Mapa e locais</h2>
-                <p class="texto-auxiliar">Visualização esquemática dos espaços.</p>
-                <div class="programacao-mapa" role="img" aria-label="Mapa esquemático: Auditório, Laboratório 02, Hall e Convivência">
-                  <span>AUDITÓRIO</span>
-                  <span>LAB 02</span>
-                  <span>HALL</span>
-                  <span>CONVIVÊNCIA</span>
-                </div>
-                <div class="grupo-acoes">
-                  <button class="btn-confirmacao" type="button">Ver mapa completo</button>
-                </div>
+                <h2 class="cartao-titulo" id="titulo-agenda">Agenda</h2>
+                <ol
+                  class="agenda-lista"
+                  id="programacao-agenda"
+                  aria-label="Atividades"
+                  aria-live="polite"
+                ></ol>
               </div>
             </section>
-
-            <section class="cartao" aria-labelledby="titulo-orientacoes">
-              <div class="cartao-conteudo">
-                <h2 class="cartao-titulo" id="titulo-orientacoes">Informações úteis</h2>
-                <p class="texto-auxiliar">Orientações para participantes.</p>
-                <ul class="programacao-orientacoes">
-                  <li>Confirme a sala antes de cada atividade.</li>
-                  <li>Chegue 15 minutos antes do início.</li>
-                  <li>Vagas de oficinas são limitadas.</li>
-                </ul>
-              </div>
-            </section>
+            <div class="programacao-apoio">
+              <section class="cartao" aria-labelledby="titulo-locais">
+                <div class="cartao-conteudo">
+                  <h2 class="cartao-titulo" id="titulo-locais">
+                    Locais das atividades
+                  </h2>
+                  <ul class="programacao-locais" id="programacao-locais"></ul>
+                </div>
+              </section>
+              <section class="cartao" aria-labelledby="titulo-informacoes">
+                <div class="cartao-conteudo">
+                  <h2 class="cartao-titulo" id="titulo-informacoes">
+                    Informações do evento
+                  </h2>
+                  <dl class="evento-ficha" id="programacao-informacoes"></dl>
+                  <a class="btn-segundario" href="evento.html"
+                    >Sobre o evento</a
+                  >
+                </div>
+              </section>
+            </div>
           </div>
         </div>
       </main>

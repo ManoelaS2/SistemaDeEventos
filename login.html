@@ -6,7 +6,6 @@
   O olho da senha continua funcionando por componente.js; cadastro e recuperação permanecem estáticos.
 -->
 <html lang="pt-BR">
-
   <!--
     Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
     aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
@@ -62,7 +61,6 @@
     Remover a classe muda a apresentação; não cria, troca ou encerra uma sessão.
   -->
   <body class="page-login">
-
     <!--
       Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
       aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
@@ -71,7 +69,6 @@
     <div id="header-container"></div>
 
     <main class="area-acesso">
-
       <section
         class="cartao cartao--acesso cartao--login"
         aria-labelledby="login-title"
@@ -90,7 +87,12 @@
           Este projeto não fornece um endpoint POST para autenticação: o funcionamento demonstrativo
           depende do listener JavaScript, que chama preventDefault antes de qualquer consulta assíncrona.
         -->
-        <form class="formulario-acesso" id="login-form" method="post" aria-describedby="login-estado">
+        <form
+          class="formulario-acesso"
+          id="login-form"
+          method="post"
+          aria-describedby="login-estado"
+        >
           <div class="campo-linha">
             <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
             <label class="texto-oculto" for="usuario">E-mail ou CPF</label>
@@ -228,13 +230,22 @@
         de multiplicação fica com aria-hidden para não ser anunciado como conteúdo adicional.
       -->
       <form method="dialog" class="modal-cabecalho">
-        <h2 class="modal-titulo" id="logins-demo-titulo">Logins de demonstração</h2>
-        <button class="modal-fechar" type="submit" aria-label="Fechar logins de demonstração" autofocus>
+        <h2 class="modal-titulo" id="logins-demo-titulo">
+          Logins de demonstração
+        </h2>
+        <button
+          class="modal-fechar"
+          type="submit"
+          aria-label="Fechar logins de demonstração"
+          autofocus
+        >
           <span aria-hidden="true">&times;</span>
         </button>
       </form>
       <div class="modal-corpo">
-        <p id="logins-demo-descricao">Use uma das contas abaixo para testar cada nível de permissão.</p>
+        <p id="logins-demo-descricao">
+          Use uma das contas abaixo para testar cada nível de permissão.
+        </p>
 
         <!--
           Conta comum: pode consultar as telas do participante, incluindo inscrição, conta e
@@ -245,8 +256,14 @@
         <section class="login-demo-conta" aria-labelledby="demo-usuario-titulo">
           <h3 id="demo-usuario-titulo">Usuário comum</h3>
           <dl>
-            <div><dt>Login</dt><dd><code>usuario@eas.com</code></dd></div>
-            <div><dt>Senha</dt><dd><code>Usuario123</code></dd></div>
+            <div>
+              <dt>Login</dt>
+              <dd><code>usuario@eas.com</code></dd>
+            </div>
+            <div>
+              <dt>Senha</dt>
+              <dd><code>Usuario123</code></dd>
+            </div>
           </dl>
         </section>
 
@@ -259,8 +276,14 @@
         <section class="login-demo-conta" aria-labelledby="demo-admin-titulo">
           <h3 id="demo-admin-titulo">Administrador de evento</h3>
           <dl>
-            <div><dt>Login</dt><dd><code>admin@eas.com</code></dd></div>
-            <div><dt>Senha</dt><dd><code>Admin123</code></dd></div>
+            <div>
+              <dt>Login</dt>
+              <dd><code>admin@eas.com</code></dd>
+            </div>
+            <div>
+              <dt>Senha</dt>
+              <dd><code>Admin123</code></dd>
+            </div>
           </dl>
         </section>
 
@@ -270,11 +293,20 @@
           e das URLs continua centralizado em autenticacao.js. Esta seção não altera o perfil
           nem cria um fluxo de cadastro ou de escolha manual do nível de acesso.
         -->
-        <section class="login-demo-conta" aria-labelledby="demo-colaborador-titulo">
+        <section
+          class="login-demo-conta"
+          aria-labelledby="demo-colaborador-titulo"
+        >
           <h3 id="demo-colaborador-titulo">Colaborador de evento</h3>
           <dl>
-            <div><dt>Login</dt><dd><code>colaborador@eas.com</code></dd></div>
-            <div><dt>Senha</dt><dd><code>Colaborador123</code></dd></div>
+            <div>
+              <dt>Login</dt>
+              <dd><code>colaborador@eas.com</code></dd>
+            </div>
+            <div>
+              <dt>Senha</dt>
+              <dd><code>Colaborador123</code></dd>
+            </div>
           </dl>
         </section>
       </div>

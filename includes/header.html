@@ -10,28 +10,30 @@
   mudar a variável de altura do cabeçalho mantém as duas medidas sincronizadas.
 -->
 <header class="site-header">
-
   <div class="header-inner">
     <!--
       Marca que navega para index.html. aria-label já nomeia a ação, por isso a imagem usa alt
       vazio. Trocar href muda o destino em todas as telas que montam este fragmento.
     -->
     <a aria-label="EAS - Página inicial" class="brand" href="index.html">
-      <img alt="" src="assets/img/logo-icon.png" class="brand-img">
-      <span>
-        EAS
-      </span>
+      <img alt="" src="assets/img/logo-icon.png" class="brand-img" />
+      <span> EAS </span>
     </a>
 
     <!--
       Busca nativa GET para index.html, com name="busca". componente.js repõe o termo no campo pela
-      URL, mas não filtra os eventos. Alterar name exige atualizar a leitura de URLSearchParams;
+      URL; paginas-eventos.js filtra o catálogo com esse termo. Alterar name exige atualizar a leitura de URLSearchParams;
       trocar action muda onde o termo será aberto.
     -->
     <form action="index.html" class="header-search" method="get" role="search">
       <ion-icon aria-hidden="true" name="search-outline"></ion-icon>
 
-      <input aria-label="Buscar eventos" name="busca" placeholder="Buscar eventos" type="search">
+      <input
+        aria-label="Buscar eventos"
+        name="busca"
+        placeholder="Buscar eventos"
+        type="search"
+      />
     </form>
 
     <!--
@@ -40,13 +42,18 @@
       correspondentes.
     -->
     <nav aria-label="Navegação principal" class="main-nav" id="main-nav">
-
       <!--
         Abre #modal-localizacao após a montagem do fragmento. aria-haspopup informa que a ação abre
         diálogo e aria-controls aponta ao destino. Renomear o ID do botão exige acompanhar
         iniciarLocalizacao() em componente.js.
       -->
-      <button aria-controls="modal-localizacao" aria-haspopup="dialog" class="nav-location" id="location-toggle" type="button">
+      <button
+        aria-controls="modal-localizacao"
+        aria-haspopup="dialog"
+        class="nav-location"
+        id="location-toggle"
+        type="button"
+      >
         <ion-icon aria-hidden="true" name="location"></ion-icon>
         <span id="location-label">Todos os lugares</span>
         <ion-icon aria-hidden="true" name="chevron-down-outline"></ion-icon>
@@ -77,7 +84,12 @@
         data-conta-usuario permite preencher title com nome e perfil da conta para identificá-la.
         O destino continua sendo a tela demonstrativa já existente de gerenciamento de conta.
       -->
-      <a href="gerenciamento-conta.html" data-autenticado data-conta-usuario hidden>
+      <a
+        href="gerenciamento-conta.html"
+        data-autenticado
+        data-conta-usuario
+        hidden
+      >
         <ion-icon name="person-circle-outline"></ion-icon>
         Minha conta
       </a>
@@ -121,10 +133,15 @@
       precisa continuar apontando para main-nav. Alterar só o atributo acessível não muda a
       visibilidade do menu.
     -->
-    <button aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button">
-      <span aria-hidden="true">
-        ☰
-      </span>
+    <button
+      aria-controls="main-nav"
+      aria-expanded="false"
+      aria-label="Abrir menu"
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+    >
+      <span aria-hidden="true"> ☰ </span>
     </button>
   </div>
 </header>
@@ -148,8 +165,11 @@
   a classe modal também é usada pelo CSS e pelo fechamento delegado. Alterar o ID exige acompanhar o
   botão e componente.js.
 -->
-<dialog aria-labelledby="location-title" class="modal location-modal" id="modal-localizacao">
-
+<dialog
+  aria-labelledby="location-title"
+  class="modal location-modal"
+  id="modal-localizacao"
+>
   <!--
     method="dialog" fecha a janela ao enviar o botão X, sem requisição HTTP e sem confirmar a
     localização. Trocar esse método muda o comportamento nativo do fechamento.
@@ -163,7 +183,7 @@
 
   <!--
     Formulário interceptado por iniciarLocalizacao(): confirma a escolha, atualiza o rótulo e guarda
-    apenas a preferência. Estado e cidade não filtram os cartões de eventos. Retirar ou renomear o
+    a preferência. Estado e cidade filtram os cartões da home por meio de paginas-eventos.js. Retirar ou renomear o
     ID exige ajustar o listener.
   -->
   <form autocomplete="off" class="modal-corpo location-form" id="location-form">
@@ -185,7 +205,12 @@
       estado; se a consulta falhar, ainda é permitido confirmar somente a UF. O ID e
       aria-describedby devem acompanhar os vínculos no script e na mensagem.
     -->
-    <select aria-describedby="location-status" disabled id="location-city" name="cidade">
+    <select
+      aria-describedby="location-status"
+      disabled
+      id="location-city"
+      name="cidade"
+    >
       <option value="">Selecione um estado primeiro</option>
     </select>
 
@@ -200,7 +225,9 @@
       Oculto até ocorrer falha; o JavaScript decide se repete estados ou municípios. type="button"
       evita confirmar o formulário; mudar o ID impede o registro da nova tentativa.
     -->
-    <button class="link-destaque" hidden id="location-retry" type="button">Tentar novamente</button>
+    <button class="link-destaque" hidden id="location-retry" type="button">
+      Tentar novamente
+    </button>
 
     <!--
       Todos os lugares limpa imediatamente a preferência e fecha o diálogo. Selecionar local é
@@ -208,8 +235,17 @@
       os tipos dos botões pode misturar limpeza e envio.
     -->
     <div class="location-actions">
-      <button class="btn-segundario" id="location-clear" type="button">Todos os lugares</button>
-      <button class="btn-confirmacao" disabled id="location-apply" type="submit">Selecionar local</button>
+      <button class="btn-segundario" id="location-clear" type="button">
+        Todos os lugares
+      </button>
+      <button
+        class="btn-confirmacao"
+        disabled
+        id="location-apply"
+        type="submit"
+      >
+        Selecionar local
+      </button>
     </div>
   </form>
 </dialog>

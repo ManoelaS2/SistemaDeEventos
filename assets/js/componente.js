@@ -3,7 +3,7 @@
  * localização, menu, senha e modais e ajusta exemplos de navegação. É incluído no fim do body para
  * encontrar o HTML inicial. Os fragmentos dependem de um servidor HTTP e chegam por fetch; alterar
  * IDs ou caminhos exige atualizar HTML e consultas deste arquivo. A localização usa a API do IBGE;
- * eventos e formulários continuam estáticos.
+ * paginas-eventos.js usa a localização para filtrar os eventos; os formulários continuam demonstrativos.
  */
 
 /*
@@ -61,7 +61,7 @@ async function carregarComponente(id, arquivo) {
 /*
  * Configura o diálogo de estado e cidade depois de montar header.html. Os dados provisórios dos
  * selects só viram preferência ao confirmar; fechar com X ou Escape não confirma mudanças. Apenas o
- * local confirmado é guardado em localStorage; os cartões de eventos não são filtrados. Se remover
+ * local confirmado é guardado em localStorage e comunicado à home para filtrar os cartões. Se remover
  * a verificação do botão e do modal, páginas sem esses elementos passam a falhar na inicialização.
  */
 function iniciarLocalizacao() {
@@ -250,6 +250,8 @@ function iniciarLocalizacao() {
     } catch {
       // O cabeçalho já foi atualizado; a falha afeta apenas a lembrança da escolha em outra página.
     }
+    // A home reaplica o filtro mesmo quando o navegador não permite salvar a preferência.
+    document.dispatchEvent(new CustomEvent("eas:localizacao", { detail: selecionado }));
   }
 
   /*
@@ -748,8 +750,8 @@ async function iniciar() {
 
   /*
    * Lê ?busca=... da URL e repõe o termo no campo compartilhado. O formulário do header usa
-   * name="busca"; mudar esse nome exige atualizar esta leitura. Esta etapa não filtra os cartões
-   * nem consulta dados de eventos.
+   * name="busca"; mudar esse nome exige atualizar esta leitura e paginas-eventos.js,
+   * responsável por aplicar o termo ao catálogo de eventos.
    */
   const busca = document.querySelector(".header-search input");
   /*
@@ -818,36 +820,6 @@ async function iniciar() {
  * chamada impede a montagem do cabeçalho e rodapé.
  */
 iniciar();
-
-/*
- * Na página de detalhes, aceita ?evento=A até F, ignorando diferença de maiúsculas; outro valor usa
- * A. Só nome visível e título da aba mudam, enquanto descrição, capa e palestrantes continuam os
- * exemplos do HTML. Ampliar as letras aceitas não cria dados de outros eventos.
- */
-const eventName = document.querySelector("#event-detail-name");
-/*
- * Limita o ajuste de evento à página que contém seu título. Outras telas que carregam componente.js
- * não entram neste bloco.
- */
-if (eventName) {
-  /* Lê a letra do exemplo em ?evento=. Sem o parâmetro, URLSearchParams.get retorna null. */
-  const key = new URLSearchParams(window.location.search).get("evento");
-  /*
-   * Aceita uma única letra A a F, sem distinguir caixa, e normaliza para maiúscula. Qualquer outro
-   * conteúdo usa A; ampliar a expressão não cria dados de evento.
-   */
-  const eventId = /^[A-F]$/i.test(key || "") ? key.toUpperCase() : "A";
-  /*
-   * Atualiza o nome visível como texto literal. Alterar para innerHTML passaria a interpretar
-   * marcação em vez de somente exibir o rótulo.
-   */
-  eventName.textContent = `Evento ${eventId}:`;
-  /*
-   * Atualiza a aba e o histórico do documento para o mesmo exemplo. Isso não modifica o h1 nem o
-   * restante da descrição estática.
-   */
-  document.title = `Evento ${eventId} | EAS`;
-}
 
 /*
  * Suporte opcional a formulários com data-demo-redirect: cancela o envio, verifica as restrições

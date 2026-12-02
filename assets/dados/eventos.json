@@ -1,0 +1,594 @@
+{
+  "eventos": [
+    {
+      "id": "evento-teste-1",
+      "nome_evento": "Semana de Tecnologia e Inovação 2026 — Evento de Teste",
+      "descricao": "Evento fictício criado para testar a apresentação de eventos no EAS. A programação reúne uma palestra sobre inteligência artificial e um workshop de desenvolvimento web. Os palestrantes e suas imagens são ilustrativos.",
+      "categoria": "tecnologia",
+      "modalidade": "presencial",
+      "imagem_capa": "assets/dados/img/img-evento/semana-tecnologia.jpg",
+      "imagem_capa_alt": "Ilustração de tecnologia com dispositivos conectados em tons de verde e azul.",
+      "data_inicio": "2026-12-15",
+      "data_termino": "2026-12-16",
+      "fuso_horario": "America/Sao_Paulo",
+      "local": "Campus Ceres — Auditório principal e Laboratório de Informática",
+      "cidade": "Ceres",
+      "estado": "GO",
+      "organizador": "Equipe EAS (demonstração)",
+      "inicio_inscricao": "2026-12-02",
+      "prazo_inscricao": "2026-12-14",
+      "limite_vagas": 250,
+      "taxa_inscricao": "gratuito",
+      "valor_inscricao": 0,
+      "moeda": "BRL",
+      "visibilidade": "publico",
+      "status": "publicado",
+      "certificados": "apos-evento",
+      "palestrantes": [
+        {
+          "id": "palestrante-ana",
+          "nome": "Ana Paula Ribeiro",
+          "cargo": "Professora de Computação",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Personagem fictícia para testes, com atuação ilustrativa em inteligência artificial e educação tecnológica.",
+          "foto": "assets/dados/img/img-palestrante/palestrante-ana.jpg",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Ana Paula Ribeiro."
+        },
+        {
+          "id": "palestrante-carlos",
+          "nome": "Carlos Eduardo Lima",
+          "cargo": "Desenvolvedor Web",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Personagem fictício para testes, com atuação ilustrativa em desenvolvimento web e interfaces acessíveis.",
+          "foto": "assets/dados/img/img-palestrante/palestrante-carlos.jpg",
+          "foto_alt": "Retrato ilustrado do palestrante fictício Carlos Eduardo Lima."
+        }
+      ],
+      "atividades": [
+        {
+          "id": "atividade-ia",
+          "nome_atividade": "Inteligência Artificial no Dia a Dia",
+          "tipo_atividade": "palestra",
+          "modalidade": "presencial",
+          "descricao_atividade": "Introdução aos conceitos de inteligência artificial e suas aplicações nos estudos e no trabalho.",
+          "data_atividade": "2026-12-15",
+          "horario_inicio": "09:00",
+          "horario_termino": "10:30",
+          "local_atividade": "Auditório principal",
+          "limite_vagas": 250,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-ana"
+          ]
+        },
+        {
+          "id": "atividade-web",
+          "nome_atividade": "Introdução ao Desenvolvimento Web",
+          "tipo_atividade": "workshop",
+          "modalidade": "presencial",
+          "descricao_atividade": "Atividade prática para criar uma página com HTML, CSS e JavaScript, com foco em estrutura e acessibilidade.",
+          "data_atividade": "2026-12-16",
+          "horario_inicio": "14:00",
+          "horario_termino": "17:00",
+          "local_atividade": "Laboratório de Informática",
+          "limite_vagas": 40,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-carlos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evento-teste-2",
+      "nome_evento": "Encontro de Desenvolvimento Web 2026 — Evento de Teste",
+      "descricao": "Segundo evento fictício para testar o catálogo do EAS com múltiplos registros. Durante três dias, os participantes exploram HTML semântico, layouts responsivos e interfaces com JavaScript. O local, os palestrantes e a cobrança são dados de demonstração.",
+      "categoria": "tecnologia",
+      "modalidade": "presencial",
+      "imagem_capa": "assets/dados/img/img-evento/encontro-web.jpg",
+      "imagem_capa_alt": "Ilustração de um notebook com painéis de interfaces web em tons de verde e azul.",
+      "data_inicio": "2026-12-18",
+      "data_termino": "2026-12-20",
+      "fuso_horario": "America/Sao_Paulo",
+      "local": "Espaço EAS — Auditório Web e Laboratório Front-end",
+      "cidade": "São Paulo",
+      "estado": "SP",
+      "organizador": "Equipe EAS (demonstração)",
+      "inicio_inscricao": "2026-12-02",
+      "prazo_inscricao": "2026-12-17",
+      "limite_vagas": 120,
+      "taxa_inscricao": "pago",
+      "valor_inscricao": 35,
+      "moeda": "BRL",
+      "visibilidade": "publico",
+      "status": "publicado",
+      "certificados": "apos-evento",
+      "palestrantes": [
+        {
+          "id": "palestrante-carlos",
+          "nome": "Carlos Eduardo Lima",
+          "cargo": "Desenvolvedor Web",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Personagem fictício para testes, com atuação ilustrativa em desenvolvimento web e interfaces acessíveis.",
+          "foto": "assets/dados/img/img-palestrante/palestrante-carlos.jpg",
+          "foto_alt": "Retrato ilustrado do palestrante fictício Carlos Eduardo Lima."
+        },
+        {
+          "id": "palestrante-ana",
+          "nome": "Ana Paula Ribeiro",
+          "cargo": "Professora de Computação",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Personagem fictícia para testes, com atuação ilustrativa em inteligência artificial e educação tecnológica.",
+          "foto": "assets/dados/img/img-palestrante/palestrante-ana.jpg",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Ana Paula Ribeiro."
+        }
+      ],
+      "atividades": [
+        {
+          "id": "atividade-html-semantico",
+          "nome_atividade": "HTML Semântico e Acessibilidade",
+          "tipo_atividade": "palestra",
+          "modalidade": "presencial",
+          "descricao_atividade": "Como estruturar páginas com HTML semântico e tornar conteúdos e formulários acessíveis.",
+          "data_atividade": "2026-12-18",
+          "horario_inicio": "09:00",
+          "horario_termino": "10:30",
+          "local_atividade": "Auditório Web",
+          "limite_vagas": 120,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-carlos"
+          ]
+        },
+        {
+          "id": "atividade-css-responsivo",
+          "nome_atividade": "Layouts Responsivos com CSS",
+          "tipo_atividade": "workshop",
+          "modalidade": "presencial",
+          "descricao_atividade": "Prática de Flexbox, Grid e adaptação de interfaces para computadores e celulares.",
+          "data_atividade": "2026-12-19",
+          "horario_inicio": "14:00",
+          "horario_termino": "17:00",
+          "local_atividade": "Laboratório Front-end",
+          "limite_vagas": 30,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-ana"
+          ]
+        },
+        {
+          "id": "atividade-js-interativo",
+          "nome_atividade": "Interfaces Interativas com JavaScript",
+          "tipo_atividade": "minicurso",
+          "modalidade": "presencial",
+          "descricao_atividade": "Criação de componentes que carregam dados de arquivos JSON e respondem às interações do usuário.",
+          "data_atividade": "2026-12-20",
+          "horario_inicio": "09:00",
+          "horario_termino": "12:00",
+          "local_atividade": "Laboratório Front-end",
+          "limite_vagas": 25,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-carlos",
+            "palestrante-ana"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evento-teste-3",
+      "nome_evento": "Oficina de Robótica e Automação 2027 — Evento de Teste",
+      "descricao": "Evento fictício para explorar sensores, robôs educacionais e automação por meio de demonstrações e atividades práticas. Os participantes acompanham a montagem de um protótipo e discutem interfaces para controlar dispositivos. Local e palestrantes são dados de demonstração.",
+      "categoria": "tecnologia",
+      "modalidade": "presencial",
+      "imagem_capa": "assets/dados/img/img-evento/oficina-robotica-2027.png",
+      "imagem_capa_alt": "Ilustração de um robô educacional e um braço robótico em uma bancada de laboratório.",
+      "data_inicio": "2027-01-12",
+      "data_termino": "2027-01-13",
+      "fuso_horario": "America/Sao_Paulo",
+      "local": "Espaço EAS — Laboratório de Robótica",
+      "cidade": "Campinas",
+      "estado": "SP",
+      "organizador": "Equipe EAS (demonstração)",
+      "inicio_inscricao": "2026-12-02",
+      "prazo_inscricao": "2027-01-11",
+      "limite_vagas": 60,
+      "taxa_inscricao": "gratuito",
+      "valor_inscricao": 0,
+      "moeda": "BRL",
+      "visibilidade": "publico",
+      "status": "publicado",
+      "certificados": "apos-evento",
+      "palestrantes": [
+        {
+          "id": "palestrante-beatriz-souza",
+          "nome": "Beatriz Souza",
+          "cargo": "Engenheira de Robótica",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictícia para demonstração, com atuação ilustrativa em robótica educacional, sensores e automação.",
+          "foto": "assets/dados/img/img-palestrante/beatriz-souza.png",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Beatriz Souza."
+        },
+        {
+          "id": "palestrante-lucas-fernandes",
+          "nome": "Lucas Fernandes",
+          "cargo": "Designer de Experiência do Usuário",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictício para demonstração, com atuação ilustrativa em pesquisa com usuários, acessibilidade e prototipação de interfaces.",
+          "foto": "assets/dados/img/img-palestrante/lucas-fernandes.png",
+          "foto_alt": "Retrato ilustrado do palestrante fictício Lucas Fernandes."
+        }
+      ],
+      "atividades": [
+        {
+          "id": "atividade-robotica-sensores",
+          "nome_atividade": "Robótica Educacional e Sensores",
+          "tipo_atividade": "palestra",
+          "modalidade": "presencial",
+          "descricao_atividade": "Introdução aos componentes, sensores e possibilidades de um robô educacional.",
+          "data_atividade": "2027-01-12",
+          "horario_inicio": "09:00",
+          "horario_termino": "10:30",
+          "local_atividade": "Auditório de Robótica",
+          "limite_vagas": 60,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-beatriz-souza"
+          ]
+        },
+        {
+          "id": "atividade-robotica-prototipos",
+          "nome_atividade": "Montagem e Controle de um Robô",
+          "tipo_atividade": "oficina",
+          "modalidade": "presencial",
+          "descricao_atividade": "Montagem guiada de um protótipo e criação de uma interface simples para controlar seus movimentos.",
+          "data_atividade": "2027-01-13",
+          "horario_inicio": "14:00",
+          "horario_termino": "17:00",
+          "local_atividade": "Laboratório de Robótica",
+          "limite_vagas": 30,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-beatriz-souza",
+            "palestrante-lucas-fernandes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evento-teste-4",
+      "nome_evento": "Jornada de Design e Experiência do Usuário 2027 — Evento de Teste",
+      "descricao": "Evento fictício dedicado à pesquisa com usuários, à acessibilidade e à criação de interfaces. A programação combina uma apresentação introdutória com um workshop de prototipação que considera também a privacidade. Local, palestrantes e cobrança são demonstrativos.",
+      "categoria": "educacao",
+      "modalidade": "presencial",
+      "imagem_capa": "assets/dados/img/img-evento/design-experiencia-2027.png",
+      "imagem_capa_alt": "Ilustração de um estúdio de design com tablet, cartões de interfaces e materiais de prototipação.",
+      "data_inicio": "2027-01-15",
+      "data_termino": "2027-01-16",
+      "fuso_horario": "America/Sao_Paulo",
+      "local": "Espaço EAS — Estúdio de Design e Sala de Prototipação",
+      "cidade": "Curitiba",
+      "estado": "PR",
+      "organizador": "Equipe EAS (demonstração)",
+      "inicio_inscricao": "2026-12-02",
+      "prazo_inscricao": "2027-01-14",
+      "limite_vagas": 90,
+      "taxa_inscricao": "pago",
+      "valor_inscricao": 45,
+      "moeda": "BRL",
+      "visibilidade": "publico",
+      "status": "publicado",
+      "certificados": "apos-evento",
+      "palestrantes": [
+        {
+          "id": "palestrante-lucas-fernandes",
+          "nome": "Lucas Fernandes",
+          "cargo": "Designer de Experiência do Usuário",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictício para demonstração, com atuação ilustrativa em pesquisa com usuários, acessibilidade e prototipação de interfaces.",
+          "foto": "assets/dados/img/img-palestrante/lucas-fernandes.png",
+          "foto_alt": "Retrato ilustrado do palestrante fictício Lucas Fernandes."
+        },
+        {
+          "id": "palestrante-camila-nunes",
+          "nome": "Camila Nunes",
+          "cargo": "Especialista em Segurança Digital",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictícia para demonstração, com atuação ilustrativa em privacidade, proteção de contas e desenvolvimento de interfaces seguras.",
+          "foto": "assets/dados/img/img-palestrante/camila-nunes.png",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Camila Nunes."
+        }
+      ],
+      "atividades": [
+        {
+          "id": "atividade-design-pesquisa",
+          "nome_atividade": "Pesquisa com Usuários e Acessibilidade",
+          "tipo_atividade": "palestra",
+          "modalidade": "presencial",
+          "descricao_atividade": "Como ouvir usuários e transformar suas necessidades em decisões de interface mais acessíveis.",
+          "data_atividade": "2027-01-15",
+          "horario_inicio": "09:00",
+          "horario_termino": "10:30",
+          "local_atividade": "Estúdio de Design",
+          "limite_vagas": 90,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-lucas-fernandes"
+          ]
+        },
+        {
+          "id": "atividade-design-prototipos",
+          "nome_atividade": "Prototipação de Interfaces com Privacidade",
+          "tipo_atividade": "workshop",
+          "modalidade": "presencial",
+          "descricao_atividade": "Criação de um protótipo navegável com atenção à clareza dos fluxos e à privacidade das pessoas.",
+          "data_atividade": "2027-01-16",
+          "horario_inicio": "14:00",
+          "horario_termino": "17:00",
+          "local_atividade": "Sala de Prototipação",
+          "limite_vagas": 30,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-lucas-fernandes",
+            "palestrante-camila-nunes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evento-teste-5",
+      "nome_evento": "Fórum de Ciência e Sustentabilidade 2027 — Evento de Teste",
+      "descricao": "Evento fictício sobre pesquisa ambiental e soluções para uma rotina mais sustentável. A programação apresenta projetos de impacto e uma oficina de monitoramento com sensores. O local e os palestrantes são ilustrativos.",
+      "categoria": "ciencia",
+      "modalidade": "presencial",
+      "imagem_capa": "assets/dados/img/img-evento/ciencia-sustentabilidade-2027.png",
+      "imagem_capa_alt": "Ilustração de pesquisa ambiental com estufa, plantas, equipamentos de laboratório e painéis solares.",
+      "data_inicio": "2027-01-19",
+      "data_termino": "2027-01-20",
+      "fuso_horario": "America/Sao_Paulo",
+      "local": "Espaço EAS — Auditório Verde e Laboratório Ambiental",
+      "cidade": "Goiânia",
+      "estado": "GO",
+      "organizador": "Equipe EAS (demonstração)",
+      "inicio_inscricao": "2026-12-02",
+      "prazo_inscricao": "2027-01-18",
+      "limite_vagas": 180,
+      "taxa_inscricao": "gratuito",
+      "valor_inscricao": 0,
+      "moeda": "BRL",
+      "visibilidade": "publico",
+      "status": "publicado",
+      "certificados": "apos-evento",
+      "palestrantes": [
+        {
+          "id": "palestrante-mariana-costa",
+          "nome": "Mariana Costa",
+          "cargo": "Pesquisadora Ambiental",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictícia para demonstração, com atuação ilustrativa em sustentabilidade, monitoramento ambiental e inovação de impacto.",
+          "foto": "assets/dados/img/img-palestrante/mariana-costa.png",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Mariana Costa."
+        },
+        {
+          "id": "palestrante-beatriz-souza",
+          "nome": "Beatriz Souza",
+          "cargo": "Engenheira de Robótica",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictícia para demonstração, com atuação ilustrativa em robótica educacional, sensores e automação.",
+          "foto": "assets/dados/img/img-palestrante/beatriz-souza.png",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Beatriz Souza."
+        }
+      ],
+      "atividades": [
+        {
+          "id": "atividade-ciencia-pesquisa",
+          "nome_atividade": "Pesquisa Científica e Impacto Ambiental",
+          "tipo_atividade": "mesa-redonda",
+          "modalidade": "presencial",
+          "descricao_atividade": "Conversa sobre perguntas de pesquisa e formas de acompanhar o impacto ambiental de projetos.",
+          "data_atividade": "2027-01-19",
+          "horario_inicio": "09:00",
+          "horario_termino": "10:30",
+          "local_atividade": "Auditório Verde",
+          "limite_vagas": 180,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-mariana-costa"
+          ]
+        },
+        {
+          "id": "atividade-ciencia-monitoramento",
+          "nome_atividade": "Monitoramento Ambiental com Sensores",
+          "tipo_atividade": "oficina",
+          "modalidade": "presencial",
+          "descricao_atividade": "Demonstração prática de sensores para acompanhar condições ambientais e organizar os dados coletados.",
+          "data_atividade": "2027-01-20",
+          "horario_inicio": "14:00",
+          "horario_termino": "17:00",
+          "local_atividade": "Laboratório Ambiental",
+          "limite_vagas": 30,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-mariana-costa",
+            "palestrante-beatriz-souza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evento-teste-6",
+      "nome_evento": "Encontro de Empreendedorismo Criativo 2027 — Evento de Teste",
+      "descricao": "Evento fictício para desenvolver ideias e estruturar propostas de negócio. Os participantes exploram modelos de negócio e elaboram uma solução que considera impacto social e ambiental. Local, palestrantes e cobrança são dados de demonstração.",
+      "categoria": "empreendedorismo",
+      "modalidade": "presencial",
+      "imagem_capa": "assets/dados/img/img-evento/empreendedorismo-criativo-2027.png",
+      "imagem_capa_alt": "Ilustração de um espaço colaborativo com protótipo, notebook e elementos que representam inovação.",
+      "data_inicio": "2027-01-22",
+      "data_termino": "2027-01-23",
+      "fuso_horario": "America/Sao_Paulo",
+      "local": "Espaço EAS — Auditório de Inovação e Sala Colaborativa",
+      "cidade": "Belo Horizonte",
+      "estado": "MG",
+      "organizador": "Equipe EAS (demonstração)",
+      "inicio_inscricao": "2026-12-02",
+      "prazo_inscricao": "2027-01-21",
+      "limite_vagas": 100,
+      "taxa_inscricao": "pago",
+      "valor_inscricao": 30,
+      "moeda": "BRL",
+      "visibilidade": "publico",
+      "status": "publicado",
+      "certificados": "apos-evento",
+      "palestrantes": [
+        {
+          "id": "palestrante-rafael-mendes",
+          "nome": "Rafael Mendes",
+          "cargo": "Educador em Empreendedorismo",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictício para demonstração, com atuação ilustrativa em modelos de negócio, inovação e empreendedorismo responsável.",
+          "foto": "assets/dados/img/img-palestrante/rafael-mendes.png",
+          "foto_alt": "Retrato ilustrado do palestrante fictício Rafael Mendes."
+        },
+        {
+          "id": "palestrante-mariana-costa",
+          "nome": "Mariana Costa",
+          "cargo": "Pesquisadora Ambiental",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictícia para demonstração, com atuação ilustrativa em sustentabilidade, monitoramento ambiental e inovação de impacto.",
+          "foto": "assets/dados/img/img-palestrante/mariana-costa.png",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Mariana Costa."
+        }
+      ],
+      "atividades": [
+        {
+          "id": "atividade-empreendedorismo-proposta",
+          "nome_atividade": "Da Ideia à Proposta de Valor",
+          "tipo_atividade": "palestra",
+          "modalidade": "presencial",
+          "descricao_atividade": "Introdução à definição de público, problema e proposta de valor de um projeto empreendedor.",
+          "data_atividade": "2027-01-22",
+          "horario_inicio": "09:00",
+          "horario_termino": "10:30",
+          "local_atividade": "Auditório de Inovação",
+          "limite_vagas": 100,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-rafael-mendes"
+          ]
+        },
+        {
+          "id": "atividade-empreendedorismo-impacto",
+          "nome_atividade": "Modelos de Negócio com Impacto",
+          "tipo_atividade": "workshop",
+          "modalidade": "presencial",
+          "descricao_atividade": "Construção colaborativa de uma proposta de negócio com atenção ao impacto social e ambiental.",
+          "data_atividade": "2027-01-23",
+          "horario_inicio": "14:00",
+          "horario_termino": "17:00",
+          "local_atividade": "Sala Colaborativa",
+          "limite_vagas": 30,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-rafael-mendes",
+            "palestrante-mariana-costa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evento-teste-7",
+      "nome_evento": "Seminário de Segurança Digital e Privacidade 2027 — Evento de Teste",
+      "descricao": "Evento fictício para discutir privacidade e cuidados com contas, dispositivos e projetos digitais. A programação combina uma palestra introdutória e uma atividade prática de revisão de boas práticas de proteção. Local e palestrantes são demonstrativos.",
+      "categoria": "tecnologia",
+      "modalidade": "presencial",
+      "imagem_capa": "assets/dados/img/img-evento/seguranca-digital-2027.png",
+      "imagem_capa_alt": "Ilustração de um notebook protegido por um escudo e um cadeado, com conexões de dados ao redor.",
+      "data_inicio": "2027-01-26",
+      "data_termino": "2027-01-27",
+      "fuso_horario": "America/Sao_Paulo",
+      "local": "Espaço EAS — Auditório Digital e Laboratório de Segurança",
+      "cidade": "Recife",
+      "estado": "PE",
+      "organizador": "Equipe EAS (demonstração)",
+      "inicio_inscricao": "2026-12-02",
+      "prazo_inscricao": "2027-01-25",
+      "limite_vagas": 80,
+      "taxa_inscricao": "gratuito",
+      "valor_inscricao": 0,
+      "moeda": "BRL",
+      "visibilidade": "publico",
+      "status": "publicado",
+      "certificados": "apos-evento",
+      "palestrantes": [
+        {
+          "id": "palestrante-camila-nunes",
+          "nome": "Camila Nunes",
+          "cargo": "Especialista em Segurança Digital",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictícia para demonstração, com atuação ilustrativa em privacidade, proteção de contas e desenvolvimento de interfaces seguras.",
+          "foto": "assets/dados/img/img-palestrante/camila-nunes.png",
+          "foto_alt": "Retrato ilustrado da palestrante fictícia Camila Nunes."
+        },
+        {
+          "id": "palestrante-rafael-mendes",
+          "nome": "Rafael Mendes",
+          "cargo": "Educador em Empreendedorismo",
+          "instituicao": "Equipe de demonstração EAS",
+          "biografia": "Palestrante fictício para demonstração, com atuação ilustrativa em modelos de negócio, inovação e empreendedorismo responsável.",
+          "foto": "assets/dados/img/img-palestrante/rafael-mendes.png",
+          "foto_alt": "Retrato ilustrado do palestrante fictício Rafael Mendes."
+        }
+      ],
+      "atividades": [
+        {
+          "id": "atividade-seguranca-privacidade",
+          "nome_atividade": "Privacidade e Proteção de Contas",
+          "tipo_atividade": "palestra",
+          "modalidade": "presencial",
+          "descricao_atividade": "Cuidados cotidianos com senhas, autenticação e compartilhamento de informações em ambientes digitais.",
+          "data_atividade": "2027-01-26",
+          "horario_inicio": "09:00",
+          "horario_termino": "10:30",
+          "local_atividade": "Auditório Digital",
+          "limite_vagas": 80,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-camila-nunes"
+          ]
+        },
+        {
+          "id": "atividade-seguranca-protecao",
+          "nome_atividade": "Boas Práticas para Projetos Digitais",
+          "tipo_atividade": "workshop",
+          "modalidade": "presencial",
+          "descricao_atividade": "Revisão colaborativa de práticas de proteção e comunicação clara sobre o uso de dados em projetos.",
+          "data_atividade": "2027-01-27",
+          "horario_inicio": "14:00",
+          "horario_termino": "17:00",
+          "local_atividade": "Laboratório de Segurança",
+          "limite_vagas": 30,
+          "exige_inscricao": true,
+          "certificado": "consolidado",
+          "palestrantes": [
+            "palestrante-camila-nunes",
+            "palestrante-rafael-mendes"
+          ]
+        }
+      ]
+    }
+  ]
+}
