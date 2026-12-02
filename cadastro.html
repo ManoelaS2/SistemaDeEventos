@@ -79,7 +79,7 @@
         <h1 class="titulo-acesso" id="titulo-cadastro">Cadastre-se</h1>
 
         <!--
-        GET para login.html, usando validação nativa de required. Os quatro inputs não têm name e
+        GET para login.html, usando validação nativa de required. Os inputs não têm name e
         não são serializados; acrescentar name muda os dados enviados na URL. Não existe script para
         comparar as senhas ou salvar um usuário.
       -->
@@ -103,17 +103,26 @@
             </div>
 
             <div class="campo-formulario">
-              <label for="cadastro-identificacao">E-mail ou CPF</label>
+              <label for="cadastro-email">E-mail</label>
 
-              <!--
-              E-mail ou CPF usa type="text", portanto o navegador só verifica required. Alterar para
-              email muda a validação e deixa de aceitar CPF como identificação.
-            -->
               <input
-                id="cadastro-identificacao"
+                id="cadastro-email"
+                type="email"
+                autocomplete="email"
+                placeholder="seuemail@exemplo.com"
+                required
+              />
+            </div>
+
+            <div class="campo-formulario">
+              <label for="cadastro-cpf">CPF</label>
+
+              <input
+                id="cadastro-cpf"
                 type="text"
-                autocomplete="username"
-                placeholder="E-mail ou CPF"
+                inputmode="numeric"
+                maxlength="14"
+                placeholder="000.000.000-00"
                 required
               />
             </div>
