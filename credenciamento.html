@@ -1,296 +1,53 @@
 <!doctype html>
+<!-- Consulta administrativa: os dados são lidos dos JSON, sem formulários ou ações de alteração. -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Consulte o resumo e o histórico de credenciamento dos participantes do evento."
-    />
     <title>Credenciamento | EAS</title>
-
-    <!-- A base administrativa mantém o mesmo padrão visual das outras telas do painel. -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/admin.css" />
-    <link rel="stylesheet" href="assets/css/paginas/credenciamento.css" />
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <link rel="stylesheet" href="assets/css/paginas/admin-consulta.css" />
 
     <script src="assets/js/tema.js"></script>
-    <!-- A autenticação no head confere a permissão antes de apresentar o conteúdo. -->
+    <!-- Mantém a verificação de acesso do painel antes de apresentar os registros. -->
     <script src="assets/js/autenticacao.js"></script>
-    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
-    <link rel="stylesheet" href="assets/css/eventos.css" />
     <script src="assets/js/eventos.js"></script>
-    <script src="assets/js/paginas-eventos.js" defer></script>
+    <script src="assets/js/paginas-admin.js" defer></script>
   </head>
   <body class="page-details page-admin page-credenciamento">
-    <a class="credenciamento-pular" href="#conteudo-principal"
-      >Ir para o conteúdo principal</a
-    >
-
-    <!-- Os fragmentos carregados já contêm os elementos header e footer do site. -->
     <div id="header-container"></div>
-
     <div class="admin-layout">
-      <aside id="painel-adm" aria-label="Navegação do evento"></aside>
-
+      <div id="painel-adm"></div>
       <main
         class="admin-content"
         id="conteudo-principal"
-        aria-labelledby="titulo-credenciamento"
-        tabindex="-1"
-        data-eventos-pagina="contexto"
+        data-admin-pagina="credenciamento"
         aria-busy="true"
       >
-        <div
-          class="eventos-estado"
-          data-eventos-estado
-          role="status"
-          aria-live="polite"
-        >
-          <p>Carregando dados do evento…</p>
-          <button
-            class="btn-segundario"
-            data-eventos-tentar
-            type="button"
-            hidden
-          >
-            Tentar novamente
-          </button>
+        <div class="eventos-estado" data-admin-estado role="status">
+          <p>Carregando informações…</p>
         </div>
-        <noscript
-          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
-        >
-        <div data-eventos-conteudo hidden>
+        <noscript><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <div data-admin-conteudo hidden>
           <nav class="admin-breadcrumb" aria-label="Localização no painel">
             <ol>
-              <li>
-                <a data-painel-evento href="gerenciamento-evento.html"
-                  >Painel do evento</a
-                >
-              </li>
+              <li><a href="index.html">Eventos</a></li>
               <li aria-current="page">Credenciamento</li>
             </ol>
           </nav>
-
           <header class="admin-header">
             <div>
-              <h1 id="titulo-credenciamento">Credenciamento</h1>
-              <p>
-                Registre a chegada dos inscritos via QR Code ou confirmação
-                manual.
-              </p>
+              <h1>Credenciamento</h1>
+              <p>Consulte os participantes e os registros de entrada no evento.</p>
             </div>
-            <span class="admin-badge">Protótipo</span>
           </header>
-          <p class="evento-resumo" data-evento-resumo></p>
-          <p class="texto-auxiliar">
-            Os participantes e indicadores abaixo são exemplos de
-            credenciamento.
-          </p>
-
-          <!-- Cada termo da lista identifica seu indicador; os valores continuam demonstrativos. -->
-          <section aria-labelledby="titulo-resumo">
-            <h2 class="texto-oculto" id="titulo-resumo">
-              Resumo do credenciamento
-            </h2>
-            <dl class="grade admin-stats resumo-credenciamento">
-              <div class="cartao cartao-conteudo">
-                <dt class="cartao-legenda">Inscritos</dt>
-                <dd class="cartao-dado">428</dd>
-              </div>
-              <div class="cartao cartao-conteudo">
-                <dt class="cartao-legenda">Credenciados</dt>
-                <dd class="cartao-dado">316</dd>
-              </div>
-              <div class="cartao cartao-conteudo">
-                <dt class="cartao-legenda">Aguardando</dt>
-                <dd class="cartao-dado">112</dd>
-              </div>
-              <div class="cartao cartao-conteudo">
-                <dt class="cartao-legenda">Taxa de entrada</dt>
-                <dd class="cartao-dado">74%</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="grade admin-panel-grid">
-            <form
-              class="cartao cartao-conteudo"
-              id="form-leitura-qr"
-              action="#"
-              method="post"
-              aria-labelledby="titulo-qr"
-              data-formulario-credenciamento
-            >
-              <header class="credenciamento-cabecalho">
-                <h2 class="cartao-titulo" id="titulo-qr">Leitura de QR Code</h2>
-                <p class="texto-auxiliar">
-                  Posicione o código do inscrito diante do leitor.
-                </p>
-              </header>
-
-              <!-- A figura representa o leitor ilustrativo; não há captura de câmera. -->
-              <figure class="leitor-qr">
-                <span class="leitor-linha" aria-hidden="true"></span>
-                <figcaption class="texto-auxiliar">
-                  Área ilustrativa de leitura
-                </figcaption>
-              </figure>
-
-              <footer class="grupo-acoes grupo-acoes--painel">
-                <button
-                  class="btn-confirmacao"
-                  type="submit"
-                  name="acao"
-                  value="iniciar-leitura"
-                >
-                  Iniciar leitura
-                </button>
-                <a class="btn-segundario" href="central-ajuda.html"
-                  >Código inválido? Ajuda</a
-                >
-              </footer>
-            </form>
-
-            <form
-              class="cartao cartao-conteudo"
-              id="form-credenciamento-manual"
-              action="#"
-              method="post"
-              aria-labelledby="titulo-manual"
-              aria-describedby="orientacao-manual"
-              data-formulario-credenciamento
-            >
-              <header class="credenciamento-cabecalho">
-                <h2 class="cartao-titulo" id="titulo-manual">
-                  Credenciamento manual
-                </h2>
-                <p class="texto-auxiliar" id="orientacao-manual">
-                  Pesquise e confirme a identidade do participante.
-                </p>
-              </header>
-
-              <fieldset class="credenciamento-campos">
-                <legend class="texto-oculto">
-                  Identificação do participante
-                </legend>
-                <search
-                  class="campo-formulario"
-                  aria-label="Buscar participante"
-                >
-                  <label for="busca-participante"
-                    >Buscar nome, CPF ou e-mail
-                    <span class="indicacao-obrigatorio" aria-hidden="true"
-                      >*</span
-                    ></label
-                  >
-                  <input
-                    id="busca-participante"
-                    name="participante"
-                    type="search"
-                    placeholder="Ex.: lucas.yuji@exemplo.com"
-                    aria-describedby="orientacao-manual"
-                    required
-                  />
-                </search>
-              </fieldset>
-
-              <!-- Registro ilustrativo fixo; busca e confirmação mantêm o comportamento estático. -->
-              <article
-                class="participante-encontrado"
-                aria-labelledby="nome-participante"
-              >
-                <div>
-                  <h3 class="participante-nome" id="nome-participante">
-                    Lucas Yuji
-                  </h3>
-                  <p class="texto-auxiliar">
-                    Inscrição <data value="EAS-0284">#EAS-0284</data> •
-                    Confirmada
-                  </p>
-                </div>
-                <p class="etiqueta etiqueta--aguardando">
-                  <span class="texto-oculto">Credenciamento: </span>Aguardando
-                </p>
-              </article>
-
-              <footer class="grupo-acoes grupo-acoes--painel">
-                <button
-                  class="btn-confirmacao"
-                  type="submit"
-                  name="acao"
-                  value="confirmar"
-                >
-                  Confirmar credenciamento
-                </button>
-              </footer>
-            </form>
-          </div>
-
-          <section
-            class="cartao cartao-conteudo"
-            aria-labelledby="titulo-ultimos"
-          >
-            <header class="credenciamento-cabecalho">
-              <h2 class="cartao-titulo" id="titulo-ultimos">
-                Últimos credenciamentos
-              </h2>
-              <p class="texto-auxiliar">
-                Histórico demonstrativo, ainda sem vínculo com o evento
-                selecionado.
-              </p>
-            </header>
-
-            <div
-              class="tabela-rolagem"
-              tabindex="0"
-              role="region"
-              aria-label="Tabela de credenciamentos"
-            >
-              <table class="tabela-painel">
-                <caption class="texto-oculto">
-                  Últimos credenciamentos do evento selecionado
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Horário</th>
-                    <th scope="col">Participante</th>
-                    <th scope="col">Inscrição</th>
-                    <th scope="col">Método</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="tabela-hora">
-                      <time datetime="09:41">09:41</time>
-                    </td>
-                    <th scope="row" class="tabela-destaque">Cleber Humberto</th>
-                    <td><data value="EAS-0281">#EAS-0281</data></td>
-                    <td>QR Code</td>
-                  </tr>
-                  <tr>
-                    <td class="tabela-hora">
-                      <time datetime="09:39">09:39</time>
-                    </td>
-                    <th scope="row" class="tabela-destaque">José Antônio</th>
-                    <td><data value="EAS-0204">#EAS-0204</data></td>
-                    <td>Manual</td>
-                  </tr>
-                  <tr>
-                    <td class="tabela-hora">
-                      <time datetime="09:37">09:37</time>
-                    </td>
-                    <th scope="row" class="tabela-destaque">Kalky Eduardo</th>
-                    <td><data value="EAS-0198">#EAS-0198</data></td>
-                    <td>QR Code</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+          <p class="evento-resumo" data-admin-resumo></p>
+          <div class="admin-consulta-paineis" id="admin-informacoes"></div>
         </div>
       </main>
     </div>
@@ -298,7 +55,6 @@
     <div id="footer-container"></div>
     <script src="assets/js/componente.js"></script>
     <script src="assets/js/paineladm.js"></script>
-    <script src="assets/js/credenciamento.js"></script>
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"

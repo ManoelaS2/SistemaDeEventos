@@ -1,0 +1,86 @@
+/* Lista do participante: reutiliza os cartões, botões e cores compartilhados. */
+.meus-eventos {
+  min-height: 60vh;
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.meus-eventos-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.meus-eventos-cabecalho h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.meus-eventos-cabecalho .evento-resumo {
+  margin: 0;
+}
+
+.grade--meus-eventos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.meu-evento {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.meu-evento .cartao-imagem {
+  height: 218px;
+}
+
+.meu-evento .cartao-conteudo {
+  flex: 1;
+}
+
+.meu-evento .cartao-titulo,
+.meu-evento .cartao-descricao,
+.meu-evento .cartao-dado {
+  overflow-wrap: anywhere;
+}
+
+.meu-evento .cartao-descricao {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.meu-evento-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.meu-evento-acoes a {
+  flex: 1;
+  width: auto;
+  min-width: 120px;
+  font-size: 15px;
+}
+
+@media (max-width: 1000px) {
+  .grade--meus-eventos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .meus-eventos {
+    padding-top: 32px;
+  }
+
+  .grade--meus-eventos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,486 +1,66 @@
 <!doctype html>
-
-<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
+<!-- Consulta administrativa: os dados são lidos dos JSON, sem formulários ou ações de alteração. -->
 <html lang="pt-BR">
-  <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta
-      content="Cadastre atividades no evento em criação e selecione um ou mais palestrantes já cadastrados."
-      name="description"
-    />
-    <title>Adicionar atividade ao evento | EAS</title>
-
-    <!--
-      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-    -->
-    <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <link href="assets/css/base.css" rel="stylesheet" />
-    <link href="assets/css/componentes.css" rel="stylesheet" />
-    <link href="assets/css/layout.css" rel="stylesheet" />
-    <link href="assets/css/admin.css" rel="stylesheet" />
-
-    <!--
-      Ajustes de adicionar-atividade.css sobre os estilos compartilhados. Retirar esta inclusão faz
-      a tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
-      conferir o seletor correspondente no CSS.
-    -->
-    <link href="assets/css/paginas/adicionar-atividade.css" rel="stylesheet" />
-
-    <!--
-      Aplica o tema salvo e conecta a alternância. defer aguarda a análise do HTML sem bloquear sua
-      leitura; remover o atributo antecipa a execução no head. tema.js observa a chegada do
-      cabeçalho para atualizar o botão inserido depois.
-    -->
-    <script defer="" src="assets/js/tema.js"></script>
-    <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      Esta tela exige a permissão eventos, disponível somente ao administrador.
-      O bloqueio de acesso não cria nem salva atividades; o formulário mantém sua demonstração original.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="assets/js/autenticacao.js"></script>
-    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atividades do evento | EAS</title>
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
     <link rel="stylesheet" href="assets/css/eventos.css" />
-    <script src="assets/js/eventos.js"></script>
-    <script src="assets/js/paginas-eventos.js" defer></script>
-  </head>
+    <link rel="stylesheet" href="assets/css/paginas/admin-consulta.css" />
 
-  <!-- page-admin aplica a estrutura compartilhada; a classe da página identifica seus ajustes locais. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- Mantém a verificação de acesso do painel antes de apresentar os registros. -->
+    <script src="assets/js/autenticacao.js"></script>
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-admin.js" defer></script>
+  </head>
   <body class="page-details page-admin page-adicionar-atividade">
-    <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
     <div id="header-container"></div>
     <div class="admin-layout">
-      <!--
-        Recebe includes/painel-adm.html por paineladm.js. O mesmo ID é usado pelo script e pelos
-        estilos de posicionamento; renomeá-lo exige ajustar os três pontos. A seleção do link
-        depende de href coincidir com o nome do arquivo atual.
-      -->
       <div id="painel-adm"></div>
-
-      <!--
-        Conteúdo do atividade dentro da grade externa de menu e formulário. classes de estrutura
-        precisam acompanhar admin.css; mover um painel para fora da grade muda sua
-        posição e o alcance de grid-column.
-      -->
       <main
         class="admin-content"
         id="conteudo-principal"
-        data-eventos-pagina="atividade"
+        data-admin-pagina="atividades"
         aria-busy="true"
       >
-        <div
-          class="eventos-estado"
-          data-eventos-estado
-          role="status"
-          aria-live="polite"
-        >
-          <p>Carregando dados do evento…</p>
-          <button
-            class="btn-segundario"
-            data-eventos-tentar
-            type="button"
-            hidden
-          >
-            Tentar novamente
-          </button>
+        <div class="eventos-estado" data-admin-estado role="status">
+          <p>Carregando informações…</p>
         </div>
-        <noscript
-          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
-        >
-        <div data-eventos-conteudo hidden>
-          <!--
-          Trilha das etapas, com links de retorno. aria-current="page" identifica a etapa atual e
-          recebe destaque por CSS; mudar só a ordem dos textos não altera automaticamente esse
-          atributo.
-        -->
-          <nav aria-label="Localização no painel" class="admin-breadcrumb">
+        <noscript><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <div data-admin-conteudo hidden>
+          <nav class="admin-breadcrumb" aria-label="Localização no painel">
             <ol>
-              <li>
-                <a href="gerenciamento-evento.html">Painel do organizador</a>
-              </li>
-              <li aria-current="page">Adicionar atividade</li>
+              <li><a href="index.html">Eventos</a></li>
+              <li aria-current="page">Atividades do evento</li>
             </ol>
           </nav>
-          <div class="admin-header">
+          <header class="admin-header">
             <div>
-              <h1>Adicionar atividade</h1>
-              <p>
-                Organize a programação do evento e vincule um ou mais
-                palestrantes cadastrados.
-              </p>
+              <h1>Atividades do evento</h1>
+              <p>Consulte as atividades, os horários e os palestrantes cadastrados.</p>
             </div>
-            <span class="admin-badge"> Etapa: programação </span>
-          </div>
-
-          <!--
-          Formulário nativo com POST para #, relativo à própria página. name define as chaves dos
-          campos no corpo do envio; id associa labels e outros vínculos. Sem endpoint ou listener de
-          cadastro, o servidor estático não salva o atividade. Alterar action deve acompanhar o
-          processamento esperado pelo servidor.
-        -->
-          <p class="evento-resumo" data-evento-resumo></p>
-          <form
-            action="#"
-            class="grade admin-form-grid"
-            id="form-adicionar-atividade"
-            method="post"
-          >
-            <input type="hidden" name="evento" />
-
-            <!--
-            Dados que apareceriam na programação após integração. Asteriscos são indicação visual;
-            required nos inputs é quem impede vazios. Os tipos de atividade e modalidades são opções
-            estáticas e não mudam outros campos.
-          -->
-            <section
-              aria-labelledby="titulo-dados"
-              class="cartao painel-formulario painel-dados"
-            >
-              <header class="cabecalho-painel">
-                <h2 id="titulo-dados">Informações da atividade</h2>
-                <p>
-                  Preencha os detalhes que aparecerão na programação do evento.
-                </p>
-              </header>
-              <div class="grade campos-dados">
-                <div class="campo-formulario campo-largura-total">
-                  <label for="nome-atividade">
-                    Nome da atividade
-                    <span aria-hidden="true" class="indicacao-obrigatorio">
-                      *
-                    </span>
-                  </label>
-
-                  <input
-                    id="nome-atividade"
-                    maxlength="180"
-                    name="nome_atividade"
-                    placeholder="Ex.: Inteligência Artificial no Dia a Dia"
-                    required=""
-                    type="text"
-                  />
-                </div>
-                <div class="campo-formulario">
-                  <label for="tipo-atividade">
-                    Tipo de atividade
-                    <span aria-hidden="true" class="indicacao-obrigatorio">
-                      *
-                    </span>
-                  </label>
-
-                  <select id="tipo-atividade" name="tipo_atividade" required="">
-                    <option disabled="" selected="" value="">
-                      Selecione o tipo
-                    </option>
-                    <option value="palestra">Palestra</option>
-                    <option value="oficina">Oficina</option>
-                    <option value="minicurso">Minicurso</option>
-                    <option value="mesa-redonda">Mesa-redonda</option>
-                    <option value="workshop">Workshop</option>
-                    <option value="outros">Outros</option>
-                  </select>
-                </div>
-                <div class="campo-formulario">
-                  <label for="modalidade-atividade"> Modalidade </label>
-
-                  <select id="modalidade-atividade" name="modalidade">
-                    <option selected="" value="presencial">Presencial</option>
-                    <option value="online">Online</option>
-                    <option value="hibrida">Híbrida</option>
-                  </select>
-                </div>
-                <div class="campo-formulario">
-                  <label for="data-atividade">
-                    Data
-                    <span aria-hidden="true" class="indicacao-obrigatorio">
-                      *
-                    </span>
-                  </label>
-
-                  <!-- O JavaScript limita a data ao período do evento selecionado. -->
-                  <input
-                    id="data-atividade"
-                    name="data_atividade"
-                    required=""
-                    type="date"
-                  />
-                </div>
-                <!--
-                Campos de início e término obrigatórios, sem verificação de ordem ou conflito com
-                outras atividades. Alterar type="time" muda o formato da entrada; uma comparação
-                entre horários precisa de lógica adicional.
-              -->
-                <div class="grade grade-horarios">
-                  <div class="campo-formulario">
-                    <label for="horario-inicio">
-                      Início
-                      <span aria-hidden="true" class="indicacao-obrigatorio">
-                        *
-                      </span>
-                    </label>
-
-                    <input
-                      id="horario-inicio"
-                      name="horario_inicio"
-                      required=""
-                      type="time"
-                    />
-                  </div>
-                  <div class="campo-formulario">
-                    <label for="horario-termino">
-                      Término
-                      <span aria-hidden="true" class="indicacao-obrigatorio">
-                        *
-                      </span>
-                    </label>
-
-                    <input
-                      id="horario-termino"
-                      name="horario_termino"
-                      required=""
-                      type="time"
-                    />
-                  </div>
-                </div>
-                <div class="campo-formulario campo-largura-total">
-                  <label for="local-atividade"> Local ou link de acesso </label>
-
-                  <input
-                    id="local-atividade"
-                    maxlength="220"
-                    name="local_atividade"
-                    placeholder="Ex.: Auditório principal • Bloco B"
-                    type="text"
-                  />
-                </div>
-                <div class="campo-formulario campo-largura-total">
-                  <label for="descricao-atividade"> Descrição </label>
-
-                  <textarea
-                    id="descricao-atividade"
-                    maxlength="3000"
-                    name="descricao_atividade"
-                    placeholder="Apresente o objetivo, os conteúdos e o público-alvo da atividade."
-                    rows="3"
-                  ></textarea>
-                </div>
-              </div>
-            </section>
-
-            <!--
-            Vagas é opcional, com min="1" e step="1" se preenchido. Inscrição e certificado são
-            valores de selects; escolher outra opção não muda os participantes nem emite documentos.
-          -->
-            <section
-              aria-labelledby="titulo-configuracoes"
-              class="cartao painel-formulario painel-vinculacao"
-            >
-              <header class="cabecalho-painel">
-                <h2 id="titulo-configuracoes">Inscrições e certificado</h2>
-                <p>Configure as vagas e a participação nesta atividade.</p>
-              </header>
-              <div class="campos-vinculacao">
-                <div class="campo-formulario">
-                  <label for="limite-vagas-atividade"> Limite de vagas </label>
-
-                  <input
-                    id="limite-vagas-atividade"
-                    min="1"
-                    name="limite_vagas"
-                    placeholder="Ex.: 50"
-                    step="1"
-                    type="number"
-                  />
-                </div>
-                <div class="campo-formulario">
-                  <label for="inscricao-atividade">
-                    Inscrição na atividade
-                  </label>
-
-                  <select id="inscricao-atividade" name="exige_inscricao">
-                    <option selected="" value="sim">Obrigatória</option>
-                    <option value="nao">Não obrigatória</option>
-                  </select>
-                </div>
-                <div class="campo-formulario">
-                  <label for="certificado-atividade"> Certificado </label>
-
-                  <select id="certificado-atividade" name="certificado">
-                    <option selected="" value="consolidado">
-                      Integrar ao certificado do evento
-                    </option>
-                    <option value="nao">Não contabilizar</option>
-                  </select>
-                </div>
-              </div>
-            </section>
-
-            <!--
-            A lista usa os palestrantes do evento selecionado no JSON. O link Cadastrar
-            novo mantém o evento e o parâmetro de origem; o cadastro continua demonstrativo.
-          -->
-            <section
-              aria-labelledby="titulo-palestrantes"
-              class="cartao painel-formulario painel-palestrantes-selecao"
-            >
-              <div class="cabecalho-painel cabecalho-palestrantes">
-                <div>
-                  <h2 id="titulo-palestrantes">Palestrantes da atividade</h2>
-                  <p>
-                    Selecione um ou mais palestrantes já cadastrados para
-                    participar desta atividade.
-                  </p>
-                </div>
-                <a
-                  class="btn-confirmacao botao-novo-palestrante"
-                  href="cadastrar-palestrante.html?origem=atividade"
-                >
-                  <svg
-                    aria-hidden="true"
-                    fill="none"
-                    height="17"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-width="2"
-                    viewbox="0 0 24 24"
-                    width="17"
-                  >
-                    <path d="M12 5v14M5 12h14"></path>
-                  </svg>
-                  Cadastrar novo palestrante
-                </a>
-              </div>
-
-              <!-- Os palestrantes são lidos do evento selecionado no JSON. -->
-              <fieldset
-                aria-describedby="ajuda-palestrantes"
-                class="lista-palestrantes"
-              >
-                <legend>
-                  Selecionar palestrantes cadastrados
-                  <span aria-hidden="true" class="indicacao-obrigatorio">
-                    *
-                  </span>
-                </legend>
-                <div
-                  class="grade grade-opcoes-palestrantes"
-                  id="palestrantes-cadastrados"
-                ></div>
-              </fieldset>
-              <!--
-              Descrição acessível do fieldset por aria-describedby. Renomear ajuda-palestrantes
-              exige atualizar o atributo no grupo; o aviso de quantidade mínima é apenas texto e não
-              valida a seleção.
-            -->
-              <div class="detalhe-selecao" id="ajuda-palestrantes">
-                <p>
-                  <strong> Escolha pelo menos 1 palestrante. </strong>
-                  Você pode marcar quantos forem necessários.
-                </p>
-                <p>
-                  A lista mostra os palestrantes vinculados ao evento
-                  selecionado.
-                </p>
-              </div>
-            </section>
-
-            <section
-              aria-label="Ações do formulário"
-              class="cartao painel-formulario admin-save-panel"
-            >
-              <div>
-                <strong> Atividade do evento selecionado </strong>
-                <p class="texto-auxiliar">
-                  O evento selecionado é identificado no formulário. O envio
-                  permanece demonstrativo.
-                </p>
-              </div>
-
-              <!--
-              Rascunho envia acao=rascunho ignorando a validação nativa por formnovalidate;
-              Adicionar envia acao=cadastrar com as restrições HTML. Trocar value muda o dado
-              enviado, sem implementar salvamento ou ligação com evento.
-            -->
-              <div class="grupo-acoes acoes-atividade">
-                <button
-                  class="btn-segundario"
-                  formnovalidate=""
-                  name="acao"
-                  type="submit"
-                  value="rascunho"
-                >
-                  Salvar rascunho
-                </button>
-                <button
-                  class="btn-confirmacao"
-                  name="acao"
-                  type="submit"
-                  value="cadastrar"
-                >
-                  Adicionar atividade
-                </button>
-              </div>
-            </section>
-          </form>
+          </header>
+          <p class="evento-resumo" data-admin-resumo></p>
+          <div class="admin-consulta-paineis" id="admin-informacoes"></div>
         </div>
       </main>
     </div>
 
-    <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
     <div id="footer-container"></div>
-
-    <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
     <script src="assets/js/componente.js"></script>
-
-    <!--
-      Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
-      Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
-      os href no fragmento.
-    -->
     <script src="assets/js/paineladm.js"></script>
-
-    <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
     <script
-      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
-
-    <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
     <script
-      nomodule=""
+      nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
     ></script>
   </body>

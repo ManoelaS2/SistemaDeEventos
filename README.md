@@ -1,8 +1,9 @@
 # EAS — protótipo estático
 
 Projeto de interface em HTML, CSS e JavaScript. Eventos, atividades e palestrantes
-são carregados de `assets/dados/eventos.json`; participantes, equipes e certificados
-continuam sendo exemplos nas páginas ou nos scripts de demonstração. Os formulários
+são carregados de `assets/dados/eventos.json`; equipe, frequência e credenciamento
+usam os registros estáticos de `assets/dados/administracao.json`. Os certificados
+do participante continuam sendo exemplos na página. Os formulários
 servem para demonstrar a interface. O login consulta três usuários predefinidos
 em JSON e mantém uma sessão por aba. Cadastros, edições de usuários, recuperação
 de senha e inscrições continuam estáticos e não alteram esse arquivo.
@@ -28,22 +29,28 @@ Os detalhes de cada registro ficam em `evento.html?evento=ID_DO_EVENTO`.
 - `assets/img/` contém marcas, ícones e imagens ilustrativas.
 - `assets/js/componente.js` carrega os fragmentos e controla menu, senha e modais.
 - `assets/js/eventos.js` lê o JSON, formata os dados e preserva o ID do evento nos links.
-- `assets/js/paginas-eventos.js` preenche as telas principais com essa fonte compartilhada.
+- `assets/js/paginas-eventos.js` preenche as telas públicas e do participante.
+- `assets/js/paginas-admin.js` apresenta os registros estáticos nas telas do painel.
 - No cabeçalho, **Todos os lugares** consulta estados e cidades na
   [API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/docs/localidades).
   A cidade é opcional e aparece em uma lista após escolher o estado.
-  A seleção fica salva neste navegador e filtra os cartões da home usando `cidade`
-  e `estado` do JSON. A busca do cabeçalho também consulta os dados dos eventos.
+  A seleção fica salva neste navegador e filtra os cartões e o carrossel da home
+  usando `cidade` e `estado` do JSON. A busca do cabeçalho também consulta os dados
+  dos eventos. A home mostra apenas eventos públicos e publicados com inscrições
+  abertas ou futuras, considerando o fuso de cada evento. O destaque troca a cada
+  5 segundos, com setas e controle de pausa; o foco no carrossel e a preferência
+  por movimento reduzido pausam a troca automática.
 - `assets/js/paineladm.js` carrega o menu do organizador e destaca a página atual.
 - `assets/js/autenticacao.js` valida o login, restaura a sessão, confere o acesso às
   páginas e adapta os links do cabeçalho e do painel conforme as permissões.
 - `assets/js/tema.js` alterna o tema e lembra a preferência visual.
-- Os scripts de conta e frequência demonstram interações locais da interface;
-  alterações são descartadas ao recarregar a página.
+- O script de conta demonstra interações locais da interface; alterações são
+  descartadas ao recarregar a página.
 
 Para mudar os eventos, atividades ou palestrantes exibidos, edite
-`assets/dados/eventos.json`. Participantes e certificados continuam demonstrativos;
-seus exemplos ficam no HTML ou no script da tela correspondente.
+`assets/dados/eventos.json`. Para mudar os exemplos de equipe, presença e
+credenciamento, edite `assets/dados/administracao.json`. Os certificados do
+participante continuam demonstrativos no HTML da tela correspondente.
 Ícones e fontes são carregados de CDN.
 
 ## Interfaces de administração
@@ -51,6 +58,20 @@ seus exemplos ficam no HTML ou no script da tela correspondente.
 As telas de eventos, equipe, criação de evento, atividades, palestrantes,
 frequência, credenciamento e programação compartilham `assets/css/admin.css`. Carregue essa
 folha depois de `layout.css` e antes do CSS específico da página.
+
+As oito telas do painel são apenas de consulta. `paginas-admin.js` lê os JSON uma
+vez ao abrir cada página e preenche fichas e tabelas, sem formulários, filtros,
+cadastros, edição, validação de presença, geração/leitura de QR Code ou emissão
+de certificados. A navegação, a sessão e os componentes compartilhados continuam
+disponíveis. Os antigos endereços `criar-evento.html`, `adicionar-atividade.html`
+e `cadastrar-palestrante.html` exibem os dados, as atividades e os palestrantes
+cadastrados do evento, respectivamente.
+
+`administracao.json` vincula cada conjunto de registros pelo campo `evento_id`.
+Os exemplos anteriores foram transferidos para o primeiro evento. Os demais
+exibem listas vazias quando não há registros associados. Os indicadores refletem
+essas listas, sem totais independentes. `frequencias` vincula os participantes à
+atividade por `atividade_id`; `equipe` e `credenciamentos` pertencem ao evento.
 
 - `page-admin`, `admin-layout` e `admin-content` definem o contexto e a estrutura.
 - `admin-breadcrumb` e `admin-header` padronizam a localização, o título e as ações.
@@ -91,23 +112,24 @@ fundo é tratado pelo controle compartilhado de modais.
 | --- | --- | --- | --- |
 | Consultar eventos e programação | Sim | Sim | Sim |
 | Inscrição, atualizar a própria inscrição, conta e certificados | Sim | Sim | Sim |
-| Criar e gerenciar eventos, equipe, atividades e palestrantes | Não | Sim | Não |
-| Realizar frequência | Não | Sim | Sim |
-| Credenciamento | Não | Sim | Sim |
+| Consultar painel de eventos, equipe, atividades e palestrantes | Não | Sim | Não |
+| Consultar registros de frequência | Não | Sim | Sim |
+| Consultar registros de credenciamento | Não | Sim | Sim |
 
 Eventos e informações públicas podem ser consultados sem login. A programação e
 as telas do participante exigem a permissão comum, herdada pelos outros perfis.
 Após entrar, o usuário comum abre a página inicial, o administrador abre Gerenciar
-eventos e o colaborador abre Frequência. **Meus Eventos** continua abrindo a
-atualização da inscrição do participante. **Painel do evento** abre a área de
+eventos e o colaborador abre Frequência. **Meus Eventos** abre `meus-eventos.html`,
+com todos os eventos do JSON representando as inscrições do participante no
+protótipo estático. Cada cartão permite consultar os detalhes ou atualizar a
+inscrição do evento escolhido. **Painel do evento** abre a área de
 trabalho de administradores e colaboradores.
 
 Um acesso direto sem sessão redireciona para o login e preserva o destino; o
 retorno só é utilizado se a conta tiver permissão. Se já estiver autenticado sem
 permissão, o usuário volta à sua área inicial com uma mensagem. O botão **Sair**
-encerra a sessão da aba. As ações já existentes de eventos e credenciamento
-continuam com seu comportamento original; este trabalho acrescenta login e
-controle de acesso às telas, sem implementar novos cadastros ou edições.
+encerra a sessão da aba. O painel mantém o controle de acesso e apresenta apenas
+os registros estáticos dos arquivos JSON.
 
 ## Dados em JSON
 
@@ -172,19 +194,21 @@ um carrossel que desliza a cada cinco segundos, com botão Pausar/Retomar, contr
 teclado e gesto horizontal no celular. O foco no carrossel pausa a troca; abas ocultas
 também interrompem o temporizador. Com preferência por movimento reduzido, ele começa
 pausado e sem animação de deslizamento. Inscrição
-e atualização listam as atividades e os palestrantes reais do JSON. A programação
-permite filtrar os dias e mostra os locais informados nas atividades. O gerenciamento
+e atualização listam as atividades e os palestrantes do JSON. A programação do
+painel mostra todas as atividades e seus locais, sem filtros. O gerenciamento
 calcula totais de eventos, vagas, atividades e palestrantes a partir dos registros,
-sem inventar quantidades de inscritos ou pagamentos. Adicionar atividade usa a lista
-de palestrantes do evento; frequência permite escolher a atividade e consultar seu horário,
-aceitando também `?evento=evento-teste-1&atividade=atividade-web`.
+sem inventar quantidades de inscritos ou pagamentos. As telas de atividades e
+palestrantes apresentam os registros cadastrados; a frequência mostra os registros
+de todas as atividades do evento, sem seleção nem validação.
 
-As telas exibem carregamento, mensagem para evento inexistente ou dados vazios e
-nova tentativa após falha de leitura. O envio de inscrição continua sendo um GET
+As telas exibem carregamento e mensagens para evento inexistente, dados vazios
+ou falha de leitura. As telas públicas também oferecem nova tentativa. O envio de
+inscrição continua sendo um GET
 demonstrativo com `evento` e os IDs de `atividades`; não grava participantes nem
-modifica o JSON. Cadastro de eventos, atividades e palestrantes também permanece
-demonstrativo. Equipe, credenciamento, presença e certificados dependem de fontes
-próprias, que ainda não foram integradas aos eventos.
+modifica o JSON. O painel não oferece cadastros nem alterações: equipe,
+credenciamento e presença são registros estáticos de `administracao.json`,
+vinculados aos eventos e às atividades. Certificados do participante continuam
+demonstrativos.
 
 ### Usuários de demonstração
 
@@ -225,7 +249,7 @@ carregamento. O armazenamento da sessão não modifica o JSON de usuários.
 | `includes/header.html` e `includes/painel-adm.html` | Significado dos marcadores `data-*`, visibilidade inicial por `hidden`, destino do painel, aviso de recusa e identificação de perfil. |
 | `assets/js/componente.js` e `assets/js/paineladm.js` | Por que os fragmentos aguardam a promessa `pronta` e por que suas permissões são aplicadas depois da inserção do HTML por `fetch`. |
 | `assets/css/base.css` e `assets/css/paginas/login.css` | Ocultação durante a consulta, respeito ao atributo `hidden`, apresentação do aviso, dimensões do popup, rolagem e alinhamento das credenciais. |
-| `assets/js/frequencia.js` e `includes/footer.html` | Distinção entre contas do login, participantes de exemplo e armazenamento temporário; ações que permanecem somente na memória da tela. |
+| `assets/js/paginas-admin.js` e `assets/dados/administracao.json` | Consulta dos registros administrativos, vínculo com eventos e atividades e apresentação de indicadores e tabelas sem ações de alteração. |
 
 O percurso principal de leitura é:
 

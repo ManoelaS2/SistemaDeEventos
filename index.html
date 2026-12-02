@@ -96,7 +96,12 @@
       <div data-eventos-conteudo hidden>
         <section class="destaque" aria-labelledby="hero-title">
           <h1 class="destaque-titulo" id="hero-title">Eventos em destaque</h1>
-          <div class="destaque-carrossel">
+          <div
+            class="destaque-carrossel"
+            role="group"
+            aria-roledescription="carrossel"
+            aria-label="Eventos em destaque"
+          >
             <button
               class="botao-icone botao-icone--carrossel"
               type="button"
@@ -118,6 +123,17 @@
             >
               <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
             </button>
+          </div>
+          <div class="destaque-controles" id="destaque-controles" hidden>
+            <button
+              class="btn-segundario"
+              id="destaque-rotacao"
+              type="button"
+              aria-label="Pausar troca automática de eventos"
+            >
+              Pausar
+            </button>
+            <span id="destaque-posicao" aria-live="off"></span>
           </div>
         </section>
         <section

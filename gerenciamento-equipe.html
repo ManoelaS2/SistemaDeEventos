@@ -1,329 +1,64 @@
 <!doctype html>
-
-<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
+<!-- Consulta administrativa: os dados são lidos dos JSON, sem formulários ou ações de alteração. -->
 <html lang="pt-BR">
-  <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gerenciamento de equipe | EAS</title>
-
-    <!--
-      Folhas compartilhadas na ordem atual: base, componentes, layout e variáveis. As variáveis
-      podem ser resolvidas mesmo declaradas depois de seus usos; em regras concorrentes, ordem e
-      especificidade determinam o resultado. O CSS da página vem por último para complementar a
-      base.
-    -->
+    <title>Equipe do evento | EAS</title>
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/admin.css" />
-
-    <!--
-      Ajustes de gerenciamento-equipe.css sobre os estilos compartilhados. Retirar esta inclusão faz
-      a tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
-      conferir o seletor correspondente no CSS.
-    -->
-    <link rel="stylesheet" href="assets/css/paginas/gerenciamento-equipe.css" />
-
-    <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="assets/js/tema.js"></script>
-    <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      Esta tela exige a permissão eventos, disponível somente ao administrador.
-      Os membros exibidos são exemplos e não são adicionados ou removidos do JSON de usuários.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="assets/js/autenticacao.js"></script>
-    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
     <link rel="stylesheet" href="assets/css/eventos.css" />
+    <link rel="stylesheet" href="assets/css/paginas/admin-consulta.css" />
+
+    <script src="assets/js/tema.js"></script>
+    <!-- Mantém a verificação de acesso do painel antes de apresentar os registros. -->
+    <script src="assets/js/autenticacao.js"></script>
     <script src="assets/js/eventos.js"></script>
-    <script src="assets/js/paginas-eventos.js" defer></script>
+    <script src="assets/js/paginas-admin.js" defer></script>
   </head>
-
   <body class="page-details page-admin page-gerenciamento-equipe">
-    <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
     <div id="header-container"></div>
-
     <div class="admin-layout">
       <div id="painel-adm"></div>
       <main
         class="admin-content"
         id="conteudo-principal"
-        data-eventos-pagina="contexto"
+        data-admin-pagina="equipe"
         aria-busy="true"
       >
-        <div
-          class="eventos-estado"
-          data-eventos-estado
-          role="status"
-          aria-live="polite"
-        >
-          <p>Carregando dados do evento…</p>
-          <button
-            class="btn-segundario"
-            data-eventos-tentar
-            type="button"
-            hidden
-          >
-            Tentar novamente
-          </button>
+        <div class="eventos-estado" data-admin-estado role="status">
+          <p>Carregando informações…</p>
         </div>
-        <noscript
-          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
-        >
-        <div data-eventos-conteudo hidden>
+        <noscript><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <div data-admin-conteudo hidden>
           <nav class="admin-breadcrumb" aria-label="Localização no painel">
             <ol>
-              <li>
-                <a href="gerenciamento-evento.html">Painel do organizador</a>
-              </li>
-              <li aria-current="page">Equipe</li>
+              <li><a href="index.html">Eventos</a></li>
+              <li aria-current="page">Equipe do evento</li>
             </ol>
           </nav>
           <header class="admin-header">
             <div>
-              <h1>Gerenciamento de equipe</h1>
-              <p>
-                Defina funções, permissões e certificados da equipe
-                organizadora.
-              </p>
+              <h1>Equipe do evento</h1>
+              <p>Consulte os integrantes, as funções e os certificados da equipe.</p>
             </div>
-            <button class="btn-confirmacao" type="button">
-              + Adicionar membro
-            </button>
           </header>
-          <p class="evento-resumo" data-evento-resumo></p>
-          <p class="texto-auxiliar">
-            Os membros abaixo são exemplos de equipe.
-          </p>
-          <section class="grade admin-stats" aria-label="Resumo da equipe">
-            <article class="cartao">
-              <div class="cartao-conteudo">
-                <span class="cartao-legenda">Membros ativos</span>
-                <strong class="cartao-dado">18</strong>
-                <span class="texto-auxiliar">Equipe vinculada ao evento</span>
-              </div>
-            </article>
-            <article class="cartao">
-              <div class="cartao-conteudo">
-                <span class="cartao-legenda">Funções</span>
-                <strong class="cartao-dado">05</strong>
-                <span class="texto-auxiliar">Perfis de acesso definidos</span>
-              </div>
-            </article>
-            <article class="cartao">
-              <div class="cartao-conteudo">
-                <span class="cartao-legenda">Certificados</span>
-                <strong class="cartao-dado">14</strong>
-                <span class="texto-auxiliar">Prontos para emissão</span>
-              </div>
-            </article>
-            <article class="cartao">
-              <div class="cartao-conteudo">
-                <span class="cartao-legenda">Pendências</span>
-                <strong class="cartao-dado">04</strong>
-                <span class="texto-auxiliar">Aguardando validação</span>
-              </div>
-            </article>
-          </section>
-          <section class="cartao" aria-labelledby="titulo-equipe">
-            <div class="cartao-conteudo">
-              <h2 class="cartao-titulo" id="titulo-equipe">
-                Integrantes da equipe
-              </h2>
-              <p class="texto-auxiliar">
-                Organize cargos e permissões de cada participante.
-              </p>
-              <div
-                class="tabela-rolagem"
-                tabindex="0"
-                role="region"
-                aria-label="Integrantes da equipe"
-              >
-                <table class="tabela-painel">
-                  <thead>
-                    <tr>
-                      <th scope="col">Integrante</th>
-                      <th scope="col">Função</th>
-                      <th scope="col">Permissões</th>
-                      <th scope="col">Certificado</th>
-                      <th scope="col">Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <div class="integrante">
-                          <span class="foto-integrante" aria-hidden="true"
-                            >MA</span
-                          ><strong>Manoela Amaral</strong>
-                        </div>
-                      </td>
-                      <td>Coordenação geral</td>
-                      <td><span class="etiqueta">Acesso total</span></td>
-                      <td><span class="etiqueta">Apto</span></td>
-                      <td><a href="#">Editar →</a></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="integrante">
-                          <span class="foto-integrante" aria-hidden="true"
-                            >GC</span
-                          ><strong>Gustavo Crisóstono</strong>
-                        </div>
-                      </td>
-                      <td>Credenciamento</td>
-                      <td><span class="etiqueta">Validar presença</span></td>
-                      <td><span class="etiqueta">Apto</span></td>
-                      <td><a href="#">Editar →</a></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="integrante">
-                          <span class="foto-integrante" aria-hidden="true"
-                            >HS</span
-                          ><strong>Heitor de Souza</strong>
-                        </div>
-                      </td>
-                      <td>Monitora de sala</td>
-                      <td><span class="etiqueta">Atividades</span></td>
-                      <td>
-                        <span class="etiqueta etiqueta--aguardando"
-                          >Pendente</span
-                        >
-                      </td>
-                      <td><a href="#">Editar →</a></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="integrante">
-                          <span class="foto-integrante" aria-hidden="true"
-                            >FJ</span
-                          ><strong>Fernando José</strong>
-                        </div>
-                      </td>
-                      <td>Apoio e logística</td>
-                      <td><span class="etiqueta">Consulta</span></td>
-                      <td><span class="etiqueta">Apto</span></td>
-                      <td><a href="#">Editar →</a></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </section>
-          <div class="grade admin-panel-grid">
-            <section class="cartao" aria-labelledby="titulo-funcoes">
-              <div class="cartao-conteudo">
-                <h2 class="cartao-titulo" id="titulo-funcoes">
-                  Funções e acessos
-                </h2>
-                <p class="texto-auxiliar">
-                  Responsabilidades definidas por perfil.
-                </p>
-                <div class="admin-summary-row">
-                  <strong>Coordenação</strong>
-                  <p>Criar e gerenciar eventos</p>
-                </div>
-                <div class="admin-summary-row">
-                  <strong>Credenciamento</strong>
-                  <p>Validar entrada dos inscritos</p>
-                </div>
-                <div class="admin-summary-row">
-                  <strong>Coordenação</strong>
-                  <p>Criar e gerenciar eventos</p>
-                </div>
-              </div>
-            </section>
-            <section class="cartao" aria-labelledby="titulo-certificados">
-              <div class="cartao-conteudo">
-                <h2 class="cartao-titulo" id="titulo-certificados">
-                  Certificados da equipe
-                </h2>
-                <p class="texto-auxiliar">
-                  Emita certificados para quem cumpriu as funções.
-                </p>
-                <div class="descricao-certificado">
-                  <div>
-                    <strong class="admin-total">14</strong>
-                    <p class="texto-auxiliar">Aptos</p>
-                  </div>
-                  <div>
-                    <p class="texto-auxiliar">
-                      4 participantes precisam de validação.
-                    </p>
-                    <p class="texto-auxiliar">
-                      Confira cargo, horas e período de atuação.
-                    </p>
-                  </div>
-                </div>
-                <div class="grupo-acoes">
-                  <button class="btn-confirmacao" type="button">
-                    Emitir certificados
-                  </button>
-                </div>
-              </div>
-            </section>
-          </div>
+          <p class="evento-resumo" data-admin-resumo></p>
+          <div class="admin-consulta-paineis" id="admin-informacoes"></div>
         </div>
       </main>
     </div>
 
-    <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
     <div id="footer-container"></div>
-
-    <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
     <script src="assets/js/componente.js"></script>
-
-    <!--
-      Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
-      Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
-      os href no fragmento.
-    -->
     <script src="assets/js/paineladm.js"></script>
-
-    <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
-
-    <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

@@ -1,4 +1,4 @@
-/* Preenche as telas principais com EASEventos, mantendo seus componentes e permissões. */
+/* Preenche as telas públicas e do participante com EASEventos. O painel usa paginas-admin.js. */
 (() => {
   "use strict";
   const E = window.EASEventos;
@@ -224,16 +224,6 @@
     );
   }
 
-  function exibirLocais(destino, evento) {
-    const lista = raiz.querySelector(destino);
-    const locais = E.locais(evento);
-    lista.replaceChildren(
-      ...(locais.length ? locais : [evento.local || "Local a confirmar"]).map(
-        (local) => elemento("li", "", local),
-      ),
-    );
-  }
-
   function resumo(evento) {
     raiz.querySelectorAll("[data-evento-resumo]").forEach((no) => {
       no.textContent = `${evento.nome_evento} · ${E.periodo(evento.data_inicio, evento.data_termino)} · ${evento.cidade || evento.local || "Local a confirmar"}`;
@@ -338,7 +328,7 @@
     palestrantes("#inscricao-palestrantes", evento);
   }
 
-  // A mesma agenda é usada nos detalhes públicos e na tela do painel.
+  // Agenda interativa da página pública de detalhes do evento.
   function agenda(evento) {
     const atividades = E.atividades(evento);
     const dias = [
@@ -412,183 +402,154 @@
     mostrar("");
   }
 
-  function programacao(evento) {
-    texto("#titulo-evento", evento.nome_evento);
-    agenda(evento);
-    exibirLocais("#programacao-locais", evento);
-    ficha("#programacao-informacoes", [
-      ["Organização", evento.organizador],
-      ["Modalidade", E.rotulo(evento.modalidade)],
-      ["Inscrição", E.preco(evento)],
-      ["Capacidade", `${evento.limite_vagas ?? "A confirmar"} vagas`],
-    ]);
-  }
-
-  function gerenciamento(eventos, evento) {
-    texto("#total-eventos", eventos.length);
-    texto(
-      "#total-abertos",
-      `${eventos.filter(E.inscricoesAbertas).length} com período de inscrição aberto`,
-    );
-    texto(
-      "#total-vagas",
-      eventos.reduce((soma, item) => soma + (item.limite_vagas || 0), 0),
-    );
-    texto(
-      "#total-atividades",
-      eventos.reduce((soma, item) => soma + (item.atividades || []).length, 0),
-    );
-    texto(
-      "#total-palestrantes",
-      new Set(
-        eventos.flatMap((item) =>
-          (item.palestrantes || []).map((pessoa) => pessoa.id),
-        ),
-      ).size,
-    );
-    const tabela = raiz.querySelector("#eventos-cadastrados");
-    tabela.replaceChildren();
-    for (const item of eventos) {
-      const linha = elemento("tr");
-      for (const valor of [
-        item.nome_evento,
-        E.periodo(item.data_inicio, item.data_termino),
-        item.limite_vagas ?? "A confirmar",
-        E.preco(item),
-        E.rotulo(item.status),
-      ]) {
-        linha.append(elemento("td", "", valor));
-      }
-      linha.firstElementChild.className = "tabela-destaque";
-      const acao = elemento("td");
-      const link = elemento("a", "", "Selecionar");
-      link.href = E.url("gerenciamento-evento.html", item.id);
-      acao.append(link);
-      linha.append(acao);
-      tabela.append(linha);
-    }
-    ficha("#gerenciamento-ficha", [
-      ["Organização", evento.organizador],
-      ["Modalidade", E.rotulo(evento.modalidade)],
-      [
-        "Período de inscrição",
-        E.periodo(evento.inicio_inscricao, evento.prazo_inscricao),
-      ],
-      ["Inscrição", E.preco(evento)],
-    ]);
-    texto(
-      "#atividades-selecionadas",
-      `${(evento.atividades || []).length} atividades programadas`,
-    );
-    texto(
-      "#locais-selecionados",
-      `${E.locais(evento).length} locais nas atividades`,
-    );
-    texto(
-      "#palestrantes-selecionados",
-      `${(evento.palestrantes || []).length} palestrantes`,
-    );
-    exibirLocais("#gerenciamento-locais", evento);
-  }
-
-  function adicionarAtividade(evento) {
-    const lista = raiz.querySelector("#palestrantes-cadastrados");
+  function meusEventos(eventos) {
+    const lista = raiz.querySelector("#meus-eventos-lista");
     lista.replaceChildren();
-    for (const pessoa of evento.palestrantes || []) {
-      const opcao = elemento("label", "opcao-palestrante");
-      const entrada = elemento("input");
-      entrada.type = "checkbox";
-      entrada.name = "palestrantes[]";
-      entrada.value = pessoa.id;
-      const dados = elemento("span", "dados-opcao");
-      dados.append(
-        elemento("strong", "", pessoa.nome),
-        elemento("small", "", pessoa.cargo || ""),
+    // Sem inscrições persistidas no protótipo, todos os eventos representam a lista do usuário.
+    for (const evento of eventos) {
+      const cartao = elemento("article", "cartao meu-evento");
+      const capa = elemento("div", "cartao-imagem");
+      const foto = imagem(
+        evento.imagem_capa,
+        evento.imagem_capa_alt,
+        "evento-imagem",
       );
-      opcao.append(entrada, imagem(pessoa.foto, pessoa.foto_alt, ""), dados);
-      lista.append(opcao);
-    }
-    if (!lista.children.length)
-      lista.append(
+      foto.loading = "lazy";
+      capa.append(foto);
+      const dados = elemento("div", "cartao-conteudo");
+      dados.append(
+        elemento("h2", "cartao-titulo", evento.nome_evento),
         elemento(
           "p",
-          "texto-auxiliar",
-          "Nenhum palestrante disponível para este evento.",
+          "cartao-descricao",
+          [evento.local, evento.cidade, evento.estado].filter(Boolean).join(" · ") ||
+            "Local a confirmar",
+        ),
+        elemento("span", "cartao-legenda", "Data do evento:"),
+        elemento(
+          "strong",
+          "cartao-dado",
+          E.periodo(evento.data_inicio, evento.data_termino),
         ),
       );
-    const data = raiz.querySelector("#data-atividade");
-    data.min = evento.data_inicio || "";
-    data.max = evento.data_termino || "";
-    raiz.querySelector('input[name="evento"]').value = evento.id;
-  }
-
-  function frequencia(evento) {
-    const id = new URLSearchParams(location.search).get("atividade");
-    const atividades = E.atividades(evento);
-    const atividade = id
-      ? atividades.find((item) => item.id === id)
-      : atividades[0];
-    if (id && !atividade)
-      throw new Error("Atividade não encontrada neste evento.");
-    const selecao = raiz.querySelector("#atividade");
-    selecao.replaceChildren();
-    for (const item of atividades) {
-      const opcao = elemento(
-        "option",
-        "",
-        `${E.rotulo(item.tipo_atividade)}: ${item.nome_atividade}`,
-      );
-      opcao.value = item.id;
-      selecao.append(opcao);
+      const acoes = elemento("div", "meu-evento-acoes");
+      const detalhes = elemento("a", "btn-segundario", "Ver detalhes");
+      detalhes.href = E.url("evento.html", evento.id);
+      detalhes.setAttribute("aria-label", `Ver detalhes de ${evento.nome_evento}`);
+      const inscricao = elemento("a", "btn-confirmacao", "Minha inscrição");
+      inscricao.href = E.url("editar-atividade-evento.html", evento.id);
+      inscricao.setAttribute("aria-label", `Ver inscrição em ${evento.nome_evento}`);
+      acoes.append(detalhes, inscricao);
+      dados.append(acoes);
+      cartao.append(capa, dados);
+      lista.append(cartao);
     }
-    if (!atividades.length)
-      selecao.append(elemento("option", "", "Nenhuma atividade programada"));
-    selecao.disabled = atividades.length === 0;
-    if (atividade) selecao.value = atividade.id;
-    function atualizarHorario() {
-      const atual = atividades.find((item) => item.id === selecao.value);
-      raiz.querySelector("#horario").value = atual
-        ? `${E.data(atual.data_atividade)} · ${atual.horario_inicio} às ${atual.horario_termino}`
-        : "A confirmar";
-    }
-    selecao.onchange = () => {
-      atualizarHorario();
-      const destino = new URL(window.location.href);
-      destino.searchParams.set("evento", evento.id);
-      destino.searchParams.set("atividade", selecao.value);
-      window.history.replaceState(null, "", destino.href);
-    };
-    atualizarHorario();
+    texto(
+      "#meus-eventos-total",
+      `${eventos.length} ${eventos.length === 1 ? "evento" : "eventos"}`,
+    );
+    raiz.querySelector("#meus-eventos-vazio").hidden = eventos.length > 0;
   }
 
   function home(eventos) {
+    controleCarrossel?.abort();
+    controleCarrossel = new AbortController();
+    const { signal } = controleCarrossel;
     const publicos = E.publicos(eventos);
     const lista = raiz.querySelector("#catalogo-eventos");
+    const secaoDestaque = raiz.querySelector(".destaque");
+    const carrossel = raiz.querySelector(".destaque-carrossel");
     const destaque = raiz.querySelector("#evento-destaque");
     const anteriores = raiz.querySelector('[aria-label="Evento anterior"]');
     const proximos = raiz.querySelector('[aria-label="Próximo evento"]');
+    const controles = raiz.querySelector("#destaque-controles");
+    const rotacao = raiz.querySelector("#destaque-rotacao");
+    const posicao = raiz.querySelector("#destaque-posicao");
+    const reduzirMovimento = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    const intervalo = 5000;
+    let encontrados = [];
     let indice = 0;
+    let temporizador = null;
+    let pausado = reduzirMovimento.matches;
+
+    function parar() {
+      window.clearTimeout(temporizador);
+      temporizador = null;
+    }
+
+    function agendar() {
+      parar();
+      rotacao.textContent = pausado ? "Retomar" : "Pausar";
+      rotacao.setAttribute(
+        "aria-label",
+        `${pausado ? "Retomar" : "Pausar"} troca automática de eventos`,
+      );
+      posicao.setAttribute("aria-live", pausado ? "polite" : "off");
+      if (encontrados.length < 2 || pausado || document.hidden || signal.aborted)
+        return;
+      temporizador = window.setTimeout(() => mostrar(indice + 1), intervalo);
+    }
+
     function atualizarDestaque() {
-      const evento = publicos[indice];
+      const evento = encontrados[indice];
+      secaoDestaque.hidden = !evento;
       destaque.hidden = !evento;
-      anteriores.disabled = proximos.disabled = publicos.length < 2;
-      if (!evento) return;
+      controles.hidden = encontrados.length < 2;
+      anteriores.disabled = proximos.disabled = encontrados.length < 2;
+      posicao.textContent = evento ? `${indice + 1} de ${encontrados.length}` : "";
+      if (!evento) {
+        destaque.removeAttribute("href");
+        destaque.replaceChildren();
+        parar();
+        return;
+      }
       destaque.href = E.url("evento.html", evento.id);
       destaque.setAttribute("aria-label", `Conhecer ${evento.nome_evento}`);
       destaque.replaceChildren(
         imagem(evento.imagem_capa, evento.imagem_capa_alt, "evento-imagem"),
         elemento("span", "destaque-legenda", evento.nome_evento),
       );
+      agendar();
     }
-    anteriores.onclick = () => {
-      indice = (indice - 1 + publicos.length) % publicos.length;
+
+    function mostrar(numero) {
+      if (!encontrados.length) return;
+      indice = (numero + encontrados.length) % encontrados.length;
       atualizarDestaque();
-    };
-    proximos.onclick = () => {
-      indice = (indice + 1) % publicos.length;
-      atualizarDestaque();
-    };
-    atualizarDestaque();
+    }
+
+    signal.addEventListener("abort", parar, { once: true });
+    anteriores.addEventListener("click", () => mostrar(indice - 1), { signal });
+    proximos.addEventListener("click", () => mostrar(indice + 1), { signal });
+    rotacao.addEventListener(
+      "click",
+      () => {
+        pausado = !pausado;
+        agendar();
+      },
+      { signal },
+    );
+    carrossel.addEventListener(
+      "focusin",
+      () => {
+        pausado = true;
+        agendar();
+      },
+      { signal },
+    );
+    document.addEventListener("visibilitychange", agendar, { signal });
+    window.addEventListener("pagehide", parar, { signal });
+    window.addEventListener("pageshow", agendar, { signal });
+    reduzirMovimento.addEventListener(
+      "change",
+      () => {
+        if (reduzirMovimento.matches) pausado = true;
+        agendar();
+      },
+      { signal },
+    );
 
     function filtrar(local) {
       const busca = new URLSearchParams(location.search).get("busca") || "";
@@ -596,8 +557,12 @@
         String(valor || "")
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase();
-      const encontrados = publicos.filter((evento) => {
+          .toLowerCase()
+          .trim();
+      const disponiveis = publicos.filter((evento) =>
+        ["abertas", "futuras"].includes(E.situacaoInscricoes(evento)),
+      );
+      encontrados = disponiveis.filter((evento) => {
         const textoBusca = [
           evento.nome_evento,
           evento.descricao,
@@ -608,7 +573,7 @@
         return (
           normalizar(textoBusca).includes(normalizar(busca)) &&
           (!local ||
-            (evento.estado === local.uf &&
+            (normalizar(evento.estado) === normalizar(local.uf) &&
               (!local.cidade ||
                 normalizar(evento.cidade) === normalizar(local.cidade))))
         );
@@ -632,7 +597,13 @@
               .filter(Boolean)
               .join(" · "),
           ),
-          elemento("span", "cartao-legenda", "Inscreva-se de:"),
+          elemento(
+            "span",
+            "cartao-legenda",
+            E.inscricoesAbertas(evento)
+              ? "Inscrições abertas:"
+              : "Inscrições em breve:",
+          ),
           elemento(
             "strong",
             "cartao-dado",
@@ -644,11 +615,13 @@
       }
       texto(
         "#catalogo-vazio",
-        publicos.length
-          ? "Nenhum evento encontrado para a busca ou localização selecionada."
-          : "Nenhum evento publicado no momento.",
+        disponiveis.length
+          ? "Nenhum evento com inscrições abertas ou futuras para a busca ou localização selecionada."
+          : "Nenhum evento com inscrições abertas ou futuras no momento.",
       );
       raiz.querySelector("#catalogo-vazio").hidden = encontrados.length > 0;
+      indice = 0;
+      atualizarDestaque();
     }
     let local = null;
     try {
@@ -656,13 +629,18 @@
     } catch {
       /* Sem preferência válida. */
     }
-    if (!local || !/^[A-Z]{2}$/.test(local.uf)) local = null;
+    if (
+      !local ||
+      !/^[A-Z]{2}$/.test(local.uf) ||
+      typeof local.estado !== "string" ||
+      typeof local.cidade !== "string"
+    )
+      local = null;
     filtrar(local);
-    // Substitui o listener no retry, evitando renderizações duplicadas.
-    if (home.aoLocalizar)
-      document.removeEventListener("eas:localizacao", home.aoLocalizar);
-    home.aoLocalizar = (evento) => filtrar(evento.detail);
-    document.addEventListener("eas:localizacao", home.aoLocalizar);
+    // O abort remove o listener e o temporizador anteriores em uma nova tentativa.
+    document.addEventListener("eas:localizacao", (evento) => filtrar(evento.detail), {
+      signal,
+    });
   }
 
   const tituloOriginal = document.title;
@@ -673,14 +651,18 @@
     conteudo.hidden = true;
     estado.hidden = false;
     tentar.hidden = true;
-    mensagem.textContent = "Carregando dados do evento…";
+    mensagem.textContent =
+      tipo === "meus-eventos"
+        ? "Carregando seus eventos…"
+        : "Carregando dados do evento…";
     try {
       const eventos = await E.carregar();
       document.title = tituloOriginal;
       if (tipo === "home") home(eventos);
+      else if (tipo === "meus-eventos") meusEventos(eventos);
       else {
         const consultaPublica =
-          ["detalhes", "inscricao", "editar-inscricao", "programacao"].includes(
+          ["detalhes", "inscricao", "editar-inscricao"].includes(
             tipo,
           ) && !window.EASAutenticacao.temPermissao("eventos");
         const evento = E.selecionar(
@@ -689,10 +671,6 @@
         resumo(evento);
         if (tipo === "detalhes") detalhes(evento);
         if (["inscricao", "editar-inscricao"].includes(tipo)) inscricao(evento);
-        if (tipo === "programacao") programacao(evento);
-        if (tipo === "gerenciamento") gerenciamento(eventos, evento);
-        if (tipo === "atividade") adicionarAtividade(evento);
-        if (tipo === "frequencia") frequencia(evento);
         E.preservarContexto();
       }
       conteudo.hidden = false;

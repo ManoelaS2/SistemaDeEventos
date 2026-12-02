@@ -85,7 +85,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .palestrantes-slides { transition: none; }
+  .palestrantes-slides {
+    transition: none;
+  }
 }
 
 /* A agenda atravessa as duas colunas e reutiliza os estilos da programação. */

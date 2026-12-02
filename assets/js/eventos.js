@@ -163,7 +163,13 @@
     }).format(evento.valor_inscricao);
   }
 
-  function inscricoesAbertas(evento) {
+  function situacaoInscricoes(evento) {
+    if (
+      !evento.inicio_inscricao ||
+      !evento.prazo_inscricao ||
+      evento.inicio_inscricao > evento.prazo_inscricao
+    )
+      return "indisponiveis";
     const partes = new Intl.DateTimeFormat("pt-BR", {
       timeZone: evento.fuso_horario || "America/Sao_Paulo",
       year: "numeric",
@@ -174,12 +180,13 @@
       partes.map(({ type, value }) => [type, value]),
     );
     const hoje = `${campos.year}-${campos.month}-${campos.day}`;
-    return Boolean(
-      evento.inicio_inscricao &&
-      evento.prazo_inscricao &&
-      hoje >= evento.inicio_inscricao &&
-      hoje <= evento.prazo_inscricao,
-    );
+    if (hoje > evento.prazo_inscricao) return "encerradas";
+    if (hoje < evento.inicio_inscricao) return "futuras";
+    return "abertas";
+  }
+
+  function inscricoesAbertas(evento) {
+    return situacaoInscricoes(evento) === "abertas";
   }
 
   function atividades(evento) {
@@ -221,6 +228,7 @@
     data,
     periodo,
     preco,
+    situacaoInscricoes,
     inscricoesAbertas,
     atividades,
     nomesPalestrantes,

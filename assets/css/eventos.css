@@ -1,28 +1,125 @@
 /* Complementos dos dados dinâmicos; reutiliza as cores, temas e grades do projeto. */
-.eventos-estado { margin: 20px 0; padding: 20px; border: 1px solid var(--borda-padrao); border-radius: var(--radius-button); background: var(--fundo-elevado); line-height: 1.6; }
-.eventos-estado button { margin-top: 12px; }
-.evento-resumo { margin: 0 0 20px; color: var(--texto-secundario); overflow-wrap: anywhere; line-height: 1.6; }
-.evento-ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin: 24px 0 0; }
-.evento-ficha div { min-width: 0; }
-.evento-ficha dt { color: var(--texto-secundario); font-size: 14px; margin-bottom: 5px; }
-.evento-ficha dd { margin: 0; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
-.evento-titulo-dinamico { overflow-wrap: anywhere; }
-.evento-imagem { display: block; width: 100%; height: 100%; object-fit: cover; }
-img.detalhe-evento-capa { width: 100%; object-fit: cover; }
-img.perfil-foto { height: auto; object-fit: cover; }
-.perfil-cargo { display: block; color: var(--texto-secundario); font-size: 14px; line-height: 1.5; font-weight: 400; }
-.destaque-imagem { position: relative; overflow: hidden; }
-.destaque-legenda { position: absolute; inset: auto 0 0; padding: 40px 24px 20px; color: #fff; background: linear-gradient(transparent, #102f2fee); font-size: clamp(16px, 2vw, 26px); font-weight: 700; line-height: 1.4; }
-.cartao--evento .cartao-titulo { overflow-wrap: anywhere; }
-.etiqueta--evento { z-index: 1; }
-.programacao-locais { display: grid; gap: 12px; margin: 12px 0 0; padding-left: 22px; line-height: 1.6; }
-.evento-dias { flex-wrap: wrap; margin-top: 20px; }
-.evento-dias button { width: auto; min-width: 100px; }
-.evento-formulario-nota { grid-column: 1 / -1; margin: 0; color: var(--texto-secundario); line-height: 1.5; font-size: 14px; }
-.opcao-palestrante img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-.agenda-descricao .evento-atividade-detalhe { font-size: 14px; line-height: 1.6; }
-[data-eventos-conteudo] { min-width: 0; }
-.admin-content > [data-eventos-conteudo] { display: flex; flex-direction: column; gap: 24px; }
+.eventos-estado {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  background: var(--fundo-elevado);
+  line-height: 1.6;
+}
+.eventos-estado button {
+  margin-top: 12px;
+}
+.evento-resumo {
+  margin: 0 0 20px;
+  color: var(--texto-secundario);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.evento-ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin: 24px 0 0;
+}
+.evento-ficha div {
+  min-width: 0;
+}
+.evento-ficha dt {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.evento-ficha dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.evento-titulo-dinamico {
+  overflow-wrap: anywhere;
+}
+.evento-imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+img.detalhe-evento-capa {
+  width: 100%;
+  object-fit: cover;
+}
+img.perfil-foto {
+  height: auto;
+  object-fit: cover;
+}
+.perfil-cargo {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.destaque-imagem {
+  position: relative;
+  overflow: hidden;
+}
+.destaque-legenda {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 24px 20px;
+  color: #fff;
+  background: linear-gradient(transparent, #102f2fee);
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cartao--evento .cartao-titulo {
+  overflow-wrap: anywhere;
+}
+.etiqueta--evento {
+  z-index: 1;
+}
+.programacao-locais {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding-left: 22px;
+  line-height: 1.6;
+}
+.evento-dias {
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.evento-dias button {
+  width: auto;
+  min-width: 100px;
+}
+.evento-formulario-nota {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+  font-size: 14px;
+}
+.opcao-palestrante img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.agenda-descricao .evento-atividade-detalhe {
+  font-size: 14px;
+  line-height: 1.6;
+}
+[data-eventos-conteudo] {
+  min-width: 0;
+}
+.admin-content > [data-eventos-conteudo] {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
 .page-admin .campo-formulario > select#atividade {
   appearance: none;
   padding-right: 38px;
@@ -33,6 +130,10 @@ img.perfil-foto { height: auto; object-fit: cover; }
   text-overflow: ellipsis;
 }
 @media (max-width: 600px) {
-  .evento-ficha { grid-template-columns: minmax(0, 1fr); }
-  .destaque-legenda { padding: 32px 12px 12px; }
+  .evento-ficha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .destaque-legenda {
+    padding: 32px 12px 12px;
+  }
 }

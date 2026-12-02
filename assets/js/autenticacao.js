@@ -54,6 +54,7 @@
    * disponível aos três perfis, mesmo usando o mesmo fragmento de menu do organizador.
    */
   const PAGINAS = Object.freeze({
+    "meus-eventos.html": "usuario",
     "inscricao-atividade-evento.html": "usuario",
     "editar-atividade-evento.html": "usuario",
     "gerenciamento-conta.html": "usuario",

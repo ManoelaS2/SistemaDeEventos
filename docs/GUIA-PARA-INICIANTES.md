@@ -6,12 +6,12 @@ o HTML define as telas e `assets/dados/eventos.json` fornece os eventos.
 
 ## A responsabilidade de cada parte
 
-| Parte | O que faz | Exemplo |
-| --- | --- | --- |
-| HTML | Define estrutura, links e controles | Região da listagem de eventos |
-| JSON | Guarda os dados de demonstração | Evento, atividades e palestrantes |
-| CSS | Define cores, disposição e responsividade | Grade dos eventos |
-| JavaScript | Controla interações da interface | Menu, tema e modais |
+| Parte      | O que faz                                 | Exemplo                           |
+| ---------- | ----------------------------------------- | --------------------------------- |
+| HTML       | Define estrutura, links e controles       | Região da listagem de eventos     |
+| JSON       | Guarda os dados de demonstração           | Evento, atividades e palestrantes |
+| CSS        | Define cores, disposição e responsividade | Grade dos eventos                 |
+| JavaScript | Controla interações da interface          | Menu, tema e modais               |
 
 ## HTML e conteúdo das páginas
 
@@ -51,11 +51,12 @@ da tela.
 - `fetch` carrega os fragmentos de `includes/` e os dados dos arquivos JSON.
 - `?evento=evento-teste-1` identifica o registro usado em cada página do evento.
 - `tema.js` usa `localStorage` somente para lembrar a preferência de tema.
-- `frequencia.js` usa uma lista de participantes de exemplo em memória.
+- `paginas-admin.js` lê os dados administrativos dos JSON e apresenta fichas e
+  tabelas de consulta, sem ações de alteração.
 - `gerenciamento-conta.js` demonstra foco nos campos e mensagens do formulário.
 
-As interações de conta e frequência não persistem alterações. Ao recarregar a
-página, os exemplos voltam ao estado inicial.
+As interações de conta não persistem alterações. O painel administrativo apenas
+consulta os registros estáticos de `eventos.json` e `administracao.json`.
 
 ## Conferir uma alteração
 

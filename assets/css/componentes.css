@@ -684,7 +684,6 @@
  */
 .field-row input,
 .simple-form input,
-
 .campo-email,
 .campo-codigo {
   /*
@@ -812,7 +811,7 @@
  */
 .signup-prompt a,
 .page-info .info-content a,
-.simple-card>a,
+.simple-card > a,
 .simple-card p a {
   /*
    * Usa a cor principal da marca para letras e ícones que herdam color. Trocar o valor muda o
@@ -879,7 +878,9 @@
    * var(--cartao-acesso-padding-horizontal) nas laterais e var(--cartao-acesso-padding-inferior)
    * embaixo. Aumentar reduz a área interna útil quando a largura externa permanece limitada.
    */
-  padding: var(--cartao-acesso-padding-superior) var(--cartao-acesso-padding-horizontal) var(--cartao-acesso-padding-inferior);
+  padding: var(--cartao-acesso-padding-superior)
+    var(--cartao-acesso-padding-horizontal)
+    var(--cartao-acesso-padding-inferior);
   /*
    * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
    * alinhamento interno, sem centralizar o elemento inteiro.
@@ -1023,7 +1024,7 @@
  * Ícone que é filho direto da linha de entrada. Inserir um contêiner entre os dois exige rever o
  * seletor >.
  */
-.campo-linha>ion-icon {
+.campo-linha > ion-icon {
   /*
    * Usa o valor de --campo-acesso-icone-tamanho para o tamanho das letras. Aumentar pode elevar a
    * linha e exigir mais espaço horizontal.
@@ -1040,7 +1041,7 @@
  * Entrada diretamente dentro da linha com ícone. O recuo à direita acomoda o controle de
  * visibilidade da senha.
  */
-.campo-linha>input {
+.campo-linha > input {
   /*
    * Faz o item crescer para ocupar espaço disponível e permite encolher, com base flexível. Trocar
    * por 0 impede esse crescimento automático.
@@ -1112,7 +1113,7 @@
  * Texto de exemplo mostrado enquanto a entrada estiver vazia. A regra não modifica o valor
  * digitado.
  */
-.campo-linha>input::placeholder {
+.campo-linha > input::placeholder {
   /*
    * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
    * destaque e a leitura sobre o fundo.
@@ -1129,7 +1130,7 @@
  * Indicação de edição na entrada da linha. A mudança de borda identifica onde o teclado está
  * escrevendo.
  */
-.campo-linha>input:focus {
+.campo-linha > input:focus {
   /*
    * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
    * espessura/estilo; mudar afeta o realce deste estado.
@@ -1210,7 +1211,7 @@
  * mudam a borda inferior no foco; esses retornos tornam a área ativa identificável.
  */
 .password-toggle:focus-visible,
-.campo-linha>input:focus-visible,
+.campo-linha > input:focus-visible,
 .btn-google:focus-visible {
   /*
    * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
@@ -1453,7 +1454,7 @@
    * Até 600px de largura: ícone que é filho direto da linha de entrada. Inserir um contêiner entre
    * os dois exige rever o seletor >.
    */
-  .campo-linha>ion-icon {
+  .campo-linha > ion-icon {
     /*
      * Define o tamanho das letras ou do ícone em 30px. Aumentar pode elevar a linha e exigir mais
      * espaço horizontal.
@@ -1465,7 +1466,7 @@
    * Até 600px de largura: entrada diretamente dentro da linha com ícone. O recuo à direita acomoda
    * o controle de visibilidade da senha.
    */
-  .campo-linha>input {
+  .campo-linha > input {
     /*
      * Usa o valor de --campo-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a linha
      * e exigir mais espaço horizontal.
@@ -1683,7 +1684,7 @@
  * Entrada sem botão de olho nas telas centralizadas. Retira a reserva lateral que seria usada por
  * esse controle.
  */
-.formulario-acesso--centralizado .campo-linha>input {
+.formulario-acesso--centralizado .campo-linha > input {
   /*
    * Reserva 0 de espaço interno à direita do conteúdo. Aumentar pode reservar mais lugar para um
    * controle sobreposto.
@@ -2182,7 +2183,7 @@
  * Rótulo que é filho direto do grupo de campo. A apresentação distingue a identificação do texto
  * digitado.
  */
-.campo-formulario>label {
+.campo-formulario > label {
   /*
    * Usa o valor de --campo-fonte-tamanho para o tamanho das letras. Aumentar pode elevar a linha e
    * exigir mais espaço horizontal.
@@ -2203,7 +2204,7 @@
 /*
  * Entrada diretamente dentro do grupo de campo. Esta base compartilha dimensões e borda sublinhada.
  */
-.campo-formulario>input {
+.campo-formulario > input {
   /*
    * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
    * min/max e regras flex ainda podem ajustar o resultado.
@@ -2270,7 +2271,7 @@
  * Texto de exemplo da entrada do formulário. A opacidade e a cor controlam sua diferença em relação
  * ao conteúdo preenchido.
  */
-.campo-formulario>input::placeholder {
+.campo-formulario > input::placeholder {
   /*
    * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
    * destaque e a leitura sobre o fundo.
@@ -2286,7 +2287,7 @@
 /*
  * Destaque da entrada ativa no grupo de campo. A regra troca a borda, sem modificar o valor.
  */
-.campo-formulario>input:focus {
+.campo-formulario > input:focus {
   /*
    * Troca a cor da borda inferior usando a cor principal da marca. Não cria uma borda sem
    * espessura/estilo; mudar afeta o realce deste estado.
@@ -2298,7 +2299,7 @@
  * Realça o campo para quem navega pelo teclado. Preserva a identificação do foco mesmo quando a
  * borda inferior é pouco perceptível sobre o fundo.
  */
-.campo-formulario>input:focus-visible {
+.campo-formulario > input:focus-visible {
   /*
    * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
    * Aumentar a espessura torna o estado ativo mais evidente.
@@ -2755,7 +2756,6 @@
  * complementam este bloco transformando a grade principal em uma coluna.
  */
 @media (max-width: 850px) {
-
   /*
    * Até 850px de largura: recuos comuns das páginas de detalhes e atividades. Alterar o grupo afeta
    * os dois contextos.
@@ -2791,7 +2791,6 @@
  * explicitamente aqui.
  */
 @media (max-width: 600px) {
-
   /*
    * Até 600px de largura: medidas compartilhadas dos cartões de recuperação e código. As variáveis
    * são limitadas ao escopo desses cartões.
@@ -2821,7 +2820,6 @@
  * padding diminui a largura útil de textos, fotos e botões.
  */
 @media (max-width: 480px) {
-
   /*
    * Até 480px de largura: recuos comuns das páginas de detalhes e atividades. Alterar o grupo afeta
    * os dois contextos.

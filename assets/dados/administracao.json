@@ -1,0 +1,29 @@
+{
+  "eventos": [
+    {
+      "evento_id": "evento-teste-1",
+      "equipe": [
+        { "nome": "Manoela Amaral", "funcao": "Coordenação geral", "permissoes": "Acesso total", "certificado": "Apto" },
+        { "nome": "Gustavo Crisóstono", "funcao": "Credenciamento", "permissoes": "Validar presença", "certificado": "Apto" },
+        { "nome": "Heitor de Souza", "funcao": "Monitora de sala", "permissoes": "Atividades", "certificado": "Pendente" },
+        { "nome": "Fernando José", "funcao": "Apoio e logística", "permissoes": "Consulta", "certificado": "Apto" }
+      ],
+      "frequencias": [
+        {
+          "atividade_id": "atividade-ia",
+          "participantes": [
+            { "nome": "Fulaniho", "email": "fulaninho@email.com", "status": "presente" },
+            { "nome": "Alguem", "email": "alguem2@email.com", "status": "pendente" },
+            { "nome": "Cidadão", "email": "cidadao@email.com", "status": "presente" }
+          ]
+        }
+      ],
+      "credenciamentos": [
+        { "nome": "Lucas Yuji", "inscricao": "EAS-0284", "status": "aguardando", "horario": null, "metodo": null },
+        { "nome": "Cleber Humberto", "inscricao": "EAS-0281", "status": "credenciado", "horario": "09:41", "metodo": "QR Code" },
+        { "nome": "José Antônio", "inscricao": "EAS-0204", "status": "credenciado", "horario": "09:39", "metodo": "Manual" },
+        { "nome": "Kalky Eduardo", "inscricao": "EAS-0198", "status": "credenciado", "horario": "09:37", "metodo": "QR Code" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus eventos | EAS</title>
+
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <link rel="stylesheet" href="assets/css/paginas/meus-eventos.css" />
+
+    <script src="assets/js/tema.js"></script>
+    <!-- A lista do participante exige a sessão, assim como a edição da inscrição. -->
+    <script src="assets/js/autenticacao.js"></script>
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/paginas-eventos.js" defer></script>
+  </head>
+  <body class="page-meus-eventos">
+    <div id="header-container"></div>
+
+    <main
+      class="secao meus-eventos"
+      id="conteudo-principal"
+      data-eventos-pagina="meus-eventos"
+      aria-busy="true"
+    >
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
+      >
+        <p>Carregando seus eventos…</p>
+        <button class="btn-segundario" data-eventos-tentar type="button" hidden>
+          Tentar novamente
+        </button>
+      </div>
+      <noscript><p>Ative o JavaScript para carregar seus eventos.</p></noscript>
+
+      <div data-eventos-conteudo hidden>
+        <div class="meus-eventos-cabecalho">
+          <div>
+            <h1>Meus eventos</h1>
+            <p class="evento-resumo">
+              Acompanhe seus eventos e acesse suas inscrições.
+            </p>
+          </div>
+          <a class="link-destaque" href="index.html#eventos">Explorar eventos</a>
+        </div>
+        <p class="evento-resumo" id="meus-eventos-total" role="status"></p>
+        <!-- O protótipo representa as inscrições exibindo todos os eventos do JSON. -->
+        <div class="grade grade--meus-eventos" id="meus-eventos-lista"></div>
+        <p class="evento-resumo" id="meus-eventos-vazio" role="status" hidden>
+          Você ainda não está inscrito em nenhum evento.
+        </p>
+      </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="assets/js/componente.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

@@ -1,200 +1,64 @@
 <!doctype html>
-
-<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
+<!-- Consulta administrativa: os dados são lidos dos JSON, sem formulários ou ações de alteração. -->
 <html lang="pt-BR">
-  <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Programação do evento | EAS</title>
-
-    <!--
-      O padrão do painel vem de admin.css, carregado depois da base e do layout.
-      programacao-evento.css contém somente os ajustes da agenda, do mapa e das orientações.
-    -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/componentes.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/admin.css" />
-
-    <!--
-      Ajustes de programacao-evento.css sobre os estilos compartilhados. Retirar esta inclusão faz a
-      tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
-      conferir o seletor correspondente no CSS.
-    -->
-    <link rel="stylesheet" href="assets/css/paginas/programacao-evento.css" />
-
-    <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="assets/js/tema.js"></script>
-    <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      Esta tela exige usuario e pode ser consultada pelos três perfis autenticados.
-      O menu lateral exibe somente os atalhos permitidos para o perfil que está consultando a programação.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="assets/js/autenticacao.js"></script>
-    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
     <link rel="stylesheet" href="assets/css/eventos.css" />
+    <link rel="stylesheet" href="assets/css/paginas/admin-consulta.css" />
+
+    <script src="assets/js/tema.js"></script>
+    <!-- Mantém a verificação de acesso do painel antes de apresentar os registros. -->
+    <script src="assets/js/autenticacao.js"></script>
     <script src="assets/js/eventos.js"></script>
-    <script src="assets/js/paginas-eventos.js" defer></script>
+    <script src="assets/js/paginas-admin.js" defer></script>
   </head>
-
   <body class="page-details page-admin page-programacao-evento">
-    <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
     <div id="header-container"></div>
-
-    <!--
-      A mesma estrutura das demais telas do painel mantém menu, localização e cabeçalho.
-      A agenda e os locais são lidos do JSON e continuam disponíveis aos três perfis.
-    -->
     <div class="admin-layout">
       <div id="painel-adm"></div>
       <main
         class="admin-content"
         id="conteudo-principal"
-        data-eventos-pagina="programacao"
+        data-admin-pagina="programacao"
         aria-busy="true"
       >
-        <div
-          class="eventos-estado"
-          data-eventos-estado
-          role="status"
-          aria-live="polite"
-        >
-          <p>Carregando dados do evento…</p>
-          <button
-            class="btn-segundario"
-            data-eventos-tentar
-            type="button"
-            hidden
-          >
-            Tentar novamente
-          </button>
+        <div class="eventos-estado" data-admin-estado role="status">
+          <p>Carregando informações…</p>
         </div>
-        <noscript
-          ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
-        >
-
-        <div data-eventos-conteudo hidden>
+        <noscript><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <div data-admin-conteudo hidden>
           <nav class="admin-breadcrumb" aria-label="Localização no painel">
             <ol>
               <li><a href="index.html">Eventos</a></li>
-              <li aria-current="page">Programação</li>
+              <li aria-current="page">Programação do evento</li>
             </ol>
           </nav>
           <header class="admin-header">
             <div>
               <h1>Programação do evento</h1>
-              <p>Consulte horários, locais e palestrantes das atividades.</p>
+              <p>Consulte a programação completa, os horários e os locais.</p>
             </div>
           </header>
-          <p class="evento-resumo" data-evento-resumo></p>
-          <section class="cartao" aria-labelledby="titulo-evento">
-            <div class="cartao-conteudo">
-              <h2
-                class="cartao-titulo evento-titulo-dinamico"
-                id="titulo-evento"
-              ></h2>
-              <div
-                class="grupo-acoes evento-dias"
-                id="programacao-dias"
-                role="group"
-                aria-label="Dias do evento"
-              ></div>
-            </div>
-          </section>
-          <div class="grade admin-panel-grid programacao-paineis">
-            <section class="cartao" aria-labelledby="titulo-agenda">
-              <div class="cartao-conteudo">
-                <h2 class="cartao-titulo" id="titulo-agenda">Agenda</h2>
-                <ol
-                  class="agenda-lista"
-                  id="programacao-agenda"
-                  aria-label="Atividades"
-                  aria-live="polite"
-                ></ol>
-              </div>
-            </section>
-            <div class="programacao-apoio">
-              <section class="cartao" aria-labelledby="titulo-locais">
-                <div class="cartao-conteudo">
-                  <h2 class="cartao-titulo" id="titulo-locais">
-                    Locais das atividades
-                  </h2>
-                  <ul class="programacao-locais" id="programacao-locais"></ul>
-                </div>
-              </section>
-              <section class="cartao" aria-labelledby="titulo-informacoes">
-                <div class="cartao-conteudo">
-                  <h2 class="cartao-titulo" id="titulo-informacoes">
-                    Informações do evento
-                  </h2>
-                  <dl class="evento-ficha" id="programacao-informacoes"></dl>
-                  <a class="btn-segundario" href="evento.html"
-                    >Sobre o evento</a
-                  >
-                </div>
-              </section>
-            </div>
-          </div>
+          <p class="evento-resumo" data-admin-resumo></p>
+          <div class="admin-consulta-paineis" id="admin-informacoes"></div>
         </div>
       </main>
     </div>
 
-    <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
     <div id="footer-container"></div>
-
-    <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
     <script src="assets/js/componente.js"></script>
-
-    <!--
-      Carrega o menu do organizador e marca a página atual com painel-selecionado e aria-current.
-      Mantê-lo depois de #painel-adm permite encontrar o alvo; mudar nomes de arquivos exige revisar
-      os href no fragmento.
-    -->
     <script src="assets/js/paineladm.js"></script>
-
-    <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
-
-    <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

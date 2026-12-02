@@ -1,7 +1,7 @@
 /*
  * HOME — Estilos de index.html e do modelo base,.html. Define destaque, categorias e cartões de
- * eventos sobre as classes compartilhadas. A aparência de carrossel e categoria não implementa
- * troca de slides nem filtro; essas ações precisariam de lógica própria.
+ * eventos sobre as classes compartilhadas. paginas-eventos.js controla a troca automática a cada
+ * cinco segundos e aplica os filtros de inscrição, busca e localização na home.
  */
 
 /*
@@ -53,8 +53,7 @@
 }
 
 /*
- * Alinha setas e link central em flex. .destaque-imagem define apenas um retângulo com fundo,
- * largura e altura: colocar uma imagem real exige alterar a mídia ou o background.
+ * Alinha setas e link central em flex. paginas-eventos.js preenche a capa e a legenda do evento.
  */
 .destaque-carrossel {
   /*
@@ -95,8 +94,7 @@
 }
 
 /*
- * Área do link central de destaque, hoje preenchida com uma cor sólida. A regra não implementa
- * troca de slides.
+ * Dimensões do link central que recebe a capa e a legenda do evento em destaque.
  */
 .destaque-imagem {
   /*
@@ -127,8 +125,7 @@
 }
 
 /*
- * Seta visual de navegação no destaque. O CSS define a caixa e o ícone; não existe rotina de
- * carrossel.
+ * Setas de navegação manual do carrossel, conectadas por paginas-eventos.js.
  */
 .botao-icone--carrossel {
   /* Define a largura em 50px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
@@ -143,6 +140,20 @@
    * espaço horizontal.
    */
   font-size: 28px;
+}
+
+/* Controle de pausa e posição da troca automática, ocultos quando só há um evento. */
+.destaque-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+  color: var(--texto-fundo-escuro);
+}
+
+.destaque-controles button {
+  width: auto;
 }
 
 /*
@@ -501,8 +512,7 @@
   }
 
   /*
-   * Até 850px de largura: linha com as duas setas e o destaque central. O nome da classe indica a
-   * apresentação, sem lógica de slides.
+   * Até 850px de largura: linha com as duas setas e o destaque central.
    */
   .destaque-carrossel {
     /*
@@ -518,8 +528,7 @@
   }
 
   /*
-   * Até 850px de largura: área do link central de destaque, hoje preenchida com uma cor sólida. A
-   * regra não implementa troca de slides.
+   * Até 850px de largura: área do link central que recebe a capa do evento.
    */
   .destaque-imagem {
     /*
@@ -535,8 +544,7 @@
   }
 
   /*
-   * Até 850px de largura: seta visual de navegação no destaque. O CSS define a caixa e o ícone; não
-   * existe rotina de carrossel.
+   * Até 850px de largura: dimensões das setas de navegação no destaque.
    */
   .botao-icone--carrossel {
     /* Define a largura em 35px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
