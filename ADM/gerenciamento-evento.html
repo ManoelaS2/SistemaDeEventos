@@ -4,29 +4,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Credenciamento | EAS</title>
-    <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/componentes.css" />
-    <link rel="stylesheet" href="assets/css/layout.css" />
-    <link rel="stylesheet" href="assets/css/admin.css" />
-    <link rel="stylesheet" href="assets/css/eventos.css" />
-    <link rel="stylesheet" href="assets/css/paginas/admin-consulta.css" />
+    <title>Eventos cadastrados | EAS</title>
+    <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/eventos.css" />
+    <link rel="stylesheet" href="../assets/css/paginas/admin-consulta.css" />
 
-    <script src="assets/js/tema.js"></script>
+    <script src="../assets/js/tema.js"></script>
     <!-- Mantém a verificação de acesso do painel antes de apresentar os registros. -->
-    <script src="assets/js/autenticacao.js"></script>
-    <script src="assets/js/eventos.js"></script>
-    <script src="assets/js/paginas-admin.js" defer></script>
+    <script src="../assets/js/autenticacao.js"></script>
+    <script src="../assets/js/eventos.js"></script>
+    <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
-  <body class="page-details page-admin page-credenciamento">
+  <body class="page-details page-admin page-gerenciamento-evento">
     <div id="header-container"></div>
     <div class="admin-layout">
       <div id="painel-adm"></div>
       <main
         class="admin-content"
         id="conteudo-principal"
-        data-admin-pagina="credenciamento"
+        data-admin-pagina="gerenciamento"
         aria-busy="true"
       >
         <div class="eventos-estado" data-admin-estado role="status">
@@ -36,14 +36,14 @@
         <div data-admin-conteudo hidden>
           <nav class="admin-breadcrumb" aria-label="Localização no painel">
             <ol>
-              <li><a href="index.html">Eventos</a></li>
-              <li aria-current="page">Credenciamento</li>
+              <li><a href="../index.html">Eventos</a></li>
+              <li aria-current="page">Eventos cadastrados</li>
             </ol>
           </nav>
           <header class="admin-header">
             <div>
-              <h1>Credenciamento</h1>
-              <p>Consulte os participantes e os registros de entrada no evento.</p>
+              <h1>Eventos cadastrados</h1>
+              <p>Consulte os eventos, as vagas e a programação cadastrada.</p>
             </div>
           </header>
           <p class="evento-resumo" data-admin-resumo></p>
@@ -53,8 +53,8 @@
     </div>
 
     <div id="footer-container"></div>
-    <script src="assets/js/componente.js"></script>
-    <script src="assets/js/paineladm.js"></script>
+    <script src="../assets/js/componente.js"></script>
+    <script src="../assets/js/paineladm.js"></script>
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"

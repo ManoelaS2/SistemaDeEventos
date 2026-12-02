@@ -17,12 +17,12 @@
   if (!painel) return;
 
   /*
-   * Busca o fragmento por um caminho relativo à página aberta, verifica sucesso HTTP e insere seu
-   * HTML conhecido. Mover páginas para outra pasta exige revisar esse caminho e os href do
-   * fragmento. Erros rejeitam a função e não são capturados neste arquivo; nesse caso o menu não é
+   * Busca o fragmento a partir da raiz do projeto, verifica sucesso HTTP e insere seu HTML
+   * conhecido. Erros rejeitam a função e não são capturados neste arquivo; nesse caso o menu não é
    * montado.
    */
-  const resposta = await fetch("includes/painel-adm.html");
+  const raiz = new URL("../../", document.currentScript.src);
+  const resposta = await fetch(new URL("includes/painel-adm.html", raiz));
   /*
    * Interrompe em status HTTP sem sucesso, como 404. fetch resolve mesmo nesses casos; sem o teste,
    * uma resposta de erro poderia ser tratada como menu.
@@ -33,6 +33,9 @@
    * textContent exibiria as tags em vez de links navegáveis.
    */
   painel.innerHTML = await resposta.text();
+  painel.querySelectorAll("a[href]").forEach((link) => {
+    link.href = new URL(link.getAttribute("href"), raiz).href;
+  });
 
   /*
    * A autorização começa no head e pode depender de um fetch ao JSON. pronta é a Promise

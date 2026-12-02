@@ -4,29 +4,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atividades do evento | EAS</title>
-    <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/componentes.css" />
-    <link rel="stylesheet" href="assets/css/layout.css" />
-    <link rel="stylesheet" href="assets/css/admin.css" />
-    <link rel="stylesheet" href="assets/css/eventos.css" />
-    <link rel="stylesheet" href="assets/css/paginas/admin-consulta.css" />
+    <title>Equipe do evento | EAS</title>
+    <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/eventos.css" />
+    <link rel="stylesheet" href="../assets/css/paginas/admin-consulta.css" />
 
-    <script src="assets/js/tema.js"></script>
+    <script src="../assets/js/tema.js"></script>
     <!-- Mantém a verificação de acesso do painel antes de apresentar os registros. -->
-    <script src="assets/js/autenticacao.js"></script>
-    <script src="assets/js/eventos.js"></script>
-    <script src="assets/js/paginas-admin.js" defer></script>
+    <script src="../assets/js/autenticacao.js"></script>
+    <script src="../assets/js/eventos.js"></script>
+    <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
-  <body class="page-details page-admin page-adicionar-atividade">
+  <body class="page-details page-admin page-gerenciamento-equipe">
     <div id="header-container"></div>
     <div class="admin-layout">
       <div id="painel-adm"></div>
       <main
         class="admin-content"
         id="conteudo-principal"
-        data-admin-pagina="atividades"
+        data-admin-pagina="equipe"
         aria-busy="true"
       >
         <div class="eventos-estado" data-admin-estado role="status">
@@ -36,14 +36,14 @@
         <div data-admin-conteudo hidden>
           <nav class="admin-breadcrumb" aria-label="Localização no painel">
             <ol>
-              <li><a href="index.html">Eventos</a></li>
-              <li aria-current="page">Atividades do evento</li>
+              <li><a href="../index.html">Eventos</a></li>
+              <li aria-current="page">Equipe do evento</li>
             </ol>
           </nav>
           <header class="admin-header">
             <div>
-              <h1>Atividades do evento</h1>
-              <p>Consulte as atividades, os horários e os palestrantes cadastrados.</p>
+              <h1>Equipe do evento</h1>
+              <p>Consulte os integrantes, as funções e os certificados da equipe.</p>
             </div>
           </header>
           <p class="evento-resumo" data-admin-resumo></p>
@@ -53,8 +53,8 @@
     </div>
 
     <div id="footer-container"></div>
-    <script src="assets/js/componente.js"></script>
-    <script src="assets/js/paineladm.js"></script>
+    <script src="../assets/js/componente.js"></script>
+    <script src="../assets/js/paineladm.js"></script>
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"

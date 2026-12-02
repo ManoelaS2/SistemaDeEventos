@@ -22,24 +22,24 @@
       um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
       mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
     -->
-    <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/componentes.css" />
-    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
 
     <!--
       Ajustes de verificar-codigo.css sobre os estilos compartilhados. Retirar esta inclusão faz a
       tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
       conferir o seletor correspondente no CSS.
     -->
-    <link rel="stylesheet" href="assets/css/paginas/verificar-codigo.css" />
+    <link rel="stylesheet" href="../assets/css/paginas/verificar-codigo.css" />
 
     <!--
       Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
       sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
       repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
-    <script src="assets/js/tema.js"></script>
+    <script src="../assets/js/tema.js"></script>
     <!--
       AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
       a conferência de acesso antes de os controles da tela serem apresentados.
@@ -52,7 +52,7 @@
       Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
       pertencem ao protótipo no navegador e não substituem autorização em um servidor.
     -->
-    <script src="assets/js/autenticacao.js"></script>
+    <script src="../assets/js/autenticacao.js"></script>
   </head>
 
   <!--
@@ -92,7 +92,7 @@
         <form
           class="formulario-acesso formulario-acesso--centralizado"
           id="form-verificar-codigo"
-          action="index.html"
+          action="../index.html"
         >
 
           <!--
@@ -174,7 +174,7 @@
 
         <p class="texto-auxiliar suporte-acesso">
           Ainda precisa de ajuda?
-          <a href="informacoes.html#contato">Fale conosco</a>
+          <a href="../informacoes.html#contato">Fale conosco</a>
         </p>
         <p class="texto-prototipo">
           Protótipo: o código não é validado nesta versão.
@@ -194,7 +194,7 @@
       fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
       procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
-    <script src="assets/js/componente.js"></script>
+    <script src="../assets/js/componente.js"></script>
 
     <!--
       Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem

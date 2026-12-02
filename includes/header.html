@@ -1,8 +1,7 @@
 <!--
   CABEÇALHO COMPARTILHADO — Fragmento inserido por componente.js em #header-container. Não é um
-  documento completo: usa as folhas e a biblioteca de ícones da página hospedeira. Seus caminhos são
-  resolvidos a partir da página que o recebeu; mover páginas para outra pasta exige revisar esses
-  destinos.
+  documento completo: usa as folhas e a biblioteca de ícones da página hospedeira. componente.js
+  resolve seus caminhos a partir da raiz do projeto para compartilhá-lo entre as pastas das páginas.
 -->
 
 <!--
@@ -59,7 +58,7 @@
         mantém este elemento oculto. O href inicial aponta a uma página existente, mas não decide
         qual perfil terá acesso: a decisão utiliza as permissões lidas para a sessão.
       -->
-      <a href="gerenciamento-evento.html" data-painel-evento hidden>
+      <a href="ADM/gerenciamento-evento.html" data-painel-evento hidden>
         <ion-icon name="grid-outline" aria-hidden="true"></ion-icon>
         Painel do evento
       </a>
@@ -83,7 +82,7 @@
         replace para abrir login.html. O arquivo de contas, o tema e a localização são preservados.
         data-autenticado oculta o atalho quando não há sessão identificada nesta página.
       -->
-      <a href="login.html" data-autenticado data-sair hidden>
+      <a href="login/login.html" data-autenticado data-sair hidden>
         <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
         Sair
       </a>
@@ -93,11 +92,11 @@
         data-visitante é o inverso de data-autenticado: atualizarInterface aplica hidden a estes
         links ao reconhecer uma conta, sem remover os documentos ou alterar seus formulários.
       -->
-      <a href="cadastro.html" data-visitante>
+      <a href="login/cadastro.html" data-visitante>
         <ion-icon name="add-outline"></ion-icon>
         Criar conta
       </a>
-      <a href="login.html" data-visitante>
+      <a href="login/login.html" data-visitante>
         <ion-icon name="log-in-outline"></ion-icon>
         Entrar
       </a>

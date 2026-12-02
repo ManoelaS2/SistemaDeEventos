@@ -47,7 +47,7 @@
 
   /*
    * Mapa de autorização das telas existentes, usado também no acesso direto pela URL.
-   * A chave é o nome exato do HTML e o valor é uma permissão do mapa PERFIS.
+   * A chave é o caminho do HTML a partir da raiz do projeto e o valor é uma permissão do mapa PERFIS.
    * Páginas ausentes deste mapa, como login, cadastro e informações, são públicas.
    * editar-atividade-evento.html edita a inscrição do participante e por isso exige
    * usuario; a administração do evento exige eventos. A programação é uma consulta
@@ -59,14 +59,14 @@
     "editar-atividade-evento.html": "usuario",
     "gerenciamento-conta.html": "usuario",
     "certificados.html": "usuario",
-    "programacao-evento.html": "usuario",
-    "criar-evento.html": "eventos",
-    "gerenciamento-evento.html": "eventos",
-    "gerenciamento-equipe.html": "eventos",
-    "adicionar-atividade.html": "eventos",
-    "cadastrar-palestrante.html": "eventos",
-    "frequencia.html": "frequencia",
-    "credenciamento.html": "credenciamento",
+    "ADM/programacao-evento.html": "usuario",
+    "ADM/criar-evento.html": "eventos",
+    "ADM/gerenciamento-evento.html": "eventos",
+    "ADM/gerenciamento-equipe.html": "eventos",
+    "ADM/adicionar-atividade.html": "eventos",
+    "ADM/cadastrar-palestrante.html": "eventos",
+    "ADM/frequencia.html": "frequencia",
+    "ADM/credenciamento.html": "credenciamento",
   });
 
   /*
@@ -75,10 +75,10 @@
    * senha, CPF, perfil ou lista de permissões armazenados na sessão desta aplicação.
    */
   const CHAVE_SESSAO = "eas-sessao";
-  // A pasta da página vira a base dos fetch e redirecionamentos, inclusive em uma subpasta do site.
-  const raiz = new URL("./", window.location.href);
-  // pathname exclui consulta e fragmento; a última parte identifica o HTML, ou a home na raiz.
-  const paginaAtual = window.location.pathname.split("/").pop() || "index.html";
+  // A localização deste script mantém a mesma raiz nas páginas públicas, em ADM e em login.
+  const raiz = new URL("../../", document.currentScript.src);
+  // Preserva a subpasta do HTML para conferir permissões e retornar à página após o login.
+  const paginaAtual = window.location.pathname.slice(raiz.pathname.length) || "index.html";
   // undefined significa página pública; uma chave de permissão ativa a verificação de acesso.
   const permissaoAtual = PAGINAS[paginaAtual];
   // Depois da validação, contém somente id, nome e perfil; null representa um visitante.
@@ -111,8 +111,8 @@
    * Não navega por si só; o chamador constrói a URL e decide entre assign e replace.
    */
   function paginaInicial() {
-    if (usuarioAtual?.perfil === "administrador") return "gerenciamento-evento.html";
-    if (usuarioAtual?.perfil === "colaborador") return "frequencia.html";
+    if (usuarioAtual?.perfil === "administrador") return "ADM/gerenciamento-evento.html";
+    if (usuarioAtual?.perfil === "colaborador") return "ADM/frequencia.html";
     return "index.html";
   }
 
@@ -205,7 +205,7 @@
    * O parâmetro retorno é apenas uma intenção; destinoAposLogin ainda confere se pode utilizá-lo.
    */
   function solicitarLogin(erro) {
-    const destino = new URL("login.html", raiz);
+    const destino = new URL("login/login.html", raiz);
     destino.searchParams.set("retorno", paginaAtual + location.search + location.hash);
     if (erro) destino.searchParams.set("erro", erro);
     window.location.replace(destino.href);
@@ -433,7 +433,7 @@
     // Cabeçalho e trilha administrativa podem conter o mesmo atalho por perfil.
     conteiner.querySelectorAll("[data-painel-evento]").forEach((painel) => {
       painel.hidden = !temPermissao("frequencia");
-      painel.href = paginaInicial();
+      painel.href = new URL(paginaInicial(), raiz).href;
     });
     // title complementa Minha conta com nome e perfil; atribuição textual não interpreta HTML do JSON.
     const conta = conteiner.querySelector("[data-conta-usuario]");
@@ -496,7 +496,7 @@
       // Sem armazenamento disponível, a próxima página também não restaura a sessão.
     }
     usuarioAtual = null;
-    window.location.replace(new URL("login.html", raiz).href);
+    window.location.replace(new URL("login/login.html", raiz).href);
   });
 
   /*

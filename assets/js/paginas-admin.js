@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const E = window.EASEventos;
+  const raizProjeto = new URL("../../", document.currentScript.src);
   const raiz = document.querySelector("[data-admin-pagina]");
   if (!raiz) return;
   const tipo = raiz.dataset.adminPagina;
@@ -250,7 +251,7 @@
   }
 
   async function carregarRegistros() {
-    const resposta = await fetch(new URL("assets/dados/administracao.json", window.location.href), { cache: "no-store" });
+    const resposta = await fetch(new URL("assets/dados/administracao.json", raizProjeto), { cache: "no-store" });
     if (!resposta.ok) throw new Error("Não foi possível carregar os registros administrativos.");
     const dados = await resposta.json();
     if (!Array.isArray(dados.eventos)) throw new Error("Os registros administrativos estão em um formato inválido.");

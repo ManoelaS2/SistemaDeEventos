@@ -6,9 +6,11 @@
  * paginas-eventos.js usa a localização para filtrar os eventos; os formulários continuam demonstrativos.
  */
 
+const raizComponentes = new URL("../../", document.currentScript.src);
+
 /*
  * Busca um fragmento e insere sua marcação no elemento de destino. id é o ID sem #; arquivo é um
- * caminho relativo à página aberta. A ausência do contêiner encerra a função sem requisição.
+ * caminho relativo à raiz do projeto. A ausência do contêiner encerra a função sem requisição.
  * Alterar o caminho muda o arquivo buscado; sem testar resposta.ok, até uma página de erro HTTP
  * poderia ser inserida. innerHTML interpreta o fragmento como HTML, por isso o conteúdo usado aqui
  * é o arquivo conhecido do projeto.
@@ -29,7 +31,7 @@ async function carregarComponente(id, arquivo) {
    * Envia a requisição do fragmento e aguarda a resposta HTTP. Mudar arquivo altera o recurso
    * buscado; await suspende esta função sem bloquear a interface inteira.
    */
-  const resposta = await fetch(arquivo);
+  const resposta = await fetch(new URL(arquivo, raizComponentes));
   /*
    * Recusa respostas HTTP sem sucesso, como 404. fetch não rejeita esses status sozinho; retirar
    * esta condição pode inserir a página de erro no lugar do componente.
@@ -41,6 +43,16 @@ async function carregarComponente(id, arquivo) {
    * controles.
    */
   destino.innerHTML = await resposta.text();
+
+  // Os fragmentos compartilham os mesmos destinos, inclusive quando montados em ADM ou login.
+  destino.querySelectorAll("[href], [src], [action]").forEach((elemento) => {
+    for (const atributo of ["href", "src", "action"]) {
+      const caminho = elemento.getAttribute(atributo);
+      if (caminho && !/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(caminho)) {
+        elemento.setAttribute(atributo, new URL(caminho, raizComponentes).href);
+      }
+    }
+  });
 
   /*
    * A inserção de HTML acima não reaplica automaticamente as permissões. Aguarda a Promise
