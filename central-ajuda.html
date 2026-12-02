@@ -42,11 +42,25 @@
       repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
+    <!--
+      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+      a conferência de acesso antes de os controles da tela serem apresentados.
+      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+      novamente nos registros de assets/dados/usuarios.json ao navegar.
+      A central de ajuda permanece pública, inclusive para visitantes sem sessão.
+      A sessão, quando existir, serve somente para ajustar a navegação e a identificação da conta.
+      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+    -->
+    <script src="assets/js/autenticacao.js"></script>
   </head>
 
   <!--
-    page-details controla os links do cabeçalho e page-ajuda identifica a tela. A interação de abrir
-    respostas depende de details/summary, sem JavaScript específico.
+    page-details preserva o contexto visual compartilhado e page-ajuda identifica esta tela.
+    Os atalhos do cabeçalho são ajustados pela sessão em autenticacao.js, sem exigir login para
+    ler a ajuda. A abertura das respostas depende de details/summary, sem JavaScript específico.
   -->
   <body class="page-details page-ajuda">
 

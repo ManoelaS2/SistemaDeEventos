@@ -41,6 +41,19 @@
       repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
+    <!--
+      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+      a conferência de acesso antes de os controles da tela serem apresentados.
+      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+      novamente nos registros de assets/dados/usuarios.json ao navegar.
+      Esta tela exige a permissão eventos, disponível somente ao administrador.
+      Os membros exibidos são exemplos e não são adicionados ou removidos do JSON de usuários.
+      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+    -->
+    <script src="assets/js/autenticacao.js"></script>
   </head>
 
   <body>
@@ -171,8 +184,8 @@
 
       <!--
         Resumo de responsabilidades por função, independente dos membros da tabela. Trocar o nome ou
-        a descrição aqui não modifica permissões efetivas, pois não há controle de acesso
-        implementado.
+        a descrição aqui não modifica permissões efetivas. O controle do login consulta o perfil
+        de usuarios.json e o mapa PERFIS de autenticacao.js, não os textos desta demonstração.
       -->
       <div class="funcoes">
         <h3>Funções e acessos</h3>

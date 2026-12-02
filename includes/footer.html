@@ -111,10 +111,12 @@
 </dialog>
 
 <!--
-  Termos do protótipo exibidos em modal. Apesar da referência textual a dados neste navegador, os
-  scripts de conta e frequência mantêm exemplos apenas em memória; só tema e localização são
-  persistidos em localStorage. Editar este conteúdo não implementa armazenamento nem sincroniza
-  informacoes.html.
+  Termos ilustrativos do protótipo, exibidos no modal já existente. Este texto não é montado
+  automaticamente a partir dos dados do login: editar o fragmento não sincroniza informacoes.html.
+  A persistência de cada parte tem uma responsabilidade distinta: usuarios.json contém as contas
+  predefinidas no projeto; sessionStorage guarda apenas usuarioId para reconhecer a aba; tema e
+  localização usam localStorage; conta e frequência demonstram alterações em memória da página.
+  Nenhuma ação de abrir ou fechar este diálogo grava, exclui ou atualiza os usuários do JSON.
 -->
 <dialog class="modal" id="modal-termos" aria-labelledby="modal-termos-titulo">
 

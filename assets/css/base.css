@@ -5,6 +5,50 @@
  */
 
 /*
+ * RESPEITO AO ATRIBUTO HIDDEN: autenticacao.js alterna esse atributo nos atalhos e avisos,
+ * e outros componentes o utilizam em estados temporários. A regra mantém os elementos
+ * fora do layout e da navegação por teclado. !important vence declarações normais de
+ * display dos componentes, como flex ou inline-flex, que poderiam reapresentar um controle.
+ * Não realiza autorização por si só: apenas apresenta o estado decidido pelo JavaScript.
+ */
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * OCULTAÇÃO DURANTE A CONSULTA: o script no head define data-acesso="verificando" antes
+ * de o body ser montado nas telas protegidas. visibility oculta seu conteúdo e preserva
+ * o espaço do layout; o seletor deixa de valer quando o script define acesso="liberado".
+ * Em uma recusa, a navegação segue para o login ou para a área do perfil. A regra não
+ * altera o conteúdo dos arquivos nem impede que sejam baixados em um projeto estático.
+ */
+html[data-acesso="verificando"] body {
+  visibility: hidden;
+}
+
+/*
+ * AVISO DE PERMISSÃO: estiliza #acesso-estado, incluído no cabeçalho compartilhado.
+ * A região começa com hidden e só recebe texto quando a URL contém acesso=negado.
+ * As cores usam variáveis do tema para manter o contraste nos modos claro e escuro.
+ */
+.acesso-mensagem {
+  /* Centraliza a caixa de largura limitada e separa o aviso do cabeçalho e do conteúdo. */
+  margin: 16px auto;
+  /* Reserva uma área interna para que texto e borda não fiquem encostados. */
+  padding: 12px 18px;
+  /* Limita a 1120px no desktop e mantém 18px de folga em cada lateral das telas menores. */
+  width: min(1120px, calc(100% - 36px));
+  /* Reutiliza a cor principal da paleta, em vez de fixar uma cor válida para um único tema. */
+  color: var(--texto-principal);
+  /* O fundo acompanha a página; o destaque visual é dado principalmente pela borda. */
+  background: var(--fundo-pagina);
+  /* currentColor faz o contorno acompanhar a mesma cor calculada para o texto. */
+  border: 1px solid currentColor;
+  /* Suaviza os cantos sem modificar as dimensões ou o estado de acesso da região. */
+  border-radius: 8px;
+}
+
+/*
  * Inclui padding e borda na largura e na altura declaradas, também nos pseudoelementos. Trocar
  * border-box por content-box aumenta o tamanho externo de campos e cartões e pode provocar
  * transbordamento nas grades.

@@ -1,6 +1,6 @@
 /*
- * LOGIN — Ajustes exclusivos de login.html sobre .cartao--acesso e .campo-linha. O formulário atual
- * não tem listener de autenticação; mudar o visual do botão Entrar não cria uma sessão.
+ * LOGIN — Ajustes exclusivos de login.html sobre .cartao--acesso e .campo-linha.
+ * autenticacao.js cuida da sessão e das mensagens, preservando a apresentação desta tela.
  */
 
 /*
@@ -129,6 +129,97 @@
    * centraliza a caixa; com largura total pode não haver espaço para distribuir.
    */
   margin-inline: auto;
+}
+
+/*
+ * BOTÃO DO POPUP: altera somente a distribuição do atalho de demonstração dentro do cartão.
+ * Cores, bordas, foco e dimensões gerais continuam na classe compartilhada btn-segundario.
+ * Estas regras não enviam o formulário; type="button" no HTML define essa separação de ações.
+ */
+.page-login .botao-logins-demo {
+  /* Coloca o atalho em uma linha própria após o formulário, antes do separador "ou". */
+  display: block;
+  /* Usa a largura do conteúdo do cartão, acompanhando também sua redução no celular. */
+  width: 100%;
+  /* Afasta o atalho do botão Entrar ou da mensagem de retorno eventualmente exibida acima. */
+  margin-top: 18px;
+}
+
+/*
+ * JANELA DE DEMONSTRAÇÃO: reaproveita fundo, sombra, animação e backdrop de .modal.
+ * O prefixo page-login impede que os ajustes atinjam os diálogos das demais telas.
+ * A abertura continua dependendo de showModal em login-demonstracao.js.
+ */
+.page-login .modal-logins-demo {
+  /* Limita o popup a 560px, usando no máximo 92% da janela em dispositivos estreitos. */
+  width: min(560px, 92vw);
+  /* Mantém 32px de folga vertical em relação à altura disponível da janela do navegador. */
+  max-height: calc(100vh - 32px);
+  /* Substitui o recorte de .modal por rolagem quando a lista excede a altura máxima. */
+  overflow-y: auto;
+}
+
+/*
+ * Reduz somente o título deste diálogo, deixando espaço para o X no cabeçalho colorido.
+ * 1.25rem respeita o tamanho de fonte configurado pelo usuário e corresponde a 20px na base de 16px.
+ */
+.page-login .modal-logins-demo .modal-titulo {
+  font-size: 1.25rem;
+}
+
+/* Espaçamento vertical de cada seção; os perfis continuam empilhados em uma única coluna. */
+.page-login .login-demo-conta {
+  /* Reserva 16px acima/abaixo sem acrescentar recuo lateral aos dados da conta. */
+  padding: 16px 0;
+}
+
+/* O combinador + aplica o divisor apenas a uma conta que venha imediatamente após outra. */
+.page-login .login-demo-conta + .login-demo-conta {
+  /* A primeira conta não recebe linha superior; a variável adapta os divisores ao tema ativo. */
+  border-top: 1px solid var(--borda-padrao);
+}
+
+/* Os títulos h3 identificam os perfis sem competir visualmente com o h2 do cabeçalho do modal. */
+.page-login .login-demo-conta h3 {
+  /* Remove a margem nativa e mantém 12px até a lista de credenciais daquele perfil. */
+  margin: 0 0 12px;
+  /* Usa o tamanho-base da fonte, preservando as preferências de leitura do navegador. */
+  font-size: 1rem;
+}
+
+/* dl representa pares de rótulo e valor: Login/E-mail e Senha/Valor, definidos com dt e dd. */
+.page-login .login-demo-conta dl {
+  /* Evita somar o espaçamento padrão da lista ao recuo já definido pela seção da conta. */
+  margin: 0;
+}
+
+/* Cada div agrupa um par de termos, mantendo alinhamento idêntico nas três contas. */
+.page-login .login-demo-conta dl > div {
+  /* Separa rótulo e valor em colunas sem precisar usar uma tabela para estes dados curtos. */
+  display: grid;
+  /* A coluna do rótulo tem 52px; minmax permite ao valor encolher sem forçar a largura do popup. */
+  grid-template-columns: 52px minmax(0, 1fr);
+  /* Mantém uma distância de leitura entre o rótulo e o início da credencial. */
+  gap: 12px;
+  /* Separa cada linha da anterior, inclusive o primeiro par em relação ao título do perfil. */
+  margin-top: 8px;
+}
+
+/* Reforça os rótulos Login e Senha sem alterar os valores apresentados ao lado. */
+.page-login .login-demo-conta dt {
+  font-weight: 600;
+}
+
+/* O valor usa a segunda coluna da grade; remove-se o recuo padrão de dd no navegador. */
+.page-login .login-demo-conta dd {
+  margin: 0;
+  /* Permite quebrar e-mails compridos em qualquer ponto caso a largura disponível seja insuficiente. */
+  overflow-wrap: anywhere;
+}
+
+/* Mantém as credenciais monoespaçadas legíveis; o texto pode ser selecionado e copiado normalmente. */
+.page-login .login-demo-conta code {
+  font-size: 1rem;
 }
 
 /*

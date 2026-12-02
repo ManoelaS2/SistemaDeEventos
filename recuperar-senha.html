@@ -40,11 +40,25 @@
       repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
+    <!--
+      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+      a conferência de acesso antes de os controles da tela serem apresentados.
+      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+      novamente nos registros de assets/dados/usuarios.json ao navegar.
+      Esta tela permanece pública e estática: seu envio não redefine senhas no JSON.
+      O fluxo ilustrativo de recuperação é preservado e não cria uma sessão autenticada.
+      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+    -->
+    <script src="assets/js/autenticacao.js"></script>
   </head>
 
   <!--
-    page-acesso controla os links de acesso; page-recuperar-senha aplica medidas e espaçamentos
-    próprios. Renomear as classes exige acompanhar os seletores do CSS.
+    page-acesso preserva o contexto das telas de acesso; page-recuperar-senha aplica medidas e
+    espaçamentos próprios. A navegação do cabeçalho é ajustada pela sessão, e o formulário de
+    recuperação continua demonstrativo. Renomear as classes exige conferir os seletores do CSS.
   -->
   <body class="page-acesso page-recuperar-senha">
 

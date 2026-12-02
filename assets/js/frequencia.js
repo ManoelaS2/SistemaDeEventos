@@ -3,6 +3,13 @@
  * tabela, valida presenças, inclui participantes rápidos e pinta uma ilustração semelhante a QR.
  * Não carrega nem grava presença em servidor ou localStorage; recarregar reinicia os exemplos. Os
  * IDs de tabela, mensagem, contadores, canvas e botões precisam acompanhar as consultas abaixo.
+ *
+ * Relação com o login: autenticacao.js, carregado no head de frequencia.html, verifica
+ * a permissão frequencia antes de liberar visualmente a página para administrador ou
+ * colaborador. Este arquivo continua responsável somente pela demonstração de presença.
+ * A lista participantes abaixo não é o cadastro de contas de assets/dados/usuarios.json;
+ * incluir uma pessoa pela inscrição rápida não cria login, senha ou perfil de acesso.
+ * O carregamento do script não recalcula os totais a partir das contas autenticadas.
  */
 
 /*
@@ -36,7 +43,7 @@ const participantes = [
    * Outro exemplo já presente. Os três objetos têm o mesmo formato; acrescentar campos não cria
    * automaticamente novas colunas.
    */
-  { nome: "Cidadão", email: "cidadao@email.com", status: "presente" }
+  { nome: "Cidadão", email: "cidadao@email.com", status: "presente" },
 ];
 
 /*
@@ -60,7 +67,7 @@ const totais = {
    * Quantidade inicial de ausências. Validar uma pendência subtrai uma; a inscrição rápida não
    * altera ausentes.
    */
-  ausentes: 34
+  ausentes: 34,
 };
 
 /*
@@ -80,8 +87,7 @@ function desenharTabela() {
    * Percorre todos os objetos na ordem do array. p referencia a pessoa desta linha; mudar a ordem
    * da lista muda a ordem da tabela.
    */
-  participantes.forEach(function(p) {
-
+  participantes.forEach(function (p) {
     /*
      * Cria a linha tr ainda fora do documento. Ela só aparece depois de ser anexada ao tbody ao fim
      * desta repetição.
@@ -116,7 +122,8 @@ function desenharTabela() {
      * qualquer outro vira Pendente. Adicionar estados exige ampliar esta decisão e os estilos em
      * frequencia.css.
      */
-    etiqueta.className = p.status === "presente" ? "etiqueta" : "etiqueta freq-pendente";
+    etiqueta.className =
+      p.status === "presente" ? "etiqueta" : "etiqueta freq-pendente";
     /*
      * Escolhe o rótulo correspondente ao mesmo teste de status usado nas classes. Acrescentar outro
      * estado exige atualizar texto, classe e ações em conjunto.
@@ -163,7 +170,7 @@ function desenharTabela() {
        * Registra a validação somente no botão pendente desta linha. A função de clique mantém
        * acesso ao objeto p criado na repetição atual.
        */
-      botaoAcao.addEventListener("click", function() {
+      botaoAcao.addEventListener("click", function () {
         /*
          * Encaminha exatamente a pessoa desta linha para a rotina comum. Substituir p por outro
          * objeto poderia validar a pessoa errada.
@@ -229,7 +236,6 @@ function validarParticipante(p) {
    * incrementos outra vez à mesma pessoa.
    */
   if (p.status === "presente") {
-
     /*
      * Informa que a presença já existia. O texto é o único resultado deste ramo; não altera lista
      * nem indicadores.
@@ -280,7 +286,7 @@ function validarParticipante(p) {
  * recusado para não corresponder a qualquer pessoa. O campo não está ligado a submit nem possui
  * listener de Enter; a validação manual depende deste botão.
  */
-document.getElementById("btn-validar").addEventListener("click", function() {
+document.getElementById("btn-validar").addEventListener("click", function () {
   /*
    * Lê a entrada de busca manual no momento do clique. Alterar seu ID exige acompanhar label for e
    * esta consulta.
@@ -313,17 +319,19 @@ document.getElementById("btn-validar").addEventListener("click", function() {
    * exige correspondência completa; manter find significa que só a primeira pessoa encontrada será
    * validada.
    */
-  const encontrado = participantes.find(function(p) {
+  const encontrado = participantes.find(function (p) {
     /*
      * A função de find precisa retornar um booleano para cada pessoa. A primeira parte compara um
      * trecho do nome; || permite também um e-mail correspondente.
      */
-    return p.nome.toLowerCase().includes(termo) ||
+    return (
+      p.nome.toLowerCase().includes(termo) ||
       /*
        * Segunda alternativa da mesma expressão retornada: compara um trecho do e-mail, também em
        * minúsculas. Não é uma busca adicional depois de encontrar uma pessoa.
        */
-      p.email.toLowerCase().includes(termo);
+      p.email.toLowerCase().includes(termo)
+    );
   });
 
   /*
@@ -350,8 +358,7 @@ document.getElementById("btn-validar").addEventListener("click", function() {
  * espaços ainda passa pelo teste !nome e vira nome vazio após trim(). Adicionar uma checagem do
  * texto aparado mudaria esse comportamento.
  */
-document.getElementById("btn-rapida").addEventListener("click", function() {
-
+document.getElementById("btn-rapida").addEventListener("click", function () {
   /*
    * Abre o prompt nativo e recebe uma string, ou null se o usuário cancelar. O diálogo pausa esta
    * interação até uma resposta.
@@ -383,7 +390,7 @@ document.getElementById("btn-rapida").addEventListener("click", function() {
      * Já inclui a nova pessoa como presente. Trocar para pendente exigiria rever os incrementos
      * seguintes, que hoje somam uma presença.
      */
-    status: "presente"
+    status: "presente",
   });
   /*
    * Acrescenta a nova pessoa ao indicador de inscritos. O array já recebeu o objeto pela chamada
@@ -476,7 +483,12 @@ function desenharOlho(coluna, linha) {
    * Pinta o interior de 5x5 células deslocado uma célula para dentro, deixando uma borda preta ao
    * redor.
    */
-  pincel.fillRect((coluna + 1) * tamanho, (linha + 1) * tamanho, 5 * tamanho, 5 * tamanho);
+  pincel.fillRect(
+    (coluna + 1) * tamanho,
+    (linha + 1) * tamanho,
+    5 * tamanho,
+    5 * tamanho,
+  );
 
   /*
    * Retoma preto para o núcleo do marcador. A escolha de cor permanece ativa até outra atribuição a
@@ -487,7 +499,12 @@ function desenharOlho(coluna, linha) {
    * Pinta o núcleo de 3x3 células, deslocado duas células a partir do início. Alterar o
    * deslocamento quebra a centralização do desenho.
    */
-  pincel.fillRect((coluna + 2) * tamanho, (linha + 2) * tamanho, 3 * tamanho, 3 * tamanho);
+  pincel.fillRect(
+    (coluna + 2) * tamanho,
+    (linha + 2) * tamanho,
+    3 * tamanho,
+    3 * tamanho,
+  );
 }
 
 /*
@@ -526,7 +543,6 @@ function estaNoCanto(coluna, linha) {
  * resultado é somente uma ilustração e não deve ser tratado como QR válido.
  */
 function gerarQrCode() {
-
   /*
    * Escolhe branco para apagar a versão anterior da ilustração. Não representa uma informação
    * codificada.

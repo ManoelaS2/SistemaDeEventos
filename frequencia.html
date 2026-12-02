@@ -33,11 +33,25 @@
     seletor correspondente no CSS.
   -->
   <link rel="stylesheet" href="assets/css/paginas/frequencia.css">
+  <!--
+    AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+    a conferência de acesso antes de os controles da tela serem apresentados.
+    A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+    novamente nos registros de assets/dados/usuarios.json ao navegar.
+    Esta tela exige frequencia, concedida ao administrador e ao colaborador.
+    O script de frequência continua usando participantes em memória; o login não grava presenças no JSON.
+    Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+    um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+    Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+    pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+  -->
+  <script src="assets/js/autenticacao.js"></script>
 </head>
 
 <!--
-  page-details controla os links do cabeçalho. A grade .freq-pagina separa menu e conteúdo; o script
-  de frequência precisa ser carregado depois de tabela, botões, mensagem e canvas.
+  page-details preserva o contexto visual compartilhado; a grade .freq-pagina separa menu e conteúdo.
+  autenticacao.js exige frequencia e ajusta o cabeçalho para a sessão do administrador ou colaborador.
+  frequencia.js deve permanecer depois de tabela, botões, mensagem e canvas para encontrar seus alvos.
 -->
 <body class="page-details">
 

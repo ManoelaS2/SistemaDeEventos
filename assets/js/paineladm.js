@@ -1,7 +1,7 @@
 /*
  * MENU DO ORGANIZADOR — A função assíncrona imediata carrega includes/painel-adm.html e destaca o
  * destino atual. É usada no fim do body das telas administrativas. Seus nomes ficam isolados; este
- * menu fornece navegação e não verifica autenticação, permissões ou dados de eventos.
+ * menu fornece navegação; autenticacao.js confere a sessão e filtra os acessos por perfil.
  */
 
 (async () => {
@@ -34,6 +34,22 @@
    * textContent exibiria as tags em vez de links navegáveis.
    */
   painel.innerHTML = await resposta.text();
+
+  /*
+   * A autorização começa no head e pode depender de um fetch ao JSON. pronta é a Promise
+   * dessa decisão, não um booleano que sinaliza a permissão. Aguardá-la evita atualizar
+   * o menu antes de o perfil ter sido restaurado. Os grupos do fragmento começam com
+   * hidden para que os atalhos restritos não apareçam durante essa espera.
+   */
+  await window.EASAutenticacao.pronta;
+  /*
+   * Lê data-permissao de cada grupo e mantém ocultos os que o perfil não possui.
+   * O colaborador recebe Frequência, Programação e Credenciamento; o administrador
+   * recebe todos os grupos; o usuário comum pode consultar somente Programação aqui.
+   * Também adapta o título do painel. A marcação permanece no DOM para reutilização,
+   * e o destaque da página atual continua sendo aplicado pelo laço abaixo.
+   */
+  window.EASAutenticacao.atualizarInterface(painel);
 
   /*
    * Extrai apenas o nome do arquivo atual, ignorando query e hash. A comparação seguinte espera

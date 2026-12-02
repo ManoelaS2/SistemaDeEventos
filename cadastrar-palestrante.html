@@ -47,6 +47,19 @@
       cabeçalho para atualizar o botão inserido depois.
     -->
     <script src="assets/js/tema.js" defer></script>
+    <!--
+      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+      a conferência de acesso antes de os controles da tela serem apresentados.
+      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+      novamente nos registros de assets/dados/usuarios.json ao navegar.
+      Esta tela exige a permissão eventos, disponível somente ao administrador.
+      Os dados deste formulário continuam demonstrativos e não criam uma conta no JSON de usuários.
+      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+    -->
+    <script src="assets/js/autenticacao.js"></script>
   </head>
 
   <!--

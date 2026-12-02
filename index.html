@@ -40,11 +40,25 @@
     repetir a inclusão cria listeners adicionais para o mesmo clique.
   -->
   <script src="assets/js/tema.js"></script>
+  <!--
+    AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+    a conferência de acesso antes de os controles da tela serem apresentados.
+    A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+    novamente nos registros de assets/dados/usuarios.json ao navegar.
+    A página inicial permanece pública e permite consultar os eventos sem sessão.
+    Após o login, ela também é a área inicial do usuário comum e pode mostrar um aviso de acesso negado.
+    Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+    um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+    Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+    pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+  -->
+  <script src="assets/js/autenticacao.js"></script>
 </head>
 
 <!--
-  page-home exibe os atalhos home-only de includes/header.html. Renomear essa classe exige atualizar
-  layout.css; ela representa o contexto visual da home e não um usuário autenticado.
+  page-home identifica o contexto visual da página inicial e permanece independente da sessão.
+  Os atalhos de includes/header.html usam marcadores data-permissao/data-autenticado/data-visitante
+  e são ajustados por autenticacao.js. A classe do body não identifica um usuário autenticado.
 -->
 <body class="page-home">
 

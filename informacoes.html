@@ -40,11 +40,25 @@
       repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
+    <!--
+      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+      a conferência de acesso antes de os controles da tela serem apresentados.
+      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+      novamente nos registros de assets/dados/usuarios.json ao navegar.
+      As informações institucionais, de contato e de termos permanecem públicas.
+      A autenticação somente reconhece uma sessão existente e adapta os links compartilhados desta tela.
+      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+    -->
+    <script src="assets/js/autenticacao.js"></script>
   </head>
 
   <!--
-    page-info oculta os links login-only do cabeçalho. O posicionamento das seções ao navegar por
-    hash é compensado em informacoes.css para considerar o cabeçalho fixo.
+    page-info identifica o contexto visual desta página pública. Os atalhos do cabeçalho são
+    ajustados por autenticacao.js conforme a sessão. O posicionamento das seções ao navegar por
+    hash é compensado em informacoes.css para considerar a altura do cabeçalho fixo.
   -->
   <body class="page-info">
 

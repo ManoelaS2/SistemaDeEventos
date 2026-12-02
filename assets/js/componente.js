@@ -41,6 +41,21 @@ async function carregarComponente(id, arquivo) {
    * controles.
    */
   destino.innerHTML = await resposta.text();
+
+  /*
+   * A inserção de HTML acima não reaplica automaticamente as permissões. Aguarda a Promise
+   * pronta, publicada por autenticacao.js no head, para usar a sessão já conferida no JSON.
+   * Cabeçalho e rodapé podem terminar seus fetch antes dessa verificação; a espera evita
+   * filtrar seus controles com um estado de usuário ainda incompleto.
+   */
+  await window.EASAutenticacao.pronta;
+  /*
+   * Limita a atualização ao contêiner recém-montado. No cabeçalho, ajusta data-permissao,
+   * data-autenticado, data-visitante, o destino do painel e o aviso de acesso negado.
+   * No rodapé, elementos sem esses marcadores permanecem como estavam. Não recria o
+   * fragmento, não altera as contas e não registra listeners duplicados para seus links.
+   */
+  window.EASAutenticacao.atualizarInterface(destino);
 }
 
 /*

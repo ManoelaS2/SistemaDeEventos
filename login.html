@@ -1,10 +1,9 @@
 <!doctype html>
 
 <!--
-  LOGIN DO PROTÓTIPO — Os campos verificam apenas o preenchimento obrigatório. O olho da senha
-  funciona por componente.js, mas não há listener para #login-form nem autenticação. Como não há
-  action ou method, o envio válido usa GET para o endereço atual e inclui os campos com name na URL;
-  uma integração real precisa substituir esse fluxo.
+  LOGIN DO PROTÓTIPO — autenticacao.js consulta as três contas em JSON e identifica suas permissões.
+  O envio é interceptado no navegador e a sessão guarda somente o ID do usuário na aba atual.
+  O olho da senha continua funcionando por componente.js; cadastro e recuperação permanecem estáticos.
 -->
 <html lang="pt-BR">
 
@@ -41,11 +40,26 @@
       repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
+    <!--
+      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+      a conferência de acesso antes de os controles da tela serem apresentados.
+      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+      novamente nos registros de assets/dados/usuarios.json ao navegar.
+      Esta tela é pública e conecta somente o formulário login-form às três contas predefinidas.
+      O perfil vem do JSON; cadastro, recuperação de senha e a lista do popup não concedem permissões.
+      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+    -->
+    <script src="assets/js/autenticacao.js"></script>
   </head>
 
   <!--
-    page-login habilita a apresentação própria do cartão e os links login-only do cabeçalho. Remover
-    a classe muda esses estilos, sem criar nem encerrar uma sessão.
+    page-login limita os ajustes de login.css a esta tela: cartão, campos, botão de demonstração
+    e popup. A sessão e a presença dos atalhos do cabeçalho são decididas por autenticacao.js
+    a partir dos atributos data-permissao, data-autenticado e data-visitante do fragmento.
+    Remover a classe muda a apresentação; não cria, troca ou encerra uma sessão.
   -->
   <body class="page-login">
 
@@ -69,12 +83,14 @@
         <h1 id="login-title">Entrar</h1>
 
         <!--
-          Formulário sem action, method ou data-demo-redirect. O navegador usa o endereço atual e
-          GET; usuario e senha têm name e participam da URL após a validação nativa. componente.js
-          não intercepta este envio. Definir um endpoint e um listener alteraria esse fluxo; mudar
-          só o texto Entrar não autentica.
+          autenticacao.js cancela o envio, valida e-mail/CPF e senha no JSON e abre a área do perfil.
+          method="post" também evita colocar a senha na URL caso o JavaScript não esteja disponível.
+          O perfil vem da conta, sem seletor que permita escolher permissões no formulário.
+          aria-describedby associa o formulário à região login-estado, usada para instruções e erros.
+          Este projeto não fornece um endpoint POST para autenticação: o funcionamento demonstrativo
+          depende do listener JavaScript, que chama preventDefault antes de qualquer consulta assíncrona.
         -->
-        <form class="formulario-acesso" id="login-form">
+        <form class="formulario-acesso" id="login-form" method="post" aria-describedby="login-estado">
           <div class="campo-linha">
             <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
             <label class="texto-oculto" for="usuario">E-mail ou CPF</label>
@@ -101,7 +117,7 @@
             <!--
               Oculta caracteres por type="password" e fornece o valor ao envio por name="senha". O
               ID é consultado pelo controle do olho; renomeá-lo exige atualizar label for e
-              componente.js. O tipo password modifica apresentação, sem implementar autenticação.
+              componente.js. autenticacao.js compara o hash da senha ao registro da conta no JSON.
             -->
             <input
               id="senha"
@@ -134,9 +150,11 @@
           </button>
 
           <!--
-            Região de status inicialmente vazia, ocultada por :empty no CSS. Não existe listener
-            atual preenchendo-a; adicionar texto torna a região visível e disponível para anúncio
-            acessível.
+            Região de status inicialmente vazia, ocultada por :empty em componentes.css. O script
+            escreve aqui o andamento, credenciais incorretas ou falhas na leitura dos usuários.
+            role="status" e aria-live="polite" permitem anunciar a mensagem sem interromper a
+            digitação ou mover o foco. Renomear login-estado exige atualizar o seletor do JavaScript
+            e a associação aria-describedby do formulário para manter essa comunicação.
           -->
           <p
             class="formulario-mensagem"
@@ -145,6 +163,22 @@
             aria-live="polite"
           ></p>
         </form>
+
+        <!--
+          Atalho informativo fora de login-form. type="button" impede qualquer tentativa de envio;
+          login-demonstracao.js encontra abrir-logins-demo e chama showModal no diálogo abaixo.
+          aria-haspopup anuncia a abertura de uma janela e aria-controls associa seu ID ao botão.
+          Esses atributos descrevem a ação para tecnologias assistivas; não abrem o popup sozinhos.
+        -->
+        <button
+          class="btn-segundario botao-logins-demo"
+          id="abrir-logins-demo"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="modal-logins-demo"
+        >
+          Logins de demonstração
+        </button>
 
         <div class="separador-texto" aria-hidden="true"><span>ou</span></div>
 
@@ -170,6 +204,83 @@
     </main>
 
     <!--
+      POPUP DE CONTAS: usa dialog nativo com a aparência de .modal em componentes.css e os ajustes
+      de largura/rolagem de .modal-logins-demo em login.css. Permanece fechado até showModal ser
+      chamado; quando aberto, o navegador limita o foco à janela e permite fechar com Escape.
+      aria-labelledby fornece o título acessível e aria-describedby associa a instrução de uso.
+
+      Os e-mails e senhas abaixo são exemplos fixos, iguais aos do README. usuarios.json mantém
+      senhaHash, não a senha legível: este conteúdo não é extraído ou descriptografado do hash.
+      Ao trocar manualmente uma conta de exemplo, mantenha o HTML, o README e o registro JSON
+      correspondentes. A lista é somente informativa; copiar um valor não autentica, cadastra
+      ou altera permissões. O envio pelo formulário de entrada ainda faz a validação da conta.
+    -->
+    <dialog
+      class="modal modal-logins-demo"
+      id="modal-logins-demo"
+      aria-labelledby="logins-demo-titulo"
+      aria-describedby="logins-demo-descricao"
+    >
+      <!--
+        O formulário próprio do cabeçalho não é aninhado em login-form. method="dialog" faz o
+        submit do X fechar somente esta janela, sem uma requisição HTTP. autofocus direciona
+        o foco inicial ao controle de fechamento; aria-label nomeia sua ação, e o símbolo visual
+        de multiplicação fica com aria-hidden para não ser anunciado como conteúdo adicional.
+      -->
+      <form method="dialog" class="modal-cabecalho">
+        <h2 class="modal-titulo" id="logins-demo-titulo">Logins de demonstração</h2>
+        <button class="modal-fechar" type="submit" aria-label="Fechar logins de demonstração" autofocus>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </form>
+      <div class="modal-corpo">
+        <p id="logins-demo-descricao">Use uma das contas abaixo para testar cada nível de permissão.</p>
+
+        <!--
+          Conta comum: pode consultar as telas do participante, incluindo inscrição, conta e
+          certificados. section e seu h3 identificam o perfil; dl contém os pares de definição,
+          com dt como rótulo e dd como valor. code preserva a leitura exata das credenciais,
+          sem executar o texto nem preencher automaticamente os campos do formulário.
+        -->
+        <section class="login-demo-conta" aria-labelledby="demo-usuario-titulo">
+          <h3 id="demo-usuario-titulo">Usuário comum</h3>
+          <dl>
+            <div><dt>Login</dt><dd><code>usuario@eas.com</code></dd></div>
+            <div><dt>Senha</dt><dd><code>Usuario123</code></dd></div>
+          </dl>
+        </section>
+
+        <!--
+          Conta administrativa: herda usuario e recebe eventos, frequencia e credenciamento.
+          O nome mostrado aqui não atribui essas permissões; elas são obtidas do perfil
+          administrador encontrado no JSON quando o login e a senha forem validados.
+          O mesmo padrão de lista permite comparar ou copiar os dados dos três perfis.
+        -->
+        <section class="login-demo-conta" aria-labelledby="demo-admin-titulo">
+          <h3 id="demo-admin-titulo">Administrador de evento</h3>
+          <dl>
+            <div><dt>Login</dt><dd><code>admin@eas.com</code></dd></div>
+            <div><dt>Senha</dt><dd><code>Admin123</code></dd></div>
+          </dl>
+        </section>
+
+        <!--
+          Conta colaboradora: herda usuario e recebe frequencia e credenciamento, sem eventos.
+          Após autenticar, pode usar essas duas telas e os acessos comuns; o controle do menu
+          e das URLs continua centralizado em autenticacao.js. Esta seção não altera o perfil
+          nem cria um fluxo de cadastro ou de escolha manual do nível de acesso.
+        -->
+        <section class="login-demo-conta" aria-labelledby="demo-colaborador-titulo">
+          <h3 id="demo-colaborador-titulo">Colaborador de evento</h3>
+          <dl>
+            <div><dt>Login</dt><dd><code>colaborador@eas.com</code></dd></div>
+            <div><dt>Senha</dt><dd><code>Colaborador123</code></dd></div>
+          </dl>
+        </section>
+      </div>
+    </dialog>
+
+    <!--
       Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
       montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
       rodapé de todas as telas que o carregam.
@@ -182,6 +293,13 @@
       procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
     -->
     <script src="assets/js/componente.js"></script>
+
+    <!--
+      Conecta apenas a abertura do popup após o botão e o dialog já existirem no body.
+      O fechamento por X/Escape é nativo e o clique no fundo usa o listener de componente.js.
+      Este script é exclusivo desta tela e não interfere nos formulários das demais páginas.
+    -->
+    <script src="assets/js/login-demonstracao.js"></script>
 
     <!--
       Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem

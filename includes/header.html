@@ -52,28 +52,56 @@
         <ion-icon aria-hidden="true" name="chevron-down-outline"></ion-icon>
       </button>
       <!--
-        Atalhos exibidos nas páginas cujo body tem page-home. Meus Eventos abre a edição
-        demonstrativa, e Usuário abre o login; a visibilidade é uma regra CSS, sem verificação de
-        sessão. Trocar as classes do body muda quais links aparecem.
+        Atalhos autenticados começam ocultos. autenticacao.js libera os acessos conforme o perfil
+        após carregar o fragmento; Meus Eventos continua abrindo a inscrição do próprio participante.
+        data-permissao="usuario" corresponde à permissão básica presente nos três perfis.
+        O atributo hidden permanece até carregarComponente aguardar a sessão e atualizarInterface
+        conferir esse marcador. Ocultar o atalho complementa a verificação feita na página de destino.
       -->
-      <a class="home-only" href="editar-atividade-evento.html">
+      <a href="editar-atividade-evento.html" data-permissao="usuario" hidden>
         <ion-icon name="calendar-outline"></ion-icon>
         Meus Eventos
       </a>
-      <a class="home-only" href="login.html">
-        <ion-icon name="person-circle-outline"></ion-icon>
-        Usuário
+      <!--
+        data-painel-evento identifica um atalho cujo href será substituído por autenticacao.js.
+        O administrador abre Gerenciar eventos e o colaborador abre Frequência; o usuário comum
+        mantém este elemento oculto. O href inicial aponta a uma página existente, mas não decide
+        qual perfil terá acesso: a decisão utiliza as permissões lidas para a sessão.
+      -->
+      <a href="gerenciamento-evento.html" data-painel-evento hidden>
+        <ion-icon name="grid-outline" aria-hidden="true"></ion-icon>
+        Painel do evento
       </a>
       <!--
-        Atalhos de acesso controlados pelas classes do body em layout.css. Criar conta e Entrar
-        navegam pelos seus href; ocultar visualmente esses links não restringe acesso aos
-        documentos.
+        data-autenticado exige uma conta restaurada, sem exigir um papel administrativo.
+        data-conta-usuario permite preencher title com nome e perfil da conta para identificá-la.
+        O destino continua sendo a tela demonstrativa já existente de gerenciamento de conta.
       -->
-      <a class="login-only" href="cadastro.html">
+      <a href="gerenciamento-conta.html" data-autenticado data-conta-usuario hidden>
+        <ion-icon name="person-circle-outline"></ion-icon>
+        Minha conta
+      </a>
+      <!--
+        data-sair é reconhecido pelo listener delegado de autenticacao.js, inclusive quando o clique
+        acontece no ícone. O script cancela a navegação padrão, remove eas-sessao da aba e usa
+        replace para abrir login.html. O arquivo de contas, o tema e a localização são preservados.
+        data-autenticado oculta o atalho quando não há sessão identificada nesta página.
+      -->
+      <a href="login.html" data-autenticado data-sair hidden>
+        <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+        Sair
+      </a>
+      <!--
+        Visitantes continuam vendo os links para as telas existentes de cadastro e login.
+        O cadastro permanece uma página estática e não grava novos usuários no JSON.
+        data-visitante é o inverso de data-autenticado: atualizarInterface aplica hidden a estes
+        links ao reconhecer uma conta, sem remover os documentos ou alterar seus formulários.
+      -->
+      <a href="cadastro.html" data-visitante>
         <ion-icon name="add-outline"></ion-icon>
         Criar conta
       </a>
-      <a class="login-only" href="login.html">
+      <a href="login.html" data-visitante>
         <ion-icon name="log-in-outline"></ion-icon>
         Entrar
       </a>
@@ -106,6 +134,14 @@
   renomear apenas aqui retira a reserva e pode deixar o início da página encoberto.
 -->
 <span class="spam-header"></span>
+
+<!--
+  Mensagem de autorização compartilhada. Começa vazia e fora do layout por hidden; se a URL contém
+  acesso=negado, atualizarInterface insere o aviso com textContent e o torna visível. role="status"
+  permite anunciar o motivo do redirecionamento sem abrir outro popup ou deslocar o foco.
+  O ID deve acompanhar o seletor de autenticacao.js e a classe recebe os estilos de base.css.
+-->
+<p class="acesso-mensagem" id="acesso-estado" role="status" hidden></p>
 
 <!--
   Diálogo nativo de seleção de local, fechado inicialmente. showModal() abre com fundo e foco modal;

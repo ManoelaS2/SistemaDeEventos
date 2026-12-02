@@ -40,11 +40,25 @@
       repetir a inclusão cria listeners adicionais para o mesmo clique.
     -->
     <script src="assets/js/tema.js"></script>
+    <!--
+      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
+      a conferência de acesso antes de os controles da tela serem apresentados.
+      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
+      novamente nos registros de assets/dados/usuarios.json ao navegar.
+      Esta tela permanece pública e mantém a demonstração de verificação de código.
+      Seus campos não validam códigos de autenticação nem alteram as senhas das contas predefinidas.
+      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
+      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
+      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
+      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
+    -->
+    <script src="assets/js/autenticacao.js"></script>
   </head>
 
   <!--
-    page-acesso controla os atalhos de acesso; page-verificar-codigo aplica o cartão específico. A
-    quantidade e o tamanho dos dígitos dependem também de componentes.css.
+    page-acesso preserva o contexto das telas de acesso e page-verificar-codigo aplica o cartão
+    específico. Os atalhos do cabeçalho dependem da sessão em autenticacao.js, e os campos de
+    código continuam demonstrativos. Sua quantidade e tamanho também dependem de componentes.css.
   -->
   <body class="page-acesso page-verificar-codigo">
 
