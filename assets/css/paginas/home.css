@@ -1,148 +1,42 @@
-/*
- * HOME — Estilos de index.html e do modelo base,.html. Define destaque, categorias e cartões de
- * eventos sobre as classes compartilhadas. paginas-eventos.js controla a troca automática a cada
- * cinco segundos e aplica os filtros de inscrição e localização na home.
- */
+/* Ajustes específicos da página; o restante é compartilhado. */
 
-/*
- * Cria a faixa de destaque e o espaço ao redor do título e da capa. Aumentar padding-bottom torna
- * essa faixa mais alta e afasta as categorias.
- */
 .destaque {
-  /*
-   * Usa a cor de realce da marca para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
   background: var(--marca-hover);
-  /*
-   * Define recuo interno de 70px em cima, 0 nas laterais e 105px embaixo. Aumentar reduz a área
-   * interna útil quando a largura externa permanece limitada.
-   */
   padding: 70px 0 105px;
 }
 
-/*
- * Título Eventos em destaque na faixa da home. Cor e tamanho o separam do catálogo abaixo.
- */
 .destaque-titulo {
-  /*
-   * Define espaço externo de 0 em cima, 0 nas laterais e 24px embaixo. Mudar afasta ou aproxima a
-   * caixa dos elementos vizinhos.
-   */
   margin: 0 0 24px;
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
-   * alinhamento interno, sem centralizar o elemento inteiro.
-   */
   text-align: center;
-  /*
-   * Define o tamanho das letras ou do ícone em 40px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 40px;
-  /*
-   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
-   * fonte disponível.
-   */
   font-weight: 700;
 }
 
-/*
- * Alinha setas e link central em flex. paginas-eventos.js preenche a capa e a legenda do evento.
- */
 .destaque-carrossel {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Distribui espaços iguais entre itens e bordas no eixo principal. Trocar por space-between
-   * retira as folgas externas dessa distribuição.
-   */
   justify-content: space-evenly;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 32px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 32px;
-  /*
-   * Usa o valor de --container. A caixa ainda pode ficar menor; aumentar o limite só amplia
-   * elementos que alcançarem esse máximo.
-   */
   max-width: var(--container);
-  /*
-   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
-   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
-   */
   margin: 0 auto;
-  /*
-   * Define recuo interno de 0 em cima/embaixo e 40px nas laterais. Aumentar reduz a área interna
-   * útil quando a largura externa permanece limitada.
-   */
   padding: 0 40px;
 }
 
-/*
- * Dimensões do link central que recebe a capa e a legenda do evento em destaque.
- */
 .destaque-imagem {
-  /*
-   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
-   * regra devolve o display definido pelas demais folhas ou pelo navegador.
-   */
   display: block;
-  /*
-   * Escolhe a menor das larguras indicadas, limitando a caixa ao espaço disponível. Aumentar o
-   * primeiro limite só tem efeito quando o contêiner comportar.
-   */
   width: min(1150px, 85vw);
-  /*
-   * Define a altura em 516px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
   height: 516px;
-  /*
-   * Arredonda os cantos com 7px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
-   * dimensões.
-   */
   border-radius: 7px;
-  /*
-   * Usa o fundo da página para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
   background: var(--fundo-pagina);
 }
 
-/*
- * Setas de navegação manual do carrossel, conectadas por paginas-eventos.js.
- */
 .botao-icone--carrossel {
-  /* Define a largura em 50px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 50px;
-  /*
-   * Define a altura em 50px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
   height: 50px;
-  /*
-   * Define o tamanho das letras ou do ícone em 28px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 28px;
 }
 
-/* Controle de pausa e posição da troca automática, ocultos quando só há um evento. */
 .destaque-controles {
   display: flex;
   align-items: center;
@@ -156,540 +50,167 @@
   width: auto;
 }
 
-/*
- * Espaço ao redor dos atalhos de categorias na home.
- */
 .secao--categorias {
-  /* Reserva 85px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-top: 85px;
-  /* Reserva 80px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-bottom: 80px;
 }
 
-/*
- * Reserva cinco colunas iguais para categorias e uma automática para a seta. Se adicionar uma
- * categoria no HTML, revise repeat(5,...) para evitar uma segunda linha inesperada.
- */
 .grade--categorias {
-  /*
-   * Cria 5 colunas repetidas e mais uma automática para a seta. Alterar a repetição muda a
-   * quantidade de categorias na linha; o último auto reserva a ação.
-   */
   grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
 }
 
-/*
- * Empilha ícone e nome e estabelece a altura mínima dos atalhos. Ícones ou fontes maiores podem
- * aumentar a altura real; o clique segue a âncora #eventos definida no HTML.
- */
 .cartao--categoria {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
-   * os eixos usados pelos alinhamentos.
-   */
   flex-direction: column;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Distribui espaços iguais entre itens e bordas no eixo principal. Trocar por space-between
-   * retira as folgas externas dessa distribuição.
-   */
   justify-content: space-evenly;
-  /*
-   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
-   * textos ou campos empurrarem a coluna para fora.
-   */
   min-width: 0;
-  /*
-   * Reserva ao menos 180px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
-   * acrescenta espaço quando houver pouco conteúdo.
-   */
   min-height: 180px;
-  /*
-   * Define recuo interno nos quatro lados (14px). Aumentar reduz a área interna útil quando a
-   * largura externa permanece limitada.
-   */
   padding: 14px;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 7px. Aumentar afasta os filhos e reduz o
-   * espaço que sobra para seu conteúdo.
-   */
   gap: 7px;
-  /*
-   * Arredonda os cantos com 8px. Aumentar aproxima a caixa de uma cápsula ou círculo, conforme suas
-   * dimensões.
-   */
   border-radius: 8px;
-  /*
-   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
   background: var(--fundo-cartao);
-  /*
-   * Usa o valor de --sombra-categoria. Mudar os deslocamentos, desfoque ou opacidade altera a
-   * profundidade visual sem reservar espaço no fluxo.
-   */
   box-shadow: var(--sombra-categoria);
-  /*
-   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-principal);
-  /*
-   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
-   * alinhamento interno, sem centralizar o elemento inteiro.
-   */
   text-align: center;
 }
 
-/*
- * Símbolo da categoria dentro do cartão clicável. O tamanho ocupa parte da altura do atalho.
- */
 .cartao--categoria ion-icon {
-  /*
-   * Define o tamanho das letras ou do ícone em 85px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 85px;
-  /*
-   * Aplica opacidade 0.7 ao elemento inteiro, incluindo filhos. Reduzir enfraquece a apresentação;
-   * não desabilita cliques por si só.
-   */
   opacity: 0.7;
 }
 
-/*
- * Nome da categoria sob seu ícone.
- */
 .cartao--categoria span {
-  /*
-   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 18px;
-  /*
-   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
-   * conforme a fonte disponível.
-   */
   font-weight: 600;
 }
 
-/*
- * Variação da ação circular usada no atalho de mais categorias.
- */
 .botao-icone--proximo {
-  /* Define a largura em 44px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 44px;
-  /*
-   * Define a altura em 44px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
   height: 44px;
-  /*
-   * Define o tamanho das letras ou do ícone em 27px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 27px;
-  /*
-   * Usa a cor principal da marca para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
   background: var(--marca-primaria);
 }
 
-/*
- * Espaço inferior do catálogo antes do rodapé.
- */
 .secao--eventos {
-  /* Reserva 150px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-bottom: 150px;
 }
 
-/*
- * Mostra três cartões por linha com intervalos de 65px por 70px. Mudar repeat(3,...) redistribui os
- * mesmos eventos e não adiciona dados ao catálogo.
- */
 .grade--eventos {
-  /*
-   * Cria 3 colunas com a medida repetida. Alterar 3 muda quantos itens cabem por linha; mínimos
-   * maiores podem exigir mais largura.
-   */
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 65px 70px. Aumentar afasta os filhos e
-   * reduz o espaço que sobra para seu conteúdo.
-   */
   gap: 65px 70px;
 }
 
-/*
- * Recorta as áreas internas nos cantos e anima a elevação no hover. Alterar translateY muda o
- * deslocamento ao apontar; o destino continua sendo o href de cada cartão.
- */
 .cartao--evento {
-  /*
-   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
-   * regra devolve o display definido pelas demais folhas ou pelo navegador.
-   */
   display: block;
-  /*
-   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
-   * textos ou campos empurrarem a coluna para fora.
-   */
   min-width: 0;
-  /*
-   * Recorta conteúdo que ultrapassa a caixa. Remover permite vazamento; manter pode cortar sombras,
-   * focos ou conteúdo maior que a área reservada.
-   */
   overflow: hidden;
-  /*
-   * Arredonda os cantos com var(--radius-button). Aumentar aproxima a caixa de uma cápsula ou
-   * círculo, conforme suas dimensões.
-   */
   border-radius: var(--radius-button);
-  /*
-   * Usa o fundo da página para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
   background: var(--fundo-pagina);
-  /*
-   * Retira a sombra própria, mesmo quando a classe compartilhada define uma. Remover esta
-   * sobrescrita pode devolver a sombra da base.
-   */
   box-shadow: none;
-  /*
-   * Anima mudanças nas propriedades indicadas (transform 0.15s ease, box-shadow 0.15s ease).
-   * Aumentar a duração torna a resposta mais lenta; remover torna a troca imediata.
-   */
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/*
- * Elevação do cartão de evento sob o ponteiro. A transformação é visual e não desloca os cartões
- * vizinhos no fluxo.
- */
 .cartao--evento:hover {
-  /*
-   * Aplica translateY(-4px) sem reposicionar os elementos vizinhos no fluxo. Mudar o deslocamento
-   * altera a elevação visual ao apontar.
-   */
   transform: translateY(-4px);
-  /*
-   * Usa o valor de --sombra-elevacao. Mudar os deslocamentos, desfoque ou opacidade altera a
-   * profundidade visual sem reservar espaço no fluxo.
-   */
   box-shadow: var(--sombra-elevacao);
 }
 
-/*
- * Área ilustrativa com o nome de imagem reservada e o selo Gratuito.
- */
 .cartao--evento .cartao-imagem {
-  /*
-   * Define a altura em 218px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
   height: 218px;
-  /*
-   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-titulo);
-  /*
-   * Define o tamanho das letras ou do ícone em 38px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 38px;
-  /*
-   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
-   * fonte disponível.
-   */
   font-weight: 700;
 }
 
-/*
- * Superfície dos textos e dados na metade inferior do cartão de evento.
- */
 .cartao--evento .cartao-conteudo {
-  /*
-   * Usa o fundo dos cartões para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
   background: var(--fundo-cartao);
 }
 
-/*
- * Posiciona o selo sobre a área de imagem, cujo position:relative fornece a referência. Aumentar
- * top/left afasta o selo das bordas internas.
- */
 .etiqueta--evento {
-  /*
-   * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
-   * top/left/right desloca a caixa sem reservar espaço.
-   */
   position: absolute;
-  /*
-   * Define o afastamento da borda esquerda em 18px, conforme a referência de position. Aumentar
-   * desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
-   */
   left: 18px;
-  /*
-   * Define o afastamento do topo em 12px, conforme a referência de position. Aumentar desloca a
-   * caixa a partir dessa borda; em position:static a propriedade não atua.
-   */
   top: 12px;
 }
 
-/*
- * Até 1200px, reduz as distâncias entre categorias e eventos, preservando o número de colunas.
- */
 @media (max-width: 1200px) {
-  /*
-   * Até 1200px de largura: distribuição dos cartões de categoria. A quantidade de colunas e a ação
-   * extra devem combinar com o HTML.
-   */
   .grade--categorias {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 12px;
   }
 
-  /*
-   * Até 1200px de largura: grade dos cartões de evento. A quantidade de colunas define quantos
-   * eventos aparecem por linha.
-   */
   .grade--eventos {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 30px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 30px;
   }
 }
 
-/*
- * Até 850px, compacta o destaque, usa três colunas de categorias e duas de eventos e oculta o
- * atalho de mais categorias. clamp controla a altura da capa entre 180px e 390px.
- */
 @media (max-width: 850px) {
-  /*
-   * Até 850px de largura: faixa de destaque da home. Recuos separam título, capa e a seção
-   * seguinte.
-   */
   .destaque {
-    /*
-     * Define recuo interno de 45px em cima, 0 nas laterais e 65px embaixo. Aumentar reduz a área
-     * interna útil quando a largura externa permanece limitada.
-     */
     padding: 45px 0 65px;
   }
 
-  /*
-   * Até 850px de largura: título Eventos em destaque na faixa da home. Cor e tamanho o separam do
-   * catálogo abaixo.
-   */
   .destaque-titulo {
-    /*
-     * Define o tamanho das letras ou do ícone em 26px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 26px;
   }
 
-  /*
-   * Até 850px de largura: linha com as duas setas e o destaque central.
-   */
   .destaque-carrossel {
-    /*
-     * Define recuo interno de 0 em cima/embaixo e 15px nas laterais. Aumentar reduz a área interna
-     * útil quando a largura externa permanece limitada.
-     */
     padding: 0 15px;
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 8px. Aumentar afasta os filhos e reduz
-     * o espaço que sobra para seu conteúdo.
-     */
     gap: 8px;
   }
 
-  /*
-   * Até 850px de largura: área do link central que recebe a capa do evento.
-   */
   .destaque-imagem {
-    /*
-     * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-     * min/max e regras flex ainda podem ajustar o resultado.
-     */
     width: 100%;
-    /*
-     * Define a altura em clamp(180px, 40vw, 390px). Aumentar alonga a caixa; conteúdo maior pode
-     * exigir rolagem ou ultrapassar esse limite.
-     */
     height: clamp(180px, 40vw, 390px);
   }
 
-  /*
-   * Até 850px de largura: dimensões das setas de navegação no destaque.
-   */
   .botao-icone--carrossel {
-    /* Define a largura em 35px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
     width: 35px;
-    /*
-     * Define a altura em 35px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-     * ultrapassar esse limite.
-     */
     height: 35px;
-    /*
-     * Define o tamanho das letras ou do ícone em 20px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 20px;
   }
 
-  /*
-   * Até 850px de largura: espaço ao redor dos atalhos de categorias na home.
-   */
   .secao--categorias {
-    /* Reserva 45px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 45px;
-    /* Reserva 45px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-bottom: 45px;
   }
 
-  /*
-   * Até 850px de largura: distribuição dos cartões de categoria. A quantidade de colunas e a ação
-   * extra devem combinar com o HTML.
-   */
   .grade--categorias {
-    /*
-     * Cria 3 colunas com a medida repetida. Alterar 3 muda quantos itens cabem por linha; mínimos
-     * maiores podem exigir mais largura.
-     */
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /*
-   * Até 850px de largura: atalho circular após as categorias. A visibilidade é ajustada para não
-   * ocupar uma célula extra em telas menores.
-   */
   .categorias-proximo {
-    /*
-     * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
-     * Trocar o valor volta a reservar espaço para ele.
-     */
     display: none;
   }
 
-  /*
-   * Até 850px de largura: cartão de categoria com ícone e nome. Sua disposição precisa manter ambos
-   * legíveis dentro da grade.
-   */
   .cartao--categoria {
-    /*
-     * Reserva ao menos 135px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
-     * acrescenta espaço quando houver pouco conteúdo.
-     */
     min-height: 135px;
   }
 
-  /*
-   * Até 850px de largura: símbolo da categoria dentro do cartão clicável. O tamanho ocupa parte da
-   * altura do atalho.
-   */
   .cartao--categoria ion-icon {
-    /*
-     * Define o tamanho das letras ou do ícone em 53px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 53px;
   }
 
-  /*
-   * Até 850px de largura: nome da categoria sob seu ícone.
-   */
   .cartao--categoria span {
-    /*
-     * Define o tamanho das letras ou do ícone em 12px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 12px;
   }
 
-  /*
-   * Até 850px de largura: grade dos cartões de evento. A quantidade de colunas define quantos
-   * eventos aparecem por linha.
-   */
   .grade--eventos {
-    /*
-     * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
-     * maiores podem exigir mais largura.
-     */
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 16px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 16px;
   }
 
-  /*
-   * Até 850px de largura: área ilustrativa com o nome de imagem reservada e o selo Gratuito.
-   */
   .cartao--evento .cartao-imagem {
-    /*
-     * Define a altura em 150px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-     * ultrapassar esse limite.
-     */
     height: 150px;
-    /*
-     * Define o tamanho das letras ou do ícone em 21px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 21px;
   }
 }
 
-/*
- * Até 480px, apresenta duas categorias por linha e um evento por linha. Alterar esse limite
- * determina quando a grade deixa de dividir a largura entre eventos.
- */
 @media (max-width: 480px) {
-  /*
-   * Até 480px de largura: distribuição dos cartões de categoria. A quantidade de colunas e a ação
-   * extra devem combinar com o HTML.
-   */
   .grade--categorias {
-    /*
-     * Cria 2 colunas com a medida repetida. Alterar 2 muda quantos itens cabem por linha; mínimos
-     * maiores podem exigir mais largura.
-     */
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /*
-   * Até 480px de largura: grade dos cartões de evento. A quantidade de colunas define quantos
-   * eventos aparecem por linha.
-   */
   .grade--eventos {
-    /*
-     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
-     * lado e reduz a largura disponível para cada um.
-     */
     grid-template-columns: 1fr;
   }
 }

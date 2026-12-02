@@ -102,7 +102,7 @@
               type="text" não verifica formato de e-mail ou CPF; alterar para email passaria a
               recusar valores que não fossem endereços de e-mail.
             -->
-            <input
+            <input class="entrada"
               id="usuario"
               name="usuario"
               type="text"
@@ -121,7 +121,7 @@
               ID é consultado pelo controle do olho; renomeá-lo exige atualizar label for e
               componente.js. autenticacao.js compara o hash da senha ao registro da conta no JSON.
             -->
-            <input
+            <input class="entrada"
               id="senha"
               name="senha"
               type="password"
@@ -147,7 +147,7 @@
           <a class="link-recuperar" href="recuperar-senha.html"
             >Esqueci minha senha</a
           >
-          <button class="btn-confirmacao botao-entrar" type="submit">
+          <button class="btn btn-confirmacao botao-entrar" type="submit">
             Entrar
           </button>
 
@@ -173,7 +173,7 @@
           Esses atributos descrevem a ação para tecnologias assistivas; não abrem o popup sozinhos.
         -->
         <button
-          class="btn-segundario botao-logins-demo"
+          class="btn btn-segundario botao-logins-demo"
           id="abrir-logins-demo"
           type="button"
           aria-haspopup="dialog"
@@ -189,7 +189,7 @@
           clicável, mas ainda será type="button" sem rotina de autenticação.
         -->
         <button
-          class="btn-segundario btn-google"
+          class="btn btn-segundario btn-google"
           type="button"
           disabled
           title="Login com Google depende de integração com o servidor"

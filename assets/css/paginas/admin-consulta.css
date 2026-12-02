@@ -1,4 +1,5 @@
-/* Apresentação de registros administrativos, sem controles de alteração. */
+/* Ajustes específicos da página; o restante é compartilhado. */
+
 [data-admin-conteudo],
 .admin-consulta-paineis {
   display: flex;

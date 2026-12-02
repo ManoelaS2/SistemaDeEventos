@@ -64,7 +64,7 @@
     <main class="conta">
       <div class="conta-cabecalho">
         <h1>Minha Conta</h1>
-        <a href="certificados.html" class="btn-segundario conta-certificados">
+        <a href="certificados.html" class="btn btn-segundario conta-certificados">
           <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
           Meus certificados
         </a>
@@ -103,7 +103,7 @@
         <div class="conta-linha-campo">
           <label for="usuario">Usuário:</label>
 
-          <input id="usuario" type="text" placeholder="Nome completo" />
+          <input class="entrada" id="usuario" type="text" placeholder="Nome completo" />
           <button
             type="button"
             class="conta-lapis"
@@ -117,7 +117,7 @@
         <div class="conta-linha-campo">
           <label for="nome-tela">Nome de tela:</label>
 
-          <input
+          <input class="entrada"
             id="nome-tela"
             type="text"
             placeholder="Nome social / Apelido"
@@ -135,7 +135,7 @@
         <div class="conta-linha-campo">
           <label for="email">E-mail:</label>
 
-          <input id="email" type="email" placeholder="seuemail@gmail.com" />
+          <input class="entrada" id="email" type="email" placeholder="seuemail@gmail.com" />
           <button
             type="button"
             class="conta-lapis"
@@ -153,7 +153,7 @@
           Entrada de senha do perfil, distinta da senha do login. O lápis apenas direciona o foco e
           não alterna password/text. Trocar esse tipo mostra os caracteres, sem alterar a conta.
         -->
-          <input id="senha" type="password" placeholder="********" />
+          <input class="entrada" id="senha" type="password" placeholder="********" />
           <button
             type="button"
             class="conta-lapis"
@@ -164,7 +164,7 @@
           </button>
         </div>
 
-        <button type="submit" class="btn-confirmacao">Salvar alterações</button>
+        <button type="submit" class="btn btn-confirmacao">Salvar alterações</button>
 
         <!--
         Destino da mensagem escrita pelo script. role="status" permite anunciar a atualização sem

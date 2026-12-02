@@ -1,160 +1,51 @@
-/*
- * CADASTRO — Usado por cadastro.html. Reaproveita o cartão e os campos compartilhados, alterando
- * medidas e espaçamento. Os atributos de validação do formulário continuam no HTML.
- */
+/* Ajustes específicos da página; o restante é compartilhado. */
 
-/*
- * Redefine largura e recuo apenas dentro do cartão de cadastro. Aumentar --cartao-acesso-largura
- * amplia esse cartão sem alargar o login; a largura real ainda é limitada pelo contêiner.
- */
-.page-cadastro .cartao--cadastro {
-  /*
-   * Define a largura máxima do cartão de acesso neste escopo; aumentar alarga o cartão até o limite
-   * do contêiner.
-   */
+.cartao--cadastro {
   --cartao-acesso-largura: 620px;
-  /*
-   * Define o recuo lateral do cartão de acesso neste escopo; aumentar estreita a área disponível
-   * para os campos.
-   */
   --cartao-acesso-padding-horizontal: 55px;
 }
 
-/*
- * Título das variantes de acesso. Sua tipografia organiza o início do cartão.
- */
-.page-cadastro .titulo-acesso {
-  /*
-   * Define margem inferior de 28px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
+.titulo-acesso {
   margin-bottom: 28px;
 }
 
-/*
- * Empilha campos, termos e ação. As margens seguintes separam o aviso dos termos e centralizam
- * Criar conta; trocar o layout exige conservar essa ordem de leitura.
- */
-.page-cadastro .formulario-acesso--cadastro {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
+.formulario-acesso--cadastro {
   display: flex;
-  /*
-   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
-   * os eixos usados pelos alinhamentos.
-   */
   flex-direction: column;
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
 }
 
-/*
- * Texto com o link para os termos no cadastro. As margens o separam dos campos e da ação principal.
- */
-.page-cadastro .termos-cadastro {
-  /*
-   * Define espaço externo de 18px em cima, 0 nas laterais e 0 embaixo. Mudar afasta ou aproxima a
-   * caixa dos elementos vizinhos.
-   */
+.termos-cadastro {
   margin: 18px 0 0;
-  /*
-   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
-   * alinhamento interno, sem centralizar o elemento inteiro.
-   */
   text-align: center;
 }
 
-/*
- * Botão Criar conta diretamente dentro do formulário. O seletor > deixa de alcançá-lo se for
- * envolvido por outro elemento.
- */
-.page-cadastro .formulario-acesso--cadastro>.btn-confirmacao {
-  /*
-   * Define espaço externo de 22px em cima, auto nas laterais e 0 embaixo. Mudar afasta ou aproxima
-   * a caixa dos elementos vizinhos.
-   */
+.formulario-acesso--cadastro>.btn-confirmacao {
   margin: 22px auto 0;
 }
 
-/*
- * Espaça a alternativa Google, o retorno ao login e o aviso do protótipo. O botão Google permanece
- * desabilitado pelo HTML, independentemente destas margens.
- */
-.page-cadastro .separador-texto {
-  /*
-   * Define espaço externo de 22px em cima/embaixo e 0 nas laterais. Mudar afasta ou aproxima a
-   * caixa dos elementos vizinhos.
-   */
+.separador-texto {
   margin: 22px 0;
 }
 
-/*
- * Posicionamento da alternativa Google neste cartão. Seu bloqueio e disponibilidade continuam
- * definidos no HTML.
- */
-.page-cadastro .btn-google {
-  /*
-   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
-   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
-   */
+.btn-google {
   margin: 0 auto;
 }
 
-/*
- * Convite de navegação entre entrar e criar conta. Controla a posição e a leitura desse texto após
- * os botões.
- */
-.page-cadastro .texto-acesso {
-  /*
-   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
-   * alinhamento interno, sem centralizar o elemento inteiro.
-   */
+.texto-acesso {
   text-align: center;
 }
 
-/*
- * Aviso explicativo da demonstração. Ajusta sua largura, posição e legibilidade sem acrescentar
- * lógica de cadastro.
- */
-.page-cadastro .texto-prototipo {
-  /*
-   * Define margem superior de 18px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
+.texto-prototipo {
   margin-top: 18px;
 }
 
-/*
- * Até 600px, reduz o recuo lateral e a distância abaixo do título. A sobrescrita local da variável
- * deve ser considerada ao ajustar o padding geral de acesso.
- */
 @media (max-width: 600px) {
-  /*
-   * Até 600px de largura: variáveis locais do cartão de cadastro. A mudança de recuo preserva os
-   * controles dentro da largura disponível.
-   */
-  .page-cadastro .cartao--cadastro {
-    /*
-     * Define o recuo lateral do cartão de acesso neste escopo; aumentar estreita a área disponível
-     * para os campos.
-     */
+  .cartao--cadastro {
     --cartao-acesso-padding-horizontal: 26px;
   }
 
-  /*
-   * Até 600px de largura: título das variantes de acesso. Sua tipografia organiza o início do
-   * cartão.
-   */
-  .page-cadastro .titulo-acesso {
-    /*
-     * Define margem inferior de 22px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-     * blocos.
-     */
+  .titulo-acesso {
     margin-bottom: 22px;
   }
 }

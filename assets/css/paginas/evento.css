@@ -1,12 +1,5 @@
-/*
- * DETALHES DO EVENTO — Usado por evento.html. Complementa a estrutura compartilhada de
- * componentes.css com descrição, capa, carrossel de palestrantes, programação e ações. Alterar estes seletores muda os
- * detalhes, sem atualizar os cartões da home.
- */
+/* Ajustes específicos da página; o restante é compartilhado. */
 
-/*
- * Os palestrantes deslizam automaticamente, com controles para navegar e pausar.
- */
 .palestrantes-carrossel {
   min-width: 0;
   border-radius: var(--radius-button);
@@ -72,25 +65,12 @@
   color: var(--marca-hover);
 }
 
-.palestrante-controle:focus-visible,
-.palestrantes-carrossel:focus-visible {
-  outline: 2px solid var(--marca-hover);
-  outline-offset: 4px;
-}
-
 .palestrantes-posicao {
   color: var(--texto-secundario);
   font-size: 14px;
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .palestrantes-slides {
-    transition: none;
-  }
-}
-
-/* A agenda atravessa as duas colunas e reutiliza os estilos da programação. */
 .detalhe-evento-programacao {
   grid-column: 1 / -1;
   min-width: 0;
@@ -122,265 +102,86 @@
   font-size: 14px;
 }
 
-/* Reserva espaço entre os detalhes e o rodapé, mantendo a largura compartilhada. */
 .pagina-evento {
-  /* Reserva 50px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-bottom: 50px;
 }
 
-/*
- * Divide descrição e mídia em duas colunas de mesma largura. minmax(0,1fr) permite quebra de texto
- * sem expandir a grade; a versão até 850px usa uma única coluna.
- */
 .cartao--detalhe-evento {
-  /*
-   * Distribui as colunas usando minmax(0, 1fr) minmax(0, 1fr). Unidades fr repartem o espaço livre;
-   * mínimos maiores reservam largura e podem exigir adaptação em telas menores.
-   */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-/*
- * Coluna com o nome e a descrição do evento. O mínimo zero permite à grade acomodar o texto sem
- * expandir indevidamente.
- */
 .detalhe-evento-descricao {
-  /*
-   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
-   * textos ou campos empurrarem a coluna para fora.
-   */
   min-width: 0;
 }
 
-/*
- * Distingue o nome do evento e a descrição por tamanho e espaçamento. paginas-eventos.js preenche
- * #event-detail-name a partir do registro selecionado no JSON.
- */
 .detalhe-evento-nome {
-  /*
-   * Define espaço externo de 0 em cima, 0 nas laterais e 22px embaixo. Mudar afasta ou aproxima a
-   * caixa dos elementos vizinhos.
-   */
   margin: 0 0 22px;
-  /*
-   * Define o tamanho das letras ou do ícone em 27px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 27px;
 }
 
-/*
- * Parágrafo principal de apresentação do evento. Entrelinha e tamanho determinam sua altura de
- * leitura.
- */
 .detalhe-evento-texto {
-  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
-  /*
-   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 18px;
-  /*
-   * Usa entrelinha de 1.6 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
-   * reduzir demais aproxima ou sobrepõe caracteres.
-   */
   line-height: 1.6;
-  /*
-   * Usa peso 400 (regular). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
-   * fonte disponível.
-   */
   font-weight: 400;
 }
 
-/*
- * Empilha capa e palestrantes. A altura da capa vem de --evento-capa-altura, e seu fundo cinza é
- * apenas espaço reservado; uma troca de cor não adiciona uma foto.
- */
 .detalhe-evento-midia {
-  /*
-   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
-   * textos ou campos empurrarem a coluna para fora.
-   */
   min-width: 0;
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
-   * os eixos usados pelos alinhamentos.
-   */
   flex-direction: column;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 14px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 14px;
 }
 
-/*
- * Espaço reservado à capa na página de detalhes. O fundo sólido não representa um arquivo de
- * imagem.
- */
 .detalhe-evento-capa {
-  /*
-   * Usa o valor de --evento-capa-altura. Alterar a variável muda a altura reservada e pode exigir
-   * rever o conteúdo.
-   */
   height: var(--evento-capa-altura);
-  /*
-   * Arredonda os cantos com var(--radius-button). Aumentar aproxima a caixa de uma cápsula ou
-   * círculo, conforme suas dimensões.
-   */
   border-radius: var(--radius-button);
-  /*
-   * Usa a cor secundária de texto para preencher a superfície. Trocar altera o contraste com texto
-   * e bordas.
-   */
   background: var(--texto-secundario);
 }
 
-/*
- * Grade de perfis abaixo da capa do evento. O espaçamento altera a distância entre os retratos.
- */
-.detalhe-evento-palestrantes {
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
-  gap: 20px;
-}
-
-/*
- * Faz Voltar e Inscrever-se atravessarem as duas colunas. Se retirar grid-column:1/-1, as ações
- * passam a ocupar só uma célula da grade.
- */
 .grupo-acoes--evento {
-  /*
-   * Faz o item atravessar da primeira à última linha da grade, ocupando todas as colunas. Retirar
-   * devolve a distribuição automática por células.
-   */
   grid-column: 1 / -1;
-  /*
-   * Define margem superior de 8px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
   margin-top: 8px;
 }
 
-/*
- * Até 850px, empilha descrição e mídia e reduz a tipografia. A posição das ações passa a referir-se
- * à única coluna disponível.
- */
+@media (prefers-reduced-motion: reduce) {
+  .palestrantes-slides {
+    transition: none;
+  }
+}
+
 @media (max-width: 850px) {
-  /*
-   * Até 850px de largura: contêiner dos detalhes públicos do evento. Seu recuo inferior o separa do
-   * rodapé.
-   */
   .pagina-evento {
-    /* Reserva 45px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-bottom: 45px;
   }
 
-  /*
-   * Até 850px de largura: título geral da tela Sobre o Evento, acima do cartão de detalhes.
-   */
   .pagina-evento-titulo {
-    /*
-     * Define o tamanho das letras ou do ícone em 25px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 25px;
   }
 
-  /*
-   * Até 850px de largura: painel que reúne descrição, capa, palestrantes e ações dos detalhes.
-   * Complementa a grade compartilhada.
-   */
   .cartao--detalhe-evento {
-    /*
-     * Apresenta uma única coluna flexível. Voltar a definir várias colunas põe os blocos lado a
-     * lado e reduz a largura disponível para cada um.
-     */
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /*
-   * Até 850px de largura: nome do evento dentro do cartão. O texto é ajustado por componente.js,
-   * mas o tamanho vem destas regras.
-   */
   .detalhe-evento-nome {
-    /*
-     * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 24px;
   }
 
-  /*
-   * Até 850px de largura: parágrafo principal de apresentação do evento. Entrelinha e tamanho
-   * determinam sua altura de leitura.
-   */
   .detalhe-evento-texto {
-    /*
-     * Define o tamanho das letras ou do ícone em 16px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 16px;
   }
 
-  /*
-   * Até 850px de largura: ações Voltar e Inscrever-se dentro da grade de detalhes. O alcance de
-   * coluna precisa acompanhar a grade ativa.
-   */
   .grupo-acoes--evento {
-    /*
-     * Posiciona o item na coluna ou intervalo 1. Mudar o número exige conferir as linhas existentes
-     * na grade ancestral.
-     */
     grid-column: 1;
   }
 }
 
-/*
- * Até 480px, fixa a capa em 220px e aproxima os perfis. Alterar essa altura muda o espaço de mídia
- * sem afetar a resolução de qualquer imagem futura.
- */
 @media (max-width: 480px) {
-  /*
-   * Até 480px de largura: título geral da tela Sobre o Evento, acima do cartão de detalhes.
-   */
   .pagina-evento-titulo {
-    /*
-     * Define o tamanho das letras ou do ícone em 23px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 23px;
   }
 
-  /*
-   * Até 480px de largura: espaço reservado à capa na página de detalhes. O fundo sólido não
-   * representa um arquivo de imagem.
-   */
   .detalhe-evento-capa {
-    /*
-     * Define a altura em 220px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-     * ultrapassar esse limite.
-     */
     height: 220px;
-  }
-
-  /*
-   * Até 480px de largura: grade de perfis abaixo da capa do evento. O espaçamento altera a
-   * distância entre os retratos.
-   */
-  .detalhe-evento-palestrantes {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 10px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
-    gap: 10px;
   }
 }

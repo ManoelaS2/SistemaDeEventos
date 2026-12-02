@@ -1,253 +1,100 @@
-/*
- * LOGIN — Ajustes exclusivos de login.html sobre .cartao--acesso e .campo-linha.
- * autenticacao.js cuida da sessão e das mensagens, preservando a apresentação desta tela.
- */
+/* Ajustes específicos da página; o restante é compartilhado. */
 
-/*
- * Define uma altura mínima de 586px para o cartão e espaço abaixo do título. Aumentar a altura
- * acrescenta área vazia quando o conteúdo for menor; ela pode crescer para comportar conteúdo
- * maior.
- */
-.page-login .cartao--login {
-  /*
-   * Reserva ao menos 586px de altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
-   * acrescenta espaço quando houver pouco conteúdo.
-   */
+.cartao--login {
   min-height: 586px;
 }
 
-/*
- * Título Entrar no cartão de login. A margem inferior o separa da primeira entrada.
- */
-.page-login .cartao--login h1 {
-  /*
-   * Define espaço externo de 0 em cima, 0 nas laterais e 46px embaixo. Mudar afasta ou aproxima a
-   * caixa dos elementos vizinhos.
-   */
+.cartao--login h1 {
   margin: 0 0 46px;
-  /*
-   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-principal);
-  /*
-   * Define o tamanho das letras ou do ícone em 28px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 28px;
-  /*
-   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
-   * fonte disponível.
-   */
   font-weight: 700;
 }
 
-/*
- * Destaca e posiciona o link de recuperação. As regras de hover e foco dão retorno visual; o
- * destino é recuperar-senha.html no HTML.
- */
-.page-login .link-recuperar {
-  /*
-   * Mantém a caixa na linha de texto, permitindo dimensões e recuos de bloco. Trocar por block faz
-   * o link ocupar uma linha própria no fluxo normal.
-   */
+.link-recuperar {
   display: inline-block;
-  /*
-   * Define espaço externo de -5px em cima, 0 nas laterais e 18px embaixo. Mudar afasta ou aproxima
-   * a caixa dos elementos vizinhos.
-   */
   margin: -5px 0 18px;
-  /*
-   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-principal);
-  /*
-   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-corpo);
-  /*
-   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 14px;
-  /*
-   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
-   * conforme a fonte disponível.
-   */
   font-weight: 600;
 }
 
-/*
- * Destaque do link de recuperação para ponteiro e teclado.
- */
-.page-login .link-recuperar:hover,
-
-.page-login .link-recuperar:focus-visible {
-  /*
-   * Usa a cor de realce da marca para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
+.link-recuperar:hover,
+.link-recuperar:focus-visible {
   color: var(--marca-hover);
-  /*
-   * Sublinha o texto enquanto esta regra se aplica. Remover reduz essa indicação visual de link ou
-   * estado interativo.
-   */
   text-decoration: underline;
 }
 
-/*
- * Centraliza os botões Entrar e Google por margens automáticas. As medidas e cores continuam nas
- * classes compartilhadas; alterar display não muda o tipo de ação.
- */
-.page-login .botao-entrar {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
+.botao-entrar {
   display: flex;
-  /*
-   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
-   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
-   */
   margin: 0 auto;
 }
 
-/*
- * Posicionamento da alternativa Google neste cartão. Seu bloqueio e disponibilidade continuam
- * definidos no HTML.
- */
-.page-login .btn-google {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
+.btn-google {
   display: flex;
-  /*
-   * Distribui automaticamente as margens laterais no fluxo de leitura. Com largura limitada,
-   * centraliza a caixa; com largura total pode não haver espaço para distribuir.
-   */
   margin-inline: auto;
 }
 
-/*
- * BOTÃO DO POPUP: altera somente a distribuição do atalho de demonstração dentro do cartão.
- * Cores, bordas, foco e dimensões gerais continuam na classe compartilhada btn-segundario.
- * Estas regras não enviam o formulário; type="button" no HTML define essa separação de ações.
- */
-.page-login .botao-logins-demo {
-  /* Coloca o atalho em uma linha própria após o formulário, antes do separador "ou". */
+.botao-logins-demo {
   display: block;
-  /* Usa a largura do conteúdo do cartão, acompanhando também sua redução no celular. */
   width: 100%;
-  /* Afasta o atalho do botão Entrar ou da mensagem de retorno eventualmente exibida acima. */
   margin-top: 18px;
 }
 
-/*
- * JANELA DE DEMONSTRAÇÃO: reaproveita fundo, sombra, animação e backdrop de .modal.
- * O prefixo page-login impede que os ajustes atinjam os diálogos das demais telas.
- * A abertura continua dependendo de showModal em login-demonstracao.js.
- */
-.page-login .modal-logins-demo {
-  /* Limita o popup a 560px, usando no máximo 92% da janela em dispositivos estreitos. */
+.modal-logins-demo {
   width: min(560px, 92vw);
-  /* Mantém 32px de folga vertical em relação à altura disponível da janela do navegador. */
   max-height: calc(100vh - 32px);
-  /* Substitui o recorte de .modal por rolagem quando a lista excede a altura máxima. */
   overflow-y: auto;
 }
 
-/*
- * Reduz somente o título deste diálogo, deixando espaço para o X no cabeçalho colorido.
- * 1.25rem respeita o tamanho de fonte configurado pelo usuário e corresponde a 20px na base de 16px.
- */
-.page-login .modal-logins-demo .modal-titulo {
+.modal-logins-demo .modal-titulo {
   font-size: 1.25rem;
 }
 
-/* Espaçamento vertical de cada seção; os perfis continuam empilhados em uma única coluna. */
-.page-login .login-demo-conta {
-  /* Reserva 16px acima/abaixo sem acrescentar recuo lateral aos dados da conta. */
+.login-demo-conta {
   padding: 16px 0;
 }
 
-/* O combinador + aplica o divisor apenas a uma conta que venha imediatamente após outra. */
-.page-login .login-demo-conta + .login-demo-conta {
-  /* A primeira conta não recebe linha superior; a variável adapta os divisores ao tema ativo. */
+.login-demo-conta + .login-demo-conta {
   border-top: 1px solid var(--borda-padrao);
 }
 
-/* Os títulos h3 identificam os perfis sem competir visualmente com o h2 do cabeçalho do modal. */
-.page-login .login-demo-conta h3 {
-  /* Remove a margem nativa e mantém 12px até a lista de credenciais daquele perfil. */
+.login-demo-conta h3 {
   margin: 0 0 12px;
-  /* Usa o tamanho-base da fonte, preservando as preferências de leitura do navegador. */
   font-size: 1rem;
 }
 
-/* dl representa pares de rótulo e valor: Login/E-mail e Senha/Valor, definidos com dt e dd. */
-.page-login .login-demo-conta dl {
-  /* Evita somar o espaçamento padrão da lista ao recuo já definido pela seção da conta. */
+.login-demo-conta dl {
   margin: 0;
 }
 
-/* Cada div agrupa um par de termos, mantendo alinhamento idêntico nas três contas. */
-.page-login .login-demo-conta dl > div {
-  /* Separa rótulo e valor em colunas sem precisar usar uma tabela para estes dados curtos. */
+.login-demo-conta dl > div {
   display: grid;
-  /* A coluna do rótulo tem 52px; minmax permite ao valor encolher sem forçar a largura do popup. */
   grid-template-columns: 52px minmax(0, 1fr);
-  /* Mantém uma distância de leitura entre o rótulo e o início da credencial. */
   gap: 12px;
-  /* Separa cada linha da anterior, inclusive o primeiro par em relação ao título do perfil. */
   margin-top: 8px;
 }
 
-/* Reforça os rótulos Login e Senha sem alterar os valores apresentados ao lado. */
-.page-login .login-demo-conta dt {
+.login-demo-conta dt {
   font-weight: 600;
 }
 
-/* O valor usa a segunda coluna da grade; remove-se o recuo padrão de dd no navegador. */
-.page-login .login-demo-conta dd {
+.login-demo-conta dd {
   margin: 0;
-  /* Permite quebrar e-mails compridos em qualquer ponto caso a largura disponível seja insuficiente. */
   overflow-wrap: anywhere;
 }
 
-/* Mantém as credenciais monoespaçadas legíveis; o texto pode ser selecionado e copiado normalmente. */
-.page-login .login-demo-conta code {
+.login-demo-conta code {
   font-size: 1rem;
 }
 
-/*
- * Até 600px, retira a altura mínima e aproxima o título dos campos. Com isso o cartão acompanha o
- * conteúdo e evita espaço vertical desnecessário.
- */
 @media (max-width: 600px) {
-  /*
-   * Até 600px de largura: altura do cartão de login neste contexto. O mínimo pode ser removido para
-   * acompanhar o conteúdo em telas menores.
-   */
-  .page-login .cartao--login {
-    /*
-     * Retira uma altura mínima adicional neste estado. A caixa pode acompanhar o conteúdo, embora
-     * outra height ainda possa limitar sua altura.
-     */
+  .cartao--login {
     min-height: 0;
   }
 
-  /*
-   * Até 600px de largura: título Entrar no cartão de login. A margem inferior o separa da primeira
-   * entrada.
-   */
-  .page-login .cartao--login h1 {
-    /*
-     * Define margem inferior de 32px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-     * blocos.
-     */
+  .cartao--login h1 {
     margin-bottom: 32px;
   }
 }

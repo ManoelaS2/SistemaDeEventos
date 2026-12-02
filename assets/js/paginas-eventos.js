@@ -348,7 +348,7 @@
       lista.replaceChildren();
       filtros.querySelectorAll("button").forEach((botao) => {
         const ativo = botao.dataset.dia === dia;
-        botao.className = ativo ? "btn-confirmacao" : "btn-segundario";
+        botao.className = ativo ? "btn btn-confirmacao" : "btn btn-segundario";
         botao.setAttribute("aria-pressed", String(ativo));
       });
       for (const atividade of selecionadas) {
@@ -433,10 +433,10 @@
         ),
       );
       const acoes = elemento("div", "meu-evento-acoes");
-      const detalhes = elemento("a", "btn-segundario", "Ver detalhes");
+      const detalhes = elemento("a", "btn btn-segundario", "Ver detalhes");
       detalhes.href = E.url("evento.html", evento.id);
       detalhes.setAttribute("aria-label", `Ver detalhes de ${evento.nome_evento}`);
-      const inscricao = elemento("a", "btn-confirmacao", "Minha inscrição");
+      const inscricao = elemento("a", "btn btn-confirmacao", "Minha inscrição");
       inscricao.href = E.url("editar-atividade-evento.html", evento.id);
       inscricao.setAttribute("aria-label", `Ver inscrição em ${evento.nome_evento}`);
       acoes.append(detalhes, inscricao);

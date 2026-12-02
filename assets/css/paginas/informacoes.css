@@ -1,252 +1,80 @@
-/*
- * INFORMAÇÕES INSTITUCIONAIS — Usado por informacoes.html para Sobre, Contato, Termos e Ajuda. O
- * conteúdo dos diálogos do rodapé é separado, em includes/footer.html; editar este CSS ou esta
- * página não sincroniza os textos dos modais.
- */
+/* Ajustes específicos da página; o restante é compartilhado. */
 
 .pagina-informacoes {
-  /* Reserva 48px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-top: 48px;
-  /* Reserva 78px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
   padding-bottom: 78px;
 }
 
-/*
- * Limita a largura do texto a 900px e centraliza a coluna. Um máximo maior alonga as linhas e reduz
- * a quantidade de quebras de texto.
- */
 .informacoes-conteudo {
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Limita a largura a 900px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
-   * que alcançarem esse máximo.
-   */
   max-width: 900px;
-  /*
-   * Distribui automaticamente as margens laterais no fluxo de leitura. Com largura limitada,
-   * centraliza a caixa; com largura total pode não haver espaço para distribuir.
-   */
   margin-inline: auto;
 }
 
-/*
- * Separa seções com padding e borda. scroll-margin-top reserva a altura do cabeçalho ao navegar por
- * #sobre, #contato ou #termos; removê-lo pode deixar o título sob o cabeçalho fixo.
- */
 .informacoes-bloco {
-  /*
-   * Define recuo interno de 22px em cima, 24px nas laterais e 34px embaixo. Aumentar reduz a área
-   * interna útil quando a largura externa permanece limitada.
-   */
   padding: 22px 24px 34px;
-  /*
-   * Define borda inferior com 1px solid var(--borda-padrao). Aumentar a espessura reforça o divisor
-   * e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
-   */
   border-bottom: 1px solid var(--borda-padrao);
-  /*
-   * Reserva a altura do cabeçalho mais 24px ao rolar para esta âncora. Reduzir pode deixar o título
-   * sob o cabeçalho fixo; aumentar cria mais folga acima.
-   */
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
-/*
- * Última seção de informações. Retira o divisor final para evitar uma linha extra na base.
- */
 .informacoes-bloco:last-child {
-  /*
-   * Remove a borda inferior. Definir espessura e estilo devolve o contorno e pode reduzir a área
-   * interna útil.
-   */
   border-bottom: 0;
 }
 
-/*
- * Compartilha a aparência de títulos e parágrafos sem mudar seus níveis semânticos. Fontes maiores
- * e line-height maior aumentam a altura dos blocos.
- */
 .informacoes-bloco h1,
 .informacoes-bloco h2 {
-  /*
-   * Define espaço externo de 0 em cima, 0 nas laterais e 18px embaixo. Mudar afasta ou aproxima a
-   * caixa dos elementos vizinhos.
-   */
   margin: 0 0 18px;
-  /*
-   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-principal);
-  /*
-   * Usa o valor de --fonte-titulo. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-titulo);
-  /*
-   * Define o tamanho das letras ou do ícone em 28px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 28px;
-  /*
-   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
-   * fonte disponível.
-   */
   font-weight: 700;
-  /*
-   * Usa entrelinha de 1.25 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
-   * reduzir demais aproxima ou sobrepõe caracteres.
-   */
   line-height: 1.25;
 }
 
-/*
- * Parágrafos das informações institucionais. A cor própria substitui a cor genérica de p definida
- * em layout.css.
- */
 .informacoes-bloco p {
-  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
   margin: 0;
-  /*
-   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-principal);
-  /*
-   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-corpo);
-  /*
-   * Define o tamanho das letras ou do ícone em 17px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 17px;
-  /*
-   * Usa entrelinha de 1.65 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
-   * reduzir demais aproxima ou sobrepõe caracteres.
-   */
   line-height: 1.65;
 }
 
-/*
- * Indica links ao apontar ou receber foco de teclado. Manter o contorno facilita reconhecer a ação
- * selecionada com Tab.
- */
 .informacoes-bloco .link-destaque:hover {
-  /*
-   * Sublinha o texto enquanto esta regra se aplica. Remover reduz essa indicação visual de link ou
-   * estado interativo.
-   */
   text-decoration: underline;
 }
 
-/*
- * Indicação de teclado nos links das informações institucionais.
- */
-.informacoes-bloco .link-destaque:focus-visible {
-  /*
-   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
-   * Aumentar a espessura torna o estado ativo mais evidente.
-   */
-  outline: 2px solid var(--marca-hover);
-  /* Afasta o contorno da borda em 3px. Mudar altera a distância visual, sem deslocar o elemento. */
-  outline-offset: 3px;
-}
-
-/*
- * Até 850px, reduz recuos e fontes para encurtar as linhas e conservar espaço para o conteúdo.
- */
 @media (max-width: 850px) {
-  /*
-   * Até 850px de largura: recuos do conteúdo institucional em relação ao cabeçalho e ao rodapé.
-   */
   .pagina-informacoes {
-    /* Reserva 32px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 32px;
-    /* Reserva 56px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-bottom: 56px;
   }
 
-  /*
-   * Até 850px de largura: uma seção institucional com título e texto. Seus limites também são
-   * destinos de âncoras da página.
-   */
   .informacoes-bloco {
-    /*
-     * Define o recuo nas bordas do eixo de leitura, que são as laterais neste documento. Aumentar
-     * 12px aproxima o conteúdo do centro.
-     */
     padding-inline: 12px;
   }
 
-  /*
-   * Até 850px de largura: títulos dos blocos institucionais com aparência compartilhada,
-   * preservando seus níveis semânticos.
-   */
   .informacoes-bloco h1,
   .informacoes-bloco h2 {
-    /*
-     * Define o tamanho das letras ou do ícone em 24px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 24px;
   }
 
-  /*
-   * Até 850px de largura: parágrafos das informações institucionais. A cor própria substitui a cor
-   * genérica de p definida em layout.css.
-   */
   .informacoes-bloco p {
-    /*
-     * Define o tamanho das letras ou do ícone em 16px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 16px;
   }
 }
 
-/*
- * Até 480px, aproxima as seções das laterais e reduz novamente os títulos. O conteúdo e os IDs das
- * âncoras permanecem definidos no HTML.
- */
 @media (max-width: 480px) {
-  /*
-   * Até 480px de largura: recuos do conteúdo institucional em relação ao cabeçalho e ao rodapé.
-   */
   .pagina-informacoes {
-    /* Reserva 20px de espaço interno acima do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-top: 20px;
-    /* Reserva 36px de espaço interno abaixo do conteúdo. Aumentar afasta o conteúdo dessa borda. */
     padding-bottom: 36px;
   }
 
-  /*
-   * Até 480px de largura: uma seção institucional com título e texto. Seus limites também são
-   * destinos de âncoras da página.
-   */
   .informacoes-bloco {
-    /*
-     * Define recuo interno de 20px em cima, 4px nas laterais e 28px embaixo. Aumentar reduz a área
-     * interna útil quando a largura externa permanece limitada.
-     */
     padding: 20px 4px 28px;
   }
 
-  /*
-   * Até 480px de largura: títulos dos blocos institucionais com aparência compartilhada,
-   * preservando seus níveis semânticos.
-   */
   .informacoes-bloco h1,
   .informacoes-bloco h2 {
-    /*
-     * Define o tamanho das letras ou do ícone em 22px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 22px;
   }
 }

@@ -1,1424 +1,371 @@
-/*
- * ESTRUTURA COMPARTILHADA — Organiza cabeçalho fixo, rodapé, navegação, localização e menu
- * administrativo. As classes page-* do body controlam parte dos links visíveis. Alterações de
- * medidas precisam considerar variaveis.css e os breakpoints abaixo.
- */
+/* Cabeçalho, navegação e rodapé, com os mesmos tamanhos e cores. */
 
-/*
- * Monta a página como uma coluna flex com altura mínima da janela. 100vh serve como alternativa a
- * 100dvh; a segunda medida acompanha as barras móveis. Retirar a coluna flex impede que
- * margin-top:auto mantenha o rodapé na base em páginas curtas.
- */
 body {
-  /*
-   * Reserva ao menos a altura da janela pela unidade vh. A declaração 100dvh seguinte a substitui
-   * nos navegadores que a reconhecem.
-   */
   min-height: 100vh;
-  /*
-   * Reserva ao menos a altura dinâmica visível da janela. Trocar por vh pode mudar o ajuste às
-   * barras do navegador no celular.
-   */
   min-height: 100dvh;
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
-   * os eixos usados pelos alinhamentos.
-   */
   flex-direction: column;
 }
 
-/*
- * Empurra o contêiner do rodapé para o fim do espaço disponível. A regra body>.site-footer cobre um
- * rodapé inserido diretamente no body; o fragmento atual é montado em #footer-container.
- */
 #footer-container {
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Absorve espaço livre pela margem superior. Em um contêiner flex, pode empurrar a caixa para a
-   * extremidade oposta; trocar por medida fixa perde esse ajuste.
-   */
   margin-top: auto;
 }
 
-/*
- * Alternativa de rodapé inserido diretamente no body. O projeto atual monta o fragmento em
- * #footer-container.
- */
 body>.site-footer {
-  /*
-   * Absorve espaço livre pela margem superior. Em um contêiner flex, pode empurrar a caixa para a
-   * extremidade oposta; trocar por medida fixa perde esse ajuste.
-   */
   margin-top: auto;
 }
 
-/*
- * Padroniza marca e logo compartilhados. object-fit:contain preserva a imagem sem corte; alterar
- * fonte ou dimensões pode reduzir o espaço restante para a navegação.
- */
-.site-header .brand,
-.site-footer .brand {
-  /*
-   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
-   * os vizinhos, mas pode comprimir o ícone ou controle.
-   */
+.brand {
   flex-shrink: 0;
-  /*
-   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
-   * a caixa participar como bloco.
-   */
   display: inline-flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 14px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 14px;
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Usa o valor de --fonte-marca. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-marca);
-  /*
-   * Define o tamanho das letras ou do ícone em 40px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 40px;
-  /*
-   * Usa peso 900 (muito forte). Aumentar reforça o destaque e pode mudar a largura do texto
-   * conforme a fonte disponível.
-   */
   font-weight: 900;
-  /*
-   * Usa entrelinha de 1 vezes o tamanho da fonte. Aumentar separa as linhas e alonga o bloco;
-   * reduzir demais aproxima ou sobrepõe caracteres.
-   */
   line-height: 1;
-  /*
-   * Remove o sublinhado padrão do link. Recolocá-lo muda a identificação visual da navegação, sem
-   * alterar seu destino.
-   */
   text-decoration: none;
 }
 
-/*
- * Dimensões compartilhadas dos logos no cabeçalho e rodapé. O encaixe conserva a proporção dos
- * arquivos.
- */
-.site-header .brand img,
-.site-footer .brand img {
-  /*
-   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
-   * regra devolve o display definido pelas demais folhas ou pelo navegador.
-   */
+.brand img {
   display: block;
-  /* Define a largura em 46px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 46px;
-  /*
-   * Define a altura em 50px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
   height: 50px;
-  /*
-   * Ajusta a imagem inteira às dimensões da caixa sem cortar sua proporção. Trocar contain por
-   * cover preenche a caixa, mas pode cortar partes da imagem.
-   */
   object-fit: contain;
 }
 
-/*
- * Fixa o cabeçalho no topo e o coloca sobre o conteúdo com z-index:10. Sua altura vem de
- * --header-height; aumentá-la sem manter o espaçador correspondente pode encobrir o início da
- * página.
- */
 .site-header {
-  /*
-   * Prende a caixa à janela neste layout, fora do fluxo. Alterar para relative faz o cabeçalho
-   * voltar a ocupar espaço e rolar com a página.
-   */
   position: fixed;
-  /*
-   * Define o afastamento do topo em 0, conforme a referência de position. Aumentar desloca a caixa
-   * a partir dessa borda; em position:static a propriedade não atua.
-   */
   top: 0;
-  /*
-   * Define o afastamento da borda esquerda em 0, conforme a referência de position. Aumentar
-   * desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
-   */
   left: 0;
-  /*
-   * Usa nível 10 na pilha de camadas do contexto atual. Aumentar pode cobrir outros elementos; não
-   * ultrapassa automaticamente uma camada modal nativa.
-   */
   z-index: 10;
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Usa o valor de --header-height. Alterar a variável muda a altura reservada e pode exigir rever
-   * o conteúdo.
-   */
   height: var(--header-height);
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Mistura as cores da marca no ângulo informado. Mudar o ângulo altera a direção; mudar as
-   * variáveis altera as extremidades do gradiente.
-   */
-  background: linear-gradient(90deg,
-      var(--marca-secundaria),
-      var(--marca-primaria));
-
+  background: linear-gradient(90deg, var(--marca-secundaria), var(--marca-primaria));
 }
 
-/*
- * Reserva no fluxo a mesma altura do cabeçalho fixo. A grafia spam-header é a classe usada em
- * includes/header.html; renomeá-la só aqui deixa o conteúdo por baixo do cabeçalho.
- */
 .spam-header {
-  /*
-   * Faz a caixa participar como bloco; em fluxo normal ela inicia uma linha própria. Remover a
-   * regra devolve o display definido pelas demais folhas ou pelo navegador.
-   */
   display: block;
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Usa o valor de --header-height. Alterar a variável muda a altura reservada e pode exigir rever
-   * o conteúdo.
-   */
   height: var(--header-height);
-  /*
-   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
-   * os vizinhos, mas pode comprimir o ícone ou controle.
-   */
   flex-shrink: 0;
 }
 
-/*
- * Limita a largura da linha de cabeçalho e distribui marca, menu e navegação. gap e padding
- * consomem espaço horizontal; valores maiores antecipam o aperto dos controles.
- */
 .header-inner {
-  /* Distribui a marca e os controles de navegação pela largura do cabeçalho. */
   justify-content: space-between;
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 32px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 32px;
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Usa o valor de --container. A caixa ainda pode ficar menor; aumentar o limite só amplia
-   * elementos que alcançarem esse máximo.
-   */
   max-width: var(--container);
-  /*
-   * Tenta ocupar a altura de referência; a porcentagem precisa de uma altura resolvida no
-   * contêiner. Trocar por medida fixa força outra altura.
-   */
   height: 100%;
-  /*
-   * Define recuo interno de 0 em cima/embaixo e 31px nas laterais. Aumentar reduz a área interna
-   * útil quando a largura externa permanece limitada.
-   */
   padding: 0 31px;
-  /*
-   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
-   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
-   */
   margin: 0 auto;
 }
 
-/*
- * Mantém links, localização e tema alinhados no desktop. white-space:nowrap evita quebra dos
- * rótulos; a partir do breakpoint de 850px a navegação passa a um painel recolhido.
- */
 .main-nav {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
-   * os vizinhos, mas pode comprimir o ícone ou controle.
-   */
   flex-shrink: 0;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 0. Aumentar afasta os filhos e reduz o
-   * espaço que sobra para seu conteúdo.
-   */
   gap: 0;
-  /*
-   * Impede quebra automática do texto em espaços. Remover permite mais linhas; manter pode exigir
-   * rolagem ou reticências em caixas estreitas.
-   */
   white-space: nowrap;
-  /*
-   * Usa o valor de --fonte-corpo. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-corpo);
-  /*
-   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 18px;
-  /*
-   * Usa peso 700 (negrito). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
-   * fonte disponível.
-   */
   font-weight: 700;
 }
 
-/*
- * Apresentação comum dos links e do botão de localização dentro da navegação principal.
- */
 .main-nav a,
 .main-nav .nav-location {
-  /*
-   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
-   * a caixa participar como bloco.
-   */
   display: inline-flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
-   * distribuição do espaço livre desse eixo.
-   */
   justify-content: center;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 9px. Aumentar afasta os filhos e reduz o
-   * espaço que sobra para seu conteúdo.
-   */
   gap: 9px;
-  /*
-   * Define a altura em 48px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
   height: 48px;
-  /*
-   * Define recuo interno de 0 em cima/embaixo e 18px nas laterais. Aumentar reduz a área interna
-   * útil quando a largura externa permanece limitada.
-   */
   padding: 0 18px;
-  /*
-   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
-   * útil.
-   */
   border: 0;
-  /*
-   * Define borda direita com 1px solid var(--texto-fundo-escuro). Aumentar a espessura reforça o
-   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
-   */
   border-right: 1px solid var(--texto-fundo-escuro);
-  /*
-   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
-   * ou imagem volta a preencher a superfície.
-   */
   background: none;
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Herda a tipografia do elemento pai em vez do padrão nativo do controle. Trocar a fonte do
-   * contêiner passa a refletir aqui; outras regras ainda podem sobrescrever tamanho ou peso.
-   */
   font: inherit;
-  /*
-   * Remove o sublinhado padrão do link. Recolocá-lo muda a identificação visual da navegação, sem
-   * alterar seu destino.
-   */
   text-decoration: none;
-  /*
-   * Impede quebra automática do texto em espaços. Remover permite mais linhas; manter pode exigir
-   * rolagem ou reticências em caixas estreitas.
-   */
   white-space: nowrap;
 }
 
-/*
- * Tamanho dos ícones inseridos na navegação. A regra depende da presença de um ion-icon nesse
- * trecho.
- */
 .main-nav ion-icon {
-  /*
-   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
-   * os vizinhos, mas pode comprimir o ícone ou controle.
-   */
   flex-shrink: 0;
-  /*
-   * Define o tamanho das letras ou do ícone em 22px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 22px;
 }
 
-/*
- * Ícone de local no início do botão. O seletor diferencia esse símbolo da seta de abertura.
- */
 .nav-location ion-icon:first-child {
-  /*
-   * Define o tamanho das letras ou do ícone em 26px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 26px;
 }
 
-/*
- * Limita o nome do local a 200px e mostra reticências no excesso. componente.js preserva o nome
- * completo no title e no aria-label; aumentar o limite ocupa mais espaço no cabeçalho.
- */
 .nav-location span {
-  /*
-   * Limita a largura a 200px. A caixa ainda pode ficar menor; aumentar o limite só amplia elementos
-   * que alcançarem esse máximo.
-   */
   max-width: 200px;
-  /*
-   * Recorta conteúdo que ultrapassa a caixa. Remover permite vazamento; manter pode cortar sombras,
-   * focos ou conteúdo maior que a área reservada.
-   */
   overflow: hidden;
-  /*
-   * Mostra reticências no texto que excede a caixa recortada. Depende de overflow e de um limite de
-   * largura; sozinho não reduz nem corta o texto.
-   */
   text-overflow: ellipsis;
 }
 
-/*
- * Permite rolagem vertical dentro do diálogo de localização quando ele ultrapassa a altura da
- * janela. Sem esse limite, os botões finais podem ficar fora da área visível em telas baixas.
- */
 .location-modal {
-  /*
-   * Limita a altura à janela dinâmica menos 32px. Aumentar a folga subtraída deixa o diálogo menor;
-   * overflow-y permite alcançar o restante por rolagem.
-   */
   max-height: calc(100dvh - 32px);
-  /*
-   * Oferece rolagem vertical quando o conteúdo excede a altura limitada. Retirar pode deixar ações
-   * do diálogo fora da área alcançável.
-   */
   overflow-y: auto;
 }
 
-/*
- * Empilha rótulos, listas e avisos de localização. As regras seguintes definem o visual dos
- * selects, foco, status e nova tentativa; disabled e hidden são controlados pelo JavaScript, não
- * por estas cores.
- */
 .location-form {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e muda
-   * os eixos usados pelos alinhamentos.
-   */
   flex-direction: column;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 12px;
 }
 
-/*
- * Identificação dos selects de estado e cidade. O peso destaca o nome do dado a selecionar.
- */
 .location-form label {
-  /*
-   * Usa peso 600 (seminegrito). Aumentar reforça o destaque e pode mudar a largura do texto
-   * conforme a fonte disponível.
-   */
   font-weight: 600;
 }
 
-/*
- * Entradas nativas de estado e cidade. Os estados disabled e as opções são controlados por
- * componente.js.
- */
 .location-form select {
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Permite encolher abaixo da largura mínima natural do conteúdo em flex/grid. Remover pode fazer
-   * textos ou campos empurrarem a coluna para fora.
-   */
   min-width: 0;
-  /*
-   * Usa o valor de --campo-altura. A caixa pode crescer com o conteúdo; aumentar o mínimo
-   * acrescenta espaço quando houver pouco conteúdo.
-   */
   min-height: var(--campo-altura);
-  /*
-   * Define recuo interno de 10px em cima/embaixo e 12px nas laterais. Aumentar reduz a área interna
-   * útil quando a largura externa permanece limitada.
-   */
   padding: 10px 12px;
-  /*
-   * Define contorno inteiro com 1px solid var(--borda-padrao). Aumentar a espessura reforça o
-   * divisor e ocupa mais espaço da caixa; mudar a cor altera seu contraste.
-   */
   border: 1px solid var(--borda-padrao);
-  /*
-   * Arredonda os cantos com var(--radius-button). Aumentar aproxima a caixa de uma cápsula ou
-   * círculo, conforme suas dimensões.
-   */
   border-radius: var(--radius-button);
-  /*
-   * Usa o fundo dos campos para preencher a superfície. Trocar altera o contraste com texto e
-   * bordas.
-   */
   background: var(--fundo-campo);
-  /*
-   * Usa a cor principal de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-principal);
 }
 
-/*
- * Realce de qualquer controle focado pelo teclado dentro do formulário de localização.
- */
-.location-form :focus-visible {
-  /*
-   * Desenha contorno de foco com 2px solid var(--marca-hover), sem ocupar espaço no layout.
-   * Aumentar a espessura torna o estado ativo mais evidente.
-   */
-  outline: 2px solid var(--marca-hover);
-  /* Afasta o contorno da borda em 2px. Mudar altera a distância visual, sem deslocar o elemento. */
-  outline-offset: 2px;
-}
-
-/*
- * Área de progresso e retorno da consulta de localidades. O texto é atualizado pelo script.
- */
-.location-form #location-status {
-  /* Remove o espaço externo dos quatro lados. Acrescentar valores afasta a caixa dos vizinhos. */
+#location-status {
   margin: 0;
-  /*
-   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-secundario);
-  /*
-   * Define o tamanho das letras ou do ícone em 14px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 14px;
 }
 
-/*
- * Ação de repetir a consulta. hidden controla sua presença e o JavaScript registra a tentativa.
- */
-.location-form #location-retry {
-  /*
-   * Alinha somente este item em flex-start no eixo de blocos da grade ou transversal do flex. Só
-   * tem efeito quando o pai estabelece um desses layouts.
-   */
+#location-retry {
   align-self: flex-start;
-  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
-  /*
-   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
-   * útil.
-   */
   border: 0;
-  /*
-   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
-   * ou imagem volta a preencher a superfície.
-   */
   background: none;
-  /*
-   * Herda a tipografia do elemento pai em vez do padrão nativo do controle. Trocar a fonte do
-   * contêiner passa a refletir aqui; outras regras ainda podem sobrescrever tamanho ou peso.
-   */
   font: inherit;
 }
 
-/*
- * Permite aos botões de limpar e confirmar dividirem a linha e quebrarem quando faltar espaço.
- * flex-basis:180px determina quando passam para duas linhas; aumentar esse valor antecipa a quebra.
- */
 .location-actions {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
-   * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
-   */
   flex-wrap: wrap;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 12px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 12px;
-  /*
-   * Define margem superior de 12px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
   margin-top: 12px;
 }
 
-/*
- * Distribuição dos botões Todos os lugares e Selecionar local. A base flexível define quando cada
- * ação precisa de uma linha.
- */
 .location-actions button {
-  /*
-   * Usa 1 1 180px como crescimento, encolhimento e tamanho base no eixo principal. Mudar os fatores
-   * redistribui espaço; a quebra depende também de flex-wrap.
-   */
   flex: 1 1 180px;
-  /*
-   * Deixa a largura ser resolvida pelo layout. Substituir por uma medida fixa pode impedir o ajuste
-   * automático ao conteúdo ou ao espaço disponível.
-   */
   width: auto;
 }
 
-/*
- * Define a área clicável do tema. tema.js substitui o conteúdo do botão por um caractere de sol ou
- * lua; o seletor ion-icon abaixo só terá efeito enquanto houver um ícone desse tipo dentro dele.
- */
-.main-nav .theme-button {
-  /*
-   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
-   * a caixa participar como bloco.
-   */
+.theme-button {
   display: inline-flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
-   * distribuição do espaço livre desse eixo.
-   */
   justify-content: center;
-  /*
-   * Define recuo interno de 0 em cima/embaixo e 16px nas laterais. Aumentar reduz a área interna
-   * útil quando a largura externa permanece limitada.
-   */
   padding: 0 16px;
-  /*
-   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
-   * útil.
-   */
   border: 0;
-  /*
-   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
-   * ou imagem volta a preencher a superfície.
-   */
   background: none;
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
 }
 
-/*
- * Estilo de Ionicons dentro do botão de tema. tema.js atualmente substitui esse filho por um
- * caractere de sol ou lua.
- */
-.main-nav .theme-button ion-icon {
-  /*
-   * Define o tamanho das letras ou do ícone em 36px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
+.theme-button ion-icon {
   font-size: 36px;
 }
 
-/*
- * Apresenta o controle que alterna .main-nav.open via componente.js. O HTML atual usa o caractere ☰
- * em um span; as regras para ion-icon só serão aplicadas se esse conteúdo passar a usar Ionicons.
- */
 .menu-toggle {
-  /*
-   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
-   * a caixa participar como bloco.
-   */
   display: inline-flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Centraliza o conjunto no eixo principal do flex ou no eixo de leitura da grade. Mudar desloca a
-   * distribuição do espaço livre desse eixo.
-   */
   justify-content: center;
-  /*
-   * Impede este item de encolher no eixo principal do flex. Retirar a restrição libera espaço para
-   * os vizinhos, mas pode comprimir o ícone ou controle.
-   */
   flex-shrink: 0;
-  /* Remove o recuo interno dos quatro lados. Acrescentar valores afasta o conteúdo das bordas. */
   padding: 0;
-  /*
-   * Define margem esquerda de 3px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
   margin-left: 3px;
-  /*
-   * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
-   * útil.
-   */
   border: 0;
-  /*
-   * Remove a imagem e a cor de fundo próprias. O fundo dos ancestrais fica visível; definir uma cor
-   * ou imagem volta a preencher a superfície.
-   */
   background: none;
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
 }
 
-/*
- * Estilo para uma variante do menu com Ionicons. O HTML atual usa ☰ em um span, que não é alcançado
- * por este seletor.
- */
 .menu-toggle ion-icon {
-  /*
-   * Define o tamanho das letras ou do ícone em 43px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 43px;
 }
 
-/*
- * Controla atalhos conforme as classes do body: home-only aparece em page-home; login-only é
- * exibido em page-login e page-acesso e ocultado nos contextos especificados abaixo. Estas regras
- * são visuais e não representam autenticação ou permissão de acesso.
- */
-.home-only {
-  /*
-   * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
-   * Trocar o valor volta a reservar espaço para ele. !important prevalece sobre declarações normais
-   * concorrentes de display.
-   */
-  display: none !important;
-}
-
-/*
- * Exibe home-only na home e login-only nos contextos de login e acesso. As classes do body
- * determinam os links visíveis, sem consultar autenticação.
- */
-.page-home .home-only,
-.page-login .login-only,
-.page-acesso .login-only {
-  /*
-   * Organiza os filhos em flex e mantém a caixa no fluxo de conteúdo em linha. Trocar por flex faz
-   * a caixa participar como bloco. !important prevalece sobre declarações normais concorrentes de
-   * display.
-   */
-  display: inline-flex !important;
-}
-
-/*
- * Oculta atalhos de acesso nos contextos de home, detalhes e informação listados. A regra é de
- * apresentação, sem bloqueio das páginas.
- */
-.page-home .login-only,
-.page-details .login-only,
-.page-info .login-only {
-  /*
-   * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
-   * Trocar o valor volta a reservar espaço para ele. !important prevalece sobre declarações normais
-   * concorrentes de display.
-   */
-  display: none !important;
-}
-
-/*
- * Define o fundo e a altura mínima do rodapé. .footer-inner organiza marca, links e copyright; as
- * versões móveis permitem quebra de linha e reduzem as fontes.
- */
 .site-footer {
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Usa o valor de --footer-height. A caixa pode crescer com o conteúdo; aumentar o mínimo
-   * acrescenta espaço quando houver pouco conteúdo.
-   */
   min-height: var(--footer-height);
-  /*
-   * Mistura as cores da marca no ângulo informado. Mudar o ângulo altera a direção; mudar as
-   * variáveis altera as extremidades do gradiente.
-   */
-  background: linear-gradient(105deg,
-      var(--marca-secundaria),
-      var(--marca-primaria));
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
+  background: linear-gradient(105deg, var(--marca-secundaria), var(--marca-primaria));
   color: var(--texto-fundo-escuro);
 }
 
-/*
- * Linha interna do rodapé com marca, links e copyright. O layout pode quebrar conforme a largura
- * disponível.
- */
 .footer-inner {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 70px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 70px;
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
   width: 100%;
-  /*
-   * Usa o valor de --container. A caixa ainda pode ficar menor; aumentar o limite só amplia
-   * elementos que alcançarem esse máximo.
-   */
   max-width: var(--container);
-  /*
-   * Usa o valor de --footer-height. A caixa pode crescer com o conteúdo; aumentar o mínimo
-   * acrescenta espaço quando houver pouco conteúdo.
-   */
   min-height: var(--footer-height);
-  /*
-   * Define recuo interno de 24px em cima/embaixo e 38px nas laterais. Aumentar reduz a área interna
-   * útil quando a largura externa permanece limitada.
-   */
   padding: 24px 38px;
-  /*
-   * Zera margens verticais e distribui as laterais automaticamente. Centraliza uma caixa de largura
-   * limitada; sem largura menor que o contêiner, não sobra espaço lateral.
-   */
   margin: 0 auto;
 }
 
-/*
- * Variação maior da marca no rodapé. Sobrescreve as dimensões visuais compartilhadas da marca.
- */
 .site-footer .brand-footer {
-  /*
-   * Define distância entre linhas/colunas ou itens flex em 18px. Aumentar afasta os filhos e reduz
-   * o espaço que sobra para seu conteúdo.
-   */
   gap: 18px;
-  /*
-   * Define o tamanho das letras ou do ícone em 64px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 64px;
 }
 
-/*
- * Medidas específicas do logo no rodapé. Mantém o desenho proporcional ao texto EAS ao lado.
- */
 .site-footer .brand-footer img {
-  /* Define a largura em 76px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
   width: 76px;
-  /*
-   * Define a altura em 83px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-   * ultrapassar esse limite.
-   */
   height: 83px;
 }
 
-/*
- * Grupo dos links institucionais. A quebra e os intervalos permitem distribuir os destinos no
- * rodapé.
- */
 .footer-nav {
-  /*
-   * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-   * depender das propriedades flex.
-   */
   display: flex;
-  /*
-   * Centraliza os filhos: na vertical em flex de linha e na horizontal em flex de coluna; em grid,
-   * no eixo de blocos. Trocar o valor muda essa posição.
-   */
   align-items: center;
-  /*
-   * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
-   * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
-   */
   flex-wrap: wrap;
-  /*
-   * Define distância entre linhas/colunas ou itens flex em clamp(22px, 4vw, 72px). Aumentar afasta
-   * os filhos e reduz o espaço que sobra para seu conteúdo.
-   */
   gap: clamp(22px, 4vw, 72px);
 }
 
-/*
- * Tipografia dos links institucionais. Os destinos e a abertura de modais continuam definidos no
- * HTML e no script.
- */
 .footer-nav a {
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Usa o valor de --fonte-marca. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-marca);
-  /*
-   * Define o tamanho das letras ou do ícone em 30px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 30px;
-  /*
-   * Usa peso 900 (muito forte). Aumentar reforça o destaque e pode mudar a largura do texto
-   * conforme a fonte disponível.
-   */
   font-weight: 900;
-  /*
-   * Remove o sublinhado padrão do link. Recolocá-lo muda a identificação visual da navegação, sem
-   * alterar seu destino.
-   */
   text-decoration: none;
 }
 
-/*
- * Copyright no fim do rodapé. A margem automática separa esse texto dos grupos anteriores quando há
- * espaço.
- */
 .footer-inner small {
-  /*
-   * Absorve espaço livre pela margem esquerda. Em um contêiner flex, pode empurrar a caixa para a
-   * extremidade oposta; trocar por medida fixa perde esse ajuste.
-   */
   margin-left: auto;
-  /*
-   * Usa o texto claro das faixas de marca para letras e ícones que herdam color. Trocar o valor
-   * muda o destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Usa o valor de --fonte-marca. Mudar a família altera o formato e a largura das letras, podendo
-   * mudar quebras de linha.
-   */
   font-family: var(--fonte-marca);
-  /*
-   * Define o tamanho das letras ou do ícone em 18px. Aumentar pode elevar a linha e exigir mais
-   * espaço horizontal.
-   */
   font-size: 18px;
-  /*
-   * Usa peso 900 (muito forte). Aumentar reforça o destaque e pode mudar a largura do texto
-   * conforme a fonte disponível.
-   */
   font-weight: 900;
-  /*
-   * Impede quebra automática do texto em espaços. Remover permite mais linhas; manter pode exigir
-   * rolagem ou reticências em caixas estreitas.
-   */
   white-space: nowrap;
 }
 
-/*
- * Reduz o peso dos subtítulos com esta classe. Logo abaixo, h5, p e ul recebem uma cor global:
- * mudar essa regra também alcança parágrafos e listas fora do painel, salvo sobrescritas mais
- * específicas.
- */
-.h5-fraco {
-  /*
-   * Usa peso 400 (regular). Aumentar reforça o destaque e pode mudar a largura do texto conforme a
-   * fonte disponível.
-   */
-  font-weight: 400;
-}
-
-/*
- * Cor compartilhada de subtítulos, parágrafos e listas em toda a página. O seletor não está
- * limitado ao menu.
- */
 h5,
 p,
 ul {
-  /*
-   * Usa a cor secundária de texto para letras e ícones que herdam color. Trocar o valor muda o
-   * destaque e a leitura sobre o fundo.
-   */
   color: var(--texto-secundario);
 }
 
-/*
- * Até 1200px, comprime fontes e espaçamentos do cabeçalho e rodapé. O menu ainda permanece
- * em linha; aumentar esse limite aplica a compactação em janelas mais largas.
- */
 @media (max-width: 1200px) {
-  /*
-   * Até 1200px de largura: linha que acomoda marca, navegação e menu. Seus intervalos
-   * consomem parte da largura disponível.
-   */
   .header-inner {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 20px;
-    /*
-     * Define recuo interno de 0 em cima/embaixo e 18px nas laterais. Aumentar reduz a área interna
-     * útil quando a largura externa permanece limitada.
-     */
     padding: 0 18px;
   }
 
-  /*
-   * Até 1200px de largura: contêiner dos destinos principais. Dentro do breakpoint móvel, sua
-   * posição e visibilidade formam o painel recolhido.
-   */
   .main-nav {
-    /*
-     * Define o tamanho das letras ou do ícone em 13px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 13px;
   }
 
-  /*
-   * Até 1200px de largura: apresentação comum dos links e do botão de localização dentro da
-   * navegação principal.
-   */
   .main-nav a,
   .main-nav .nav-location {
-    /*
-     * Define recuo interno de 0 em cima/embaixo e 10px nas laterais. Aumentar reduz a área interna
-     * útil quando a largura externa permanece limitada.
-     */
     padding: 0 10px;
   }
 
-  /*
-   * Até 1200px de largura: linha interna do rodapé com marca, links e copyright. O layout pode
-   * quebrar conforme a largura disponível.
-   */
   .footer-inner {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 32px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 32px;
   }
 
-  /*
-   * Até 1200px de largura: tipografia dos links institucionais. Os destinos e a abertura de modais
-   * continuam definidos no HTML e no script.
-   */
   .footer-nav a {
-    /*
-     * Define o tamanho das letras ou do ícone em 22px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 22px;
   }
 
-  /*
-   * Até 1200px de largura: variação maior da marca no rodapé. Sobrescreve as dimensões visuais
-   * compartilhadas da marca.
-   */
   .site-footer .brand-footer {
-    /*
-     * Define o tamanho das letras ou do ícone em 48px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 48px;
   }
 }
 
-/*
- * Até 850px, transforma .main-nav em painel absoluto oculto e o mostra somente com .open. Essa
- * classe e aria-expanded são alternados no JavaScript; mudar o seletor sem acompanhar o script
- * impede a abertura visual.
- */
 @media (max-width: 850px) {
-  /*
-   * Até 850px de largura: linha que acomoda marca, navegação e menu. Seus intervalos
-   * consomem parte da largura disponível.
-   */
   .header-inner {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 15px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 15px;
   }
 
-  /*
-   * Até 850px de largura: marca na faixa superior. As dimensões devem conservar espaço para o
-   * menu.
-   */
   .site-header .brand {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 9px. Aumentar afasta os filhos e reduz
-     * o espaço que sobra para seu conteúdo.
-     */
     gap: 9px;
-    /*
-     * Define o tamanho das letras ou do ícone em 30px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 30px;
   }
 
-  /*
-   * Até 850px de largura: logo da faixa superior. Estas medidas substituem as compartilhadas quando
-   * esta regra tiver prioridade.
-   */
   .site-header .brand img {
-    /* Define a largura em 38px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
     width: 38px;
-    /*
-     * Define a altura em 42px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-     * ultrapassar esse limite.
-     */
     height: 42px;
   }
 
-  /*
-   * Até 850px de largura: contêiner dos destinos principais. Dentro do breakpoint móvel, sua
-   * posição e visibilidade formam o painel recolhido.
-   */
   .main-nav {
-    /*
-     * Retira o elemento do layout e da árvore de acessibilidade enquanto esta regra se aplicar.
-     * Trocar o valor volta a reservar espaço para ele.
-     */
     display: none;
-    /*
-     * Retira a caixa do fluxo e a posiciona pelo ancestral que estabelece sua referência. Mudar
-     * top/left/right desloca a caixa sem reservar espaço.
-     */
     position: absolute;
-    /*
-     * Define o afastamento do topo em var(--header-height), conforme a referência de position.
-     * Aumentar desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
-     */
     top: var(--header-height);
-    /*
-     * Define o afastamento da borda direita em 0, conforme a referência de position. Aumentar
-     * desloca a caixa a partir dessa borda; em position:static a propriedade não atua.
-     */
     right: 0;
-    /*
-     * Usa nível 11 na pilha de camadas do contexto atual. Aumentar pode cobrir outros elementos;
-     * não ultrapassa automaticamente uma camada modal nativa.
-     */
     z-index: 11;
-    /*
-     * Empilha os filhos no eixo principal vertical do flex. Trocar por row coloca-os em linha e
-     * muda os eixos usados pelos alinhamentos.
-     */
     flex-direction: column;
-    /*
-     * Estica os filhos de tamanho automático no eixo transversal do flex ou na altura da célula
-     * grid. Trocar por center deixa a medida depender mais do conteúdo.
-     */
     align-items: stretch;
-    /*
-     * Limita a largura à área disponível. Remover permite que uma largura maior, como a dimensão
-     * natural da imagem, ultrapasse o contêiner.
-     */
     max-width: 100%;
-    /*
-     * Define recuo interno de 14px em cima/embaixo e 12px nas laterais. Aumentar reduz a área
-     * interna útil quando a largura externa permanece limitada.
-     */
     padding: 14px 12px;
-    /*
-     * Arredonda os cantos com 0 0 0 14px. Aumentar aproxima a caixa de uma cápsula ou círculo,
-     * conforme suas dimensões.
-     */
     border-radius: 0 0 0 14px;
-    /*
-     * Usa a cor de realce da marca para preencher a superfície. Trocar altera o contraste com texto
-     * e bordas.
-     */
     background: var(--marca-hover);
-    /*
-     * Usa o valor de --sombra-card. Mudar os deslocamentos, desfoque ou opacidade altera a
-     * profundidade visual sem reservar espaço no fluxo.
-     */
     box-shadow: var(--sombra-card);
   }
 
-  /*
-   * Até 850px de largura: exibe a navegação móvel quando componente.js acrescenta open. Renomear a
-   * classe exige ajustar o script.
-   */
   .main-nav.open {
-    /*
-     * Cria um contêiner flexível para os filhos diretos; direção, alinhamento e quebra passam a
-     * depender das propriedades flex.
-     */
     display: flex;
   }
 
-  /*
-   * Até 850px de largura: apresentação comum dos links e do botão de localização dentro da
-   * navegação principal.
-   */
   .main-nav a,
   .main-nav .nav-location {
-    /*
-     * Mantém os itens no início do eixo principal do flex. Mudar para center ou flex-end
-     * redistribui o espaço livre.
-     */
     justify-content: flex-start;
-    /*
-     * Remove as bordas. Definir espessura e estilo devolve o contorno e pode reduzir a área interna
-     * útil.
-     */
     border: 0;
-    /*
-     * Define o tamanho das letras ou do ícone em 16px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 16px;
   }
 
-  /*
-   * Até 850px de largura: área do controle de tema dentro do menu. A alternância e o nome acessível
-   * são atualizados em tema.js.
-   */
-  .main-nav .theme-button {
-    /*
-     * Mantém os itens no início do eixo principal do flex. Mudar para center ou flex-end
-     * redistribui o espaço livre.
-     */
+  .theme-button {
     justify-content: flex-start;
-    /*
-     * Define recuo interno de 8px em cima/embaixo e 10px nas laterais. Aumentar reduz a área
-     * interna útil quando a largura externa permanece limitada.
-     */
     padding: 8px 10px;
   }
 
-  /*
-   * Até 850px de largura: controle que mostra ou recolhe a navegação móvel. O posicionamento visual
-   * não substitui o listener de clique.
-   */
   .menu-toggle {
-    /*
-     * Absorve espaço livre pela margem esquerda. Em um contêiner flex, pode empurrar a caixa para a
-     * extremidade oposta; trocar por medida fixa perde esse ajuste.
-     */
     margin-left: auto;
   }
 
-  /*
-   * Até 850px de largura: estilo para uma variante do menu com Ionicons. O HTML atual usa ☰ em um
-   * span, que não é alcançado por este seletor.
-   */
   .menu-toggle ion-icon {
-    /*
-     * Define o tamanho das letras ou do ícone em 35px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 35px;
   }
 
-  /*
-   * Até 850px de largura: linha interna do rodapé com marca, links e copyright. O layout pode
-   * quebrar conforme a largura disponível.
-   */
   .footer-inner {
-    /*
-     * Permite novas linhas quando os itens não couberem no eixo principal. Trocar por nowrap mantém
-     * uma linha e pode comprimir ou fazer o grupo ultrapassar a caixa.
-     */
     flex-wrap: wrap;
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 20px;
-    /*
-     * Define recuo interno de 25px em cima/embaixo e 20px nas laterais. Aumentar reduz a área
-     * interna útil quando a largura externa permanece limitada.
-     */
     padding: 25px 20px;
   }
 
-  /*
-   * Até 850px de largura: variação maior da marca no rodapé. Sobrescreve as dimensões visuais
-   * compartilhadas da marca.
-   */
   .site-footer .brand-footer {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 9px. Aumentar afasta os filhos e reduz
-     * o espaço que sobra para seu conteúdo.
-     */
     gap: 9px;
-    /*
-     * Define o tamanho das letras ou do ícone em 35px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 35px;
   }
 
-  /*
-   * Até 850px de largura: medidas específicas do logo no rodapé. Mantém o desenho proporcional ao
-   * texto EAS ao lado.
-   */
   .site-footer .brand-footer img {
-    /* Define a largura em 45px. Aumentar amplia a caixa e pode comprimir os elementos ao lado. */
     width: 45px;
-    /*
-     * Define a altura em 50px. Aumentar alonga a caixa; conteúdo maior pode exigir rolagem ou
-     * ultrapassar esse limite.
-     */
     height: 50px;
   }
 
-  /*
-   * Até 850px de largura: grupo dos links institucionais. A quebra e os intervalos permitem
-   * distribuir os destinos no rodapé.
-   */
   .footer-nav {
-    /*
-     * Define distância entre linhas/colunas ou itens flex em 20px. Aumentar afasta os filhos e
-     * reduz o espaço que sobra para seu conteúdo.
-     */
     gap: 20px;
   }
 
-  /*
-   * Até 850px de largura: tipografia dos links institucionais. Os destinos e a abertura de modais
-   * continuam definidos no HTML e no script.
-   */
   .footer-nav a {
-    /*
-     * Define o tamanho das letras ou do ícone em 17px. Aumentar pode elevar a linha e exigir mais
-     * espaço horizontal.
-     */
     font-size: 17px;
   }
 
-  /*
-   * Até 850px de largura: copyright no fim do rodapé. A margem automática separa esse texto dos
-   * grupos anteriores quando há espaço.
-   */
   .footer-inner small {
-    /*
-     * Define margem esquerda de 0. Aumentar afasta os elementos nessa direção; zerar aproxima os
-     * blocos.
-     */
     margin-left: 0;
   }
 }
 
-/*
- * Até 480px, alinha o menu à direita e deixa os links do rodapé ocuparem uma linha própria.
- */
 @media (max-width: 480px) {
-  /*
-   * Até 480px de largura: controle que mostra ou recolhe a navegação móvel. O posicionamento visual
-   * não substitui o listener de clique.
-   */
   .menu-toggle {
-    /*
-     * Absorve espaço livre pela margem esquerda. Em um contêiner flex, pode empurrar a caixa para a
-     * extremidade oposta; trocar por medida fixa perde esse ajuste.
-     */
     margin-left: auto;
   }
 
-  /*
-   * Até 480px de largura: grupo dos links institucionais. A quebra e os intervalos permitem
-   * distribuir os destinos no rodapé.
-   */
   .footer-nav {
-    /*
-     * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-     * min/max e regras flex ainda podem ajustar o resultado.
-     */
     width: 100%;
   }
 }

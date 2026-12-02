@@ -1,4 +1,5 @@
-/* Padrão compartilhado pelas telas de administração e programação do evento. */
+/* Componentes das páginas administrativas; os estilos comuns vêm de componentes.css. */
+
 .page-admin {
   --admin-destaque: color-mix(in srgb, var(--marca-hover) 85%, #000);
 }
@@ -6,6 +7,7 @@
 [data-theme="dark"] .page-admin {
   --admin-destaque: var(--marca-secundaria);
 }
+
 .admin-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -18,7 +20,7 @@
   padding: 28px 20px 48px;
 }
 
-.admin-layout #painel-adm {
+#painel-adm {
   position: sticky;
   top: calc(var(--header-height) + 28px);
   display: block;
@@ -41,7 +43,7 @@
   line-height: 1.5;
 }
 
-.admin-layout #painel-adm .admin-menu {
+.admin-menu {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -50,12 +52,12 @@
   list-style: none;
 }
 
-.admin-layout #painel-adm .admin-menu li {
+.admin-menu li {
   display: block;
   min-width: 0;
 }
 
-.admin-layout #painel-adm .link-painel {
+.link-painel {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -69,17 +71,13 @@
   white-space: nowrap;
 }
 
-.admin-layout #painel-adm .link-painel:hover {
+.link-painel:hover {
   background: var(--fundo-campo);
 }
 
-.admin-layout #painel-adm .painel-selecionado {
+.painel-selecionado {
   border-left-color: var(--admin-destaque);
-  background: color-mix(
-    in srgb,
-    var(--marca-primaria) 12%,
-    var(--fundo-elevado)
-  );
+  background: color-mix( in srgb, var(--marca-primaria) 12%, var(--fundo-elevado) );
   color: var(--admin-destaque);
   font-weight: 700;
 }
@@ -144,23 +142,7 @@
   line-height: 1.6;
 }
 
-.page-admin .admin-badge {
-  flex-shrink: 0;
-  padding: 7px 12px;
-  border-radius: 30px;
-  background: color-mix(
-    in srgb,
-    var(--marca-primaria) 12%,
-    var(--fundo-elevado)
-  );
-  color: var(--admin-destaque);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-/* Mesma superfície e hierarquia para cartões, formulários e indicadores. */
-.page-admin .cartao {
+.cartao {
   min-width: 0;
   border: 1px solid var(--borda-padrao);
   border-radius: var(--radius-button);
@@ -168,76 +150,24 @@
   box-shadow: none;
 }
 
-.page-admin .cartao-conteudo {
+.cartao-conteudo {
   height: 100%;
   gap: 16px;
   padding: 22px;
 }
 
-.page-admin .painel-formulario {
-  padding: 22px;
-}
-
-.page-admin .cabecalho-painel {
-  margin-bottom: 18px;
-}
-
-.page-admin .cabecalho-painel h2,
-.page-admin .cartao-titulo {
+.cartao-titulo {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
 }
 
-.page-admin .cabecalho-painel p,
-.page-admin .texto-auxiliar {
+.texto-auxiliar {
   margin: 0;
   color: var(--texto-secundario);
   font-size: 13px;
   line-height: 1.6;
-}
-
-.page-admin .cabecalho-painel p {
-  margin-top: 6px;
-}
-
-.page-admin .campo-formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.page-admin .campo-formulario > label {
-  color: var(--texto-principal);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.page-admin .campo-formulario > :is(input, select, textarea) {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: var(--campo-altura);
-  padding: 10px 12px;
-  border: 1px solid var(--borda-padrao);
-  border-radius: var(--radius-card);
-  background: var(--fundo-campo);
-  color: var(--texto-principal);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.page-admin .campo-formulario > textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.page-admin .campo-formulario > :is(input, textarea)::placeholder {
-  color: var(--texto-secundario);
-  opacity: 1;
 }
 
 .page-admin :is(a, button, input, select, textarea, [tabindex]):focus-visible {
@@ -245,63 +175,7 @@
   outline-offset: 3px;
 }
 
-.page-admin .indicacao-obrigatorio {
-  color: var(--admin-destaque);
-}
-
-.admin-form-grid {
-  grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
-  align-items: stretch;
-  gap: 20px;
-}
-
-.campo-largura-total {
-  grid-column: 1 / -1;
-}
-
-.admin-save-panel,
-.admin-form-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.admin-save-panel {
-  grid-column: 1 / -1;
-}
-
-.admin-save-panel > div:first-child {
-  flex: 1 1 240px;
-}
-
-.admin-save-panel strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-
-.admin-form-footer {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--borda-padrao);
-}
-
-.admin-form-footer > .texto-auxiliar {
-  flex: 1 1 240px;
-}
-
-.page-admin .grupo-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  justify-content: flex-start;
-}
-
-.page-admin :is(.btn-confirmacao, .btn-segundario, .btn-aviso, .btn-alerta) {
+.page-admin .btn {
   flex-shrink: 0;
   gap: 8px;
   width: auto;
@@ -313,11 +187,11 @@
   box-shadow: none;
 }
 
-.page-admin .btn-confirmacao {
+.btn-confirmacao {
   background: color-mix(in srgb, var(--marca-hover) 85%, #000);
 }
 
-.page-admin .btn-confirmacao:hover {
+.btn-confirmacao:hover {
   background: color-mix(in srgb, var(--marca-hover) 75%, #000);
 }
 
@@ -341,12 +215,6 @@
   font-family: var(--fonte-titulo);
   font-size: 28px;
   line-height: 1.3;
-}
-
-.admin-panel-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 20px;
 }
 
 .tabela-rolagem {
@@ -380,69 +248,12 @@
   border-bottom: 0;
 }
 
-.tabela-painel :is(a, button),
-.tabela-hora {
+.tabela-painel :is(a, button) {
   color: var(--admin-destaque);
   font-weight: 700;
-}
-
-.tabela-destaque {
-  font-weight: 700;
-}
-
-.page-admin .etiqueta {
-  padding: 5px 10px;
-  background: color-mix(
-    in srgb,
-    var(--marca-primaria) 12%,
-    var(--fundo-elevado)
-  );
-  color: var(--admin-destaque);
-  font-size: 12px;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.page-admin .etiqueta--aguardando,
-.page-admin .freq-pendente {
-  background: color-mix(in srgb, var(--aviso) 20%, var(--fundo-elevado));
-  color: var(--texto-principal);
-}
-
-.page-admin .etiqueta--neutra {
-  background: var(--fundo-cartao);
-  color: var(--texto-secundario);
-}
-
-.admin-summary-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-block: 12px;
-  border-bottom: 1px solid var(--borda-padrao);
-}
-
-.admin-summary-row p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.admin-total {
-  color: var(--admin-destaque);
-  font-family: var(--fonte-titulo);
-  font-size: 32px;
-  line-height: 1.3;
 }
 
 @media (max-width: 1100px) {
-  .admin-form-grid,
-  .admin-panel-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .admin-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -455,7 +266,7 @@
     padding: 24px 18px 40px;
   }
 
-  .admin-layout #painel-adm {
+  #painel-adm {
     position: static;
     padding: 14px 12px;
   }
@@ -464,22 +275,22 @@
     margin-bottom: 10px;
   }
 
-  .admin-layout #painel-adm .admin-menu {
+  .admin-menu {
     flex-direction: row;
     overflow-x: auto;
     padding: 3px;
   }
 
-  .admin-layout #painel-adm .admin-menu li {
+  .admin-menu li {
     flex-shrink: 0;
   }
 
-  .admin-layout #painel-adm .link-painel {
+  .link-painel {
     border-left: 0;
     border-bottom: 3px solid transparent;
   }
 
-  .admin-layout #painel-adm .painel-selecionado {
+  .painel-selecionado {
     border-bottom-color: var(--admin-destaque);
   }
 }
@@ -490,33 +301,11 @@
     gap: 14px;
   }
 
-  .page-admin .painel-formulario,
-  .page-admin .cartao-conteudo {
+  .cartao-conteudo {
     padding: 18px;
   }
 
   .admin-stats .cartao-conteudo {
     padding: 14px;
-  }
-
-  .admin-save-panel,
-  .admin-form-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .admin-save-panel > div:first-child,
-  .admin-form-footer > .texto-auxiliar {
-    flex: auto;
-  }
-
-  .page-admin .grupo-acoes {
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .page-admin .grupo-acoes > :is(a, button) {
-    width: 100%;
   }
 }

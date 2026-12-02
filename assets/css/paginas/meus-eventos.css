@@ -1,4 +1,5 @@
-/* Lista do participante: reutiliza os cartões, botões e cores compartilhados. */
+/* Ajustes específicos da página; o restante é compartilhado. */
+
 .meus-eventos {
   min-height: 60vh;
   padding-top: 48px;

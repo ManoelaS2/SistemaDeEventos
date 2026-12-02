@@ -1,101 +1,32 @@
-/*
- * VERIFICAÇÃO — Usado por verificar-codigo.html. Ajusta a posição dos grupos dentro do cartão; a
- * grade com quatro dígitos é definida em componentes.css e a restrição numérica fica no HTML.
- */
+/* Ajustes específicos da página; o restante é compartilhado. */
 
-/*
- * Usa a largura específica de verificação e altura mínima de 520px. A regra móvel compartilhada
- * remove essa altura até 600px, permitindo que o cartão acompanhe seu conteúdo.
- */
-.page-verificar-codigo .cartao--verificacao {
-  /*
-   * Define a largura máxima do cartão de acesso neste escopo; aumentar alarga o cartão até o limite
-   * do contêiner.
-   */
+.cartao--verificacao {
   --cartao-acesso-largura: var(--cartao-verificacao-largura);
-  /*
-   * Define a altura mínima das variantes de recuperação e código; aumentar acrescenta espaço quando
-   * o conteúdo é menor.
-   */
   --cartao-acesso-altura-minima: 520px;
 }
 
-/*
- * Separa título, grupo de dígitos e opções auxiliares. Aumentar margens empurra as ações para baixo
- * e pode aumentar a altura real do cartão.
- */
-.page-verificar-codigo .formulario-acesso--centralizado {
-  /*
-   * Define margem superior de 42px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
+.formulario-acesso--centralizado {
   margin-top: 42px;
 }
 
-/*
- * Distância abaixo do conjunto de dígitos antes das opções auxiliares.
- */
-.page-verificar-codigo .grupo-verificacao {
-  /*
-   * Define margem inferior de 26px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
+.grupo-verificacao {
   margin-bottom: 26px;
 }
 
-/*
- * Mantém os links de atualizar e reenviar alinhados à esquerda. O seletor + acrescenta margem
- * apenas entre parágrafos auxiliares consecutivos; inserir outro elemento entre eles interrompe
- * essa regra.
- */
-.page-verificar-codigo .opcoes-codigo {
-  /*
-   * Usa toda a largura do bloco de referência. Reduzir a porcentagem estreita a caixa; limites
-   * min/max e regras flex ainda podem ajustar o resultado.
-   */
+.opcoes-codigo {
   width: 100%;
-  /*
-   * Alinha texto e conteúdo em linha à esquerda. Mudar não reposiciona a própria caixa no layout.
-   */
   text-align: left;
 }
 
-/*
- * Espaçamento entre orientações consecutivas do código. O combinador + exige que os parágrafos
- * sejam irmãos imediatos.
- */
-.page-verificar-codigo .opcoes-codigo .texto-auxiliar+.texto-auxiliar {
-  /*
-   * Define margem superior de 8px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
+.opcoes-codigo .texto-auxiliar+.texto-auxiliar {
   margin-top: 8px;
 }
 
-/*
- * Distância entre a ação principal e o grupo anterior no formulário centralizado.
- */
-.page-verificar-codigo .formulario-acesso--centralizado .btn-confirmacao {
-  /*
-   * Define margem superior de 26px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
+.formulario-acesso--centralizado .btn-confirmacao {
   margin-top: 26px;
 }
 
-/*
- * Centraliza o contato de ajuda e o afasta da ação Verificar. O CSS não valida o código nem
- * implementa reenvio; os destinos desses links estão no HTML.
- */
-.page-verificar-codigo .suporte-acesso {
-  /*
-   * Define margem superior de 28px. Aumentar afasta os elementos nessa direção; zerar aproxima os
-   * blocos.
-   */
+.suporte-acesso {
   margin-top: 28px;
-  /*
-   * Centraliza texto e conteúdo em linha dentro da caixa. Trocar por left/start altera o
-   * alinhamento interno, sem centralizar o elemento inteiro.
-   */
   text-align: center;
 }
