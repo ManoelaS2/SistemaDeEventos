@@ -1,0 +1,125 @@
+<!--
+ * LISTA DEMONSTRATIVA DE EVENTOS DO PARTICIPANTE
+ *
+ * Responsabilidades: Exibir cartões de eventos com capa, local, período, detalhes e acesso
+ * à seleção de atividades.
+ * Dados: Após a autenticação, eventos.js e paginas-eventos.js carregam todos os eventos de
+ * eventos.json e mantêm o ID nos links relacionados.
+ * Limites: A lista é demonstrativa: não representa inscrições da conta e não filtra os
+ * registros por publicação ou prazo.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus eventos | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <!-- meus-eventos.css: distribui os cartões e suas ações na lista do participante. -->
+    <link rel="stylesheet" href="assets/css/paginas/meus-eventos.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
+    <script src="assets/js/eventos.js"></script>
+    <!-- paginas-eventos.js: preenche o catálogo e as páginas do participante. -->
+    <script src="assets/js/paginas-eventos.js" defer></script>
+  </head>
+  <body class="page-meus-eventos">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Identifica o conteúdo principal da página. -->
+    <main
+      class="secao meus-eventos"
+      id="conteudo-principal"
+      data-eventos-pagina="meus-eventos"
+      aria-busy="true"
+    >
+      <!-- Diferencia a região de carregamento ou falha de consulta. -->
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
+      >
+        <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Carregando seus eventos…</p>
+        <!-- Oferece a ação "Tentar novamente". -->
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
+          Tentar novamente
+        </button>
+      </div>
+      <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
+      <noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar seus eventos.</p></noscript
+      >
+
+      <!-- Agrupa os elementos de <main>. -->
+      <div data-eventos-conteudo hidden>
+        <!-- Alinha título, descrição e atalho para explorar eventos. -->
+        <div class="meus-eventos-cabecalho">
+          <!-- Agrupa os elementos de <div>. -->
+          <div>
+            <!-- Define o título principal do conteúdo da página: "Meus eventos". -->
+            <h1>Meus eventos</h1>
+            <!-- Padroniza o resumo e permite quebrar informações extensas. -->
+            <p class="evento-resumo">
+              Acompanhe seus eventos e acesse suas inscrições.
+            </p>
+          </div>
+          <!-- Oferece navegação por link quando possui um destino href. -->
+          <a class="link-destaque" href="index.html#eventos"
+            >Explorar eventos</a
+          >
+        </div>
+        <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a quantidade de eventos apresentada na
+             lista; recebe conteúdo do JavaScript. -->
+        <p class="evento-resumo" id="meus-eventos-total" role="status"></p>
+        <!-- Recebe os cartões demonstrativos de todos os eventos do JSON. -->
+        <div class="grade grade--meus-eventos" id="meus-eventos-lista"></div>
+        <!-- Organiza uma mensagem ou explicação como parágrafo; permite mostrar o estado vazio quando não há
+             eventos no JSON. -->
+        <p class="evento-resumo" id="meus-eventos-vazio" role="status" hidden>
+          Você ainda não está inscrito em nenhum evento.
+        </p>
+      </div>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="assets/js/componente.js"></script>
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

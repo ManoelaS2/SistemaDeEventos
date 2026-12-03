@@ -1,0 +1,443 @@
+/*
+ * ESTRUTURA GLOBAL DE CABEÇALHO E RODAPÉ
+ *
+ * Responsabilidades: manter a página com altura mínima de tela, posicionar o rodapé
+ * após o conteúdo e definir a marca, o cabeçalho fixo, os links de navegação e o
+ * diálogo de localização.
+ *
+ * O elemento spam-header reserva o espaço do cabeçalho. Em telas menores, main-nav fica
+ * recolhido e a classe open, controlada por componente.js, mostra o menu.
+ *
+ * As regras também ajustam o seletor de estado e cidade, o botão de tema e o rodapé
+ * responsivo. As cores e dimensões vêm de variaveis.css; os fragmentos correspondentes
+ * estão na pasta includes.
+ */
+
+/* Define a aparência e as dimensões básicas da página. */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* É o ponto de montagem de includes/footer.html em componente.js. */
+#footer-container {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Define o rodapé e permite identificar seus links no JavaScript. */
+body>.site-footer {
+  margin-top: auto;
+}
+
+/* Alinha o símbolo e o nome EAS com a tipografia da marca. */
+.brand {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--texto-fundo-escuro);
+  font-family: var(--fonte-marca);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* Alinha o símbolo e o nome EAS com a tipografia da marca. */
+.brand img {
+  display: block;
+  width: 46px;
+  height: 50px;
+  object-fit: contain;
+}
+
+/* Define o cabeçalho fixo e suas cores. */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: var(--header-height);
+  color: var(--texto-fundo-escuro);
+  background: linear-gradient(90deg, var(--marca-secundaria), var(--marca-primaria));
+}
+
+/* Reserva a altura do cabeçalho fixo para o conteúdo não ficar sob ele. */
+.spam-header {
+  display: block;
+  width: 100%;
+  height: var(--header-height);
+  flex-shrink: 0;
+}
+
+/* Alinha marca, navegação e botão do menu dentro do cabeçalho. */
+.header-inner {
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: var(--container);
+  height: 100%;
+  padding: 0 31px;
+  margin: 0 auto;
+}
+
+/* Define a navegação principal e a versão recolhível no celular. */
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0;
+  white-space: nowrap;
+  font-family: var(--fonte-corpo);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Apresenta o seletor de localização junto dos links de navegação. */
+.main-nav a,
+.main-nav .nav-location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-right: 1px solid var(--texto-fundo-escuro);
+  background: none;
+  color: var(--texto-fundo-escuro);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Define a navegação principal e a versão recolhível no celular. */
+.main-nav ion-icon {
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+/* Apresenta o seletor de localização junto dos links de navegação. */
+.nav-location ion-icon:first-child {
+  font-size: 26px;
+}
+
+/* Apresenta o seletor de localização junto dos links de navegação. */
+.nav-location span {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Limita a altura do diálogo de localização e permite rolagem. */
+.location-modal {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+/* Organiza verticalmente os campos de localização. */
+.location-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Organiza verticalmente os campos de localização. */
+.location-form label {
+  font-weight: 600;
+}
+
+/* Organiza verticalmente os campos de localização. */
+.location-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--campo-altura);
+  padding: 10px 12px;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  background: var(--fundo-campo);
+  color: var(--texto-principal);
+}
+
+/* Recebe o estado da consulta e fornece uma descrição acessível dos municípios. */
+#location-status {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+/* Permite repetir uma consulta de localidades que falhou. */
+#location-retry {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+/* Organiza as ações de seleção e limpeza da localização. */
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Organiza as ações de seleção e limpeza da localização. */
+.location-actions button {
+  flex: 1 1 180px;
+  width: auto;
+}
+
+/* Apresenta o controle de tema e permite selecioná-lo em tema.js. */
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--texto-fundo-escuro);
+}
+
+/* Apresenta o controle de tema e permite selecioná-lo em tema.js. */
+.theme-button ion-icon {
+  font-size: 36px;
+}
+
+/* Apresenta o botão que abre e fecha a navegação móvel. */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  margin-left: 3px;
+  border: 0;
+  background: none;
+  color: var(--texto-fundo-escuro);
+}
+
+/* Apresenta o botão que abre e fecha a navegação móvel. */
+.menu-toggle ion-icon {
+  font-size: 43px;
+}
+
+/* Define o rodapé e permite identificar seus links no JavaScript. */
+.site-footer {
+  width: 100%;
+  min-height: var(--footer-height);
+  background: linear-gradient(105deg, var(--marca-secundaria), var(--marca-primaria));
+  color: var(--texto-fundo-escuro);
+}
+
+/* Alinha marca, navegação e identificação no rodapé. */
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+  width: 100%;
+  max-width: var(--container);
+  min-height: var(--footer-height);
+  padding: 24px 38px;
+  margin: 0 auto;
+}
+
+/* Adapta o tamanho da marca ao rodapé. */
+.site-footer .brand-footer {
+  gap: 18px;
+  font-size: 64px;
+}
+
+/* Adapta o tamanho da marca ao rodapé. */
+.site-footer .brand-footer img {
+  width: 76px;
+  height: 83px;
+}
+
+/* Organiza os links institucionais e permite selecionar seus cliques. */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(22px, 4vw, 72px);
+}
+
+/* Organiza os links institucionais e permite selecionar seus cliques. */
+.footer-nav a {
+  color: var(--texto-fundo-escuro);
+  font-family: var(--fonte-marca);
+  font-size: 30px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+/* Alinha marca, navegação e identificação no rodapé. */
+.footer-inner small {
+  margin-left: auto;
+  color: var(--texto-fundo-escuro);
+  font-family: var(--fonte-marca);
+  font-size: 18px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* Estiliza os elementos <h5>. */
+h5,
+p,
+ul {
+  color: var(--texto-secundario);
+}
+
+/* Ajusta o layout para telas de até 1200 px. */
+@media (max-width: 1200px) {
+  /* Alinha marca, navegação e botão do menu dentro do cabeçalho. */
+  .header-inner {
+    gap: 20px;
+    padding: 0 18px;
+  }
+
+  /* Define a navegação principal e a versão recolhível no celular. */
+  .main-nav {
+    font-size: 13px;
+  }
+
+  /* Apresenta o seletor de localização junto dos links de navegação. */
+  .main-nav a,
+  .main-nav .nav-location {
+    padding: 0 10px;
+  }
+
+  /* Alinha marca, navegação e identificação no rodapé. */
+  .footer-inner {
+    gap: 32px;
+  }
+
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
+  .footer-nav a {
+    font-size: 22px;
+  }
+
+  /* Adapta o tamanho da marca ao rodapé. */
+  .site-footer .brand-footer {
+    font-size: 48px;
+  }
+}
+
+/* Ajusta o layout para telas de até 850 px. */
+@media (max-width: 850px) {
+  /* Alinha marca, navegação e botão do menu dentro do cabeçalho. */
+  .header-inner {
+    gap: 15px;
+  }
+
+  /* Alinha o símbolo e o nome EAS com a tipografia da marca. */
+  .site-header .brand {
+    gap: 9px;
+    font-size: 30px;
+  }
+
+  /* Alinha o símbolo e o nome EAS com a tipografia da marca. */
+  .site-header .brand img {
+    width: 38px;
+    height: 42px;
+  }
+
+  /* Define a navegação principal e a versão recolhível no celular. */
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    right: 0;
+    z-index: 11;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+    padding: 14px 12px;
+    border-radius: 0 0 0 14px;
+    background: var(--marca-hover);
+    box-shadow: var(--sombra-card);
+  }
+
+  /* Marca o menu móvel aberto por componente.js. */
+  .main-nav.open {
+    display: flex;
+  }
+
+  /* Apresenta o seletor de localização junto dos links de navegação. */
+  .main-nav a,
+  .main-nav .nav-location {
+    justify-content: flex-start;
+    border: 0;
+    font-size: 16px;
+  }
+
+  /* Apresenta o controle de tema e permite selecioná-lo em tema.js. */
+  .theme-button {
+    justify-content: flex-start;
+    padding: 8px 10px;
+  }
+
+  /* Apresenta o botão que abre e fecha a navegação móvel. */
+  .menu-toggle {
+    margin-left: auto;
+  }
+
+  /* Apresenta o botão que abre e fecha a navegação móvel. */
+  .menu-toggle ion-icon {
+    font-size: 35px;
+  }
+
+  /* Alinha marca, navegação e identificação no rodapé. */
+  .footer-inner {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 20px;
+  }
+
+  /* Adapta o tamanho da marca ao rodapé. */
+  .site-footer .brand-footer {
+    gap: 9px;
+    font-size: 35px;
+  }
+
+  /* Adapta o tamanho da marca ao rodapé. */
+  .site-footer .brand-footer img {
+    width: 45px;
+    height: 50px;
+  }
+
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
+  .footer-nav {
+    gap: 20px;
+  }
+
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
+  .footer-nav a {
+    font-size: 17px;
+  }
+
+  /* Alinha marca, navegação e identificação no rodapé. */
+  .footer-inner small {
+    margin-left: 0;
+  }
+}
+
+/* Ajusta o layout para telas de até 480 px. */
+@media (max-width: 480px) {
+  /* Apresenta o botão que abre e fecha a navegação móvel. */
+  .menu-toggle {
+    margin-left: auto;
+  }
+
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
+  .footer-nav {
+    width: 100%;
+  }
+}

@@ -1,0 +1,50 @@
+/*
+ * ESTILOS DA ETAPA DE VERIFICAÇÃO DE CÓDIGO
+ *
+ * Responsabilidades: ajustar o cartão, os espaçamentos do grupo de verificação, as
+ * opções de atualização e reenvio e o link de suporte.
+ *
+ * Complementa os quatro campos de código e os componentes compartilhados usados em
+ * login/verificar-codigo.html.
+ *
+ * Esta folha não confere os dígitos nem altera a senha. Os campos usam a validação
+ * nativa definida no HTML e o envio apenas navega para a página inicial.
+ */
+
+/* Ajusta dimensões do cartão de verificação do código. */
+.cartao--verificacao {
+  --cartao-acesso-largura: var(--cartao-verificacao-largura);
+  --cartao-acesso-altura-minima: 520px;
+}
+
+/* Centraliza os controles de recuperação e verificação. */
+.formulario-acesso--centralizado {
+  margin-top: 42px;
+}
+
+/* Organiza a legenda e os campos da verificação. */
+.grupo-verificacao {
+  margin-bottom: 26px;
+}
+
+/* Alinha os atalhos de atualização e reenvio do código. */
+.opcoes-codigo {
+  width: 100%;
+  text-align: left;
+}
+
+/* Diferencia informações complementares e seus links. */
+.opcoes-codigo .texto-auxiliar+.texto-auxiliar {
+  margin-top: 8px;
+}
+
+/* Destaca visualmente a ação principal. */
+.formulario-acesso--centralizado .btn-confirmacao {
+  margin-top: 26px;
+}
+
+/* Espaça a orientação de contato da verificação de código. */
+.suporte-acesso {
+  margin-top: 28px;
+  text-align: center;
+}

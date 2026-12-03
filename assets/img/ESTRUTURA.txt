@@ -1,0 +1,47 @@
+ESTRUTURA DA PASTA ASSETS/IMG
+
+FUNÇÃO DESTA PASTA
+Guardar a marca e a biblioteca de recursos gráficos gerais da interface.
+As imagens de conteúdo dos eventos e palestrantes ficam separadas em dados/img.
+
+TIPOS DE ARQUIVO
+- PNG: logotipos, símbolos e variantes visuais, incluindo imagens transparentes.
+- SVG: recurso gráfico da marca, com uma imagem PNG incorporada em base64.
+- TXT: documentação da pasta.
+
+ORGANIZAÇÃO DOS ARQUIVOS
+Marca e identidade:
+- Logo.png e Logo.svg: recursos de marca disponíveis no projeto.
+- logo-icon.png: símbolo utilizado pelo cabeçalho.
+- logo-eas-transparente.png: imagem de marca utilizada pelo rodapé.
+
+Acesso e criação de conta:
+- UsuarioLogin.png e UsuarioLogin-black.png.
+- LogoCadastrar-Black.png e LogoCadastrar-White.png.
+- google.png: símbolo dos botões de login e cadastro com Google, que estão
+  desabilitados nesta versão.
+
+Senha e recuperação:
+- CadeadoSenha.png e CadeadoSenhaBlack.png.
+- OlhoSenhaBlack.png e OcultoSenha.png.
+- RecuperarSenhaBlack.png e EnviadoCodigo.png.
+
+Edição e áreas do participante:
+- LapisEdicaoBlack.png e LapisEdicaoWhite.png.
+- MeusEventosWhite.png e CertificadoBlack.png.
+
+Outros símbolos e variantes da interface:
+- LocalWhiteBold.png e LogalWhite.png.
+- MicrofoneBlack.png, LaptopBlack.png e EstrelaWhite.png.
+- TaçaBlack.png e TrofeuBlack.png.
+
+USO ATUAL E INTEGRAÇÃO
+Os HTMLs referenciam diretamente logo-icon.png, logo-eas-transparente.png
+e google.png. Muitos ícones da interface atual são fornecidos pelo Ionicons;
+a existência das outras variantes nesta pasta não significa que estejam em uso
+nas páginas atuais.
+
+Os recursos locais são apresentados por elementos img, com dimensões e
+disposição definidas pelos estilos. Não contêm lógica de autenticação,
+navegação ou leitura de dados. O SVG mantém seu recurso PNG incorporado;
+seus identificadores internos relacionam a imagem ao padrão de preenchimento.

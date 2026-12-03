@@ -1,0 +1,37 @@
+ESTRUTURA DA PASTA ASSETS/DADOS/IMG/IMG-EVENTO
+
+FUNÇÃO DESTA PASTA
+Reunir as capas dos sete eventos de demonstração presentes no catálogo.
+As imagens ajudam a identificar visualmente os cartões e os detalhes.
+
+TIPOS DE ARQUIVO
+- JPG: capas dos dois primeiros eventos de teste.
+- PNG: capas dos demais eventos de teste.
+- TXT: documentação da pasta.
+
+ARQUIVOS E ASSOCIAÇÕES
+- semana-tecnologia.jpg: Semana de Tecnologia e Inovação, evento-teste-1.
+- encontro-web.jpg: Encontro de Desenvolvimento Web, evento-teste-2.
+- oficina-robotica-2027.png: Oficina de Robótica e Automação, evento-teste-3.
+- design-experiencia-2027.png: Jornada de Design e Experiência do Usuário,
+  evento-teste-4.
+- ciencia-sustentabilidade-2027.png: Fórum de Ciência e Sustentabilidade,
+  evento-teste-5.
+- empreendedorismo-criativo-2027.png: Encontro de Empreendedorismo Criativo,
+  evento-teste-6.
+- seguranca-digital-2027.png: Seminário de Segurança Digital e Privacidade,
+  evento-teste-7.
+
+INTEGRAÇÃO
+O campo imagem_capa de cada registro em assets/dados/eventos.json aponta para
+um destes arquivos. imagem_capa_alt fornece sua descrição alternativa.
+eventos.js resolve o caminho, e os controladores apresentam a imagem nas telas.
+
+As capas são utilizadas no destaque e no catálogo inicial, nos detalhes do
+evento, nos cartões de Meus eventos e na consulta administrativa dos dados.
+As dimensões e o recorte visual são definidos pelo CSS, não pelo JSON.
+
+MANUTENÇÃO DA ESTRUTURA
+Ao renomear ou substituir uma capa, mantenha o caminho de imagem_capa coerente
+e revise a descrição alternativa. Os nomes dos arquivos não são usados para
+calcular datas, categorias ou permissões; essas informações pertencem ao catálogo.

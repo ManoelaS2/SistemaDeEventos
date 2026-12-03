@@ -1,0 +1,36 @@
+ESTRUTURA DA PASTA INCLUDES
+
+FUNÇÃO DESTA PASTA
+Centralizar os fragmentos HTML reutilizados pelas páginas. Os arquivos contêm
+partes da interface, sem a estrutura completa de um documento com head e body.
+
+TIPOS DE ARQUIVO
+- HTML: fragmentos de navegação e diálogos compartilhados.
+- TXT: documentação da pasta.
+
+ARQUIVOS E FUNÇÕES
+- header.html: marca, navegação principal, seleção de estado e cidade, atalhos
+  de conta e painel, saída da sessão, menu móvel e botão de tema. Inclui o
+  diálogo de localização e a região de aviso de permissão negada.
+- footer.html: marca e links institucionais, acesso à ajuda e diálogos Sobre,
+  Contato e Termos. O contato usa um link mailto, sem enviar uma mensagem
+  automaticamente.
+- painel-adm.html: atalhos do painel para eventos, dados, atividades, equipe,
+  frequência, programação, credenciamento e palestrantes.
+
+CARREGAMENTO E INTEGRAÇÃO
+assets/js/componente.js busca header.html e footer.html por fetch e os insere
+em header-container e footer-container. assets/js/paineladm.js busca o menu
+para painel-adm. Ambos resolvem os caminhos relativos a partir da raiz e
+aguardam EASAutenticacao.pronta para atualizar os atalhos.
+
+Os atributos data-permissao, data-autenticado e data-visitante orientam a
+exibição dos itens. O título e o destino do painel variam conforme o perfil.
+Os IDs de localização são utilizados por componente.js para consultar o IBGE;
+tema.js acompanha a montagem do cabeçalho para atualizar seu botão.
+
+COMPORTAMENTO ATUAL
+Os links do rodapé abrem os modais institucionais por delegação de cliques.
+O menu do painel destaca a página atual e mantém o contexto do evento. Esses
+fragmentos não consultam registros por conta própria, não concedem permissões
+e não gravam os dados do protótipo.

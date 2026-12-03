@@ -1,0 +1,48 @@
+ESTRUTURA DA PASTA ADM
+
+FUNÇÃO DESTA PASTA
+Reunir as páginas de consulta do painel do evento. As telas apresentam os
+registros já existentes nos JSONs, com fichas, tabelas e indicadores.
+
+TIPOS DE ARQUIVO
+- HTML: páginas completas do painel, com os pontos de montagem da navegação
+  compartilhada e do conteúdo gerado por JavaScript.
+- TXT: documentação da pasta.
+
+ARQUIVOS E FUNÇÕES
+- gerenciamento-evento.html: visão geral de todos os eventos, com totais de
+  vagas, atividades e palestrantes distintos, além da tabela de eventos.
+- criar-evento.html: consulta da capa e dos dados de um evento existente.
+  O nome do arquivo é histórico; a tela atual não possui criação de eventos.
+- adicionar-atividade.html: tabela de atividades, datas, horários, locais,
+  capacidades e palestrantes; não inclui novas atividades.
+- cadastrar-palestrante.html: perfis dos palestrantes vinculados ao evento;
+  não cadastra pessoas nem envia fotos.
+- gerenciamento-equipe.html: integrantes, funções, descrições de permissões
+  e situações de certificado da equipe.
+- frequencia.html: registros de presença e pendência por atividade.
+- credenciamento.html: participantes, situação de entrada e histórico de
+  credenciamentos, incluindo horário e método registrados no JSON.
+- programacao-evento.html: fichas das atividades em ordem cronológica.
+
+INTEGRAÇÃO COM OUTRAS PASTAS
+autenticacao.js confere a permissão exigida por cada página. eventos.js fornece
+o catálogo e o contexto do parâmetro evento na URL. paginas-admin.js monta
+o conteúdo e consulta administracao.json quando a tela usa equipe, frequência
+ou credenciamento. Os registros administrativos se relacionam ao catálogo
+pelo campo evento_id, e as presenças se relacionam por atividade_id.
+
+O menu vem de includes/painel-adm.html por paineladm.js. Cabeçalho e rodapé
+vêm de includes por componente.js. A apresentação combina os estilos comuns,
+assets/css/admin.css, assets/css/eventos.css e paginas/admin-consulta.css.
+
+ACESSO E COMPORTAMENTO ATUAL
+Eventos, dados, atividades, palestrantes e equipe exigem o perfil administrador.
+Frequência e credenciamento admitem administrador e colaborador. A programação
+exige a permissão usuario, que está presente nos três perfis autenticados,
+mesmo estando nesta pasta.
+
+Não há ações de criação, edição, exclusão, marcação de presença ou registro de
+entrada. As referências a QR Code descrevem dados de exemplo; não existe leitura
+de câmera. As consultas não alteram os JSONs e não filtram os eventos por uma
+relação de propriedade com a conta autenticada.

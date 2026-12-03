@@ -1,0 +1,64 @@
+ESTRUTURA GERAL DO PROTÓTIPO EAS
+
+FUNÇÃO DESTA PASTA
+Esta é a raiz do protótipo acadêmico de divulgação, organização e participação
+em eventos. Reúne as páginas principais e organiza os recursos compartilhados,
+as telas de acesso e as consultas do painel do evento.
+
+TIPOS DE ARQUIVO
+- HTML: estrutura, conteúdo e pontos de montagem das interfaces.
+- .gitignore: configuração dos arquivos temporários ignorados pelo Git.
+- TXT: documentação da estrutura de cada pasta, neste arquivo e nos demais
+  ESTRUTURA.txt distribuídos pelo projeto.
+
+PÁGINAS DESTA PASTA
+- index.html: catálogo público, destaque de eventos e filtro de localização.
+- evento.html: ficha do evento, palestrantes e programação por dia.
+- inscricao-atividade-evento.html: seleção demonstrativa de atividades.
+- editar-atividade-evento.html: alteração demonstrativa da seleção de atividades.
+- meus-eventos.html: lista demonstrativa com todos os eventos do JSON e atalhos
+  para detalhes e seleção de atividades.
+- gerenciamento-conta.html: formulário de perfil com confirmação local, sem
+  persistência das alterações.
+- certificados.html: exemplo visual de consulta de certificados, sem pesquisa
+  implementada ou download de PDF.
+- central-ajuda.html: perguntas frequentes com respostas expansíveis.
+- informacoes.html: seções institucionais Sobre, Contato, Termos e Ajuda.
+- base,.html: esqueleto de referência com estilos e fragmentos compartilhados,
+  sem conteúdo principal ou montagem do catálogo.
+
+ORGANIZAÇÃO DAS SUBPASTAS
+ADM/
+  Páginas de consulta do painel do evento.
+login/
+  Login, cadastro e etapas demonstrativas de recuperação de senha.
+includes/
+  Fragmentos HTML do cabeçalho, rodapé e menu do painel.
+assets/
+  Recursos utilizados pelas interfaces.
+  css/ e css/paginas/: estilos compartilhados e específicos das telas.
+  js/: comportamentos, identificação da aba e montagem dinâmica das páginas.
+  img/: marca e biblioteca de imagens da interface.
+  dados/: arquivos JSON de demonstração.
+  dados/img/: imagens relacionadas aos registros dos eventos.
+  dados/img/img-evento/: capas de eventos.
+  dados/img/img-palestrante/: imagens dos palestrantes.
+
+COMO AS PARTES SE RELACIONAM
+As páginas importam os estilos e os scripts de assets. componente.js busca
+cabeçalho e rodapé em includes; paineladm.js carrega o menu nas páginas ADM.
+eventos.js lê eventos.json, e os scripts paginas-eventos.js e paginas-admin.js
+apresentam os dados conforme a tela. autenticacao.js consulta usuarios.json
+para identificar a conta e aplicar as permissões locais.
+
+EXECUÇÃO E LIMITES ATUAIS
+Abra index.html por um servidor HTTP local, como o Live Server. A montagem de
+fragmentos e a leitura dos JSONs dependem de fetch; abrir os arquivos diretamente
+pelo protocolo file não fornece o ambiente esperado. O login depende de Web
+Crypto, disponível em localhost ou HTTPS.
+
+O projeto funciona no navegador e não inclui um backend ou banco de dados.
+O login guarda somente o ID da conta em sessionStorage; tema e localização
+usam localStorage. Inscrições, cadastro, recuperação, certificados e consultas
+administrativas não gravam os arquivos JSON. Cada subpasta possui seu próprio
+ESTRUTURA.txt com os detalhes correspondentes.

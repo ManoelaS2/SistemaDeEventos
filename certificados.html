@@ -1,0 +1,136 @@
+<!--
+ * LISTAGEM VISUAL DE CERTIFICADOS
+ *
+ * Responsabilidades: Apresentar uma consulta visual de certificados com campo de pesquisa
+ * e tabela de exemplos.
+ * Dados: Exige autenticação. O conteúdo é fixo no HTML; certificados.css organiza o campo,
+ * a tabela e sua rolagem em telas menores.
+ * Limites: A pesquisa não filtra registros, o exemplo de download está indisponível e a
+ * página não gera nem baixa certificados.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificados | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- certificados.css: apresenta o campo de consulta e a tabela estática de certificados. -->
+    <link rel="stylesheet" href="assets/css/paginas/certificados.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+  </head>
+
+  <body>
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Organiza a área principal de certificados e seu espaçamento. -->
+    <main class="certificados-main">
+      <!-- Limita e centraliza a largura da consulta de certificados. -->
+      <div class="certificados-container">
+        <!-- Define o título principal do conteúdo da página: "Certificados". -->
+        <h1 class="page-title">Certificados</h1>
+
+        <!-- Apresenta a área visual de pesquisa de certificados. -->
+        <div class="search-certificados-box">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon name="search-outline" class="search-icon"></ion-icon>
+          <!-- Faz o campo de pesquisa ocupar o espaço disponível. -->
+          <div class="search-input-wrapper">
+            <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+            <label for="filtro-certificado" class="texto-oculto"
+              >Consultar Certificados</label
+            >
+
+            <!-- Recebe texto para "Consultar Certificados:". -->
+            <input
+              type="text"
+              id="filtro-certificado"
+              placeholder="Consultar Certificados:"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Permite rolagem horizontal da tabela em telas estreitas. -->
+        <div class="table-responsive">
+          <!-- Organiza informações tabulares em linhas e colunas. -->
+          <table class="certificados-table" id="tabela-certificados">
+            <!-- Agrupa as linhas de cabeçalho da tabela. -->
+            <thead>
+              <!-- Define uma linha de células da tabela. -->
+              <tr>
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
+                <th>Certificado</th>
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
+                <th>Tipo Evento</th>
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
+                <th>Data</th>
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
+                <th>Baixar</th>
+              </tr>
+            </thead>
+            <!-- Agrupa as linhas de dados da tabela. -->
+            <tbody>
+              <!-- Define uma linha de células da tabela. -->
+              <tr>
+                <!-- Define uma célula com o valor de um registro da tabela. -->
+                <td>Certificado de Ecologia</td>
+                <!-- Define uma célula com o valor de um registro da tabela. -->
+                <td>Evento de Ecologia</td>
+                <!-- Define uma célula com o valor de um registro da tabela. -->
+                <td>30/10/2026</td>
+                <!-- Define uma célula com o valor de um registro da tabela. -->
+                <td>
+                  <!-- Representa um download de certificado apenas visual, sem endereço de arquivo. -->
+                  <a
+                    aria-disabled="true"
+                    title="Exemplo visual de certificado"
+                    class="btn-download"
+                  >
+                    <!-- Exibe um ícone da biblioteca Ionicons. -->
+                    <ion-icon name="download-outline"></ion-icon>
+                    <!-- Agrupa um trecho de texto ou símbolo. -->
+                    <span>nomecertificado.pdf</span>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="assets/js/componente.js"></script>
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+/*
+ * BASE DO DOCUMENTO E RECURSOS DE ACESSIBILIDADE
+ *
+ * Responsabilidades: normalizar medidas e margens, definir a tipografia e as cores
+ * básicas, tratar links, imagens e campos e destacar o foco de navegação por teclado.
+ *
+ * A regra hidden garante a ocultação dos elementos controlados pelos scripts. O body
+ * fica invisível enquanto autenticacao.js sinaliza data-acesso verificando, evitando a
+ * apresentação inicial de uma tela restrita.
+ *
+ * A classe texto-oculto mantém rótulos disponíveis para tecnologias assistivas. A folha
+ * depende das variáveis de variaveis.css; as mensagens de acesso são apenas
+ * apresentação, e a decisão de permissão pertence ao JavaScript.
+ */
+
+/* Oculta os elementos marcados com hidden. */
+[hidden] {
+  display: none !important;
+}
+
+/* Oculta a página durante a verificação de acesso. */
+html[data-acesso="verificando"] body {
+  visibility: hidden;
+}
+
+/* Apresenta o aviso de acesso negado com borda e espaçamento. */
+.acesso-mensagem {
+  margin: 16px auto;
+  padding: 12px 18px;
+  width: min(1120px, calc(100% - 36px));
+  color: var(--texto-principal);
+  background: var(--fundo-pagina);
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+/* Padroniza o cálculo de dimensões dos elementos e pseudo-elementos. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Suaviza a rolagem ao navegar entre seções da página. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Define a aparência e as dimensões básicas da página. */
+body {
+  margin: 0;
+  background: var(--fundo-pagina);
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+}
+
+/* Padroniza a fonte dos títulos. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fonte-titulo);
+}
+
+/* Padroniza a aparência dos links. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Padroniza a tipografia dos controles de formulário. */
+:is(button, input, textarea, select) {
+  font: inherit;
+}
+
+/* Indica com o cursor que o botão pode ser acionado. */
+button {
+  cursor: pointer;
+}
+
+/* Impede que os ícones encolham em contêineres flexíveis. */
+ion-icon {
+  flex-shrink: 0;
+}
+
+/* Adapta as imagens ao espaço disponível. */
+img {
+  max-width: 100%;
+}
+
+/* Oculta visualmente o texto mantendo seu acesso por tecnologias assistivas. */
+.texto-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+/* Define a aparência da sugestão de preenchimento do campo. */
+input::placeholder {
+  color: var(--texto-secundario);
+  opacity: 1;
+}
+
+/* Destaca o controle durante o foco de navegação. */
+:focus-visible {
+  outline: 2px solid var(--marca-hover);
+  outline-offset: 2px;
+}

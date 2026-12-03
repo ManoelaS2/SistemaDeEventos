@@ -1,0 +1,67 @@
+<!--
+ * FRAGMENTO DE NAVEGAÇÃO DO PAINEL DO EVENTO
+ *
+ * Responsabilidades: Reunir os atalhos de eventos, atividades, equipe, frequência,
+ * programação e credenciamento.
+ * Dados: paineladm.js insere o fragmento em painel-adm, corrige links e destaca a página
+ * atual. autenticacao.js aplica título e permissões; eventos.js mantém o evento nos links.
+ * Limites: O menu apenas oferece navegação. As permissões de acesso são verificadas em
+ * autenticacao.js.
+ -->
+
+<!-- Identifica uma região de links de navegação. -->
+<nav aria-labelledby="titulo-menu-admin">
+  <!-- Define um título de seção subordinado ao título principal: "PAINEL DO ORGANIZADOR". -->
+  <h2 class="admin-menu-titulo" id="titulo-menu-admin" data-titulo-painel>
+    PAINEL DO ORGANIZADOR
+  </h2>
+  <!-- Organiza itens como lista sem ordem numérica. -->
+  <ul class="admin-menu">
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="eventos" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/gerenciamento-evento.html"
+        >Eventos cadastrados</a
+      >
+    </li>
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="eventos" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/criar-evento.html">Dados do evento</a>
+    </li>
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="eventos" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/adicionar-atividade.html"
+        >Atividades</a
+      >
+    </li>
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="eventos" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/gerenciamento-equipe.html">Equipe</a>
+    </li>
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="frequencia" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/frequencia.html">Frequência</a>
+    </li>
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="usuario" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/programacao-evento.html">Programação</a>
+    </li>
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="credenciamento" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/credenciamento.html">Credenciamento</a>
+    </li>
+    <!-- Representa um item da lista que o contém. -->
+    <li data-permissao="eventos" hidden>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a class="link-painel" href="ADM/cadastrar-palestrante.html"
+        >Palestrantes</a
+      >
+    </li>
+  </ul>
+</nav>

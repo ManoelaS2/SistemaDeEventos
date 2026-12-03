@@ -1,0 +1,131 @@
+/*
+ * ESTILOS DO LOGIN E DAS CONTAS DE DEMONSTRAÇÃO
+ *
+ * Responsabilidades: ajustar o cartão de entrada, o link de recuperação, os botões e o
+ * diálogo que apresenta as três contas de teste em login/login.html.
+ *
+ * Organiza as credenciais em blocos e permite rolagem no modal em telas menores. Os
+ * campos e a estrutura do diálogo reutilizam componentes.css.
+ *
+ * autenticacao.js valida o login e login-demonstracao.js abre a lista; esta folha
+ * apenas define a apresentação desses elementos.
+ */
+
+/* Ajusta altura e título do cartão de login. */
+.cartao--login {
+  min-height: 586px;
+}
+
+/* Ajusta altura e título do cartão de login. */
+.cartao--login h1 {
+  margin: 0 0 46px;
+  color: var(--texto-principal);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Posiciona e diferencia a recuperação de senha. */
+.link-recuperar {
+  display: inline-block;
+  margin: -5px 0 18px;
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.link-recuperar:hover,
+.link-recuperar:focus-visible {
+  color: var(--marca-hover);
+  text-decoration: underline;
+}
+
+/* Centraliza a ação de envio do login. */
+.botao-entrar {
+  display: flex;
+  margin: 0 auto;
+}
+
+/* Alinha a marca Google e o texto da opção de acesso. */
+.btn-google {
+  display: flex;
+  margin-inline: auto;
+}
+
+/* Faz o atalho das contas de teste ocupar a largura do cartão. */
+.botao-logins-demo {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* Adapta largura e rolagem da lista de contas de teste. */
+.modal-logins-demo {
+  width: min(560px, 92vw);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+/* Padroniza a hierarquia do título de diálogo. */
+.modal-logins-demo .modal-titulo {
+  font-size: 1.25rem;
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta {
+  padding: 16px 0;
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta + .login-demo-conta {
+  border-top: 1px solid var(--borda-padrao);
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta dl {
+  margin: 0;
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta dl > div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta dt {
+  font-weight: 600;
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Separa visualmente as credenciais de cada perfil de teste. */
+.login-demo-conta code {
+  font-size: 1rem;
+}
+
+/* Ajusta o layout para telas de até 600 px. */
+@media (max-width: 600px) {
+  /* Ajusta altura e título do cartão de login. */
+  .cartao--login {
+    min-height: 0;
+  }
+
+  /* Ajusta altura e título do cartão de login. */
+  .cartao--login h1 {
+    margin-bottom: 32px;
+  }
+}

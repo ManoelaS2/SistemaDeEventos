@@ -1,0 +1,150 @@
+<!--
+ * SELEÇÃO DEMONSTRATIVA DE ATIVIDADES
+ *
+ * Responsabilidades: Permitir que a pessoa autenticada selecione atividades do evento
+ * indicado na URL.
+ * Dados: eventos.js e paginas-eventos.js consultam eventos.json, exibem horários e
+ * palestrantes e restauram seleções recebidas nos parâmetros atividades.
+ * Limites: O formulário GET envia os IDs para index.html. A seleção é demonstrativa e não
+ * grava inscrições, reserva vagas ou realiza pagamentos.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscrever-se no evento | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- inscricao-evento.css: organiza a seleção de atividades e os perfis de palestrantes. -->
+    <link rel="stylesheet" href="assets/css/paginas/inscricao-evento.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
+    <script src="assets/js/eventos.js"></script>
+    <!-- paginas-eventos.js: preenche o catálogo e as páginas do participante. -->
+    <script src="assets/js/paginas-eventos.js" defer></script>
+  </head>
+
+  <body class="page-details page-atividades-evento">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Identifica o conteúdo principal da página. -->
+    <main
+      class="secao pagina-atividades-evento"
+      id="conteudo-principal"
+      data-eventos-pagina="inscricao"
+      aria-busy="true"
+    >
+      <!-- Diferencia a região de carregamento ou falha de consulta. -->
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
+      >
+        <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Carregando dados do evento…</p>
+        <!-- Oferece a ação "Tentar novamente". -->
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
+          Tentar novamente
+        </button>
+      </div>
+      <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
+      <noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+      >
+
+      <!-- Agrupa os elementos de <main>. -->
+      <div data-eventos-conteudo hidden>
+        <!-- Define o título principal do conteúdo da página: "Inscrever-se no evento". -->
+        <h1 class="pagina-atividades-titulo">Inscrever-se no evento</h1>
+        <!-- Padroniza o resumo e permite quebrar informações extensas; recebe conteúdo do JavaScript. -->
+        <p class="evento-resumo" data-evento-resumo></p>
+        <!-- Agrupa a escolha demonstrativa de atividades enviada na URL. -->
+        <form
+          class="cartao grade formulario-atividades-evento"
+          id="form-inscricao"
+          action="index.html"
+          method="get"
+        >
+          <!-- Transporta o identificador do evento no formulário sem apresentar um campo editável. -->
+          <input type="hidden" name="evento" />
+          <!-- Agrupa campos relacionados e os associa à descrição de legend. -->
+          <fieldset class="grupo-selecao-atividades">
+            <!-- Fornece o nome do grupo de campos definido pelo fieldset. -->
+            <legend>Programação e local do evento</legend>
+            <!-- Diferencia a orientação para selecionar atividades. -->
+            <p class="pagina-atividades-instrucao">
+              Selecione as atividades de que deseja participar.
+            </p>
+            <!-- Recebe os checkboxes criados por paginas-eventos.js a partir do catálogo. -->
+            <div class="lista-opcoes" id="atividades-inscricao"></div>
+          </fieldset>
+          <!-- Recebe os perfis associados ao evento escolhido. -->
+          <aside
+            class="grade painel-palestrantes"
+            id="inscricao-palestrantes"
+            aria-label="Palestrantes do evento"
+          ></aside>
+          <!-- Faz o aviso de demonstração ocupar a largura do formulário. -->
+          <p class="evento-formulario-nota">
+            Seleção demonstrativa de atividades.
+          </p>
+          <!-- Alinha e permite quebrar os controles de uma mesma tarefa. -->
+          <div class="grupo-acoes grupo-acoes--atividades">
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a class="btn btn-segundario" href="evento.html"
+              >Voltar ao evento</a
+            >
+            <!-- Oferece a ação "Fazer inscrição". -->
+            <button class="btn btn-confirmacao" type="submit">
+              Fazer inscrição
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="assets/js/componente.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+<!--
+ * INFORMAÇÕES INSTITUCIONAIS DO EAS
+ *
+ * Responsabilidades: Apresentar as seções públicas Sobre, Contato, Termos e Ajuda,
+ * acessíveis por âncoras na URL.
+ * Dados: O conteúdo é estático. informacoes.css organiza a leitura, componente.js monta os
+ * fragmentos e tema.js aplica a aparência.
+ * Limites: Os textos descrevem uma demonstração acadêmica; esta página não implementa
+ * inscrições, pagamentos ou atendimento por formulário.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informações | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- informacoes.css: organiza textos institucionais e suas âncoras. -->
+    <link rel="stylesheet" href="assets/css/paginas/informacoes.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+  </head>
+
+  <body class="page-info">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Identifica o conteúdo principal da página. -->
+    <main class="secao pagina-informacoes" id="conteudo-principal">
+      <!-- Limita a largura dos textos institucionais. -->
+      <div class="informacoes-conteudo">
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
+        <section
+          class="informacoes-bloco"
+          id="sobre"
+          aria-labelledby="titulo-sobre"
+        >
+          <!-- Define o título principal do conteúdo da página: "Sobre o EAS". -->
+          <h1 id="titulo-sobre">Sobre o EAS</h1>
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>
+            O EAS é um protótipo acadêmico de sistema para organização,
+            divulgação e participação em eventos.
+          </p>
+        </section>
+
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
+        <section
+          class="informacoes-bloco"
+          id="contato"
+          aria-labelledby="titulo-contato"
+        >
+          <!-- Define um título de seção subordinado ao título principal: "Contato". -->
+          <h2 id="titulo-contato">Contato</h2>
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>
+            Informações de contato serão disponibilizadas pela equipe
+            responsável pelo projeto.
+          </p>
+        </section>
+
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
+        <section
+          class="informacoes-bloco"
+          id="termos"
+          aria-labelledby="titulo-termos"
+        >
+          <!-- Define um título de seção subordinado ao título principal: "Termos". -->
+          <h2 id="titulo-termos">Termos</h2>
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>
+            Esta versão é uma demonstração acadêmica. Não há autenticação,
+            pagamentos ou inscrições reais.
+          </p>
+        </section>
+
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
+        <section
+          class="informacoes-bloco"
+          id="ajuda"
+          aria-labelledby="titulo-ajuda"
+        >
+          <!-- Define um título de seção subordinado ao título principal: "Ajuda". -->
+          <h2 id="titulo-ajuda">Ajuda</h2>
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>
+            Para conhecer eventos, consulte a
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a class="link-destaque" href="index.html#eventos"
+              >lista de eventos</a
+            >. Para acessar sua conta, abra a
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a class="link-destaque" href="login/login.html">tela de login</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="assets/js/componente.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

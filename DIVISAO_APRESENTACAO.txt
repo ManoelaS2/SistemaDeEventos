@@ -1,0 +1,197 @@
+DIVISÃO DO PROJETO PARA APRESENTAÇÃO — 5 PARTES
+
+CRITÉRIO DA DIVISÃO
+
+A divisão considera a complexidade das interações e o reaproveitamento de
+código, mantendo juntas as páginas de assuntos relacionados. Algumas partes
+têm mais páginas porque suas telas são mais simples ou seguem a mesma estrutura.
+
+Os caminhos de CSS abaixo partem de assets/css/ e os de JavaScript, de
+assets/js/. Scripts compartilhados são divididos por funcionalidades para
+equilibrar a apresentação. Não é necessário separar fisicamente os arquivos.
+
+
+PARTE 1 — ESTRUTURA VISUAL, COMPONENTES E SUPORTE
+
+HTML:
+- base,.html
+- includes/header.html
+- includes/footer.html
+- central-ajuda.html
+- informacoes.html
+
+CSS:
+- variaveis.css
+- base.css
+- layout.css
+- paginas/central-ajuda.css
+- paginas/informacoes.css
+- Trechos de modais em componentes.css.
+- Estilos do carrossel de palestrantes em paginas/evento.css.
+
+JavaScript:
+- componente.js: carregamento dos fragmentos, menu, localização e modais.
+  O trecho de mostrar/ocultar senha será explicado na parte 2.
+- tema.js
+- paginas-eventos.js: função carrosselPalestrantes().
+
+O que apresentar:
+Organização do projeto, carregamento de cabeçalho e rodapé, menu responsivo,
+temas, seleção de localização, modais, perguntas expansíveis e funcionamento
+do carrossel de palestrantes.
+
+Equilíbrio da dificuldade:
+As páginas de conteúdo são simples, mas os componentes compartilhados envolvem
+requisições, eventos e armazenamento local. A lógica do carrossel complementa
+a carga técnica desta parte.
+
+
+PARTE 2 — ACESSO E GERENCIAMENTO DA CONTA
+
+HTML:
+- login/login.html
+- login/cadastro.html
+- login/recuperar-senha.html
+- login/verificar-codigo.html
+- gerenciamento-conta.html
+
+CSS:
+- paginas/login.css
+- paginas/cadastro.css
+- paginas/recuperar-senha.css
+- paginas/verificar-codigo.css
+- paginas/gerenciamento-conta.css
+- Estilos de formulários de acesso em componentes.css.
+
+JavaScript:
+- autenticacao.js
+- login-demonstracao.js
+- gerenciamento-conta.js
+- componente.js: trecho de mostrar/ocultar senha.
+
+Dados relacionados:
+- assets/dados/usuarios.json
+
+O que apresentar:
+Fluxo entre as telas, validação dos formulários, consulta de usuarios.json,
+hash da senha, sessão em sessionStorage, permissões por perfil e interações
+do formulário de conta.
+
+Equilíbrio da dificuldade:
+Reúne cinco páginas relacionadas e concentra a explicação da autenticação
+e do controle de acesso.
+
+
+PARTE 3 — CATÁLOGO E APRESENTAÇÃO DOS EVENTOS
+
+HTML:
+- index.html
+- evento.html
+
+CSS:
+- paginas/home.css
+- paginas/evento.css: exceto os estilos do carrossel explicados na parte 1.
+- paginas/programacao-evento.css
+- eventos.css
+- Estilos de cartões em componentes.css.
+
+JavaScript:
+- paginas-eventos.js: home(), resumo(), detalhes() e agenda().
+- Funções auxiliares de montagem dos elementos e inicialização das telas
+  em paginas-eventos.js, incluindo estados de carregamento e erro.
+- O funcionamento interno de carrosselPalestrantes() fica com a parte 1.
+- inscricao() e meusEventos() ficam com a parte 4.
+
+O que apresentar:
+Catálogo, destaques, filtro por localização, detalhes do evento, palestrantes,
+programação por dia e montagem dinâmica do conteúdo.
+
+Equilíbrio da dificuldade:
+Possui apenas duas páginas, mas elas concentram bastante lógica e interação.
+A implementação do carrossel de palestrantes é explicada na parte 1 para
+distribuir melhor a carga.
+
+
+PARTE 4 — PARTICIPAÇÃO, INSCRIÇÕES E CERTIFICADOS
+
+HTML:
+- inscricao-atividade-evento.html
+- editar-atividade-evento.html
+- meus-eventos.html
+- certificados.html
+
+CSS:
+- paginas/inscricao-evento.css
+- paginas/meus-eventos.css
+- paginas/certificados.css
+- Estilos de seleção de atividades em componentes.css.
+- Aplicação dos estilos compartilhados de eventos.css, apresentados na parte 3.
+
+JavaScript:
+- eventos.js
+- paginas-eventos.js: funções inscricao() e meusEventos().
+
+Dados relacionados:
+- assets/dados/eventos.json
+
+O que apresentar:
+Leitura de eventos.json, identificação do evento pela URL, funções
+compartilhadas de datas e preços, seleção de atividades, atualização da
+seleção, listagem de eventos e interface de consulta de certificados.
+
+Equilíbrio da dificuldade:
+As telas de inscrição reaproveitam estrutura. A apresentação da camada de
+dados em eventos.js completa a carga técnica desta parte.
+
+
+PARTE 5 — ADMINISTRAÇÃO E OPERAÇÃO DOS EVENTOS
+
+HTML:
+- ADM/gerenciamento-evento.html
+- ADM/criar-evento.html
+- ADM/adicionar-atividade.html
+- ADM/cadastrar-palestrante.html
+- ADM/programacao-evento.html
+- ADM/gerenciamento-equipe.html
+- ADM/frequencia.html
+- ADM/credenciamento.html
+- includes/painel-adm.html
+
+CSS:
+- admin.css
+- paginas/admin-consulta.css
+- Aplicação dos estilos compartilhados de eventos.css, apresentados na parte 3.
+- paginas/gerenciamento-equipe.css: mencionar que está reservado, sem regras
+  próprias e sem uso na tela atual.
+
+JavaScript:
+- paginas-admin.js
+- paineladm.js
+
+Dados relacionados:
+- assets/dados/administracao.json
+- Relacionamento com assets/dados/eventos.json.
+
+O que apresentar:
+Navegação do painel, identificação da tela por data-admin-pagina, montagem
+de fichas e tabelas, indicadores e relacionamento dos registros de
+administracao.json com eventos e atividades.
+
+Equilíbrio da dificuldade:
+Tem mais páginas, mas elas reutilizam o mesmo modelo de consulta e funções
+de montagem. A apresentação deve destacar essa reutilização e explicar as
+diferenças de dados e indicadores entre as telas.
+
+
+ORIENTAÇÕES PARA A APRESENTAÇÃO
+
+- Reservar aproximadamente o mesmo tempo para cada parte.
+- Em cada parte, mostrar as telas, os estilos relevantes e a lógica JavaScript.
+- Nos arquivos compartilhados, cada pessoa explica os trechos atribuídos à sua
+  parte, evitando repetir a explicação completa do mesmo arquivo.
+- Explicar os limites atuais do protótipo: cadastro e recuperação de senha são
+  demonstrativos; inscrições não são persistidas; certificados não geram PDF;
+  e as telas administrativas consultam dados existentes, mesmo quando o nome
+  do arquivo sugere criação ou cadastro.
+- O gerenciamento de conta apresenta uma confirmação local, sem persistir
+  as alterações. O projeto não possui backend ou banco de dados.

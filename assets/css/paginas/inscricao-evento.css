@@ -1,0 +1,117 @@
+/*
+ * ESTILOS DA SELEÇÃO E DA ATUALIZAÇÃO DE ATIVIDADES
+ *
+ * Responsabilidades: organizar o formulário de atividades, o campo de seleção, as
+ * instruções, os perfis de palestrantes e os botões de envio.
+ *
+ * É compartilhado por inscricao-atividade-evento.html e editar-atividade-evento.html.
+ * Complementa componentes.css e eventos.css com duas colunas no formulário e uma coluna
+ * em telas menores.
+ *
+ * Os checkboxes são criados por paginas-eventos.js; esta folha não valida vagas, prazos
+ * ou inscrições e não persiste a seleção.
+ */
+
+/* Dimensiona e espaça as telas de seleção de atividades. */
+.pagina-atividades-evento {
+  padding-bottom: 65px;
+}
+
+/* Distribui seleção e palestrantes no formulário. */
+.formulario-atividades-evento {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+}
+
+/* Remove a borda nativa do fieldset e organiza sua legenda. */
+.grupo-selecao-atividades {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Remove a borda nativa do fieldset e organiza sua legenda. */
+.grupo-selecao-atividades legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Diferencia a orientação para selecionar atividades. */
+.pagina-atividades-instrucao {
+  margin: 0 0 18px;
+  font-family: var(--fonte-corpo);
+  color: var(--texto-secundario);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Distribui os perfis ao lado da seleção de atividades. */
+.painel-palestrantes {
+  gap: 22px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Organiza imagem, nome e cargo de um palestrante. */
+.painel-palestrantes .perfil:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: 50%;
+  min-width: 0;
+}
+
+/* Posiciona as ações abaixo das duas áreas do formulário. */
+.grupo-acoes--atividades {
+  grid-column: 1 / -1;
+  padding-top: 6px;
+}
+
+/* Ajusta o layout para telas de até 850 px. */
+@media (max-width: 850px) {
+  /* Dimensiona e espaça as telas de seleção de atividades. */
+  .pagina-atividades-evento {
+    padding-bottom: 50px;
+  }
+
+  /* Distribui seleção e palestrantes no formulário. */
+  .formulario-atividades-evento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Distribui os perfis ao lado da seleção de atividades. */
+  .painel-palestrantes {
+    width: 100%;
+    max-width: 450px;
+    justify-self: center;
+  }
+}
+
+/* Ajusta o layout para telas de até 480 px. */
+@media (max-width: 480px) {
+  /* Dimensiona e espaça as telas de seleção de atividades. */
+  .pagina-atividades-evento {
+    padding-bottom: 40px;
+  }
+
+  /* Apresenta o título das telas de seleção. */
+  .pagina-atividades-titulo {
+    font-size: 23px;
+  }
+
+  /* Remove a borda nativa do fieldset e organiza sua legenda. */
+  .grupo-selecao-atividades legend {
+    font-size: 18px;
+  }
+
+  /* Distribui os perfis ao lado da seleção de atividades. */
+  .painel-palestrantes {
+    gap: 12px;
+  }
+
+  /* Destaca visualmente a ação principal. */
+  .grupo-acoes--atividades .btn-confirmacao {
+    max-width: 100%;
+  }
+}

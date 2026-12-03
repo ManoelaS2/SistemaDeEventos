@@ -1,0 +1,247 @@
+<!--
+ * CONSULTA VISUAL E EDIÇÃO LOCAL DE PERFIL
+ *
+ * Responsabilidades: Exibir o perfil, os campos de edição, o atalho para certificados e as
+ * ações visuais da conta.
+ * Dados: Exige autenticação. gerenciamento-conta.js direciona o foco pelos botões de lápis
+ * e apresenta uma confirmação local ao enviar o formulário.
+ * Limites: Os dados exibidos não são carregados da conta autenticada. As edições, a
+ * desativação e a exclusão não alteram usuários, sessão ou JSON.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciamento de Conta | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- gerenciamento-conta.css: apresenta perfil, campos, lápis e exemplos de ações de conta. -->
+    <link rel="stylesheet" href="assets/css/paginas/gerenciamento-conta.css" />
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+  </head>
+
+  <body class="page-details">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Limita a largura e organiza o espaço da área de perfil. -->
+    <main class="conta">
+      <!-- Alinha o título da conta e o atalho de certificados. -->
+      <div class="conta-cabecalho">
+        <!-- Define o título principal do conteúdo da página: "Minha Conta". -->
+        <h1>Minha Conta</h1>
+        <!-- Oferece navegação por link quando possui um destino href. -->
+        <a
+          href="certificados.html"
+          class="btn btn-segundario conta-certificados"
+        >
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+          Meus certificados
+        </a>
+      </div>
+
+      <!-- Alinha avatar e identificação visual do usuário. -->
+      <div class="conta-perfil">
+        <!-- Apresenta o símbolo circular do perfil. -->
+        <div class="conta-avatar">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <!-- Agrupa os elementos de <div>. -->
+        <div>
+          <!-- Agrupa os elementos de <div>. -->
+          <div>Nome do Usuário</div>
+          <!-- Oferece navegação por link quando possui um destino href. -->
+          <a href="#" class="conta-perfil-link">Ver perfil</a>
+        </div>
+      </div>
+
+      <!-- Marca uma mudança temática entre as áreas da conta. -->
+      <hr class="conta-divisor" />
+
+      <!-- Define um título de seção subordinado ao título principal: "Configurações de perfil". -->
+      <h2>Configurações de perfil</h2>
+      <!-- Diferencia a orientação de cada área da conta. -->
+      <p class="conta-descricao">
+        Alterar detalhes de identificação da sua conta
+      </p>
+
+      <!-- Agrupa a edição de perfil com retorno local, sem gravação dos valores. -->
+      <form class="cartao conta-caixa" id="form-conta">
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
+        <div class="conta-linha-campo">
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+          <label for="usuario">Usuário:</label>
+
+          <!-- Recebe texto para "Nome completo". -->
+          <input
+            class="entrada"
+            id="usuario"
+            type="text"
+            placeholder="Nome completo"
+          />
+          <!-- Oferece a ação "Editar usuário". -->
+          <button
+            type="button"
+            class="conta-lapis"
+            data-campo="usuario"
+            aria-label="Editar usuário"
+          >
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
+
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
+        <div class="conta-linha-campo">
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+          <label for="nome-tela">Nome de tela:</label>
+
+          <!-- Recebe texto para "Nome social / Apelido". -->
+          <input
+            class="entrada"
+            id="nome-tela"
+            type="text"
+            placeholder="Nome social / Apelido"
+          />
+          <!-- Oferece a ação "Editar nome de tela". -->
+          <button
+            type="button"
+            class="conta-lapis"
+            data-campo="nome-tela"
+            aria-label="Editar nome de tela"
+          >
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
+
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
+        <div class="conta-linha-campo">
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+          <label for="email">E-mail:</label>
+
+          <!-- Recebe um endereço de e-mail com verificação nativa de formato. -->
+          <input
+            class="entrada"
+            id="email"
+            type="email"
+            placeholder="seuemail@gmail.com"
+          />
+          <!-- Oferece a ação "Editar e-mail". -->
+          <button
+            type="button"
+            class="conta-lapis"
+            data-campo="email"
+            aria-label="Editar e-mail"
+          >
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
+
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
+        <div class="conta-linha-campo">
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+          <label for="senha">Senha:</label>
+
+          <!-- Recebe a senha ocultando visualmente os caracteres digitados. -->
+          <input
+            class="entrada"
+            id="senha"
+            type="password"
+            placeholder="********"
+          />
+          <!-- Oferece a ação "Editar senha". -->
+          <button
+            type="button"
+            class="conta-lapis"
+            data-campo="senha"
+            aria-label="Editar senha"
+          >
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
+
+        <!-- Oferece a ação "Salvar alterações". -->
+        <button type="submit" class="btn btn-confirmacao">
+          Salvar alterações
+        </button>
+
+        <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a confirmação ou a orientação local de
+             gerenciamento-conta.js; recebe conteúdo do JavaScript. -->
+        <p class="conta-mensagem" id="mensagem" role="status"></p>
+      </form>
+
+      <!-- Marca uma mudança temática entre as áreas da conta. -->
+      <hr class="conta-divisor" />
+
+      <!-- Define um título de seção subordinado ao título principal: "Zona de Perigo". -->
+      <h2>Zona de Perigo</h2>
+      <!-- Diferencia a orientação de cada área da conta. -->
+      <p class="conta-descricao">Desativar completamente a sua conta</p>
+
+      <!-- Organiza os exemplos de desativação e exclusão. -->
+      <div class="conta-perigo-linha">
+        <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+        <strong>Desabilitar a sua conta EAS:</strong>
+        <!-- Agrupa um trecho de texto ou símbolo. -->
+        <span
+          >Caso deseje desabilitar sua conta EAS, acesse a página
+          <!-- Oferece navegação por link quando possui um destino href. -->
+          <a href="#">Desabilitar conta.</a></span
+        >
+      </div>
+      <!-- Organiza os exemplos de desativação e exclusão. -->
+      <div class="conta-perigo-linha">
+        <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+        <strong>Excluir sua conta EAS:</strong>
+        <!-- Agrupa um trecho de texto ou símbolo. -->
+        <span
+          >Se quiser excluir sua conta EAS, você pode fazer isso na página
+          <!-- Oferece navegação por link quando possui um destino href. -->
+          <a href="#">Apagar conta.</a></span
+        >
+      </div>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="assets/js/componente.js"></script>
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+
+    <!-- gerenciamento-conta.js: ativa os botões de edição e a confirmação demonstrativa do perfil. -->
+    <script src="assets/js/gerenciamento-conta.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

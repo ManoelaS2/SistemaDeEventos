@@ -1,0 +1,34 @@
+ESTRUTURA DA PASTA ASSETS/DADOS/IMG/IMG-PALESTRANTE
+
+FUNÇÃO DESTA PASTA
+Reunir as imagens de identificação dos palestrantes dos eventos de demonstração.
+Um mesmo perfil e seu arquivo de imagem podem ser utilizados em vários eventos.
+
+TIPOS DE ARQUIVO
+- JPG: imagens dos palestrantes dos primeiros registros do catálogo.
+- PNG: retratos ilustrados dos demais palestrantes fictícios.
+- TXT: documentação da pasta.
+
+ARQUIVOS E FUNÇÕES
+- palestrante-ana.jpg: imagem do perfil de Ana nos primeiros eventos.
+- palestrante-carlos.jpg: imagem do perfil de Carlos nos primeiros eventos.
+- beatriz-souza.png: retrato ilustrado de Beatriz Souza.
+- rafael-mendes.png: retrato ilustrado de Rafael Mendes.
+- mariana-costa.png: retrato ilustrado de Mariana Costa.
+- lucas-fernandes.png: retrato ilustrado de Lucas Fernandes.
+- camila-nunes.png: retrato ilustrado de Camila Nunes.
+
+INTEGRAÇÃO
+Cada perfil em assets/dados/eventos.json informa seu caminho no campo foto
+e a descrição alternativa em foto_alt. Nome, cargo, instituição e biografia
+ficam no JSON; os arquivos desta pasta contêm somente a imagem.
+
+paginas-eventos.js utiliza as imagens no carrossel dos detalhes e no painel
+de palestrantes da seleção de atividades. paginas-admin.js as apresenta
+na consulta administrativa de palestrantes. As atividades se relacionam
+aos perfis por IDs, não pelo nome do arquivo da imagem.
+
+MANUTENÇÃO DA ESTRUTURA
+Ao renomear ou substituir uma imagem, atualize os campos foto e foto_alt
+dos perfis correspondentes no catálogo. A pasta não realiza envio de fotos,
+cadastro de pessoas ou alteração automática de vínculos.

@@ -1,0 +1,154 @@
+/*
+ * ESTILOS DAS PERGUNTAS FREQUENTES
+ *
+ * Responsabilidades: definir os cartões de perguntas, as áreas de resposta, os símbolos
+ * de expansão e os controles visuais de paginação em central-ajuda.html.
+ *
+ * O atributo open dos elementos details alterna os ícones de mais e menos. A abertura
+ * das respostas é nativa do HTML e não depende de um script específico.
+ *
+ * Os ajustes responsivos mantêm os textos legíveis em telas menores. Os botões de
+ * paginação são apenas visuais e não recebem comportamento desta folha.
+ */
+
+/* Limita a largura e define o espaçamento das perguntas. */
+.pagina-ajuda {
+  max-width: 780px;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+/* Padroniza o título dos cartões de acesso e telas relacionadas. */
+.pagina-ajuda .titulo-acesso {
+  margin-bottom: 32px;
+  font-size: 30px;
+}
+
+/* Identifica o cartão expansível e contém seus limites visuais. */
+.ajuda-item {
+  overflow: hidden;
+}
+
+/* Organiza a pergunta clicável e seus indicadores. */
+.ajuda-pergunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 20px;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Organiza a pergunta clicável e seus indicadores. */
+.ajuda-pergunta::-webkit-details-marker {
+  display: none;
+}
+
+/* Destaca o controle durante o foco de navegação. */
+.ajuda-pergunta:focus-visible {
+  outline: 2px solid var(--marca-hover);
+  outline-offset: -2px;
+}
+
+/* Diferencia o fundo e o espaço da resposta expandida. */
+.ajuda-resposta {
+  padding: 14px 24px 34px;
+  background: color-mix(in srgb, var(--fundo-cartao), var(--texto-principal) 7%);
+}
+
+/* Diferencia o fundo e o espaço da resposta expandida. */
+.ajuda-resposta p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Dimensiona os indicadores de expansão da pergunta. */
+.ajuda-icone {
+  font-size: 34px;
+}
+
+/* Mostra o símbolo de expansão quando a resposta está fechada. */
+.ajuda-icone--menos,
+.ajuda-item[open] .ajuda-icone--mais {
+  display: none;
+}
+
+/* Mostra o símbolo de recolhimento quando a resposta está aberta. */
+.ajuda-item[open] .ajuda-icone--menos {
+  display: block;
+}
+
+/* Alinha os botões visuais de navegação entre perguntas. */
+.ajuda-paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+/* Alinha os botões visuais de navegação entre perguntas. */
+.ajuda-paginacao button {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--texto-principal);
+  font-size: 24px;
+}
+
+/* Alinha os botões visuais de navegação entre perguntas. */
+.ajuda-paginacao button ion-icon+ion-icon {
+  margin-left: -14px;
+}
+
+/* Alinha os botões visuais de navegação entre perguntas. */
+.ajuda-paginacao button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Ajusta o layout para telas de até 850 px. */
+@media (max-width: 850px) {
+  /* Limita a largura e define o espaçamento das perguntas. */
+  .pagina-ajuda {
+    padding-top: 40px;
+  }
+
+  /* Padroniza o título dos cartões de acesso e telas relacionadas. */
+  .pagina-ajuda .titulo-acesso {
+    margin-bottom: 26px;
+    font-size: 25px;
+  }
+
+  /* Aplica a apresentação textual da descrição do cartão. */
+  .ajuda-pergunta .cartao-descricao {
+    font-size: 16px;
+  }
+}
+
+/* Ajusta o layout para telas de até 480 px. */
+@media (max-width: 480px) {
+  /* Limita a largura e define o espaçamento das perguntas. */
+  .pagina-ajuda {
+    padding-top: 28px;
+  }
+
+  /* Organiza a pergunta clicável e seus indicadores. */
+  .ajuda-pergunta {
+    padding: 10px 14px;
+  }
+
+  /* Diferencia o fundo e o espaço da resposta expandida. */
+  .ajuda-resposta {
+    padding: 12px 14px 24px;
+  }
+
+  /* Dimensiona os indicadores de expansão da pergunta. */
+  .ajuda-icone {
+    font-size: 28px;
+  }
+}

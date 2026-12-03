@@ -1,0 +1,180 @@
+/*
+ * APRESENTAÇÃO DOS DADOS DINÂMICOS DE EVENTOS
+ *
+ * Responsabilidades: estilizar mensagens de carregamento e falha, resumos, fichas de
+ * informações, imagens, cargos de palestrantes, legendas de destaque, filtros de dias e
+ * notas dos formulários.
+ *
+ * Complementa componentes.css nas telas preenchidas por paginas-eventos.js e
+ * paginas-admin.js, tratando textos extensos e a organização dos campos gerados a
+ * partir dos JSONs.
+ *
+ * Em telas menores, a ficha passa de duas colunas para uma. Esta folha apenas apresenta
+ * os elementos: seleção de evento, consulta dos dados e filtros são implementados pelos
+ * scripts.
+ */
+
+/* Diferencia a região de carregamento ou falha de consulta. */
+.eventos-estado {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  background: var(--fundo-elevado);
+  line-height: 1.6;
+}
+
+/* Diferencia a região de carregamento ou falha de consulta. */
+.eventos-estado button {
+  margin-top: 12px;
+}
+
+/* Padroniza o resumo e permite quebrar informações extensas. */
+.evento-resumo {
+  margin: 0 0 20px;
+  color: var(--texto-secundario);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* Distribui pares de informações em colunas adaptáveis. */
+.evento-ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin: 24px 0 0;
+}
+
+/* Distribui pares de informações em colunas adaptáveis. */
+.evento-ficha div {
+  min-width: 0;
+}
+
+/* Distribui pares de informações em colunas adaptáveis. */
+.evento-ficha dt {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+/* Distribui pares de informações em colunas adaptáveis. */
+.evento-ficha dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Permite quebrar nomes de eventos extensos. */
+.evento-titulo-dinamico {
+  overflow-wrap: anywhere;
+}
+
+/* Faz a capa ocupar e recortar a área de mídia do cartão. */
+.evento-imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dimensiona e recorta a capa da ficha do evento. */
+img.detalhe-evento-capa {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Dimensiona e apresenta a imagem do palestrante. */
+img.perfil-foto {
+  height: auto;
+  object-fit: cover;
+}
+
+/* Diferencia o cargo do palestrante abaixo do nome. */
+.perfil-cargo {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Dimensiona o link com a capa do evento em destaque. */
+.destaque-imagem {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Apresenta o nome do evento sobre a capa do destaque. */
+.destaque-legenda {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 24px 20px;
+  color: #fff;
+  background: linear-gradient(transparent, #102f2fee);
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Padroniza fonte e hierarquia do título de cartão. */
+.cartao--evento .cartao-titulo {
+  overflow-wrap: anywhere;
+}
+
+/* Posiciona a etiqueta de preço sobre a capa do catálogo. */
+.etiqueta--evento {
+  z-index: 1;
+}
+
+/* Organiza os botões de filtragem por dia. */
+.evento-dias {
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Organiza os botões de filtragem por dia. */
+.evento-dias button {
+  width: auto;
+  min-width: 100px;
+}
+
+/* Faz o aviso de demonstração ocupar a largura do formulário. */
+.evento-formulario-nota {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* Apresenta a descrição complementar de uma atividade. */
+.agenda-descricao .evento-atividade-detalhe {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Permite que o conteúdo de eventos se ajuste à largura disponível. */
+[data-eventos-conteudo] {
+  min-width: 0;
+}
+
+/* Organiza o conteúdo do painel em coluna sem exceder a largura disponível. */
+.admin-content > [data-eventos-conteudo] {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Ajusta o layout para telas de até 600 px. */
+@media (max-width: 600px) {
+  /* Distribui pares de informações em colunas adaptáveis. */
+  .evento-ficha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Apresenta o nome do evento sobre a capa do destaque. */
+  .destaque-legenda {
+    padding: 32px 12px 12px;
+  }
+}

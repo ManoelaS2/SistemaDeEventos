@@ -1,0 +1,30 @@
+ESTRUTURA DA PASTA ASSETS/DADOS/IMG
+
+FUNÇÃO DESTA PASTA
+Agrupar as imagens ligadas aos registros do catálogo. Esta pasta separa as
+capas de eventos das imagens dos palestrantes.
+
+TIPOS DE ARQUIVO REUNIDOS NAS SUBPASTAS
+- JPG: imagens dos primeiros eventos e palestrantes de demonstração.
+- PNG: capas e imagens adicionais do catálogo de testes.
+- TXT: documentação da organização.
+
+ORGANIZAÇÃO DAS SUBPASTAS
+- img-evento/: sete capas associadas aos eventos de eventos.json.
+- img-palestrante/: sete imagens associadas aos perfis de palestrantes.
+Cada subpasta contém um ESTRUTURA.txt com a descrição dos arquivos.
+
+INTEGRAÇÃO COM OS DADOS E AS TELAS
+assets/dados/eventos.json armazena os caminhos completos a partir da raiz,
+como assets/dados/img/img-evento/semana-tecnologia.jpg. eventos.js transforma
+esses caminhos em endereços utilizados pelos controladores das páginas.
+
+As capas aparecem no catálogo, nos detalhes, em Meus eventos e na consulta
+administrativa dos dados. As imagens de palestrantes aparecem nos perfis das
+interfaces públicas, na seleção de atividades e na consulta de palestrantes.
+
+DIFERENÇA PARA ASSETS/IMG
+Esta árvore acompanha o conteúdo dos eventos. A pasta assets/img reúne
+recursos gerais da interface, como marca, ícones e variantes visuais.
+Os arquivos de imagem não armazenam os demais dados dos eventos nem executam
+comportamentos da aplicação.

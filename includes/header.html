@@ -1,0 +1,183 @@
+<!--
+ * FRAGMENTO COMPARTILHADO DO CABEÇALHO
+ *
+ * Responsabilidades: Fornecer marca, navegação, atalhos da conta, saída, troca de tema e
+ * seleção de localização.
+ * Dados: componente.js insere o fragmento em header-container, corrige caminhos e aplica
+ * as permissões. O diálogo consulta o IBGE e salva a localização para filtrar o catálogo.
+ * Limites: É um fragmento compartilhado, não uma página independente. A verificação de
+ * acesso pertence a autenticacao.js.
+ -->
+
+<!-- Define o cabeçalho fixo e suas cores. -->
+<header class="site-header">
+  <!-- Alinha marca, navegação e botão do menu dentro do cabeçalho. -->
+  <div class="header-inner">
+    <!-- Oferece navegação por link quando possui um destino href. -->
+    <a aria-label="EAS - Página inicial" class="brand" href="index.html">
+      <!-- Apresenta o símbolo EAS, com identificação textual no link que contém a imagem. -->
+      <img alt="" src="assets/img/logo-icon.png" class="brand-img" />
+      <!-- Agrupa um trecho de texto ou símbolo. -->
+      <span> EAS </span>
+    </a>
+
+    <!-- Identifica uma região de links de navegação; é o alvo do botão móvel e recebe a classe open em
+         componente.js. -->
+    <nav aria-label="Navegação principal" class="main-nav" id="main-nav">
+      <!-- Oferece a ação "Todos os lugares". -->
+      <button
+        aria-controls="modal-localizacao"
+        aria-haspopup="dialog"
+        class="nav-location"
+        id="location-toggle"
+        type="button"
+      >
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon aria-hidden="true" name="location"></ion-icon>
+        <!-- Agrupa um trecho de texto ou símbolo; recebe a cidade ou o estado escolhido para o cabeçalho. -->
+        <span id="location-label">Todos os lugares</span>
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon aria-hidden="true" name="chevron-down-outline"></ion-icon>
+      </button>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a href="meus-eventos.html" data-permissao="usuario" hidden>
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon name="calendar-outline"></ion-icon>
+        Meus Eventos
+      </a>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a href="ADM/gerenciamento-evento.html" data-painel-evento hidden>
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon name="grid-outline" aria-hidden="true"></ion-icon>
+        Painel do evento
+      </a>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a
+        href="gerenciamento-conta.html"
+        data-autenticado
+        data-conta-usuario
+        hidden
+      >
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon name="person-circle-outline"></ion-icon>
+        Minha conta
+      </a>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a href="login/login.html" data-autenticado data-sair hidden>
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+        Sair
+      </a>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a href="login/cadastro.html" data-visitante>
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon name="add-outline"></ion-icon>
+        Criar conta
+      </a>
+      <!-- Oferece navegação por link quando possui um destino href. -->
+      <a href="login/login.html" data-visitante>
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon name="log-in-outline"></ion-icon>
+        Entrar
+      </a>
+
+      <!-- Oferece a ação "Alternar tema". -->
+      <button aria-label="Alternar tema" class="theme-button" type="button">
+        <!-- Exibe um ícone da biblioteca Ionicons. -->
+        <ion-icon name="moon"></ion-icon>
+      </button>
+    </nav>
+
+    <!-- Oferece a ação "Abrir menu". -->
+    <button
+      aria-controls="main-nav"
+      aria-expanded="false"
+      aria-label="Abrir menu"
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+    >
+      <!-- Agrupa um trecho de texto ou símbolo. -->
+      <span aria-hidden="true"> ☰ </span>
+    </button>
+  </div>
+</header>
+
+<!-- Reserva a altura do cabeçalho fixo para o conteúdo não ficar sob ele. -->
+<span class="spam-header"></span>
+
+<!-- Organiza uma mensagem ou explicação como parágrafo; recebe de autenticacao.js o aviso de permissão negada;
+     recebe conteúdo do JavaScript. -->
+<p class="acesso-mensagem" id="acesso-estado" role="status" hidden></p>
+
+<!-- Fornece a estrutura nativa de uma janela que pode ser aberta como modal; permite abrir, preencher e fechar
+     o diálogo de seleção de local. -->
+<dialog
+  aria-labelledby="location-title"
+  class="modal location-modal"
+  id="modal-localizacao"
+>
+  <!-- Usa o envio nativo para fechar o diálogo, sem transmitir dados. -->
+  <form class="modal-cabecalho" method="dialog">
+    <!-- Define um título de seção subordinado ao título principal: "Pesquisar local". -->
+    <h2 class="modal-titulo" id="location-title">Pesquisar local</h2>
+    <!-- Oferece a ação "Fechar". -->
+    <button aria-label="Fechar" class="modal-fechar" type="submit">
+      <!-- Exibe um ícone da biblioteca Ionicons. -->
+      <ion-icon aria-hidden="true" name="close"></ion-icon>
+    </button>
+  </form>
+
+  <!-- Agrupa os filtros que componente.js salva como preferência de localização. -->
+  <form autocomplete="off" class="modal-corpo location-form" id="location-form">
+    <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+    <p>Escolha um estado e, se quiser, selecione uma cidade.</p>
+
+    <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+    <label for="location-state">Estado</label>
+    <!-- Oferece escolha entre opções preenchidas pelo controlador de localidades. -->
+    <select disabled id="location-state" name="estado">
+      <!-- Define uma opção ou orientação inicial dentro do seletor. -->
+      <option value="">Todos os estados</option>
+    </select>
+
+    <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+    <label for="location-city">Cidade</label>
+    <!-- Oferece escolha entre opções preenchidas pelo controlador de localidades. -->
+    <select
+      aria-describedby="location-status"
+      disabled
+      id="location-city"
+      name="cidade"
+    >
+      <!-- Define uma opção ou orientação inicial dentro do seletor. -->
+      <option value="">Selecione um estado primeiro</option>
+    </select>
+
+    <!-- Organiza uma mensagem ou explicação como parágrafo; recebe o estado da consulta e fornece uma descrição
+         acessível dos municípios; recebe conteúdo do JavaScript. -->
+    <p id="location-status" role="status"></p>
+
+    <!-- Oferece a ação "Tentar novamente". -->
+    <button class="link-destaque" hidden id="location-retry" type="button">
+      Tentar novamente
+    </button>
+
+    <!-- Organiza as ações de seleção e limpeza da localização. -->
+    <div class="location-actions">
+      <!-- Oferece a ação "Todos os lugares". -->
+      <button class="btn btn-segundario" id="location-clear" type="button">
+        Todos os lugares
+      </button>
+      <!-- Oferece a ação "Selecionar local". -->
+      <button
+        class="btn btn-confirmacao"
+        disabled
+        id="location-apply"
+        type="submit"
+      >
+        Selecionar local
+      </button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,123 @@
+<!--
+ * CONSULTA DA EQUIPE ORGANIZADORA
+ *
+ * Responsabilidades: Exibir a organização, os integrantes, as funções e os indicadores de
+ * certificado da equipe.
+ * Dados: Exige a permissão eventos do administrador. paginas-admin.js relaciona
+ * eventos.json e administracao.json pelo evento_id escolhido na URL.
+ * Limites: As permissões mostradas são descrições. A tela não altera perfis, integrantes
+ * ou funções e não emite certificados.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Equipe do evento | EAS</title>
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <!-- admin.css: estiliza a estrutura e os componentes do painel administrativo. -->
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
+    <link rel="stylesheet" href="../assets/css/eventos.css" />
+    <!-- admin-consulta.css: organiza os painéis de consulta gerados nas páginas administrativas. -->
+    <link rel="stylesheet" href="../assets/css/paginas/admin-consulta.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="../assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="../assets/js/autenticacao.js"></script>
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
+    <script src="../assets/js/eventos.js"></script>
+    <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
+    <script src="../assets/js/paginas-admin.js" defer></script>
+  </head>
+
+  <body class="page-details page-admin page-gerenciamento-equipe">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+    <!-- Distribui menu e conteúdo em duas colunas, adaptadas no celular. -->
+    <div class="admin-layout">
+      <!-- É o ponto de montagem do menu compartilhado por paineladm.js. -->
+      <div id="painel-adm"></div>
+      <!-- Identifica o conteúdo principal da página. -->
+      <main
+        class="admin-content"
+        id="conteudo-principal"
+        data-admin-pagina="equipe"
+        aria-busy="true"
+      >
+        <!-- Diferencia a região de carregamento ou falha de consulta. -->
+        <div class="eventos-estado" data-admin-estado role="status">
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>Carregando informações…</p>
+        </div>
+        <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
+        <noscript
+          ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>Ative o JavaScript para consultar as informações.</p></noscript
+        >
+        <!-- Agrupa os elementos de <main>. -->
+        <div data-admin-conteudo hidden>
+          <!-- Organiza a trilha de navegação e diferencia a página atual. -->
+          <nav class="admin-breadcrumb" aria-label="Localização no painel">
+            <!-- Organiza itens como lista ordenada. -->
+            <ol>
+              <!-- Representa um item da lista que o contém. -->
+              <li>
+                <!-- Oferece navegação por link quando possui um destino href. --><a
+                  href="../index.html"
+                  >Eventos</a
+                >
+              </li>
+              <!-- Representa um item da lista que o contém. -->
+              <li aria-current="page">Equipe do evento</li>
+            </ol>
+          </nav>
+          <!-- Alinha o título e a descrição da consulta administrativa. -->
+          <header class="admin-header">
+            <!-- Agrupa os elementos de <header>. -->
+            <div>
+              <!-- Define o título principal do conteúdo da página: "Equipe do evento". -->
+              <h1>Equipe do evento</h1>
+              <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+              <p>
+                Consulte os integrantes, as funções e os certificados da equipe.
+              </p>
+            </div>
+          </header>
+          <!-- Padroniza o resumo e permite quebrar informações extensas; recebe conteúdo do JavaScript. -->
+          <p class="evento-resumo" data-admin-resumo></p>
+          <!-- É o destino das fichas, tabelas e indicadores criados por paginas-admin.js. -->
+          <div class="admin-consulta-paineis" id="admin-informacoes"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="../assets/js/componente.js"></script>
+    <!-- paineladm.js: monta o menu administrativo conforme as permissões. -->
+    <script src="../assets/js/paineladm.js"></script>
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

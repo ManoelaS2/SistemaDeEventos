@@ -1,0 +1,28 @@
+{
+  "usuarios": [
+    {
+      "id": "usuario-1",
+      "nome": "Usuário Comum",
+      "email": "usuario@eas.com",
+      "cpf": "11144477735",
+      "perfil": "usuario",
+      "senhaHash": "66d4fca6f91a71a033d2369ad7a302bf83b925364cb73bcc9677e378c4685437"
+    },
+    {
+      "id": "administrador-1",
+      "nome": "Administrador de Evento",
+      "email": "admin@eas.com",
+      "cpf": "52998224725",
+      "perfil": "administrador",
+      "senhaHash": "3b612c75a7b5048a435fb6ec81e52ff92d6d795a8b5a9c17070f6a63c97a53b2"
+    },
+    {
+      "id": "colaborador-1",
+      "nome": "Colaborador de Evento",
+      "email": "colaborador@eas.com",
+      "cpf": "12345678909",
+      "perfil": "colaborador",
+      "senhaHash": "9befc00b81d15d11ada641ae3b2c91c237d0ecbf8e4c43757286d8753ed2701a"
+    }
+  ]
+}

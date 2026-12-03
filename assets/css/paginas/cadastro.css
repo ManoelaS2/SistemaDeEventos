@@ -1,0 +1,74 @@
+/*
+ * ESTILOS DO FORMULÁRIO DE CADASTRO
+ *
+ * Responsabilidades: ajustar a largura do cartão de criação de conta, organizar os
+ * campos e espaçar termos, botões e avisos em login/cadastro.html.
+ *
+ * Reutiliza o formulário e os componentes visuais compartilhados. Em telas menores,
+ * reduz o espaço interno para acomodar os campos.
+ *
+ * Esta folha apresenta o fluxo demonstrativo; a página apenas encaminha ao login e não
+ * cria registros de usuários.
+ */
+
+/* Especializa largura e espaço interno do cadastro. */
+.cartao--cadastro {
+  --cartao-acesso-largura: 620px;
+  --cartao-acesso-padding-horizontal: 55px;
+}
+
+/* Padroniza o título dos cartões de acesso e telas relacionadas. */
+.titulo-acesso {
+  margin-bottom: 28px;
+}
+
+/* Organiza os campos e ações da criação de conta visual. */
+.formulario-acesso--cadastro {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Posiciona a indicação dos termos no formulário. */
+.termos-cadastro {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+/* Destaca visualmente a ação principal. */
+.formulario-acesso--cadastro>.btn-confirmacao {
+  margin: 22px auto 0;
+}
+
+/* Apresenta a alternativa entre formulários e acesso com Google. */
+.separador-texto {
+  margin: 22px 0;
+}
+
+/* Alinha a marca Google e o texto da opção de acesso. */
+.btn-google {
+  margin: 0 auto;
+}
+
+/* Apresenta a orientação de alternância entre cadastro e login. */
+.texto-acesso {
+  text-align: center;
+}
+
+/* Diferencia o aviso sobre os limites da demonstração. */
+.texto-prototipo {
+  margin-top: 18px;
+}
+
+/* Ajusta o layout para telas de até 600 px. */
+@media (max-width: 600px) {
+  /* Especializa largura e espaço interno do cadastro. */
+  .cartao--cadastro {
+    --cartao-acesso-padding-horizontal: 26px;
+  }
+
+  /* Padroniza o título dos cartões de acesso e telas relacionadas. */
+  .titulo-acesso {
+    margin-bottom: 22px;
+  }
+}

@@ -1,0 +1,934 @@
+/*
+ * COMPONENTES VISUAIS REUTILIZÁVEIS
+ *
+ * Responsabilidades: definir seções, grades, cartões, botões, etiquetas, campos,
+ * perfis, seleção de atividades e a estrutura comum das telas de login, cadastro e
+ * recuperação.
+ *
+ * Centraliza os estilos dos cartões de acesso, código de verificação, grupos de ações e
+ * diálogos. Os estados de foco, desabilitado e aberto acompanham a semântica do HTML e
+ * os atributos alterados pelos scripts.
+ *
+ * Depende de variaveis.css e é complementado pelas folhas específicas de cada página.
+ * As regras responsivas ajustam tamanhos e espaçamentos; a preferência por menos
+ * movimento elimina as transições dos modais.
+ */
+
+/* Centraliza o conteúdo e aplica limite de largura e margens laterais. */
+.secao {
+  width: 100%;
+  max-width: var(--largura-secao);
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+/* Alinha título de seção e link complementar. */
+.secao-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+/* Alinha título de seção e link complementar. */
+.secao-cabecalho h2 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+/* Destaca links com a cor e o foco da marca. */
+.link-destaque {
+  color: var(--marca-primaria);
+  font-weight: 700;
+}
+
+/* Destaca links com a cor e o foco da marca. */
+.secao-cabecalho .link-destaque {
+  font-size: 23px;
+}
+
+/* Ativa uma grade com espaçamento compartilhado. */
+.grade {
+  display: grid;
+  gap: var(--espacamento-grade);
+}
+
+/* Aplica o fundo, os cantos e a estrutura visual de cartão. */
+.cartao {
+  position: relative;
+  background: var(--fundo-cartao);
+  border-radius: var(--radius-card);
+  box-shadow: var(--sombra-card);
+}
+
+/* Reserva e alinha a área de mídia do cartão. */
+.cartao-imagem {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--fundo-cartao);
+}
+
+/* Organiza o corpo textual e as ações dentro de um cartão. */
+.cartao-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 16px;
+}
+
+/* Padroniza fonte e hierarquia do título de cartão. */
+.cartao-titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 24px;
+}
+
+/* Aplica a apresentação textual da descrição do cartão. */
+.cartao-descricao {
+  margin: 0 0 2px;
+  font-family: var(--fonte-corpo);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* Destaca o valor principal de uma informação do cartão. */
+:is(.cartao-legenda, .cartao-dado) {
+  font-size: 15px;
+}
+
+/* Diferencia um rótulo compacto como preço ou tipo de atividade. */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 30px;
+  background: var(--marca-primaria);
+  color: var(--texto-fundo-escuro);
+  font-family: var(--fonte-corpo);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Cria um controle circular para um símbolo. */
+.botao-icone {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--texto-secundario);
+  color: var(--texto-fundo-escuro);
+  text-decoration: none;
+}
+
+/* Aplica tamanho, alinhamento e formato comuns aos botões e links de ação. */
+.btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--botao-largura);
+  min-height: var(--botao-altura);
+  padding: 0 var(--botao-padding-horizontal);
+  border: 0;
+  border-radius: var(--radius-button);
+  font-family: var(--fonte-corpo);
+  font-size: var(--botao-fonte-tamanho);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--sombra-button);
+}
+
+/* Destaca visualmente a ação principal. */
+.btn-confirmacao {
+  background: var(--marca-primaria);
+  color: var(--texto-fundo-escuro);
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.btn-confirmacao:hover {
+  background: var(--marca-hover);
+}
+
+/* Diferencia uma ação secundária com borda e fundo neutro. */
+.btn-segundario {
+  background: var(--fundo-elevado);
+  color: var(--texto-principal);
+  border: 2px solid var(--borda-padrao);
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.btn-segundario:hover {
+  background: var(--fundo-cartao);
+}
+
+/* Aplica tamanho, alinhamento e formato comuns aos botões e links de ação. */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Alinha o checkbox e o texto do seu rótulo clicável. */
+.checkbox-label {
+  margin: 15px;
+  display: grid;
+  grid-template-columns: 1.5em auto;
+  gap: var(--espacamento-componentes);
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Dimensiona o checkbox nativo de seleção de uma atividade. */
+.checkbox-input {
+  width: var(--seletor-tamanho);
+  height: var(--seletor-tamanho);
+  accent-color: var(--marca-primaria);
+}
+
+/* Centraliza o cartão de acesso e reserva espaço para seu avatar. */
+.area-acesso {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 90px 24px 55px;
+}
+
+/* Configura largura, preenchimento e alinhamento do cartão de acesso. */
+.cartao--acesso {
+  width: min(var(--cartao-acesso-largura), 100%);
+  padding: var(--cartao-acesso-padding-superior) var(--cartao-acesso-padding-horizontal) var(--cartao-acesso-padding-inferior);
+  text-align: center;
+}
+
+/* Cria a base visual do símbolo de perfil. */
+.avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fundo-elevado);
+  color: var(--texto-principal);
+}
+
+/* Posiciona o avatar sobre a borda superior do cartão de acesso. */
+.avatar--acesso {
+  position: absolute;
+  top: calc(var(--avatar-acesso-tamanho) / -2);
+  left: 50%;
+  width: var(--avatar-acesso-tamanho);
+  height: var(--avatar-acesso-tamanho);
+  transform: translateX(-50%);
+}
+
+/* Posiciona o avatar sobre a borda superior do cartão de acesso. */
+.avatar--acesso ion-icon {
+  font-size: calc(var(--avatar-acesso-tamanho) * 0.74);
+}
+
+/* Define a apresentação comum dos formulários de acesso. */
+.formulario-acesso {
+  text-align: left;
+}
+
+/* Alinha símbolo, entrada e eventual controle de senha. */
+.campo-linha {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: var(--campo-acesso-gap);
+  min-height: 58px;
+  margin-bottom: var(--campo-acesso-espacamento);
+}
+
+/* Alinha símbolo, entrada e eventual controle de senha. */
+.campo-linha > ion-icon {
+  font-size: var(--campo-acesso-icone-tamanho);
+  color: var(--texto-principal);
+}
+
+/* Alinha símbolo, entrada e eventual controle de senha. */
+.campo-linha > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--campo-altura);
+  padding: 11px 42px 7px 0;
+  border: 0;
+  border-bottom: 2px solid var(--texto-principal);
+  background: transparent;
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+  font-size: var(--campo-acesso-fonte-tamanho);
+  font-weight: 500;
+}
+
+/* Posiciona o controle de senha e permite selecioná-lo em componente.js. */
+.password-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  display: inline-grid;
+  place-items: center;
+  transform: translateY(-50%);
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Apresenta a alternativa entre formulários e acesso com Google. */
+.separador-texto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0 22px;
+  color: var(--texto-secundario);
+  font-size: 18px;
+}
+
+/* Apresenta a alternativa entre formulários e acesso com Google. */
+.separador-texto::before,
+.separador-texto::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--borda-padrao);
+}
+
+/* Alinha a marca Google e o texto da opção de acesso. */
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacamento-componentes);
+}
+
+/* Alinha a marca Google e o texto da opção de acesso. */
+.btn-google img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Alinha a marca Google e o texto da opção de acesso. */
+.btn-google:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Apresenta a orientação de alternância entre cadastro e login. */
+.texto-acesso {
+  margin: 18px 0 0;
+  font-family: var(--fonte-corpo);
+  font-size: 18px;
+  text-align: left;
+}
+
+/* Formata o retorno do login e oculta a região quando está vazia. */
+.formulario-mensagem {
+  margin: 15px 0 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Formata o retorno do login e oculta a região quando está vazia. */
+.formulario-mensagem:empty {
+  display: none;
+}
+
+/* Padroniza o título dos cartões de acesso e telas relacionadas. */
+.titulo-acesso {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Limita a largura e diferencia a orientação de acesso. */
+.mensagem-acesso {
+  max-width: 340px;
+  margin: 0 auto;
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Centraliza os controles de recuperação e verificação. */
+.formulario-acesso--centralizado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+/* Alinha símbolo, entrada e eventual controle de senha. */
+.formulario-acesso--centralizado .campo-linha {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+/* Alinha símbolo, entrada e eventual controle de senha. */
+.formulario-acesso--centralizado .campo-linha > input {
+  padding-right: 0;
+}
+
+/* Alinha a seta e o texto de retorno ao login. */
+.link-retorno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--marca-primaria);
+  font-family: var(--fonte-corpo);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.link-retorno:hover,
+.link-retorno:focus-visible,
+.link-destaque:hover,
+.link-destaque:focus-visible {
+  color: var(--marca-hover);
+  text-decoration: underline;
+}
+
+/* Organiza a legenda e os campos da verificação. */
+.grupo-verificacao {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Organiza a legenda e os campos da verificação. */
+.grupo-verificacao legend {
+  width: 100%;
+  padding: 0;
+  font-family: var(--fonte-corpo);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Organiza os quatro dígitos em uma grade centralizada. */
+.grupo-codigo {
+  display: grid;
+  grid-template-columns: repeat(4, var(--codigo-campo-largura));
+  justify-content: center;
+  gap: var(--codigo-gap);
+  margin-top: 24px;
+}
+
+/* Dimensiona e centraliza um dígito do código de demonstração. */
+.campo-codigo {
+  width: var(--codigo-campo-largura);
+  height: var(--codigo-campo-altura);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--texto-secundario);
+  border-radius: 0;
+  background: none;
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+  font-size: 26px;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Diferencia informações complementares e seus links. */
+.texto-auxiliar {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-family: var(--fonte-corpo);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Diferencia informações complementares e seus links. */
+.texto-auxiliar a {
+  color: var(--marca-primaria);
+  font-weight: 700;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.texto-auxiliar a:hover,
+.texto-auxiliar a:focus-visible {
+  color: var(--marca-hover);
+  text-decoration: underline;
+}
+
+/* Diferencia o aviso sobre os limites da demonstração. */
+.texto-prototipo {
+  max-width: 310px;
+  margin: 12px auto 0;
+  color: var(--texto-secundario);
+  font-family: var(--fonte-corpo);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Mostra o endereço mascarado em linha própria e permite quebra de texto. */
+.email-enviado {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* Agrupa os campos de cadastro com espaçamento regular. */
+.formulario-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+/* Organiza rótulo e entrada verticalmente. */
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+  font-family: var(--fonte-corpo);
+}
+
+/* Organiza rótulo e entrada verticalmente. */
+.campo-formulario > label {
+  font-size: var(--campo-fonte-tamanho);
+  font-weight: 500;
+  color: var(--texto-principal);
+}
+
+/* Organiza rótulo e entrada verticalmente. */
+.campo-formulario > input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--campo-altura);
+  padding: 10px 5px;
+  border: 0;
+  border-bottom: 2px solid var(--texto-principal);
+  border-radius: 0;
+  background: transparent;
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+  font-size: var(--campo-fonte-tamanho);
+}
+
+/* Organiza imagem, nome e cargo de um palestrante. */
+.perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+/* Dimensiona e apresenta a imagem do palestrante. */
+.perfil-foto {
+  display: block;
+  width: min(var(--perfil-foto-tamanho), 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-button);
+  background: var(--fundo-elevado);
+}
+
+/* Especializa o fundo da imagem de palestrante. */
+.perfil-foto--palestrante {
+  background: var(--aviso);
+}
+
+/* Diferencia o nome mostrado na legenda do perfil. */
+.perfil-nome {
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Alinha e permite quebrar os controles de uma mesma tarefa. */
+.grupo-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Distribui verticalmente as perguntas ou opções de atividades. */
+.lista-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-componentes);
+}
+
+/* Organiza o controle e as informações de uma atividade selecionável. */
+.opcao-selecao {
+  display: grid;
+  grid-template-columns: var(--seletor-tamanho) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--espacamento-componentes);
+  width: 100%;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda-padrao);
+}
+
+/* Dimensiona o checkbox nativo de seleção de uma atividade. */
+.opcao-selecao .checkbox-input {
+  margin: 3px 0 0;
+}
+
+/* Agrupa título e detalhes da opção ao lado do checkbox. */
+.opcao-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--fonte-corpo);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Diferencia o nome e o tipo da opção de atividade. */
+.opcao-titulo {
+  color: var(--texto-principal);
+  font-weight: 600;
+}
+
+/* Apresenta informações secundárias da opção de atividade. */
+.opcao-detalhe {
+  color: var(--texto-secundario);
+}
+
+/* Destaca o controle durante o foco de navegação. */
+.opcao-selecao:focus-within {
+  outline: 2px solid var(--marca-hover);
+  outline-offset: 2px;
+}
+
+/* Ajusta dimensões do cartão de verificação do código. */
+:is(.cartao--recuperacao, .cartao--verificacao) {
+  --cartao-acesso-padding-horizontal: 50px;
+  min-height: var(--cartao-acesso-altura-minima);
+}
+
+/* Dimensiona e espaça as telas de seleção de atividades. */
+:is(.pagina-evento, .pagina-atividades-evento) {
+  max-width: var(--evento-largura, 940px);
+  padding-top: 50px;
+}
+
+/* Apresenta o título das telas de seleção. */
+:is(.pagina-evento-titulo, .pagina-atividades-titulo) {
+  margin: 0 0 26px;
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Distribui seleção e palestrantes no formulário. */
+:is(.cartao--detalhe-evento, .formulario-atividades-evento) {
+  align-items: start;
+  min-width: 0;
+  box-shadow: none;
+}
+
+/* Organiza a ficha, a mídia e a programação do evento. */
+.cartao--detalhe-evento {
+  gap: 28px;
+  padding: 28px;
+}
+
+/* Distribui seleção e palestrantes no formulário. */
+.formulario-atividades-evento {
+  gap: 30px;
+  padding: 30px;
+}
+
+/* Distribui os perfis ao lado da seleção de atividades. */
+.painel-palestrantes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+}
+
+/* Aplica apresentação, fundo e transição do diálogo e identifica seu fundo clicável. */
+.modal {
+  width: min(670px, 92vw);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--fundo-elevado);
+  color: var(--texto-principal);
+  box-shadow: var(--sombra-elevacao);
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+
+/* Aplica apresentação, fundo e transição do diálogo e identifica seu fundo clicável. */
+.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Define o estado inicial da animação de entrada do modal. */
+@starting-style {
+  /* Aplica apresentação, fundo e transição do diálogo e identifica seu fundo clicável. */
+  .modal[open] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+/* Aplica apresentação, fundo e transição do diálogo e identifica seu fundo clicável. */
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+
+/* Aplica apresentação, fundo e transição do diálogo e identifica seu fundo clicável. */
+.modal[open]::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Define o estado inicial da animação de entrada do modal. */
+@starting-style {
+  /* Aplica apresentação, fundo e transição do diálogo e identifica seu fundo clicável. */
+  .modal[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+  }
+}
+
+/* Bloqueia a rolagem da página enquanto um modal está aberto. */
+body:has(.modal[open]) {
+  overflow: hidden;
+}
+
+/* Organiza o título e o botão de fechar do diálogo. */
+.modal-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 32px;
+  background: var(--marca-primaria);
+  color: var(--texto-fundo-escuro);
+}
+
+/* Padroniza a hierarquia do título de diálogo. */
+.modal-titulo {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+/* Apresenta o controle de fechamento sem o estilo de botão principal. */
+.modal-fechar {
+  display: inline-grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 28px;
+}
+
+/* Destaca o controle durante o foco de navegação. */
+.modal-fechar:focus-visible {
+  outline: 2px solid var(--texto-fundo-escuro);
+  outline-offset: 2px;
+}
+
+/* Define o espaço e a tipografia do conteúdo do diálogo. */
+.modal-corpo {
+  padding: 28px 32px 36px;
+  font-family: var(--fonte-corpo);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Define o espaço e a tipografia do conteúdo do diálogo. */
+.modal-corpo p {
+  margin: 0 0 16px;
+}
+
+/* Define o espaço e a tipografia do conteúdo do diálogo. */
+.modal-corpo ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+/* Define o espaço e a tipografia do conteúdo do diálogo. */
+.modal-corpo li + li {
+  margin-top: 6px;
+}
+
+/* Define o espaço e a tipografia do conteúdo do diálogo. */
+.modal-corpo > :last-child {
+  margin-bottom: 0;
+}
+
+/* Centraliza as ações ao final do diálogo. */
+.modal-acoes {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* Destaca o controle durante o foco de navegação. */
+.entrada:focus {
+  border-bottom-color: var(--marca-primaria);
+}
+
+/* Ajusta o layout para telas de até 600 px. */
+@media (max-width: 600px) {
+  /* Centraliza o cartão de acesso e reserva espaço para seu avatar. */
+  .area-acesso {
+    padding: 85px 18px 50px;
+  }
+
+  /* Configura largura, preenchimento e alinhamento do cartão de acesso. */
+  .cartao--acesso {
+    padding-inline: 26px;
+  }
+
+  /* Alinha símbolo, entrada e eventual controle de senha. */
+  .campo-linha > ion-icon {
+    font-size: 30px;
+  }
+
+  /* Alinha símbolo, entrada e eventual controle de senha. */
+  .campo-linha > input {
+    font-size: var(--campo-fonte-tamanho);
+  }
+
+  /* Apresenta a orientação de alternância entre cadastro e login. */
+  .texto-acesso {
+    font-size: 15px;
+  }
+
+  /* Ajusta dimensões do cartão de verificação do código. */
+  :is(.cartao--recuperacao, .cartao--verificacao) {
+    --cartao-acesso-padding-horizontal: 24px;
+    padding-inline: var(--cartao-acesso-padding-horizontal);
+    min-height: 0;
+  }
+}
+
+/* Ajusta o layout para telas de até 850 px. */
+@media (max-width: 850px) {
+  /* Centraliza o conteúdo e aplica limite de largura e margens laterais. */
+  .secao {
+    padding-inline: 18px;
+  }
+
+  /* Alinha título de seção e link complementar. */
+  .secao-cabecalho h2 {
+    font-size: 24px;
+  }
+
+  /* Destaca links com a cor e o foco da marca. */
+  .secao-cabecalho .link-destaque {
+    font-size: 16px;
+  }
+
+  /* Padroniza fonte e hierarquia do título de cartão. */
+  .cartao-titulo {
+    font-size: 15px;
+  }
+
+  /* Destaca o valor principal de uma informação do cartão. */
+  :is(.cartao-descricao, .cartao-legenda, .cartao-dado) {
+    font-size: 13px;
+  }
+
+  /* Dimensiona e espaça as telas de seleção de atividades. */
+  :is(.pagina-evento, .pagina-atividades-evento) {
+    padding-top: 40px;
+  }
+
+  /* Distribui seleção e palestrantes no formulário. */
+  :is(.cartao--detalhe-evento, .formulario-atividades-evento) {
+    gap: 26px;
+    padding: 24px;
+  }
+}
+
+/* Ajusta o layout para telas de até 480 px. */
+@media (max-width: 480px) {
+  /* Padroniza o título dos cartões de acesso e telas relacionadas. */
+  .titulo-acesso {
+    font-size: 22px;
+  }
+
+  /* Limita a largura e diferencia a orientação de acesso. */
+  .mensagem-acesso {
+    font-size: 14px;
+  }
+
+  /* Organiza os quatro dígitos em uma grade centralizada. */
+  .grupo-codigo {
+    gap: 10px;
+  }
+
+  /* Dimensiona e espaça as telas de seleção de atividades. */
+  :is(.pagina-evento, .pagina-atividades-evento) {
+    padding-top: 28px;
+  }
+
+  /* Distribui seleção e palestrantes no formulário. */
+  :is(.cartao--detalhe-evento, .formulario-atividades-evento) {
+    gap: 22px;
+    padding: 20px;
+  }
+
+  /* Organiza o título e o botão de fechar do diálogo. */
+  .modal-cabecalho {
+    padding: 18px 20px;
+  }
+
+  /* Padroniza a hierarquia do título de diálogo. */
+  .modal-titulo {
+    font-size: 24px;
+  }
+
+  /* Define o espaço e a tipografia do conteúdo do diálogo. */
+  .modal-corpo {
+    padding: 22px 20px 28px;
+    font-size: 16px;
+  }
+}
+
+/* Reduz os efeitos para respeitar a preferência por menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  /* Aplica apresentação, fundo e transição do diálogo e identifica seu fundo clicável. */
+  .modal,
+  .modal::backdrop {
+    transition: none;
+  }
+}

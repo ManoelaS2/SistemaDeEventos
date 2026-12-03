@@ -1,0 +1,45 @@
+ESTRUTURA DA PASTA ASSETS/CSS/PAGINAS
+
+FUNÇÃO DESTA PASTA
+Reunir os ajustes visuais específicos das páginas e dos grupos de telas,
+complementando as folhas compartilhadas da pasta css.
+
+TIPOS DE ARQUIVO
+- CSS: dimensões, disposição de elementos, espaçamentos e regras responsivas
+  particulares de cada interface.
+- TXT: documentação da pasta.
+
+ARQUIVOS E FUNÇÕES
+- home.css: destaque, cartões de categorias e grade do catálogo em index.html.
+- evento.css: cartão de detalhes, capa, carrossel de palestrantes e programação
+  em evento.html, com redução de movimento quando solicitada pelo navegador.
+- programacao-evento.css: lista cronológica com horário e descrição usada
+  atualmente na agenda pública de evento.html. A programação em ADM usa os
+  estilos de consulta administrativa, não esta folha.
+- inscricao-evento.css: formulário de seleção, palestrantes e ações, utilizado
+  tanto pela inscrição quanto pela atualização da seleção de atividades.
+- meus-eventos.css: grade de cartões, capas e ações da lista do participante.
+- login.css: cartão de entrada e diálogo com as contas de demonstração.
+- cadastro.css: largura, campos, termos e ações do cadastro visual.
+- recuperar-senha.css: dimensões e espaçamentos da recuperação de senha.
+- verificar-codigo.css: cartão, opções de reenvio e região de suporte da
+  verificação visual de código; os campos reutilizam os estilos comuns.
+- gerenciamento-conta.css: perfil, campos, botões de lápis, mensagens e área
+  de exemplos de desativação e exclusão da conta.
+- certificados.css: campo de pesquisa, tabela e exemplo de download, com
+  rolagem horizontal em telas estreitas.
+- central-ajuda.css: perguntas, respostas, indicadores de expansão e botões
+  visuais de paginação.
+- informacoes.css: largura de leitura, títulos e seções institucionais,
+  com compensação do cabeçalho fixo ao navegar por âncoras.
+- admin-consulta.css: painéis, títulos, capas, retratos e tabelas gerados
+  por paginas-admin.js nas páginas da pasta ADM.
+- gerenciamento-equipe.css: arquivo reservado e documentado, sem regras
+  específicas; não é importado pela tela atual de equipe.
+
+INTEGRAÇÃO
+Cada HTML importa apenas as folhas necessárias ao seu conteúdo. Os estilos
+dependem das variáveis e dos componentes definidos na pasta superior.
+Os controladores JavaScript montam os elementos e alteram seus estados;
+estas folhas cuidam da apresentação, sem implementar filtros, gravações,
+autenticação ou envio de formulários.

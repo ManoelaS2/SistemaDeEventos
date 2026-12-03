@@ -1,0 +1,38 @@
+/*
+ * ESTILOS DA ETAPA DE RECUPERAÇÃO DE SENHA
+ *
+ * Responsabilidades: definir as dimensões do cartão e os espaçamentos da mensagem, do
+ * campo, do botão de envio e do retorno ao login.
+ *
+ * Complementa componentes.css em login/recuperar-senha.html e usa a largura
+ * compartilhada de recuperação definida em variaveis.css.
+ *
+ * A aparência do formulário não implementa envio de e-mail ou redefinição de senha; o
+ * fluxo da página é demonstrativo.
+ */
+
+/* Ajusta dimensões do cartão de recuperação de senha. */
+.cartao--recuperacao {
+  --cartao-acesso-largura: var(--cartao-recuperacao-largura);
+  --cartao-acesso-altura-minima: 465px;
+}
+
+/* Limita a largura e diferencia a orientação de acesso. */
+.mensagem-acesso {
+  margin-top: 24px;
+}
+
+/* Centraliza os controles de recuperação e verificação. */
+.formulario-acesso--centralizado {
+  margin-top: 32px;
+}
+
+/* Destaca visualmente a ação principal. */
+.formulario-acesso--centralizado .btn-confirmacao {
+  margin-top: 28px;
+}
+
+/* Alinha a seta e o texto de retorno ao login. */
+.link-retorno {
+  margin-top: 26px;
+}

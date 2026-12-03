@@ -1,0 +1,267 @@
+<!--
+ * CENTRAL DE AJUDA E PERGUNTAS FREQUENTES
+ *
+ * Responsabilidades: Reunir perguntas sobre acesso, recuperação de senha, inscrições,
+ * comprovantes e organização.
+ * Dados: A página é pública e estática. Os elementos details e summary expandem as
+ * respostas; central-ajuda.css controla a apresentação.
+ * Limites: Os botões de paginação são visuais. As respostas descrevem também recursos
+ * previstos que ainda não estão implementados no protótipo.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ajuda | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link href="assets/css/variaveis.css" rel="stylesheet" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link href="assets/css/base.css" rel="stylesheet" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link href="assets/css/componentes.css" rel="stylesheet" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link href="assets/css/layout.css" rel="stylesheet" />
+
+    <!-- central-ajuda.css: apresenta perguntas expansíveis, respostas e paginação visual. -->
+    <link href="assets/css/paginas/central-ajuda.css" rel="stylesheet" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+  </head>
+
+  <body class="page-details page-ajuda">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Identifica o conteúdo principal da página. -->
+    <main class="secao pagina-ajuda" id="conteudo-principal">
+      <!-- Define o título principal do conteúdo da página: "Precisa de ajuda?". -->
+      <h1 class="titulo-acesso">Precisa de ajuda?</h1>
+      <!-- Distribui verticalmente as perguntas ou opções de atividades. -->
+      <div class="lista-opcoes">
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
+        <details class="cartao ajuda-item">
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
+          <summary class="ajuda-pergunta">
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
+            <span class="cartao-descricao">
+              Como recupero minha senha se eu esquecer?
+            </span>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--mais"
+              name="add-outline"
+            ></ion-icon>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--menos"
+              name="remove-outline"
+            ></ion-icon>
+          </summary>
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
+          <div class="ajuda-resposta">
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+            <p>
+              Na tela de Login, clique em
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+              <strong> "Esqueci minha senha" </strong>
+              , digite seu e-mail e insira o
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+              <strong> código de verificação </strong>
+              que enviaremos para criar uma nova senha.
+            </p>
+          </div>
+        </details>
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
+        <details class="cartao ajuda-item">
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
+          <summary class="ajuda-pergunta">
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
+            <span class="cartao-descricao">
+              Como faço para me inscrever em um evento?
+            </span>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--mais"
+              name="add-outline"
+            ></ion-icon>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--menos"
+              name="remove-outline"
+            ></ion-icon>
+          </summary>
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
+          <div class="ajuda-resposta">
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+            <p>
+              Na página inicial, escolha o evento desejado e clique em
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+              <strong> "Inscrever-se" </strong>
+              . Depois, selecione as atividades de que deseja participar e
+              confirme a inscrição.
+            </p>
+          </div>
+        </details>
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
+        <details class="cartao ajuda-item">
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
+          <summary class="ajuda-pergunta">
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
+            <span class="cartao-descricao">
+              Onde encontro o comprovante do meu evento?
+            </span>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--mais"
+              name="add-outline"
+            ></ion-icon>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--menos"
+              name="remove-outline"
+            ></ion-icon>
+          </summary>
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
+          <div class="ajuda-resposta">
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+            <p>
+              Acesse
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+              <strong> "Meus Eventos" </strong>
+              no menu superior e selecione o evento. O comprovante da inscrição
+              fica disponível nos detalhes dele.
+            </p>
+          </div>
+        </details>
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
+        <details class="cartao ajuda-item">
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
+          <summary class="ajuda-pergunta">
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
+            <span class="cartao-descricao">
+              Como faço para criar e divulgar meu próprio evento?
+            </span>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--mais"
+              name="add-outline"
+            ></ion-icon>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--menos"
+              name="remove-outline"
+            ></ion-icon>
+          </summary>
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
+          <div class="ajuda-resposta">
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+            <p>
+              Com a conta de organizador, abra o menu, clique em
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+              <strong> "Criar evento" </strong>
+              e preencha título, local, datas e programação. Depois de
+              publicado, ele aparece na lista de eventos.
+            </p>
+          </div>
+        </details>
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
+        <details class="cartao ajuda-item">
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
+          <summary class="ajuda-pergunta">
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
+            <span class="cartao-descricao">
+              Posso alterar ou cancelar minha inscrição?
+            </span>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--mais"
+              name="add-outline"
+            ></ion-icon>
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon
+              aria-hidden="true"
+              class="ajuda-icone ajuda-icone--menos"
+              name="remove-outline"
+            ></ion-icon>
+          </summary>
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
+          <div class="ajuda-resposta">
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+            <p>
+              Sim. Em
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+              <strong> "Meus Eventos" </strong>
+              , escolha o evento e clique em
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
+              <strong> "Atualizar inscrição" </strong>
+              para manter ou remover atividades, dentro do prazo de inscrição.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Alinha os botões visuais de navegação entre perguntas. -->
+      <nav aria-label="Paginação das perguntas" class="ajuda-paginacao">
+        <!-- Oferece a ação "Primeira página"; a paginação é ilustrativa e não possui manipulador de clique. -->
+        <button aria-label="Primeira página" disabled="" type="button">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
+        </button>
+        <!-- Oferece a ação "Página anterior"; a paginação é ilustrativa e não possui manipulador de clique. -->
+        <button aria-label="Página anterior" disabled="" type="button">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
+        </button>
+        <!-- Oferece a ação "Próxima página"; a paginação é ilustrativa e não possui manipulador de clique. -->
+        <button aria-label="Próxima página" type="button">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
+        </button>
+        <!-- Oferece a ação "Última página"; a paginação é ilustrativa e não possui manipulador de clique. -->
+        <button aria-label="Última página" type="button">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
+        </button>
+      </nav>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="assets/js/componente.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+      type="module"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule=""
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

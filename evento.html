@@ -1,0 +1,252 @@
+<!--
+ * DETALHES PÚBLICOS E PROGRAMAÇÃO DO EVENTO
+ *
+ * Responsabilidades: Apresentar a capa, a ficha, os palestrantes e a agenda do evento
+ * escolhido na URL.
+ * Dados: eventos.js e paginas-eventos.js consultam eventos.json, montam o carrossel e
+ * filtram a agenda por dia. Visitantes e participantes consultam apenas eventos públicos
+ * publicados.
+ * Limites: A página é pública; a seleção de atividades exige login. O botão de inscrição
+ * apenas navega para essa seleção.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre o evento | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- programacao-evento.css: apresenta horários e descrições da agenda pública. -->
+    <link rel="stylesheet" href="assets/css/paginas/programacao-evento.css" />
+    <!-- evento.css: organiza a ficha do evento e o carrossel de palestrantes. -->
+    <link rel="stylesheet" href="assets/css/paginas/evento.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
+    <script src="assets/js/eventos.js"></script>
+    <!-- paginas-eventos.js: preenche o catálogo e as páginas do participante. -->
+    <script src="assets/js/paginas-eventos.js" defer></script>
+  </head>
+
+  <body class="page-details page-evento">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Identifica o conteúdo principal da página. -->
+    <main
+      class="secao pagina-evento"
+      id="conteudo-principal"
+      data-eventos-pagina="detalhes"
+      aria-busy="true"
+    >
+      <!-- Diferencia a região de carregamento ou falha de consulta. -->
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
+      >
+        <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Carregando dados do evento…</p>
+        <!-- Oferece a ação "Tentar novamente". -->
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
+          Tentar novamente
+        </button>
+      </div>
+      <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
+      <noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+      >
+
+      <!-- Agrupa os elementos de <main>. -->
+      <div data-eventos-conteudo hidden>
+        <!-- Define o título principal do conteúdo da página: "Sobre o evento". -->
+        <h1 class="pagina-evento-titulo">Sobre o evento</h1>
+        <!-- Aplica o fundo, os cantos e a estrutura visual de cartão. -->
+        <article
+          class="cartao grade cartao--detalhe-evento"
+          aria-labelledby="event-detail-name"
+        >
+          <!-- Delimita a coluna textual do evento. -->
+          <div class="detalhe-evento-descricao">
+            <!-- Define um título de seção subordinado ao título principal: "texto preenchido
+                 dinamicamente". -->
+            <h2
+              class="cartao-titulo detalhe-evento-nome evento-titulo-dinamico"
+              id="event-detail-name"
+            ></h2>
+            <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a descrição do evento consultado;
+                 recebe conteúdo do JavaScript. -->
+            <p
+              class="cartao-descricao detalhe-evento-texto"
+              id="evento-descricao"
+            ></p>
+            <!-- Agrupa termos e seus valores ou descrições. -->
+            <dl class="evento-ficha" id="evento-ficha"></dl>
+          </div>
+          <!-- Organiza capa e carrossel de palestrantes em coluna. -->
+          <div class="detalhe-evento-midia">
+            <!-- Reserva a posição da capa, substituída pela imagem e descrição do evento carregado. -->
+            <img
+              class="cartao-imagem detalhe-evento-capa"
+              id="evento-capa"
+              alt=""
+            />
+            <!-- Delimita uma seção temática identificada por um título; permite configurar a navegação por
+                 teclado e a pausa por foco. -->
+            <section
+              class="palestrantes-carrossel"
+              id="palestrantes-carrossel"
+              aria-labelledby="titulo-palestrantes"
+              aria-roledescription="carrossel"
+            >
+              <!-- Alinha o título da seção e o controle de rotação. -->
+              <div class="palestrantes-cabecalho">
+                <!-- Define o título de uma subseção ou grupo dentro de uma seção: "Palestrantes". -->
+                <h3 id="titulo-palestrantes">Palestrantes</h3>
+                <!-- Oferece a ação "Pausar troca automática de palestrantes". -->
+                <button
+                  class="palestrante-controle"
+                  id="palestrantes-rotacao"
+                  type="button"
+                  aria-label="Pausar troca automática de palestrantes"
+                  aria-controls="evento-palestrantes"
+                  hidden
+                >
+                  Pausar
+                </button>
+              </div>
+              <!-- Organiza uma mensagem ou explicação como parágrafo; fornece a orientação de teclado associada
+                   ao carrossel pelo script. -->
+              <p class="texto-oculto" id="palestrantes-instrucoes" hidden>
+                Use as teclas esquerda e direita para alternar entre os
+                palestrantes.
+              </p>
+              <!-- Oculta as partes dos slides que ficam fora da janela. -->
+              <div class="palestrantes-janela">
+                <!-- Recebe os perfis e a transformação que alterna os slides. -->
+                <div
+                  class="palestrantes-slides"
+                  id="evento-palestrantes"
+                  aria-live="off"
+                  aria-atomic="true"
+                ></div>
+              </div>
+              <!-- Permite ocultar a navegação quando não há vários perfis. -->
+              <div
+                class="palestrantes-controles"
+                id="palestrantes-controles"
+                hidden
+              >
+                <!-- Oferece a ação "Palestrante anterior". -->
+                <button
+                  class="palestrante-controle"
+                  id="palestrante-anterior"
+                  type="button"
+                  aria-label="Palestrante anterior"
+                  aria-controls="evento-palestrantes"
+                >
+                  Anterior
+                </button>
+                <!-- Agrupa um trecho de texto ou símbolo; recebe o número do perfil atual e o total de
+                     palestrantes. -->
+                <span
+                  class="palestrantes-posicao"
+                  id="palestrantes-posicao"
+                ></span>
+                <!-- Oferece a ação "Próximo palestrante". -->
+                <button
+                  class="palestrante-controle"
+                  id="palestrante-proximo"
+                  type="button"
+                  aria-label="Próximo palestrante"
+                  aria-controls="evento-palestrantes"
+                >
+                  Próximo
+                </button>
+              </div>
+            </section>
+          </div>
+          <!-- Faz a agenda ocupar a largura do cartão e separa-a da ficha. -->
+          <section
+            class="detalhe-evento-programacao"
+            aria-labelledby="titulo-programacao-evento"
+          >
+            <!-- Define um título de seção subordinado ao título principal: "Programação do evento". -->
+            <h2 id="titulo-programacao-evento">Programação do evento</h2>
+            <!-- Recebe os botões de todos os dias e de cada data da agenda. -->
+            <div
+              class="grupo-acoes evento-dias"
+              id="programacao-dias"
+              role="group"
+              aria-label="Filtrar programação por dia"
+            ></div>
+            <!-- Define o título de uma subseção ou grupo dentro de uma seção: "Agenda completa". -->
+            <h3 id="titulo-agenda">Agenda completa</h3>
+            <!-- Organiza itens como lista ordenada. -->
+            <ol
+              class="agenda-lista"
+              id="programacao-agenda"
+              aria-label="Atividades do evento"
+              aria-live="polite"
+            ></ol>
+          </section>
+          <!-- Alinha e permite quebrar os controles de uma mesma tarefa. -->
+          <div class="grupo-acoes grupo-acoes--evento">
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a class="btn btn-segundario" href="index.html#eventos"
+              >Voltar aos eventos</a
+            >
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a
+              class="btn btn-confirmacao"
+              href="inscricao-atividade-evento.html"
+              >Inscrever-se</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="assets/js/componente.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

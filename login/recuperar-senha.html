@@ -1,0 +1,123 @@
+<!--
+ * ETAPA VISUAL DE RECUPERAÇÃO DE SENHA
+ *
+ * Responsabilidades: Apresentar a primeira etapa visual de recuperação de senha e o
+ * retorno ao login.
+ * Dados: O navegador valida o e-mail obrigatório. O envio GET abre verificar-codigo.html;
+ * o campo sem name não transporta o endereço na URL.
+ * Limites: A página não consulta contas, envia mensagens ou gera códigos. O fluxo é uma
+ * demonstração de interface.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar senha | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+
+    <!-- recuperar-senha.css: ajusta o cartão da recuperação visual. -->
+    <link rel="stylesheet" href="../assets/css/paginas/recuperar-senha.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="../assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="../assets/js/autenticacao.js"></script>
+  </head>
+
+  <body class="page-acesso page-recuperar-senha">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Identifica a região da etapa visual de recuperação. -->
+    <main class="area-acesso" id="section-recuperar-senha">
+      <!-- Aplica o fundo, os cantos e a estrutura visual de cartão. -->
+      <section
+        class="cartao cartao--acesso cartao--recuperacao"
+        aria-labelledby="titulo-recuperacao"
+      >
+        <!-- Cria a base visual do símbolo de perfil. -->
+        <div class="avatar avatar--acesso" aria-hidden="true">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon name="lock-closed-outline"></ion-icon>
+        </div>
+
+        <!-- Define o título principal do conteúdo da página: "Recuperar senha". -->
+        <h1 class="titulo-acesso" id="titulo-recuperacao">Recuperar senha</h1>
+        <!-- Limita a largura e diferencia a orientação de acesso. -->
+        <p class="mensagem-acesso">
+          Esqueceu sua senha? Sem problemas. Digite o e-mail cadastrado na sua
+          conta e enviaremos um link para redefinir sua senha.
+        </p>
+
+        <!-- Representa a solicitação visual que encaminha à tela de código, sem enviar e-mail. -->
+        <form
+          class="formulario-acesso formulario-acesso--centralizado"
+          action="verificar-codigo.html"
+          method="get"
+          id="form-recuperar-senha"
+        >
+          <!-- Alinha símbolo, entrada e eventual controle de senha. -->
+          <div class="campo-linha">
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
+            <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
+            <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+            <label for="campo-email" class="texto-oculto">E-mail</label>
+
+            <!-- Recebe um endereço de e-mail com verificação nativa de formato. -->
+            <input
+              class="entrada"
+              id="campo-email"
+              type="email"
+              placeholder="E-mail"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <!-- Oferece a ação "Enviar link". -->
+          <button type="submit" class="btn btn-confirmacao">Enviar link</button>
+        </form>
+
+        <!-- Oferece navegação por link quando possui um destino href. -->
+        <a href="login.html" class="link-retorno">
+          <!-- Agrupa um trecho de texto ou símbolo. -->
+          <span aria-hidden="true">&larr;</span> Voltar para o login
+        </a>
+        <!-- Diferencia o aviso sobre os limites da demonstração. -->
+        <p class="texto-prototipo">
+          Protótipo: o formulário apenas abre a tela de verificação; nenhum
+          e-mail é enviado.
+        </p>
+      </section>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="../assets/js/componente.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,237 @@
+<!--
+ * PÁGINA INICIAL E CATÁLOGO DE EVENTOS
+ *
+ * Responsabilidades: Exibir o destaque, as categorias e o catálogo público de eventos.
+ * Dados: eventos.js e paginas-eventos.js consultam eventos.json e filtram a lista por
+ * localização e inscrições abertas ou futuras. O carrossel tem troca automática e pausa.
+ * Limites: As categorias levam ao catálogo; os cartões abrem os detalhes do evento. A
+ * página é pública.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <!-- home.css: estiliza o destaque, as categorias e o catálogo inicial. -->
+    <link rel="stylesheet" href="assets/css/paginas/home.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="assets/js/autenticacao.js"></script>
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
+    <link rel="stylesheet" href="assets/css/eventos.css" />
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
+    <script src="assets/js/eventos.js"></script>
+    <!-- paginas-eventos.js: preenche o catálogo e as páginas do participante. -->
+    <script src="assets/js/paginas-eventos.js" defer></script>
+  </head>
+
+  <body class="page-home">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Identifica o conteúdo principal da página. -->
+    <main
+      class=""
+      id="conteudo-principal"
+      data-eventos-pagina="home"
+      aria-busy="true"
+    >
+      <!-- Diferencia a região de carregamento ou falha de consulta. -->
+      <div
+        class="eventos-estado"
+        data-eventos-estado
+        role="status"
+        aria-live="polite"
+      >
+        <!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Carregando dados do evento…</p>
+        <!-- Oferece a ação "Tentar novamente". -->
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
+          Tentar novamente
+        </button>
+      </div>
+      <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
+      <noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+      >
+
+      <!-- Agrupa os elementos de <main>. -->
+      <div data-eventos-conteudo hidden>
+        <!-- Define a faixa de destaque e permite localizá-la no controlador. -->
+        <section class="destaque" aria-labelledby="hero-title">
+          <!-- Define o título principal do conteúdo da página: "Eventos em destaque". -->
+          <h1 class="destaque-titulo" id="hero-title">Eventos em destaque</h1>
+          <!-- Alinha a capa e os controles e recebe o tratamento de foco do carrossel. -->
+          <div
+            class="destaque-carrossel"
+            role="group"
+            aria-roledescription="carrossel"
+            aria-label="Eventos em destaque"
+          >
+            <!-- Oferece a ação "Evento anterior". -->
+            <button
+              class="botao-icone botao-icone--carrossel"
+              type="button"
+              aria-label="Evento anterior"
+              disabled
+            >
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+            </button>
+            <!-- Reserva o link do destaque cujo destino será definido por paginas-eventos.js. -->
+            <a
+              class="destaque-imagem"
+              id="evento-destaque"
+              aria-label="Conhecer o evento em destaque"
+            ></a>
+            <!-- Oferece a ação "Próximo evento". -->
+            <button
+              class="botao-icone botao-icone--carrossel"
+              type="button"
+              aria-label="Próximo evento"
+              disabled
+            >
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
+          <!-- Permite mostrar os controles somente quando há mais de um destaque. -->
+          <div class="destaque-controles" id="destaque-controles" hidden>
+            <!-- Oferece a ação "Pausar troca automática de eventos". -->
+            <button
+              class="btn btn-segundario"
+              id="destaque-rotacao"
+              type="button"
+              aria-label="Pausar troca automática de eventos"
+            >
+              Pausar
+            </button>
+            <!-- Agrupa um trecho de texto ou símbolo; recebe o número do evento atual e o total do
+                 carrossel. -->
+            <span id="destaque-posicao" aria-live="off"></span>
+          </div>
+        </section>
+        <!-- Centraliza o conteúdo e aplica limite de largura e margens laterais. -->
+        <section
+          class="secao secao--categorias"
+          aria-labelledby="categories-title"
+        >
+          <!-- Alinha título de seção e link complementar. -->
+          <div class="secao-cabecalho">
+            <!-- Define um título de seção subordinado ao título principal: "Conheça nossas categorias". -->
+            <h2 id="categories-title">Conheça nossas categorias</h2>
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a class="link-destaque" href="#eventos">Ver tudo</a>
+          </div>
+          <!-- Ativa uma grade com espaçamento compartilhado. -->
+          <div class="grade grade--categorias">
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a href="#eventos" class="cartao cartao--categoria">
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="mic-outline" aria-hidden="true"></ion-icon>
+              <!-- Agrupa um trecho de texto ou símbolo. -->
+              <span>Palestras e Seminários</span>
+            </a>
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a href="#eventos" class="cartao cartao--categoria">
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+              <!-- Agrupa um trecho de texto ou símbolo. -->
+              <span>Minicursos e Workshops</span>
+            </a>
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a href="#eventos" class="cartao cartao--categoria">
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
+              <!-- Agrupa um trecho de texto ou símbolo. -->
+              <span>Atléticas e Esportes</span>
+            </a>
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a href="#eventos" class="cartao cartao--categoria">
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="wine-outline" aria-hidden="true"></ion-icon>
+              <!-- Agrupa um trecho de texto ou símbolo. -->
+              <span>Festas Universitárias</span>
+            </a>
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a href="#eventos" class="cartao cartao--categoria">
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="laptop-outline" aria-hidden="true"></ion-icon>
+              <!-- Agrupa um trecho de texto ou símbolo. -->
+              <span>Hackathons e Maratonas</span>
+            </a>
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a
+              class="botao-icone botao-icone--proximo categorias-proximo"
+              href="#eventos"
+              aria-label="Mais categorias"
+            >
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
+              <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+            </a>
+          </div>
+        </section>
+        <!-- Delimita uma seção temática identificada por um título; é o destino das âncoras que levam ao
+             catálogo sem filtrar categorias. -->
+        <section
+          class="secao secao--eventos"
+          id="eventos"
+          aria-labelledby="events-title"
+        >
+          <!-- Alinha título de seção e link complementar. -->
+          <div class="secao-cabecalho">
+            <!-- Define um título de seção subordinado ao título principal: "Eventos disponíveis". -->
+            <h2 id="events-title">Eventos disponíveis</h2>
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a class="link-destaque" href="index.html#eventos">Ver tudo</a>
+          </div>
+          <!-- Recebe os cartões públicos após o filtro de datas e localização. -->
+          <div class="grade grade--eventos" id="catalogo-eventos"></div>
+          <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a orientação quando o catálogo não
+               possui resultados; recebe conteúdo do JavaScript. -->
+          <p class="evento-resumo" id="catalogo-vazio" role="status" hidden></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="./assets/js/componente.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

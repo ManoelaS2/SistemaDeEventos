@@ -1,0 +1,236 @@
+/*
+ * ESTILOS DOS DETALHES E DO CARROSSEL DE PALESTRANTES
+ *
+ * Responsabilidades: distribuir descrição, capa e palestrantes no cartão de
+ * evento.html, organizar a programação e apresentar os controles do carrossel.
+ *
+ * Define a janela de slides e a transição aplicada ao deslocamento feito por
+ * paginas-eventos.js. A preferência por menos movimento remove a animação; em telas
+ * menores, o cartão passa a uma coluna.
+ *
+ * Complementa componentes.css, eventos.css e programacao-evento.css. Esta folha não
+ * seleciona o evento nem filtra a agenda.
+ */
+
+/* Delimita a área do carrossel dos perfis. */
+.palestrantes-carrossel {
+  min-width: 0;
+  border-radius: var(--radius-button);
+}
+
+/* Delimita a área do carrossel dos perfis. */
+.palestrantes-carrossel h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Alinha o título da seção e o controle de rotação. */
+.palestrantes-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Oculta as partes dos slides que ficam fora da janela. */
+.palestrantes-janela {
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Organiza os perfis em linha e permite o deslocamento por transformação. */
+.palestrantes-slides {
+  display: flex;
+  align-items: flex-start;
+  min-height: 250px;
+  padding-block: 16px;
+  touch-action: pan-y;
+  transition: transform 450ms ease-in-out;
+}
+
+/* Organiza imagem, nome e cargo de um palestrante. */
+.palestrantes-slides > .perfil {
+  flex: 0 0 100%;
+}
+
+/* Dimensiona e apresenta a imagem do palestrante. */
+.palestrantes-slides .perfil-foto {
+  width: min(160px, 100%);
+}
+
+/* Alinha os botões e o indicador da apresentação. */
+.palestrantes-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Dimensiona os botões de navegação e pausa dos palestrantes. */
+.palestrante-controle {
+  min-height: 44px;
+  min-width: 88px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  color: var(--texto-principal);
+  background: var(--fundo-elevado);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.palestrante-controle:hover {
+  border-color: var(--marca-hover);
+  color: var(--marca-hover);
+}
+
+/* Diferencia o indicador da posição atual. */
+.palestrantes-posicao {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Faz a agenda ocupar a largura do cartão e separa-a da ficha. */
+.detalhe-evento-programacao {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--borda-padrao);
+}
+
+/* Faz a agenda ocupar a largura do cartão e separa-a da ficha. */
+.detalhe-evento-programacao h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+/* Organiza os botões de filtragem por dia. */
+.detalhe-evento-programacao .evento-dias {
+  justify-content: flex-start;
+  margin: 0 0 24px;
+}
+
+/* Faz a agenda ocupar a largura do cartão e separa-a da ficha. */
+.detalhe-evento-programacao > h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+/* Reúne os textos e a etiqueta de cada atividade. */
+.detalhe-evento-programacao .agenda-descricao h3 {
+  font-size: 16px;
+}
+
+/* Diferencia o horário da atividade. */
+.detalhe-evento-programacao .agenda-horario {
+  color: var(--texto-principal);
+  font-size: 14px;
+}
+
+/* Dimensiona e espaça a ficha pública do evento. */
+.pagina-evento {
+  padding-bottom: 50px;
+}
+
+/* Organiza a ficha, a mídia e a programação do evento. */
+.cartao--detalhe-evento {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* Delimita a coluna textual do evento. */
+.detalhe-evento-descricao {
+  min-width: 0;
+}
+
+/* Destaca o nome dinâmico do evento. */
+.detalhe-evento-nome {
+  margin: 0 0 22px;
+  font-size: 27px;
+}
+
+/* Define tamanho e entrelinha da descrição do evento. */
+.detalhe-evento-texto {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Organiza capa e carrossel de palestrantes em coluna. */
+.detalhe-evento-midia {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Dimensiona e recorta a capa da ficha do evento. */
+.detalhe-evento-capa {
+  height: var(--evento-capa-altura);
+  border-radius: var(--radius-button);
+  background: var(--texto-secundario);
+}
+
+/* Posiciona as ações ao final do cartão de detalhes. */
+.grupo-acoes--evento {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+/* Reduz os efeitos para respeitar a preferência por menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  /* Organiza os perfis em linha e permite o deslocamento por transformação. */
+  .palestrantes-slides {
+    transition: none;
+  }
+}
+
+/* Ajusta o layout para telas de até 850 px. */
+@media (max-width: 850px) {
+  /* Dimensiona e espaça a ficha pública do evento. */
+  .pagina-evento {
+    padding-bottom: 45px;
+  }
+
+  /* Apresenta o título da consulta pública do evento. */
+  .pagina-evento-titulo {
+    font-size: 25px;
+  }
+
+  /* Organiza a ficha, a mídia e a programação do evento. */
+  .cartao--detalhe-evento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Destaca o nome dinâmico do evento. */
+  .detalhe-evento-nome {
+    font-size: 24px;
+  }
+
+  /* Define tamanho e entrelinha da descrição do evento. */
+  .detalhe-evento-texto {
+    font-size: 16px;
+  }
+
+  /* Posiciona as ações ao final do cartão de detalhes. */
+  .grupo-acoes--evento {
+    grid-column: 1;
+  }
+}
+
+/* Ajusta o layout para telas de até 480 px. */
+@media (max-width: 480px) {
+  /* Apresenta o título da consulta pública do evento. */
+  .pagina-evento-titulo {
+    font-size: 23px;
+  }
+
+  /* Dimensiona e recorta a capa da ficha do evento. */
+  .detalhe-evento-capa {
+    height: 220px;
+  }
+}

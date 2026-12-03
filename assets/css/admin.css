@@ -1,0 +1,375 @@
+/*
+ * ESTRUTURA E COMPONENTES DO PAINEL ADMINISTRATIVO
+ *
+ * Responsabilidades: organizar o menu e o conteúdo em colunas, destacar o destino
+ * selecionado e definir títulos, trilha de navegação, cartões de indicadores e tabelas
+ * de consulta.
+ *
+ * Complementa os estilos comuns nas páginas ADM. Usa a paleta compartilhada, adapta o
+ * destaque ao tema escuro e fornece foco visível para os controles do painel.
+ *
+ * Em telas menores, o menu deixa de ser lateral e passa a ter rolagem horizontal; os
+ * indicadores reduzem o número de colunas. A classe painel-selecionado é aplicada por
+ * paineladm.js, sem conceder acesso ou alterar registros.
+ */
+
+/* Define o contexto visual e as variáveis locais do painel. */
+.page-admin {
+  --admin-destaque: color-mix(in srgb, var(--marca-hover) 85%, #000);
+}
+
+/* Define o contexto visual e as variáveis locais do painel. */
+[data-theme="dark"] .page-admin {
+  --admin-destaque: var(--marca-secundaria);
+}
+
+/* Distribui menu e conteúdo em duas colunas, adaptadas no celular. */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  flex: 1;
+  width: 100%;
+  max-width: var(--largura-secao);
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+/* É o ponto de montagem do menu compartilhado por paineladm.js. */
+#painel-adm {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+  display: block;
+  align-self: start;
+  justify-self: stretch;
+  min-width: 0;
+  height: auto;
+  padding: 20px 12px;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  background: var(--fundo-elevado);
+}
+
+/* Diferencia visualmente o título do menu conforme o perfil. */
+.admin-menu-titulo {
+  margin: 0 8px 16px;
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+/* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
+.admin-menu li {
+  display: block;
+  min-width: 0;
+}
+
+/* Apresenta os atalhos do painel e seus estados de interação. */
+.link-painel {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  color: var(--texto-principal);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.link-painel:hover {
+  background: var(--fundo-campo);
+}
+
+/* Realça o destino atual marcado por paineladm.js. */
+.painel-selecionado {
+  border-left-color: var(--admin-destaque);
+  background: color-mix( in srgb, var(--marca-primaria) 12%, var(--fundo-elevado) );
+  color: var(--admin-destaque);
+  font-weight: 700;
+}
+
+/* Organiza o conteúdo do painel em coluna sem exceder a largura disponível. */
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Organiza a trilha de navegação e diferencia a página atual. */
+.admin-breadcrumb {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Organiza a trilha de navegação e diferencia a página atual. */
+.admin-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Organiza a trilha de navegação e diferencia a página atual. */
+.admin-breadcrumb li:not(:last-child)::after {
+  content: "/";
+  margin-left: 7px;
+  color: var(--texto-secundario);
+}
+
+/* Destaca o item correspondente à página atual. */
+.admin-breadcrumb [aria-current="page"] {
+  color: var(--admin-destaque);
+  font-weight: 700;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.admin-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Alinha o título e a descrição da consulta administrativa. */
+.admin-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Alinha o título e a descrição da consulta administrativa. */
+.admin-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.25;
+}
+
+/* Alinha o título e a descrição da consulta administrativa. */
+.admin-header p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Aplica o fundo, os cantos e a estrutura visual de cartão. */
+.cartao {
+  min-width: 0;
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--radius-button);
+  background: var(--fundo-elevado);
+  box-shadow: none;
+}
+
+/* Organiza o corpo textual e as ações dentro de um cartão. */
+.cartao-conteudo {
+  height: 100%;
+  gap: 16px;
+  padding: 22px;
+}
+
+/* Padroniza fonte e hierarquia do título de cartão. */
+.cartao-titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Diferencia informações complementares e seus links. */
+.texto-auxiliar {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Destaca o controle durante o foco de navegação. */
+.page-admin :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--admin-destaque);
+  outline-offset: 3px;
+}
+
+/* Aplica tamanho, alinhamento e formato comuns aos botões e links de ação. */
+.page-admin .btn {
+  flex-shrink: 0;
+  gap: 8px;
+  width: auto;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+/* Destaca visualmente a ação principal. */
+.btn-confirmacao {
+  background: color-mix(in srgb, var(--marca-hover) 85%, #000);
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.btn-confirmacao:hover {
+  background: color-mix(in srgb, var(--marca-hover) 75%, #000);
+}
+
+/* Distribui os indicadores de resumo do painel. */
+.admin-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Organiza o corpo textual e as ações dentro de um cartão. */
+.admin-stats .cartao-conteudo {
+  gap: 8px;
+  padding: 18px;
+}
+
+/* Apresenta o rótulo de uma informação do cartão. */
+.admin-stats .cartao-legenda {
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+/* Destaca o valor principal de uma informação do cartão. */
+.admin-stats .cartao-dado {
+  color: var(--admin-destaque);
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+/* Permite navegar horizontalmente em tabelas largas do painel. */
+.tabela-rolagem {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
+.tabela-painel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
+.tabela-painel th,
+.tabela-painel td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--borda-padrao);
+  white-space: nowrap;
+}
+
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
+.tabela-painel th {
+  background: var(--fundo-campo);
+  color: var(--texto-secundario);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
+.tabela-painel tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
+.tabela-painel :is(a, button) {
+  color: var(--admin-destaque);
+  font-weight: 700;
+}
+
+/* Ajusta o layout para telas de até 1100 px. */
+@media (max-width: 1100px) {
+  /* Distribui os indicadores de resumo do painel. */
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Ajusta o layout para telas de até 900 px. */
+@media (max-width: 900px) {
+  /* Distribui menu e conteúdo em duas colunas, adaptadas no celular. */
+  .admin-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 18px 40px;
+  }
+
+  /* É o ponto de montagem do menu compartilhado por paineladm.js. */
+  #painel-adm {
+    position: static;
+    padding: 14px 12px;
+  }
+
+  /* Diferencia visualmente o título do menu conforme o perfil. */
+  .admin-menu-titulo {
+    margin-bottom: 10px;
+  }
+
+  /* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
+  .admin-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 3px;
+  }
+
+  /* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
+  .admin-menu li {
+    flex-shrink: 0;
+  }
+
+  /* Apresenta os atalhos do painel e seus estados de interação. */
+  .link-painel {
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  /* Realça o destino atual marcado por paineladm.js. */
+  .painel-selecionado {
+    border-bottom-color: var(--admin-destaque);
+  }
+}
+
+/* Ajusta o layout para telas de até 560 px. */
+@media (max-width: 560px) {
+  /* Alinha o título e a descrição da consulta administrativa. */
+  .admin-header {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Organiza o corpo textual e as ações dentro de um cartão. */
+  .cartao-conteudo {
+    padding: 18px;
+  }
+
+  /* Organiza o corpo textual e as ações dentro de um cartão. */
+  .admin-stats .cartao-conteudo {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,31 @@
+ESTRUTURA DA PASTA ASSETS
+
+FUNÇÃO DESTA PASTA
+Organizar os recursos que dão aparência, comportamento e conteúdo dinâmico
+às páginas HTML. Esta pasta funciona como agrupadora dos recursos do projeto.
+
+TIPOS DE ARQUIVO REUNIDOS NAS SUBPASTAS
+- CSS: regras de apresentação, temas, componentes e adaptação a telas menores.
+- JavaScript: interações, identificação da aba, leitura dos dados e montagem
+  do conteúdo.
+- JSON: registros de demonstração para usuários, eventos e administração.
+- PNG, JPG e SVG: marca, ícones, capas e imagens dos palestrantes.
+- TXT: documentação da estrutura das pastas.
+
+ORGANIZAÇÃO DAS SUBPASTAS
+- css/: estilos compartilhados; css/paginas/ reúne ajustes de telas específicas.
+- js/: scripts compartilhados e controladores das páginas.
+- img/: imagens da interface e biblioteca de variantes da marca e dos ícones.
+- dados/: usuários, eventos e registros administrativos em JSON.
+- dados/img/: imagens vinculadas aos registros do catálogo, separadas em capas
+  de eventos e imagens de palestrantes.
+
+RELAÇÃO COM AS PÁGINAS
+Os HTMLs importam CSS e JavaScript desta pasta. Os scripts consultam os JSONs
+por HTTP e usam os caminhos de imagem presentes nos registros. Os fragmentos
+de cabeçalho, rodapé e menu ficam fora de assets, na pasta includes.
+
+LIMITES DA ORGANIZAÇÃO
+Os JSONs são arquivos de leitura do protótipo, sem rotina para gravar alterações
+pelo navegador. A separação entre img e dados/img distingue os recursos gerais
+da interface das imagens associadas aos eventos e palestrantes.

@@ -1,0 +1,191 @@
+/*
+ * ESTILOS DA ÁREA DE PERFIL
+ *
+ * Responsabilidades: organizar o cabeçalho da conta, o avatar, os campos de edição, os
+ * botões de lápis, a mensagem de retorno e os exemplos de desativação e exclusão.
+ *
+ * Reutiliza as variáveis e os componentes comuns em gerenciamento-conta.html. Em telas
+ * estreitas, rótulos e ações passam a linhas adequadas à largura disponível.
+ *
+ * Os cliques e a confirmação local pertencem a gerenciamento-conta.js; a folha não
+ * carrega nem salva dados da conta.
+ */
+
+/* Limita a largura e organiza o espaço da área de perfil. */
+.conta {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* Limita a largura e organiza o espaço da área de perfil. */
+.conta h1 {
+  margin: 0;
+}
+
+/* Alinha o título da conta e o atalho de certificados. */
+.conta-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Adapta o botão de certificados ao cabeçalho da conta. */
+.conta-certificados {
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  padding: 10px 16px;
+}
+
+/* Limita a largura e organiza o espaço da área de perfil. */
+.conta h2 {
+  margin: 0;
+}
+
+/* Alinha avatar e identificação visual do usuário. */
+.conta-perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Apresenta o símbolo circular do perfil. */
+.conta-avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--fundo-cartao);
+  font-size: 24px;
+}
+
+/* Diferencia o atalho ilustrativo de perfil. */
+.conta-perfil-link {
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+/* Apresenta a separação visual entre as áreas do perfil. */
+.conta-divisor {
+  border: none;
+  border-top: 1px solid var(--borda-padrao);
+  margin: 18px 0;
+}
+
+/* Diferencia a orientação de cada área da conta. */
+.conta-descricao {
+  margin: 4px 0 14px;
+  font-size: 14px;
+}
+
+/* Define o espaço interno do formulário de perfil. */
+.conta-caixa {
+  padding: 22px 18px;
+}
+
+/* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
+.conta-linha-campo {
+  display: grid;
+  grid-template-columns: 110px 1fr 24px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
+.conta-linha-campo label {
+  text-align: right;
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--texto-principal);
+}
+
+/* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
+.conta-linha-campo input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--borda-padrao);
+  color: var(--texto-principal);
+  font-size: 14px;
+  padding: 4px 2px;
+  min-width: 0;
+}
+
+/* Destaca o controle durante o foco de navegação. */
+.conta-linha-campo input:focus {
+  border-bottom-color: var(--marca-primaria);
+}
+
+/* Apresenta o botão de foco de um campo e permite selecioná-lo no JavaScript. */
+.conta-lapis {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  color: var(--texto-principal);
+  cursor: pointer;
+}
+
+/* Reserva espaço e diferencia o retorno local do formulário. */
+.conta-mensagem {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: var(--marca-primaria);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Organiza os exemplos de desativação e exclusão. */
+.conta-perigo-linha {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+/* Organiza os exemplos de desativação e exclusão. */
+.conta-perigo-linha strong {
+  text-align: right;
+}
+
+/* Organiza os exemplos de desativação e exclusão. */
+.conta-perigo-linha a {
+  color: var(--marca-primaria);
+  font-weight: bold;
+}
+
+/* Ajusta o layout para telas de até 480 px. */
+@media (max-width: 480px) {
+  /* Adapta o botão de certificados ao cabeçalho da conta. */
+  .conta-certificados {
+    width: 100%;
+  }
+
+  /* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
+  .conta-linha-campo {
+    grid-template-columns: 1fr 24px;
+  }
+
+  /* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
+  .conta-linha-campo label {
+    grid-column: 1 / 3;
+    text-align: left;
+  }
+
+  /* Organiza os exemplos de desativação e exclusão. */
+  .conta-perigo-linha {
+    grid-template-columns: 1fr;
+  }
+
+  /* Organiza os exemplos de desativação e exclusão. */
+  .conta-perigo-linha strong {
+    text-align: left;
+  }
+}

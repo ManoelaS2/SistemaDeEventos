@@ -1,0 +1,38 @@
+ESTRUTURA DA PASTA ASSETS/CSS
+
+FUNÇÃO DESTA PASTA
+Reunir as folhas de estilos compartilhadas e servir de base visual às páginas
+públicas, às telas de acesso e ao painel do evento.
+
+TIPOS DE ARQUIVO
+- CSS: fontes, variáveis visuais, regras de apresentação e ajustes responsivos.
+- TXT: documentação da pasta.
+
+ARQUIVOS E FUNÇÕES
+- variaveis.css: importa fontes pelo Google Fonts e define cores, dimensões,
+  espaçamentos, raios e sombras. A paleta escura é ativada por data-theme.
+- base.css: normalização de medidas, tipografia básica, imagens, links, foco
+  por teclado, rótulos ocultos e respeito ao atributo hidden. Oculta o body
+  enquanto a verificação local de acesso está em andamento.
+- componentes.css: seções, grades, cartões, botões, campos, formulários de
+  acesso, seleção de atividades, perfis e diálogos reutilizáveis.
+- layout.css: cabeçalho fixo, navegação, marca, seletor de localização, menu
+  móvel e rodapé, incluindo a distribuição global da página.
+- eventos.css: mensagens de carregamento e falha, fichas, resumos, imagens,
+  legendas, filtros de dias e conteúdo dos eventos montado por JavaScript.
+- admin.css: estrutura do painel, menu, trilha de navegação, indicadores e
+  tabelas administrativas. Em telas menores, o menu usa rolagem horizontal.
+
+SUBPASTA PAGINAS
+paginas/ contém folhas específicas de cada tela ou grupo de telas. Elas
+complementam os estilos comuns, evitando repetir a estrutura de componentes.
+O arquivo paginas/ESTRUTURA.txt descreve o uso de cada folha.
+
+ORDEM E INTEGRAÇÃO
+A ordem usual começa em variaveis.css, seguida de base.css, componentes.css
+e layout.css. As folhas de eventos, painel e páginas são importadas conforme
+a interface e podem especializar os estilos anteriores.
+
+tema.js altera data-theme, componente.js alterna a classe open do menu e
+paineladm.js aplica painel-selecionado. A aparência acompanha esses estados,
+mas os arquivos CSS não consultam JSONs nem decidem permissões de acesso.

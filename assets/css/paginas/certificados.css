@@ -1,0 +1,173 @@
+/*
+ * ESTILOS DA CONSULTA VISUAL DE CERTIFICADOS
+ *
+ * Responsabilidades: apresentar o campo de pesquisa, a tabela e o exemplo visual de
+ * download em certificados.html, com estados de foco e passagem do ponteiro.
+ *
+ * A região da tabela permite rolagem horizontal, e as regras para telas menores reduzem
+ * tamanhos e espaçamentos. Cores e fontes vêm das variáveis compartilhadas.
+ *
+ * O campo e o link são elementos demonstrativos do HTML; esta folha não filtra
+ * registros, gera PDFs ou realiza downloads.
+ */
+
+/* Organiza a área principal de certificados e seu espaçamento. */
+.certificados-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 40px 20px 60px;
+}
+
+/* Limita e centraliza a largura da consulta de certificados. */
+.certificados-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Define o título da área de certificados. */
+.page-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+  margin: 0 0 24px 0;
+}
+
+/* Apresenta a área visual de pesquisa de certificados. */
+.search-certificados-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--fundo-elevado);
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-bottom: 24px;
+  border: 1px solid transparent;
+}
+
+/* Destaca o controle durante o foco de navegação. */
+.search-certificados-box:focus-within {
+  border-color: var(--marca-primaria);
+}
+
+/* Dimensiona e diferencia o símbolo de pesquisa. */
+.search-icon {
+  font-size: 1.3rem;
+  color: var(--texto-secundario);
+  flex-shrink: 0;
+}
+
+/* Faz o campo de pesquisa ocupar o espaço disponível. */
+.search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Faz o campo de pesquisa ocupar o espaço disponível. */
+.search-input-wrapper input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+}
+
+/* Permite rolagem horizontal da tabela em telas estreitas. */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Formata a tabela estática e suas células. */
+.certificados-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--fonte-corpo);
+  background-color: var(--fundo-cartao);
+}
+
+/* Formata a tabela estática e suas células. */
+.certificados-table thead {
+  background-color: var(--fundo-elevado);
+}
+
+/* Formata a tabela estática e suas células. */
+.certificados-table th {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--borda-padrao);
+}
+
+/* Formata a tabela estática e suas células. */
+.certificados-table td {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--texto-principal);
+  text-align: left;
+  border: 1px solid var(--borda-padrao);
+}
+
+/* Formata a tabela estática e suas células. */
+.certificados-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.certificados-table tbody tr:hover {
+  background-color: var(--fundo-elevado);
+}
+
+/* Organiza o símbolo e o nome do exemplo de PDF. */
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-principal);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* Organiza o símbolo e o nome do exemplo de PDF. */
+.btn-download ion-icon {
+  font-size: 1.1rem;
+  color: var(--texto-principal);
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.btn-download:hover {
+  color: var(--marca-primaria);
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.btn-download:hover ion-icon {
+  color: var(--marca-primaria);
+}
+
+/* Ajusta o layout para telas de até 600 px. */
+@media (max-width: 600px) {
+  /* Organiza a área principal de certificados e seu espaçamento. */
+  .certificados-main {
+    padding: 25px 15px 40px;
+  }
+
+  /* Formata a tabela estática e suas células. */
+  .certificados-table th {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  /* Formata a tabela estática e suas células. */
+  .certificados-table td {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+}

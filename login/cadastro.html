@@ -1,0 +1,210 @@
+<!--
+ * FORMULÁRIO VISUAL DE CADASTRO
+ *
+ * Responsabilidades: Apresentar o formulário visual de cadastro com nome, e-mail, CPF,
+ * senha e confirmação.
+ * Dados: A validação nativa confere o preenchimento e o formato do e-mail. O envio GET
+ * abre login.html; os campos sem name não enviam seus valores.
+ * Limites: Não cadastra usuários, compara senhas, valida os dígitos do CPF ou atribui
+ * perfis. O cadastro com Google está desabilitado.
+ -->
+
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar conta | EAS</title>
+
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
+    <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
+    <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+
+    <!-- cadastro.css: ajusta o cartão e os campos do cadastro visual. -->
+    <link rel="stylesheet" href="../assets/css/paginas/cadastro.css" />
+
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
+    <script src="../assets/js/tema.js"></script>
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
+    <script src="../assets/js/autenticacao.js"></script>
+  </head>
+
+  <body class="page-acesso page-cadastro">
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
+    <div id="header-container"></div>
+
+    <!-- Centraliza o cartão de acesso e reserva espaço para seu avatar. -->
+    <main class="area-acesso">
+      <!-- Aplica o fundo, os cantos e a estrutura visual de cartão. -->
+      <section
+        class="cartao cartao--acesso cartao--cadastro"
+        aria-labelledby="titulo-cadastro"
+      >
+        <!-- Cria a base visual do símbolo de perfil. -->
+        <div class="avatar avatar--acesso" aria-hidden="true">
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+
+        <!-- Define o título principal do conteúdo da página: "Cadastre-se". -->
+        <h1 class="titulo-acesso" id="titulo-cadastro">Cadastre-se</h1>
+
+        <!-- Representa o cadastro visual que apenas encaminha ao login. -->
+        <form
+          class="formulario-acesso formulario-acesso--cadastro"
+          action="login.html"
+          method="get"
+          id="form-cadastro"
+        >
+          <!-- Agrupa os campos de cadastro com espaçamento regular. -->
+          <div class="formulario-campos">
+            <!-- Organiza rótulo e entrada verticalmente. -->
+            <div class="campo-formulario">
+              <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+              <label for="cadastro-nome">Nome completo</label>
+
+              <!-- Recebe texto para "Nome completo". -->
+              <input
+                class="entrada"
+                id="cadastro-nome"
+                type="text"
+                autocomplete="name"
+                placeholder="Nome completo"
+                required
+              />
+            </div>
+
+            <!-- Organiza rótulo e entrada verticalmente. -->
+            <div class="campo-formulario">
+              <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+              <label for="cadastro-email">E-mail</label>
+
+              <!-- Recebe um endereço de e-mail com verificação nativa de formato. -->
+              <input
+                class="entrada"
+                id="cadastro-email"
+                type="email"
+                autocomplete="email"
+                placeholder="seuemail@exemplo.com"
+                required
+              />
+            </div>
+
+            <!-- Organiza rótulo e entrada verticalmente. -->
+            <div class="campo-formulario">
+              <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+              <label for="cadastro-cpf">CPF</label>
+
+              <!-- Recebe texto para "000.000.000-00". -->
+              <input
+                class="entrada"
+                id="cadastro-cpf"
+                type="text"
+                inputmode="numeric"
+                maxlength="14"
+                placeholder="000.000.000-00"
+                required
+              />
+            </div>
+
+            <!-- Organiza rótulo e entrada verticalmente. -->
+            <div class="campo-formulario">
+              <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+              <label for="cadastro-senha">Crie uma senha</label>
+
+              <!-- Recebe a senha ocultando visualmente os caracteres digitados. -->
+              <input
+                class="entrada"
+                id="cadastro-senha"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Crie uma senha"
+                required
+              />
+            </div>
+
+            <!-- Organiza rótulo e entrada verticalmente. -->
+            <div class="campo-formulario">
+              <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
+              <label for="cadastro-confirmar-senha">Confirmar senha</label>
+
+              <!-- Recebe a senha ocultando visualmente os caracteres digitados. -->
+              <input
+                class="entrada"
+                id="cadastro-confirmar-senha"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Confirmar senha"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Diferencia informações complementares e seus links. -->
+          <p class="texto-auxiliar termos-cadastro">
+            Ao criar sua conta, você concorda com os
+            <!-- Oferece navegação por link quando possui um destino href. -->
+            <a href="../informacoes.html#termos">Termos de Uso</a>.
+          </p>
+
+          <!-- Oferece a ação "Criar conta". -->
+          <button class="btn btn-confirmacao" type="submit">Criar conta</button>
+        </form>
+
+        <!-- Apresenta a alternativa entre formulários e acesso com Google. -->
+        <div class="separador-texto" aria-hidden="true">
+          <!-- Agrupa um trecho de texto ou símbolo. --><span>ou</span>
+        </div>
+
+        <!-- Representa a opção visual de acesso com Google, desabilitada por não haver integração. -->
+        <button
+          class="btn btn-segundario btn-google"
+          type="button"
+          disabled
+          title="Cadastro com Google indisponível neste protótipo"
+        >
+          <!-- Apresenta a marca Google ao lado do texto do botão demonstrativo. -->
+          <img src="../assets/img/google.png" alt="" />
+          Cadastrar com Google
+        </button>
+
+        <!-- Apresenta a orientação de alternância entre cadastro e login. -->
+        <p class="texto-acesso">
+          Já tem conta?
+          <!-- Oferece navegação por link quando possui um destino href. -->
+          <a class="link-destaque" href="login.html">Entrar</a>
+        </p>
+        <!-- Diferencia o aviso sobre os limites da demonstração. -->
+        <p class="texto-prototipo">
+          Protótipo: o botão Criar conta abre o Login sem cadastrar usuários. A
+          comparação entre as senhas dependerá do backend.
+        </p>
+      </section>
+    </main>
+
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
+    <div id="footer-container"></div>
+
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
+    <script src="../assets/js/componente.js"></script>
+
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+/*
+ * ESTILOS DA AGENDA CRONOLÓGICA
+ *
+ * Responsabilidades: apresentar a lista de atividades com horário em destaque,
+ * descrição e separadores, usando duas colunas para alinhar horário e conteúdo.
+ *
+ * Atualmente é importado por evento.html para a agenda pública. A página
+ * ADM/programacao-evento.html apresenta fichas e usa admin.css e admin-consulta.css.
+ *
+ * Abaixo de 560 pixels, cada atividade ocupa uma coluna. A ordenação e a filtragem por
+ * dia pertencem aos scripts de eventos.
+ */
+
+/* Remove marcadores e espaçamentos nativos da lista de atividades. */
+.agenda-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Organiza horário e descrição de uma atividade na agenda. */
+.agenda-atividade {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--borda-padrao);
+}
+
+/* Organiza horário e descrição de uma atividade na agenda. */
+.agenda-atividade:first-child {
+  padding-top: 0;
+}
+
+/* Organiza horário e descrição de uma atividade na agenda. */
+.agenda-atividade:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Diferencia o horário da atividade. */
+.agenda-horario {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--marca-primaria) 12%, var(--fundo-elevado));
+  color: var(--admin-destaque);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Reúne os textos e a etiqueta de cada atividade. */
+.agenda-descricao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Reúne os textos e a etiqueta de cada atividade. */
+.agenda-descricao h3 {
+  margin: 0;
+  color: var(--texto-principal);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Ajusta o layout para telas de até 560 px. */
+@media (max-width: 560px) {
+  /* Organiza horário e descrição de uma atividade na agenda. */
+  .agenda-atividade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Diferencia o horário da atividade. */
+  .agenda-horario {
+    justify-self: start;
+  }
+}

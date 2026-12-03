@@ -1,0 +1,39 @@
+ESTRUTURA DA PASTA LOGIN
+
+FUNÇÃO DESTA PASTA
+Agrupar as telas de acesso e os fluxos visuais de criação de conta e recuperação
+de senha. São páginas públicas, com navegação e aparência compartilhadas.
+
+TIPOS DE ARQUIVO
+- HTML: formulários, textos de orientação e diálogo das contas de demonstração.
+- TXT: documentação da pasta.
+
+ARQUIVOS E FUNÇÕES
+- login.html: recebe e-mail ou CPF e senha, apresenta mensagens de acesso e
+  oferece o diálogo com as três contas de teste. autenticacao.js compara o
+  identificador e o hash da senha com usuarios.json, registra usuarioId na
+  sessão da aba e encaminha para um destino permitido ao perfil.
+- cadastro.html: formulário visual de nome, e-mail, CPF, senha e confirmação.
+  Após a validação nativa do HTML, abre login.html. Não cria uma conta e não
+  compara as duas senhas. Os campos sem name não são enviados como parâmetros.
+- recuperar-senha.html: solicita um e-mail e abre verificar-codigo.html.
+  Não verifica a existência de uma conta nem envia e-mail ou código.
+- verificar-codigo.html: quatro campos com validação nativa de um dígito cada.
+  O envio abre a página inicial; não confere um código nem redefine a senha.
+  O endereço mascarado mostrado na tela é fixo.
+
+INTEGRAÇÃO COM OUTRAS PASTAS
+Os estilos comuns vêm de assets/css, complementados pelas folhas de mesmo
+contexto em assets/css/paginas. componente.js monta cabeçalho e rodapé e permite
+mostrar ou ocultar a senha do login. tema.js mantém a preferência visual.
+login-demonstracao.js abre o diálogo de contas, sem autenticar o visitante.
+
+As contas utilizadas no login estão em assets/dados/usuarios.json. O parâmetro
+retorno permite voltar a uma página restrita autorizada após o acesso. O login
+com Google e o cadastro com Google permanecem desabilitados.
+
+LIMITES ATUAIS
+A identificação e as permissões são uma demonstração executada no navegador.
+Cadastro e recuperação não alteram o JSON nem fornecem contas novas. Os fluxos
+compartilhados dependem de HTTP; a validação do login usa Web Crypto em localhost
+ou HTTPS.

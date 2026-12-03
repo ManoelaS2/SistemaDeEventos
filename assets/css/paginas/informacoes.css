@@ -1,0 +1,107 @@
+/*
+ * ESTILOS DOS TEXTOS INSTITUCIONAIS
+ *
+ * Responsabilidades: limitar a largura de leitura, organizar títulos, parágrafos e
+ * divisões das seções Sobre, Contato, Termos e Ajuda em informacoes.html.
+ *
+ * scroll-margin-top compensa o cabeçalho fixo ao navegar para uma âncora. As regras
+ * responsivas ajustam fontes e espaços para telas menores.
+ *
+ * A folha complementa as variáveis e o layout compartilhados e não altera o conteúdo
+ * estático ou os destinos dos links.
+ */
+
+/* Define o espaçamento dos textos institucionais. */
+.pagina-informacoes {
+  padding-top: 48px;
+  padding-bottom: 78px;
+}
+
+/* Limita a largura dos textos institucionais. */
+.informacoes-conteudo {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+.informacoes-bloco {
+  padding: 22px 24px 34px;
+  border-bottom: 1px solid var(--borda-padrao);
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+.informacoes-bloco:last-child {
+  border-bottom: 0;
+}
+
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+.informacoes-bloco h1,
+.informacoes-bloco h2 {
+  margin: 0 0 18px;
+  color: var(--texto-principal);
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+.informacoes-bloco p {
+  margin: 0;
+  color: var(--texto-principal);
+  font-family: var(--fonte-corpo);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Realça a interação ao passar o ponteiro. */
+.informacoes-bloco .link-destaque:hover {
+  text-decoration: underline;
+}
+
+/* Ajusta o layout para telas de até 850 px. */
+@media (max-width: 850px) {
+  /* Define o espaçamento dos textos institucionais. */
+  .pagina-informacoes {
+    padding-top: 32px;
+    padding-bottom: 56px;
+  }
+
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+  .informacoes-bloco {
+    padding-inline: 12px;
+  }
+
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+  .informacoes-bloco h1,
+  .informacoes-bloco h2 {
+    font-size: 24px;
+  }
+
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+  .informacoes-bloco p {
+    font-size: 16px;
+  }
+}
+
+/* Ajusta o layout para telas de até 480 px. */
+@media (max-width: 480px) {
+  /* Define o espaçamento dos textos institucionais. */
+  .pagina-informacoes {
+    padding-top: 20px;
+    padding-bottom: 36px;
+  }
+
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+  .informacoes-bloco {
+    padding: 20px 4px 28px;
+  }
+
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
+  .informacoes-bloco h1,
+  .informacoes-bloco h2 {
+    font-size: 22px;
+  }
+}
