@@ -18,14 +18,23 @@
  * documento ainda esteja em construção.
  */
 
+/* Restaura a preferência e prepara os controles de aparência. Consulta eas-tema, usa o tema claro como
+   alternativa e registra o clique por delegação; o estado fica privado e o cabeçalho é observado quando o
+   HTML está pronto. Executada uma vez ao carregar este script. */
 (() => {
   const chave = "eas-tema";
   const html = document.documentElement;
 
+  /* Retorna dark para o tema escuro e light nos demais casos. Lê data-theme diretamente no elemento html e
+     devolve apenas dark ou light, mantendo o resultado dentro das duas paletas disponíveis. Usada ao
+     sincronizar o botão e escolher o próximo tema. */
   function temaAtual() {
     return html.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
+  /* Sincroniza o símbolo e o rótulo do botão sem repetir alterações. Procura theme-button, encerra se ele
+     não existir e atualiza o símbolo apenas quando mudar, evitando ciclos no observador do cabeçalho. Usada
+     ao aplicar o tema e quando o cabeçalho muda. */
   function atualizarBotao() {
     const botao = document.querySelector(".theme-button");
     if (!botao) return;
@@ -42,6 +51,9 @@
     );
   }
 
+  /* Altera data-theme e sincroniza o controle disponível. Recebe dark ou light e altera o atributo que ativa
+     a paleta CSS; a gravação da preferência fica a cargo do tratamento de clique. Usada na abertura da
+     página e nas trocas de aparência. */
   function aplicarTema(tema) {
     html.setAttribute("data-theme", tema);
     atualizarBotao();
@@ -56,7 +68,9 @@
 
   aplicarTema(salvo === "dark" ? "dark" : "light");
 
-  /* O clique é ouvido no documento para alcançar o botão inserido depois pelo cabeçalho. */
+  /* Alterna e tenta salvar o tema ao reconhecer seu botão. Recebe qualquer clique do documento, ignora alvos
+     fora do botão de tema e aplica a escolha mesmo se localStorage não puder ser atualizado. Executada nos
+     cliques do documento, inclusive após montar o cabeçalho. */
   document.addEventListener("click", (evento) => {
     const botao = evento.target.closest?.(".theme-button");
 
@@ -72,6 +86,9 @@
     }
   });
 
+  /* Observa a montagem do cabeçalho para atualizar seu botão. Só cria o MutationObserver se header-container
+     existir; acompanha a inclusão dos elementos e sincroniza o botão assim que o cabeçalho chega. Usada após
+     o HTML ficar disponível. */
   function observarHeader() {
     const header = document.getElementById("header-container");
     if (!header) return;

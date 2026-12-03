@@ -18,6 +18,9 @@
  * pessoas, registra presença ou entrada, emite certificados ou grava os JSONs.
  */
 
+/* Identifica a tela administrativa e prepara sua montagem. Lê data-admin-pagina e os contêineres de conteúdo
+   e estado; sem uma região administrativa, encerra antes de consultar ou montar informações. Executada uma
+   vez ao carregar o script com defer. */
 (() => {
   "use strict";
   const E = window.EASEventos;
@@ -29,6 +32,9 @@
   const conteudo = raiz.querySelector("[data-admin-conteudo]");
   const paineis = raiz.querySelector("#admin-informacoes");
 
+  /* Cria um elemento com classe e texto, sem interpretar HTML. Recebe a tag, uma classe opcional e o texto;
+     aplica textContent e devolve o nó pronto para ser anexado ao painel. Usada na construção dos componentes
+     administrativos. */
   function elemento(tag, classe = "", texto = "") {
     const no = document.createElement(tag);
     if (classe) no.className = classe;
@@ -36,6 +42,9 @@
     return no;
   }
 
+  /* Cria um cartão com título e devolve seu corpo. Recebe o título da seção, cria a estrutura de cartão e a
+     adiciona a admin-informacoes; retorna o corpo onde os campos ou linhas serão inseridos. Usada ao montar
+     fichas, tabelas e perfis de palestrantes. */
   function painel(titulo) {
     const secao = elemento("section", "cartao");
     const corpo = elemento("div", "cartao-conteudo");
@@ -45,6 +54,9 @@
     return corpo;
   }
 
+  /* Organiza pares de rótulo e valor em uma ficha. Recebe o título e uma lista de pares, criando termos dt e
+     valores dd; campos null ou undefined aparecem como Não informado. Usada na apresentação dos dados do
+     evento e da programação. */
   function ficha(titulo, campos) {
     const corpo = painel(titulo);
     const lista = elemento("dl", "evento-ficha");
@@ -59,7 +71,9 @@
     corpo.append(lista);
   }
 
-  /* Cria os cabeçalhos com scope para relacionar as células aos títulos na leitura assistiva. */
+  /* Monta uma tabela acessível ou mostra a mensagem de lista vazia. Recebe título, colunas, linhas e a
+     mensagem vazia; define cabeçalhos e uma região com rolagem para que os dados possam ser lidos por
+     teclado. Usada nas consultas com registros tabulares. */
   function tabela(titulo, colunas, linhas, vazio) {
     const corpo = painel(titulo);
     if (!linhas.length) {
@@ -82,6 +96,9 @@
     const dados = elemento("tbody");
     for ( const valores of linhas) {
       const linha = elemento("tr");
+      /* Cria cada célula e usa a primeira como cabeçalho da linha. Recebe o valor e sua posição na linha; a
+         primeira célula usa th com scope=row e as demais usam td, tratando valores ausentes. Executada ao
+         preencher os valores de uma tabela. */
       valores.forEach((valor, indice) => {
         const celula = elemento(indice ? "td" : "th", "", valor ?? "Não informado");
         if (!indice) celula.scope = "row";
@@ -94,6 +111,9 @@
     corpo.append(regiao);
   }
 
+  /* Monta cartões de resumo a partir dos totais recebidos. Recebe pares de nome e total e cria um cartão
+     para cada um; o conjunto recebe um rótulo acessível de resumo dos registros. Usada nas telas com
+     indicadores administrativos. */
   function indicadores(campos) {
     const resumo = elemento("section", "grade admin-stats");
     resumo.setAttribute("aria-label", "Resumo dos registros");
@@ -110,17 +130,33 @@
     paineis.append(resumo);
   }
 
+  /* Calcula totais e apresenta a tabela geral de eventos. Recebe todos os eventos carregados, calcula vagas
+     e atividades e conta IDs de palestrantes sem repetição; cada registro também vira uma linha da tabela.
+     Usada quando a tela escolhida é gerenciamento. */
   function gerenciamento(eventos) {
     indicadores([
       ["Eventos cadastrados", eventos.length],
+      /* Soma as vagas de cada evento, considerando zero quando faltam. Recebe o acumulador e o evento atual
+         e devolve o total atualizado; limite_vagas ausente contribui com zero em vez de interromper a soma.
+         Usada por reduce no indicador de vagas ofertadas. */
       ["Vagas ofertadas", eventos.reduce((soma, evento) => soma + (evento.limite_vagas || 0), 0)],
+      /* Soma a quantidade de atividades de cada evento. Recebe a soma anterior e o evento e acrescenta o
+         tamanho de suas atividades; quando a lista não existe, acrescenta zero. Usada por reduce no
+         indicador geral de atividades. */
       ["Atividades", eventos.reduce((soma, evento) => soma + (evento.atividades || []).length, 0)],
-      /* Reúne os IDs de todos os eventos e remove duplicatas para contar cada palestrante uma única vez. */
-      ["Palestrantes", new Set(eventos.flatMap((evento) => (evento.palestrantes || []).map((pessoa) => pessoa.id))).size],
+      /* Reúne os IDs de palestrantes de cada evento. Devolve os IDs das pessoas vinculadas ao evento atual;
+         flatMap reúne os resultados e Set remove repetições no total geral. Usada por flatMap antes de
+         contar os IDs distintos com Set. */
+      ["Palestrantes", new Set(eventos.flatMap((evento) => (evento.palestrantes || []).map(/* Retorna o ID de cada palestrante. Recebe um perfil e devolve apenas pessoa.id, mantendo a contagem
+         baseada no identificador mesmo que nomes se repitam. Usada pelo map interno ao calcular o total de
+         pessoas distintas. */ (pessoa) => pessoa.id))).size],
     ]);
     tabela(
       "Eventos cadastrados",
       ["Evento", "Período", "Local", "Vagas", "Inscrição", "Situação"],
+      /* Prepara as colunas de cada evento. Recebe um registro e retorna um vetor com nome, período, local,
+         vagas, preço e situação, na mesma ordem dos títulos da tabela. Usada por map ao montar a tabela de
+         eventos cadastrados. */
       eventos.map((evento) => [
         evento.nome_evento,
         E.periodo(evento.data_inicio, evento.data_termino),
@@ -133,6 +169,9 @@
     );
   }
 
+  /* Apresenta a capa e a ficha completa do evento. Recebe o evento selecionado, insere a capa quando
+     disponível e organiza seus campos de cadastro, prazos, acesso e certificados em uma ficha. Usada quando
+     a tela escolhida é informacoes. */
   function informacoes(evento) {
     if (evento.imagem_capa) {
       const capa = elemento("img", "admin-consulta-capa");
@@ -158,10 +197,16 @@
     ]);
   }
 
+  /* Monta a tabela de atividades do evento em ordem cronológica. Recebe o evento selecionado e reutiliza a
+     ordenação de E.atividades; quando não há registros, tabela mostra o aviso definido para essa tela. Usada
+     quando a tela escolhida é atividades. */
   function atividades(evento) {
     tabela(
       "Atividades do evento",
       ["Atividade", "Tipo", "Data", "Horário", "Local", "Vagas", "Palestrantes"],
+      /* Prepara os valores de cada atividade, incluindo os palestrantes. Recebe uma atividade e devolve as
+         colunas de nome, tipo, data, horário, local, vagas e palestrantes, usando as formatações de
+         EASEventos. Usada por map ao preencher a tabela de atividades. */
       E.atividades(evento).map((atividade) => [
         atividade.nome_atividade,
         E.rotulo(atividade.tipo_atividade),
@@ -175,6 +220,9 @@
     );
   }
 
+  /* Apresenta uma ficha para cada atividade ou informa a ausência delas. Recebe o evento e percorre suas
+     atividades por data e horário, montando uma ficha com detalhes; sem atividades, mostra uma mensagem no
+     painel. Usada quando a tela escolhida é programacao. */
   function programacao(evento) {
     for ( const atividade of E.atividades(evento)) {
       ficha(atividade.nome_atividade, [
@@ -192,6 +240,9 @@
       paineis.append(elemento("p", "evento-resumo", "Nenhuma atividade programada neste evento."));
   }
 
+  /* Monta os perfis com foto e informações disponíveis. Recebe o evento e usa somente os campos disponíveis
+     de cada pessoa; as fotos carregam sob demanda e uma lista vazia produz o aviso correspondente. Usada
+     quando a tela escolhida é palestrantes. */
   function palestrantes(evento) {
     for ( const pessoa of evento.palestrantes || []) {
       const corpo = painel(pessoa.nome);
@@ -209,69 +260,122 @@
       paineis.append(elemento("p", "evento-resumo", "Nenhum palestrante cadastrado neste evento."));
   }
 
+  /* Calcula indicadores e apresenta os integrantes da organização. Recebe o evento e seus registros
+     administrativos, usando uma lista vazia quando falta equipe; resume funções e certificados antes de
+     montar a tabela. Usada quando a tela escolhida é equipe. */
   function equipe(evento, registros) {
     const membros = registros.equipe || [];
     indicadores([
       ["Integrantes", membros.length],
+      /* Extrai a função de cada integrante. Recebe um membro e devolve membro.funcao; a lista resultante é
+         convertida em Set para contar cada função apenas uma vez. Usada por map antes de contar as funções
+         distintas com Set. */
       ["Funções", new Set(membros.map((membro) => membro.funcao)).size],
+      /* Seleciona integrantes com certificado Apto. Recebe um membro e retorna true somente para certificado
+         igual a Apto, selecionando os registros que entram nesse indicador. Usada por filter ao calcular o
+         indicador de aptos. */
       ["Aptos ao certificado", membros.filter((membro) => membro.certificado === "Apto").length],
+      /* Seleciona integrantes com certificado Pendente. Recebe um membro e retorna true somente para
+         certificado igual a Pendente, deixando outras situações fora da contagem de pendências. Usada por
+         filter ao calcular as pendências da equipe. */
       ["Pendências", membros.filter((membro) => membro.certificado === "Pendente").length],
     ]);
     ficha("Organização", [["Organizador", evento.organizador]]);
     tabela(
       "Integrantes da equipe",
       ["Integrante", "Função", "Permissões", "Certificado"],
+      /* Prepara nome, função, permissões e certificado de cada integrante. Recebe o membro e devolve seus
+         quatro campos na ordem esperada pelo cabeçalho, mantendo as permissões como descrição dos registros.
+         Usada por map ao montar a tabela da equipe. */
       membros.map((membro) => [membro.nome, membro.funcao, membro.permissoes, membro.certificado]),
       "Nenhum integrante de equipe informado para este evento.",
     );
   }
 
+  /* Agrupa presenças e cria uma tabela para cada atividade. Recebe o evento e as frequências cadastradas;
+     soma participantes nos indicadores e relaciona cada lista ao ID da atividade que será apresentada. Usada
+     quando a tela escolhida é frequencia. */
   function frequencia(evento, registros) {
     const frequencias = registros.frequencias || [];
-    /* Agrupa as presenças de todas as atividades para calcular os indicadores gerais. */
+    /* Retorna os participantes de cada registro ou uma lista vazia. Recebe um registro de frequência e
+       devolve sua lista de participantes ou []; flatMap junta essas listas para calcular os indicadores
+       gerais. Usada por flatMap para calcular os totais de frequência. */
     const participantes = frequencias.flatMap((registro) => registro.participantes || []);
     indicadores([
       ["Registros de participação", participantes.length],
+      /* Seleciona participantes com situação presente. Recebe um participante e retorna true somente se
+         status é presente; o tamanho da lista filtrada é o total de presenças. Usada por filter ao calcular
+         o indicador de presenças. */
       ["Presenças", participantes.filter((pessoa) => pessoa.status === "presente").length],
+      /* Seleciona participantes com situação pendente. Recebe um participante e retorna true somente se
+         status é pendente; as demais situações não entram no total de pendências. Usada por filter ao
+         calcular as pendências de frequência. */
       ["Pendências", participantes.filter((pessoa) => pessoa.status === "pendente").length],
       ["Atividades", (evento.atividades || []).length],
     ]);
     for ( const atividade of E.atividades(evento)) {
       const pessoas = frequencias
+        /* Confere se o registro pertence à atividade atual. Recebe um registro administrativo e compara
+           atividade_id com a atividade do laço atual, evitando misturar presenças de atividades diferentes.
+           Usada por filter antes de montar sua tabela de frequência. */
         .filter((registro) => registro.atividade_id === atividade.id)
+        /* Reúne os participantes dos registros já filtrados. Recebe um registro da atividade escolhida e
+           devolve participantes ou []; os resultados são unidos para preencher a tabela dessa atividade.
+           Usada por flatMap na tabela de uma atividade específica. */
         .flatMap((registro) => registro.participantes || []);
       tabela(
         `${atividade.nome_atividade} · ${E.data(atividade.data_atividade)} · ${atividade.horario_inicio} às ${atividade.horario_termino}`,
         ["Participante", "E-mail", "Situação"],
+        /* Prepara nome, e-mail e situação legível de cada participante. Recebe um participante e devolve
+           suas colunas, traduzindo presente para Presente e usando Pendente nos demais casos exibidos. Usada
+           por map ao preencher a tabela de frequência. */
         pessoas.map((pessoa) => [pessoa.nome, pessoa.email, pessoa.status === "presente" ? "Presente" : "Pendente"]),
         "Nenhum registro de presença informado para esta atividade.",
       );
     }
   }
 
+  /* Calcula os totais de entrada e monta a lista e o histórico. Recebe o evento e os credenciamentos,
+     calcula entradas e percentual e cria duas tabelas; sem registros, mantém os totais em zero e mostra os
+     avisos. Usada quando a tela escolhida é credenciamento. */
   function credenciamento(evento, registros) {
     const participantes = registros.credenciamentos || [];
+    /* Seleciona quem já está credenciado. Recebe uma pessoa e retorna true para status credenciado; essa
+       seleção fornece o numerador da taxa de entrada e as linhas do histórico. Usada por filter nos totais e
+       no histórico de entrada. */
     const credenciados = participantes.filter((pessoa) => pessoa.status === "credenciado");
     indicadores([
       ["Inscritos", participantes.length],
       ["Credenciados", credenciados.length],
+      /* Seleciona quem ainda está aguardando. Recebe uma pessoa e retorna true para status aguardando; a
+         quantidade selecionada aparece no indicador de pessoas que ainda esperam entrada. Usada por filter
+         ao calcular a fila de credenciamento. */
       ["Aguardando", participantes.filter((pessoa) => pessoa.status === "aguardando").length],
       ["Taxa de entrada", participantes.length ? `${Math.round(credenciados.length / participantes.length * 100)}%` : "0%"],
     ]);
     tabela(
       "Participantes do evento",
       ["Participante", "Inscrição", "Situação"],
+      /* Prepara nome, inscrição e situação legível de cada pessoa. Recebe uma pessoa e devolve as três
+         colunas da lista, traduzindo o código credenciado e apresentando Aguardando nos demais casos
+         exibidos. Usada por map na lista de participantes do evento. */
       participantes.map((pessoa) => [pessoa.nome, pessoa.inscricao, pessoa.status === "credenciado" ? "Credenciado" : "Aguardando"]),
       "Nenhum participante informado para este evento.",
     );
     tabela(
       "Histórico de credenciamentos",
       ["Horário", "Participante", "Inscrição", "Método"],
+      /* Prepara horário, participante, inscrição e método de entrada. Recebe uma pessoa já credenciada e
+         devolve as quatro colunas do histórico; horário e método são dados existentes no JSON. Usada por map
+         ao preencher o histórico de credenciamento. */
       credenciados.map((pessoa) => [pessoa.horario, pessoa.nome, pessoa.inscricao, pessoa.metodo]),
       "Nenhum credenciamento informado para este evento.",
     );
   }
 
+  /* Busca administracao.json, valida sua lista e devolve os registros. Usa a raiz do projeto para buscar o
+     arquivo sem cache; lança erro para resposta HTTP ruim ou quando dados.eventos não é uma lista. Usada nas
+     telas de equipe, frequência e credenciamento. */
   async function carregarRegistros() {
     const resposta = await fetch(new URL("assets/dados/administracao.json", raizProjeto), { cache: "no-store" });
     if (!resposta.ok) throw new Error("Não foi possível carregar os registros administrativos.");
@@ -280,6 +384,9 @@
     return dados.eventos;
   }
 
+  /* Aguarda a autenticação, consulta os dados e monta a tela escolhida. Após confirmar o acesso, carrega
+     catálogo e registros necessários em paralelo; escolhe a função da tela e apresenta uma mensagem se a
+     consulta falhar. Executada uma vez ao iniciar a página administrativa. */
   async function iniciar() {
     await window.EASAutenticacao.pronta;
     if (document.documentElement.dataset.acesso !== "liberado") return;
@@ -295,7 +402,9 @@
       } else {
         const evento = E.selecionar(eventos);
         raiz.querySelector("[data-admin-resumo]").textContent = `${evento.nome_evento} · ${E.periodo(evento.data_inicio, evento.data_termino)} · ${evento.cidade || evento.local || "Local a confirmar"}`;
-        /* Relaciona os registros ao evento escolhido na URL; usa um objeto vazio quando não há dados. */
+        /* Compara cada evento_id com o evento selecionado. Recebe cada registro administrativo e retorna
+           true para o evento atual; se nada corresponder, a tela trabalha com um objeto vazio. Usada por
+           find ao relacionar os registros administrativos à tela. */
         const registro = registros.find((item) => item.evento_id === evento.id) || {};
         /* Escolhe a função da tela pelo atributo data-admin-pagina, reutilizando este script nas
            consultas. */

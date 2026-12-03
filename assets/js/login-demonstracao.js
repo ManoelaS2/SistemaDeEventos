@@ -15,6 +15,9 @@
  * perfil. A validação do formulário e das permissões permanece em autenticacao.js.
  */
 
+/* Localiza o botão e prepara o diálogo de contas de teste. Mantém suas referências em um escopo próprio e
+   encerra se o botão ou o modal não estiverem presentes, permitindo importar o arquivo sem esses controles.
+   Executada uma vez ao carregar este script. */
 (() => {
   "use strict";
 
@@ -22,6 +25,9 @@
   const modal = document.getElementById("modal-logins-demo");
   if (!botao || !modal) return;
 
+  /* Abre o diálogo se ele ainda estiver fechado. Consulta a propriedade open antes de chamar showModal,
+     evitando abrir novamente uma janela já exibida; os dados das contas continuam no HTML. Executada ao
+     clicar em Logins de demonstração. */
   botao.addEventListener("click", () => {
     if (!modal.open) modal.showModal();
   });

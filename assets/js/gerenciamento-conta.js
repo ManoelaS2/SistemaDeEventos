@@ -21,7 +21,12 @@ const formulario = document.getElementById("form-conta");
 
 const mensagem = document.getElementById("mensagem");
 
+/* Registra o clique de edição em cada botão de lápis. Recebe cada elemento conta-lapis da página e associa
+   seu data-campo à ação de edição, sem alterar os valores já digitados. Executada uma vez por botão ao
+   carregar este script. */
 document.querySelectorAll(".conta-lapis").forEach(function (lapis) {
+  /* Foca o campo indicado no data-campo do botão. Localiza o input pelo ID guardado no botão e chama focus
+     para posicionar a edição no campo escolhido. Executada a cada clique no lápis correspondente. */
   lapis.addEventListener("click", function () {
     const campo = document.getElementById(lapis.dataset.campo);
 
@@ -29,6 +34,9 @@ document.querySelectorAll(".conta-lapis").forEach(function (lapis) {
   });
 });
 
+/* Valida o campo Usuário e exibe uma confirmação local, sem gravar dados. Impede a navegação padrão, remove
+   os espaços externos do usuário e escolhe entre o aviso de preenchimento e Alterações salvas; a confirmação
+   é apenas visual. Executada ao enviar o formulário do perfil. */
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
 

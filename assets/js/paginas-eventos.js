@@ -19,6 +19,9 @@
  * demonstrativa; não há vínculo com inscrições da conta nem persistência das escolhas.
  */
 
+/* Identifica a página pública ou do participante e prepara seus controles. Lê data-eventos-pagina e guarda
+   as regiões de conteúdo, carregamento e nova tentativa; se o marcador não existir, encerra a execução.
+   Executada uma vez ao carregar o script com defer. */
 (() => {
   "use strict";
   const E = window.EASEventos;
@@ -31,6 +34,9 @@
   const tentar = estado.querySelector("button");
   let controleCarrossel = null;
 
+  /* Cria um elemento com classe e texto, sem interpretar HTML. Recebe a tag, a classe opcional e o texto e
+     devolve o nó; valores dos registros entram por textContent para não serem tratados como marcação. Usada
+     na montagem dinâmica das páginas de eventos. */
   function elemento(tag, classe = "", texto = "") {
     const no = document.createElement(tag);
     if (classe) no.className = classe;
@@ -39,10 +45,16 @@
     return no;
   }
 
+  /* Atualiza o texto do elemento indicado dentro da página. Recebe um seletor e o valor que será mostrado,
+     procurando apenas dentro da região da página e substituindo seu conteúdo textual. Usada ao preencher
+     títulos, descrições e mensagens. */
   function texto(seletor, valor) {
     raiz.querySelector(seletor).textContent = valor;
   }
 
+  /* Cria uma imagem com descrição e caminho resolvido ou a oculta. Recebe caminho, descrição e classe; usa
+     E.imagem para resolver a URL e aplica hidden quando o registro não informa uma imagem. Usada na montagem
+     de capas e perfis. */
   function imagem(caminho, descricao, classe) {
     const foto = elemento("img", classe);
     foto.alt = descricao || "";
@@ -51,6 +63,9 @@
     return foto;
   }
 
+  /* Preenche uma lista de rótulos e valores, tratando dados ausentes. Recebe o seletor da lista e pares de
+     título e valor; apaga as linhas anteriores e usa A confirmar para valores null ou undefined. Usada na
+     ficha de detalhes do evento. */
   function ficha(destino, campos) {
     const lista = raiz.querySelector(destino);
     lista.replaceChildren();
@@ -64,6 +79,9 @@
     }
   }
 
+  /* Monta os perfis dos palestrantes ou informa sua ausência. Recebe o seletor de destino e o evento e cria
+     uma figura para cada pessoa; inclui cargo e foto quando informados e trata listas vazias. Usada nos
+     detalhes e na seleção de atividades. */
   function palestrantes(destino, evento) {
     const lista = raiz.querySelector(destino);
     lista.replaceChildren();
@@ -88,6 +106,9 @@
       );
   }
 
+  /* Monta o carrossel e substitui seus controles anteriores. Recebe o evento e cancela os eventos e o
+     temporizador da montagem anterior; registra navegação por botões, teclado, toque e preferências de
+     movimento. Usada ao carregar os detalhes do evento. */
   function carrosselPalestrantes(evento) {
     /* Cancela os eventos e o temporizador do carrossel anterior antes de montar uma nova versão. */
     controleCarrossel?.abort();
@@ -118,18 +139,26 @@
     carrossel.removeAttribute("tabindex");
     carrossel.removeAttribute("aria-describedby");
     posicao.textContent = "";
+    /* Identifica cada perfil como slide e informa sua posição. Recebe o perfil e seu índice, atribuindo
+       papel de grupo, descrição de slide e posição em relação ao total de palestrantes. Executada ao
+       preparar a leitura acessível do carrossel. */
     perfis.forEach((perfil, numero) => {
       perfil.setAttribute("role", "group");
       perfil.setAttribute("aria-roledescription", "slide");
       perfil.setAttribute("aria-label", `${numero + 1} de ${perfis.length}`);
     });
 
+    /* Cancela o temporizador de troca de palestrantes. Usa clearTimeout com o temporizador atual e depois o
+       redefine como null, evitando que uma troca já cancelada continue sendo considerada ativa. Usada antes
+       de reagendar e ao interromper ou deixar o carrossel. */
     function parar() {
       window.clearTimeout(temporizador);
       temporizador = null;
     }
 
-    /* O temporizador só roda com a aba visível, a rotação ativa e mais de um item. */
+    /* Agenda a troca em cinco segundos se a aba estiver visível e a rotação permitida. Cancela a agenda
+       anterior e ajusta os rótulos; só cria outro timeout com mais de um perfil, sem pausa, aba visível e
+       controle ainda ativo. Usada após navegar, pausar ou retomar. */
     function agendar() {
       parar();
       rotacao.textContent = pausado ? "Retomar" : "Pausar";
@@ -140,14 +169,21 @@
       /* Evita anunciar mudanças automáticas continuamente; reativa os avisos ao pausar a rotação. */
       lista.setAttribute("aria-live", pausado || !navegavel ? "polite" : "off");
       if (!navegavel || pausado || document.hidden || signal.aborted) return;
+      /* Avança para o próximo palestrante. Chama mostrar com o índice atual mais um; a navegação circular
+         decide o perfil e agenda a próxima troca se as condições continuarem válidas. Executada quando
+         termina o intervalo de cinco segundos da rotação ativa. */
       temporizador = window.setTimeout(() => mostrar(indice + 1), intervalo);
     }
 
+    /* Calcula o índice circular, mostra o perfil e agenda a próxima troca. Recebe o número desejado, usa o
+       resto da divisão para circular e desloca a lista; também atualiza posição, acessibilidade e o
+       temporizador. Usada na abertura e nas ações de navegação. */
     function mostrar(numero) {
       /* O resto da divisão permite circular entre o primeiro e o último item nos dois sentidos. */
       indice = (numero + perfis.length) % perfis.length;
-      /* Retira da leitura assistiva e do teclado os perfis fora da tela, mantendo só o slide atual
-         acessível. */
+      /* Ajusta a leitura assistiva e o foco de cada perfil. Recebe o perfil e seu índice e compara com o
+         slide atual; os demais recebem aria-hidden e inert para sair da leitura e da navegação por teclado.
+         Executada a cada troca para manter apenas o slide atual acessível. */
       perfis.forEach((perfil, atual) => {
         perfil.setAttribute("aria-hidden", String(atual !== indice));
         perfil.inert = atual !== indice;
@@ -165,6 +201,9 @@
     carrossel.setAttribute("aria-describedby", "palestrantes-instrucoes");
     rotacao.addEventListener(
       "click",
+      /* Alterna a pausa e atualiza o agendamento. Inverte a variável pausado e chama agendar, que atualiza o
+         nome do botão e cria ou cancela a próxima troca. Executada ao clicar no botão de rotação dos
+         palestrantes. */
       () => {
         pausado = !pausado;
         agendar();
@@ -173,6 +212,9 @@
     );
     carrossel.addEventListener(
       "focusin",
+      /* Pausa a troca automática ao receber foco fora do botão de rotação. Recebe o evento de foco e ignora
+         o próprio controle de rotação; nos outros elementos, ativa a pausa para não trocar o conteúdo
+         durante a interação. Executada no evento focusin do carrossel. */
       (foco) => {
         if (foco.target === rotacao) return;
         pausado = true;
@@ -185,16 +227,27 @@
     window.addEventListener("pageshow", agendar, { signal });
     reduzirMovimento.addEventListener(
       "change",
+      /* Pausa se a preferência por menos movimento for ativada e revisa o agendamento. Consulta
+         reduzirMovimento.matches e ativa pausado quando a redução é solicitada; a mudança inversa não força
+         a retomada automática. Executada quando essa preferência muda. */
       () => {
         if (reduzirMovimento.matches) pausado = true;
         agendar();
       },
       { signal },
     );
+    /* Mostra o palestrante anterior com navegação circular. Passa indice - 1 para mostrar; se o usuário
+       estiver no primeiro perfil, o cálculo circular retorna ao último. Executada ao clicar no botão
+       anterior. */
     anterior.addEventListener("click", () => mostrar(indice - 1), { signal });
+    /* Mostra o próximo palestrante com navegação circular. Passa indice + 1 para mostrar; ao avançar do
+       último perfil, a navegação circular volta ao primeiro. Executada ao clicar no botão próximo. */
     proximo.addEventListener("click", () => mostrar(indice + 1), { signal });
     carrossel.addEventListener(
       "keydown",
+      /* Traduz setas, Home e End em posições do carrossel. Recebe a tecla, aceita ArrowLeft, ArrowRight,
+         Home e End e bloqueia sua ação padrão; outras teclas são ignoradas. Executada ao pressionar uma
+         tecla nessa região. */
       (eventoTeclado) => {
         const destinos = {
           ArrowLeft: indice - 1,
@@ -210,6 +263,9 @@
     );
     lista.addEventListener(
       "touchstart",
+      /* Interrompe a rotação e registra o início de um toque único. Recebe o toque e salva as coordenadas x
+         e y somente quando há um dedo na tela; múltiplos toques não iniciam uma navegação. Executada no
+         evento touchstart da lista de palestrantes. */
       (toque) => {
         parar();
         inicioToque =
@@ -221,6 +277,9 @@
     );
     lista.addEventListener(
       "touchend",
+      /* Confere a direção e a distância do gesto e troca o slide ou reagenda. Compara o deslocamento
+         horizontal e vertical, exigindo pelo menos 40 px e predominância horizontal; gestos menores apenas
+         retomam o agendamento. Executada no evento touchend da lista. */
       (toque) => {
         if (!inicioToque || !toque.changedTouches.length) {
           inicioToque = null;
@@ -240,6 +299,9 @@
     );
     lista.addEventListener(
       "touchcancel",
+      /* Descarta o gesto interrompido e revisa a rotação. Remove as coordenadas salvas e chama agendar,
+         evitando reaproveitar um toque que o navegador interrompeu. Executada no evento touchcancel da lista
+         de palestrantes. */
       () => {
         inicioToque = null;
         agendar();
@@ -248,18 +310,30 @@
     );
   }
 
+  /* Preenche o resumo, o ID oculto e o título da página. Recebe o evento escolhido e atualiza todos os
+     resumos, os campos ocultos de evento e o título da aba para manter a navegação coerente. Usada após
+     selecionar o evento consultado. */
   function resumo(evento) {
+    /* Atualiza cada resumo com nome, período e local. Recebe cada elemento data-evento-resumo e escreve
+       nome, período e cidade ou local, usando Local a confirmar quando necessário. Executada ao preencher os
+       elementos data-evento-resumo. */
     raiz.querySelectorAll("[data-evento-resumo]").forEach((no) => {
       no.textContent = `${evento.nome_evento} · ${E.periodo(evento.data_inicio, evento.data_termino)} · ${evento.cidade || evento.local || "Local a confirmar"}`;
     });
     raiz
       .querySelectorAll('input[type="hidden"][name="evento"]')
+      /* Define o ID do evento em cada campo oculto correspondente. Recebe cada input hidden de nome evento e
+         define seu value com o ID atual, permitindo levar o evento no envio GET. Executada ao preparar os
+         formulários de seleção. */
       .forEach((campo) => {
         campo.value = evento.id;
       });
     document.title = `${evento.nome_evento} | ${document.title.split(" | ")[0]} | EAS`;
   }
 
+  /* Preenche descrição, capa, ficha, carrossel e agenda. Recebe o evento e substitui os elementos reservados
+     no HTML, monta sua ficha e reaproveita as funções de palestrantes e agenda. Usada quando a página
+     escolhida é detalhes. */
   function detalhes(evento) {
     texto("#event-detail-name", evento.nome_evento);
     texto("#evento-descricao", evento.descricao || "Descrição a confirmar.");
@@ -303,6 +377,9 @@
     agenda(evento);
   }
 
+  /* Cria as opções de atividades e restaura os IDs recebidos na URL. Recebe o evento, cria um checkbox por
+     atividade e marca os IDs presentes nos parâmetros atividades; o envio fica bloqueado se não houver
+     opções. Usada nas páginas de inscrição e de edição da seleção. */
   function inscricao(evento) {
     const lista = raiz.querySelector("#atividades-inscricao");
     /* Lê todos os parâmetros atividades da URL e usa um conjunto para marcar as opções correspondentes. */
@@ -352,15 +429,27 @@
     palestrantes("#inscricao-palestrantes", evento);
   }
 
+  /* Cria os filtros por dia e prepara a agenda completa. Recebe o evento, ordena suas atividades, reúne as
+     datas sem repetição e cria os botões antes de mostrar a lista completa. Usada ao montar os detalhes do
+     evento. */
   function agenda(evento) {
     const atividades = E.atividades(evento);
     const dias = [
+      /* Extrai a data de cada atividade. Recebe uma atividade e devolve data_atividade; os valores repetidos
+         serão removidos pelo Set que gera os filtros de dia. Usada por map antes de obter os dias distintos
+         da agenda com Set. */
       ...new Set(atividades.map((atividade) => atividade.data_atividade)),
     ];
     const filtros = raiz.querySelector("#programacao-dias");
     filtros.replaceChildren();
+    /* Filtra e monta a agenda do dia escolhido ou de todos os dias. Recebe uma data ou texto vazio, refaz a
+       lista de atividades e ajusta os botões; uma seleção sem itens gera uma mensagem na própria agenda.
+       Usada na abertura e nos botões de data. */
     function mostrar(dia) {
       const selecionadas = atividades.filter(
+        /* Confere se a atividade pertence ao dia escolhido, aceitando todas sem filtro. Recebe uma atividade
+           e retorna true se o filtro estiver vazio ou sua data coincidir com o dia selecionado. Usada por
+           filter ao montar a agenda. */
         (atividade) => !dia || atividade.data_atividade === dia,
       );
       texto(
@@ -369,6 +458,9 @@
       );
       const lista = raiz.querySelector("#programacao-agenda");
       lista.replaceChildren();
+      /* Atualiza a aparência e o estado acessível de cada botão de dia. Recebe cada botão e compara data-dia
+         com o filtro atual; altera suas classes e aria-pressed para indicar qual opção está selecionada.
+         Executada a cada mudança do filtro da agenda. */
       filtros.querySelectorAll("button").forEach((botao) => {
         const ativo = botao.dataset.dia === dia;
         botao.className = ativo ? "btn btn-confirmacao" : "btn btn-segundario";
@@ -419,12 +511,18 @@
       );
       botao.type = "button";
       botao.dataset.dia = dia;
+      /* Mostra a agenda do dia associado ao botão. Usa a data guardada no laço que criou o botão; a opção
+         Todos os dias envia texto vazio para remover o filtro. Executada ao clicar em uma das datas ou em
+         Todos os dias. */
       botao.addEventListener("click", () => mostrar(dia));
       filtros.append(botao);
     }
     mostrar("");
   }
 
+  /* Monta os cartões e o total de todos os eventos recebidos. Recebe a lista do catálogo e gera capa, datas
+     e links com o ID em cada cartão; atualiza o total e o aviso de lista vazia sem consultar inscrições da
+     conta. Usada na lista demonstrativa Meus eventos. */
   function meusEventos(eventos) {
     const lista = raiz.querySelector("#meus-eventos-lista");
     lista.replaceChildren();
@@ -480,6 +578,9 @@
     raiz.querySelector("#meus-eventos-vazio").hidden = eventos.length > 0;
   }
 
+  /* Monta o catálogo público, o destaque e os filtros de localização. Recebe os eventos, prepara a navegação
+     do destaque e aplica o filtro salvo; só entram no catálogo os registros públicos com inscrição aberta ou
+     futura. Usada quando a página escolhida é home. */
   function home(eventos) {
     /* Cancela os eventos e o temporizador do carrossel anterior antes de montar uma nova versão. */
     controleCarrossel?.abort();
@@ -504,12 +605,17 @@
     let temporizador = null;
     let pausado = reduzirMovimento.matches;
 
+    /* Cancela o temporizador de troca do destaque. Limpa o timeout atual e zera sua referência, impedindo a
+       troca automática enquanto outro agendamento ou montagem assume o controle. Usada antes de reagendar e
+       ao interromper ou deixar o carrossel inicial. */
     function parar() {
       window.clearTimeout(temporizador);
       temporizador = null;
     }
 
-    /* O temporizador só roda com a aba visível, a rotação ativa e mais de um item. */
+    /* Reinicia o temporizador se há vários destaques, a aba está visível e a rotação ativa. Limpa o timeout
+       anterior e atualiza os rótulos de pausa; só cria uma nova troca com vários resultados, aba visível e
+       controle sem cancelamento. Usada ao revisar o carrossel. */
     function agendar() {
       parar();
       rotacao.textContent = pausado ? "Retomar" : "Pausar";
@@ -525,9 +631,15 @@
         signal.aborted
       )
         return;
+      /* Avança para o próximo destaque. Envia indice + 1 para mostrar, que calcula a próxima posição e
+         atualiza a capa, o destino e o nome acessível do destaque. Executada quando termina o intervalo de
+         cinco segundos da rotação ativa. */
       temporizador = window.setTimeout(() => mostrar(indice + 1), intervalo);
     }
 
+    /* Atualiza o destaque, seus links e controles ou oculta a área vazia. Usa encontrados[indice] para
+       atualizar capa, rótulos e posição; sem registro, remove o href, limpa o conteúdo e interrompe a troca
+       automática. Usada ao trocar o índice e após filtrar o catálogo. */
     function atualizarDestaque() {
       const evento = encontrados[indice];
       secaoDestaque.hidden = !evento;
@@ -552,6 +664,9 @@
       agendar();
     }
 
+    /* Calcula o índice circular e atualiza o destaque. Recebe o número desejado e encerra se a lista estiver
+       vazia; caso contrário, calcula uma posição circular e chama atualizarDestaque. Usada pelos botões de
+       navegação e pelo temporizador. */
     function mostrar(numero) {
       if (!encontrados.length) return;
       /* O resto da divisão permite circular entre o primeiro e o último destaque nos dois sentidos. */
@@ -560,10 +675,19 @@
     }
 
     signal.addEventListener("abort", parar, { once: true });
+    /* Mostra o destaque anterior com navegação circular. Passa indice - 1 para mostrar; ao recuar do
+       primeiro resultado, a navegação retorna ao último destaque disponível. Executada ao clicar no botão
+       anterior do catálogo inicial. */
     anteriores.addEventListener("click", () => mostrar(indice - 1), { signal });
+    /* Mostra o próximo destaque com navegação circular. Passa indice + 1 para mostrar; ao avançar do último
+       resultado, a navegação retorna ao primeiro destaque disponível. Executada ao clicar no botão próximo
+       do catálogo inicial. */
     proximos.addEventListener("click", () => mostrar(indice + 1), { signal });
     rotacao.addEventListener(
       "click",
+      /* Alterna a pausa e revisa o temporizador. Inverte pausado e chama agendar, mantendo o texto do
+         controle e o comportamento automático de acordo com a escolha do usuário. Executada ao clicar no
+         controle de rotação do destaque. */
       () => {
         pausado = !pausado;
         agendar();
@@ -572,6 +696,9 @@
     );
     carrossel.addEventListener(
       "focusin",
+      /* Pausa a rotação automática para permitir a navegação com foco. Define pausado como true e revisa o
+         agendamento, evitando que o destaque mude enquanto alguém interage com os controles pelo teclado.
+         Executada no evento focusin do carrossel inicial. */
       () => {
         pausado = true;
         agendar();
@@ -583,6 +710,9 @@
     window.addEventListener("pageshow", agendar, { signal });
     reduzirMovimento.addEventListener(
       "change",
+      /* Pausa se a preferência por menos movimento for ativada e revisa a rotação. Quando
+         reduzirMovimento.matches é true, ativa a pausa; a preferência inversa apenas revisa a agenda, sem
+         forçar a retomada. Executada quando essa preferência muda. */
       () => {
         if (reduzirMovimento.matches) pausado = true;
         agendar();
@@ -590,18 +720,29 @@
       { signal },
     );
 
+    /* Filtra por prazo e localização e refaz os cartões e o destaque. Recebe a localização ou null,
+       seleciona os eventos elegíveis, refaz os cartões e reinicia o destaque no índice zero; também atualiza
+       o aviso de lista vazia. Usada na abertura e ao receber uma nova localização. */
     function filtrar(local) {
-      /* Separa letras e acentos e remove as marcas para comparar cidades sem diferença de acentuação. */
+      /* Remove acentos, espaços externos e diferença de maiúsculas. Recebe a UF ou a cidade, converte em
+         texto e separa os acentos com normalize; devolve o resultado sem marcas, em minúsculas e sem espaços
+         externos. Usada ao comparar UFs e cidades no filtro de localização. */
       const normalizar = (valor) =>
         String(valor || "")
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
           .toLowerCase()
           .trim();
+      /* Mantém eventos com inscrições abertas ou futuras. Recebe um evento público e consulta
+         E.situacaoInscricoes; só retorna true para abertas ou futuras, retirando inscrições encerradas ou
+         indisponíveis. Usada por filter antes de aplicar a localização do catálogo. */
       const disponiveis = publicos.filter((evento) =>
         ["abertas", "futuras"].includes(E.situacaoInscricoes(evento)),
       );
       encontrados = disponiveis.filter(
+        /* Compara UF e cidade ou aceita todos sem localização. Recebe um evento e compara UF e cidade após
+           normalização; sem localização aceita todos, e sem cidade inclui o estado inteiro. Usada por filter
+           ao selecionar os eventos do catálogo. */
         (evento) =>
           !local ||
           (normalizar(evento.estado) === normalizar(local.uf) &&
@@ -668,6 +809,9 @@
     /* Recebe a localização emitida pelo cabeçalho e refaz o catálogo sem recarregar a página. */
     document.addEventListener(
       "eas:localizacao",
+      /* Aplica a localização recebida em evento.detail. Recebe o evento personalizado enviado por
+         componente.js e encaminha seu detail para filtrar, atualizando a tela sem uma nova navegação.
+         Executada no evento eas:localizacao emitido pelo cabeçalho. */
       (evento) => filtrar(evento.detail),
       {
         signal,
@@ -676,6 +820,9 @@
   }
 
   const tituloOriginal = document.title;
+  /* Aguarda o acesso, consulta os eventos e monta a página, tratando falhas. Oculta o conteúdo durante a
+     leitura, escolhe a montagem pelo tipo da página e trata falhas com nova tentativa; finally encerra o
+     estado aria-busy. Usada na abertura e no botão Tentar novamente. */
   async function iniciar() {
     await window.EASAutenticacao.pronta;
     if (document.documentElement.dataset.acesso !== "liberado") return;

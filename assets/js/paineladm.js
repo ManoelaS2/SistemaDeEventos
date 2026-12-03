@@ -17,6 +17,9 @@
  * permissões.
  */
 
+/* Busca o menu, aplica permissões e destaca a página atual. Encerra se o ponto de montagem estiver ausente;
+   busca o fragmento por HTTP, espera a autenticação e identifica o arquivo da página aberta. Executada uma
+   vez ao carregar o script, se houver painel-adm. */
 (async () => {
   const painel = document.getElementById("painel-adm");
   if (!painel) return;
@@ -25,6 +28,9 @@
   const resposta = await fetch(new URL("includes/painel-adm.html", raiz));
   if (!resposta.ok) throw new Error("Não foi possível carregar o painel.");
   painel.innerHTML = await resposta.text();
+  /* Resolve cada destino pela raiz do projeto. Recebe cada âncora, lê seu href e o resolve contra a raiz,
+     para que os atalhos funcionem mesmo a partir das páginas da pasta ADM. Executada para cada link após
+     inserir o fragmento do painel. */
   painel.querySelectorAll("a[href]").forEach((link) => {
     link.href = new URL(link.getAttribute("href"), raiz).href;
   });
@@ -35,6 +41,9 @@
 
   const pagina = location.pathname.split("/").pop();
 
+  /* Destaca o link da página atual e o mantém visível na rolagem horizontal. Compara o nome do arquivo do
+     link com a página aberta; na correspondência, aplica painel-selecionado, aria-current e o ajuste de
+     rolagem. Executada para cada item após aplicar as permissões. */
   painel.querySelectorAll("a").forEach((a) => {
     if (new URL(a.href, location.href).pathname.split("/").pop() === pagina) {
       a.classList.add("painel-selecionado");
