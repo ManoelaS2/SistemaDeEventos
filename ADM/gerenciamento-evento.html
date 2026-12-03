@@ -1,3 +1,23 @@
+<!--
+ * CONSULTA GERAL DOS EVENTOS CADASTRADOS
+ *
+ * Responsabilidades: apresentar indicadores de quantidade de eventos, vagas ofertadas,
+ * atividades e palestrantes distintos, além de uma tabela com período, local,
+ * capacidade, preço e situação.
+ *
+ * A página exige a permissão eventos, atribuída ao administrador. paginas-admin.js usa
+ * o modo gerenciamento e consulta todos os registros de assets/dados/eventos.json, sem
+ * filtrar por publicação ou por organizador autenticado.
+ *
+ * Esta tela representa uma visão geral: não seleciona um evento pelo parâmetro da URL e
+ * não oferece criação, edição ou exclusão de registros. Os totais são calculados a
+ * partir dos dados de exemplo.
+ *
+ * componente.js carrega cabeçalho e rodapé, paineladm.js monta o menu e tema.js aplica
+ * a aparência. A tela apresenta estados de carregamento, ausência de registros e falha
+ * de consulta.
+ -->
+
 <!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
@@ -8,420 +28,99 @@
  * revisão de texto.
  -->
 <html lang="pt-BR">
-  <!--
-   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <head>
-    <meta charset="UTF-8" /><!--
-     * Abertura <meta>: declara a codificação do documento.
-     *
-     * Atributos e motivos:
-     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
-     * e caracteres do documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <meta charset="UTF-8" />
 
-    <!--
-     * CONSULTA GERAL DOS EVENTOS CADASTRADOS
-     *
-     * Responsabilidades: apresentar indicadores de quantidade de eventos, vagas ofertadas,
-     * atividades e palestrantes distintos, além de uma tabela com período, local,
-     * capacidade, preço e situação.
-     *
-     * A página exige a permissão eventos, atribuída ao administrador. paginas-admin.js usa
-     * o modo gerenciamento e consulta todos os registros de assets/dados/eventos.json, sem
-     * filtrar por publicação ou por organizador autenticado.
-     *
-     * Esta tela representa uma visão geral: não seleciona um evento pelo parâmetro da URL e
-     * não oferece criação, edição ou exclusão de registros. Os totais são calculados a
-     * partir dos dados de exemplo.
-     *
-     * componente.js carrega cabeçalho e rodapé, paineladm.js monta o menu e tema.js aplica
-     * a aparência. A tela apresenta estados de carregamento, ausência de registros e falha
-     * de consulta.
-     -->
 
-    <!--
-     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
-     *
-     * Atributos e motivos:
-     * - name="viewport": identifica a configuração de viewport, responsável pela área de
-     * visualização da página.
-     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
-     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
     <title>Eventos cadastrados | EAS</title>
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="../assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões
-     * e as paletas clara e escura; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
     <link rel="stylesheet" href="../assets/css/variaveis.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="../assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
-     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
     <link rel="stylesheet" href="../assets/css/base.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="../assets/css/componentes.css": aponta para a folha que fornece cartões, botões,
-     * campos, perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
     <link rel="stylesheet" href="../assets/css/componentes.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="../assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu,
-     * localização e rodapé responsivos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
     <link rel="stylesheet" href="../assets/css/layout.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="../assets/css/admin.css": aponta para a folha que organiza o painel, seus
-     * indicadores, menu e tabelas; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- admin.css: estiliza a estrutura e os componentes do painel administrativo. -->
     <link rel="stylesheet" href="../assets/css/admin.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="../assets/css/eventos.css": aponta para a folha que apresenta fichas, resumos e
-     * estados dos dados dinâmicos de eventos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
     <link rel="stylesheet" href="../assets/css/eventos.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="../assets/css/paginas/admin-consulta.css": aponta para a folha que organiza os
-     * painéis de consulta gerados nas páginas administrativas; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- admin-consulta.css: organiza os painéis de consulta gerados nas páginas administrativas. -->
     <link rel="stylesheet" href="../assets/css/paginas/admin-consulta.css" />
 
-    <!--
-     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
-     *
-     * Atributos e motivos:
-     * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
-     * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
-     -->
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
     <script src="../assets/js/tema.js"></script>
-    <!--
-     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
-     * login.
-     *
-     * Atributos e motivos:
-     * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
-     * permissões e valida o formulário de login; o caminho é relativo a esta página.
-     -->
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
     <script src="../assets/js/autenticacao.js"></script>
-    <!--
-     * Abertura <script>: disponibiliza window.EASEventos para consulta, contexto e formatação dos
-     * registros.
-     *
-     * Atributos e motivos:
-     * - src="../assets/js/eventos.js": carrega o arquivo que disponibiliza window.EASEventos para
-     * consulta, contexto e formatação dos registros; o caminho é relativo a esta página.
-     -->
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
     <script src="../assets/js/eventos.js"></script>
-    <!--
-     * Abertura <script>: monta as consultas do painel conforme data-admin-pagina.
-     *
-     * Atributos e motivos:
-     * - src="../assets/js/paginas-admin.js": carrega o arquivo que monta as consultas do painel
-     * conforme data-admin-pagina; o caminho é relativo a esta página.
-     * - defer: adia a execução deste script externo até o HTML terminar de ser analisado, para seus
-     * seletores encontrarem os elementos.
-     -->
+    <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
     <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
-  <!--
-   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
-   *
-   * Atributos e motivos:
-   * - class="page-details page-admin page-gerenciamento-evento": "page-details" marca o contexto
-   * desta tela; não possui regra exclusiva nos CSS atuais, que são importados explicitamente;
-   * "page-admin" ativa o contexto visual do painel, incluindo destaque e foco específicos;
-   * "page-gerenciamento-evento" marca o contexto desta tela; não possui regra exclusiva nos CSS
-   * atuais, que são importados explicitamente.
-   -->
   <body class="page-details page-admin page-gerenciamento-evento">
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem do cabeçalho e o alvo observado por tema.js.
-     *
-     * Atributos e motivos:
-     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
-     -->
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
-     * distribui menu e conteúdo em duas colunas, adaptadas no celular.
-     *
-     * Atributos e motivos:
-     * - class="admin-layout": "admin-layout" distribui menu e conteúdo em duas colunas, adaptadas
-     * no celular.
-     -->
+    <!-- Distribui menu e conteúdo em duas colunas, adaptadas no celular. -->
     <div class="admin-layout">
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-       * montagem do menu compartilhado por paineladm.js.
-       *
-       * Atributos e motivos:
-       * - id="painel-adm": é o ponto de montagem do menu compartilhado por paineladm.js.
-       -->
+      <!-- É o ponto de montagem do menu compartilhado por paineladm.js. -->
       <div id="painel-adm"></div>
-      <!--
-       * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação
-       * compartilhada; identifica de forma estável a região principal da página.
-       *
-       * Atributos e motivos:
-       * - class="admin-content": "admin-content" organiza o conteúdo do painel em coluna sem
-       * exceder a largura disponível.
-       * - id="conteudo-principal": identifica de forma estável a região principal da página.
-       * - data-admin-pagina="gerenciamento": é um atributo personalizado lido por paginas-admin.js
-       * para montar os indicadores e a tabela de todos os eventos.
-       * - aria-busy="true": informa às tecnologias assistivas que a região está sendo atualizada; o
-       * controlador muda o valor após a consulta.
-       -->
+      <!-- Identifica o conteúdo principal da página. -->
       <main
         class="admin-content"
         id="conteudo-principal"
         data-admin-pagina="gerenciamento"
         aria-busy="true"
       >
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, diferencia a região de carregamento ou falha de consulta.
-         *
-         * Atributos e motivos:
-         * - class="eventos-estado": "eventos-estado" diferencia a região de carregamento ou falha
-         * de consulta.
-         * - data-admin-estado: é um marcador personalizado, sem efeito nativo de HTML; marca a
-         * região de carregamento ou falha selecionada por paginas-admin.js.
-         * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o
-         * foco; não exibe nem oculta o elemento por si só.
-         -->
+        <!-- Diferencia a região de carregamento ou falha de consulta. -->
         <div class="eventos-estado" data-admin-estado role="status">
-          <!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-           * contexto.
-           -->
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
           <p>Carregando informações…</p>
         </div>
-        <!--
-         * Abertura <noscript>: fornece uma orientação alternativa quando o JavaScript está
-         * desativado.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
-        <noscript><!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-           * contexto.
-           --><p>Ative o JavaScript para consultar as informações.</p></noscript>
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
-         * <main> para manter seus elementos reunidos.
-         *
-         * Atributos e motivos:
-         * - data-admin-conteudo: é um marcador personalizado, sem efeito nativo de HTML; marca o
-         * conteúdo que paginas-admin.js revela depois da consulta autorizada.
-         * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-         * assistiva; o controlador consulta e preenche os dados antes de revelar a região.
-         -->
+        <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
+        <noscript><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <!-- Agrupa os elementos de <main>. -->
         <div data-admin-conteudo hidden>
-          <!--
-           * Abertura <nav>: identifica uma região de links de navegação; neste contexto, organiza a
-           * trilha de navegação e diferencia a página atual.
-           *
-           * Atributos e motivos:
-           * - class="admin-breadcrumb": "admin-breadcrumb" organiza a trilha de navegação e
-           * diferencia a página atual.
-           * - aria-label="Localização no painel": fornece o nome acessível "Localização no painel",
-           * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
-           * apenas um símbolo.
-           -->
+          <!-- Organiza a trilha de navegação e diferencia a página atual. -->
           <nav class="admin-breadcrumb" aria-label="Localização no painel">
-            <!--
-             * Abertura <ol>: organiza itens como lista ordenada.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Organiza itens como lista ordenada. -->
             <ol>
-              <!--
-               * Abertura <li>: representa um item da lista que o contém.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
-              <li><!--
-           * Abertura <a>: oferece navegação por link quando possui um destino href.
-           *
-           * Atributos e motivos:
-           * - href="../index.html": direciona para o catálogo inicial de eventos; o caminho é
-           * relativo à página atual.
-           --><a href="../index.html">Eventos</a></li>
-              <!--
-               * Abertura <li>: representa um item da lista que o contém.
-               *
-               * Atributos e motivos:
-               * - aria-current="page": indica qual item representa a página atual, em vez de
-               * tratá-lo como mais um destino equivalente.
-               -->
+              <!-- Representa um item da lista que o contém. -->
+              <li><!-- Oferece navegação por link quando possui um destino href. --><a href="../index.html">Eventos</a></li>
+              <!-- Representa um item da lista que o contém. -->
               <li aria-current="page">Eventos cadastrados</li>
             </ol>
           </nav>
-          <!--
-           * Abertura <header>: introduz a página ou a região com título e informações iniciais;
-           * neste contexto, alinha o título e a descrição da consulta administrativa.
-           *
-           * Atributos e motivos:
-           * - class="admin-header": "admin-header" alinha o título e a descrição da consulta
-           * administrativa.
-           -->
+          <!-- Alinha o título e a descrição da consulta administrativa. -->
           <header class="admin-header">
-            <!--
-             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
-             * <header> para manter seus elementos reunidos.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Agrupa os elementos de <header>. -->
             <div>
-              <!--
-               * Abertura <h1>: define o título principal do conteúdo da página: "Eventos
-               * cadastrados".
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Define o título principal do conteúdo da página: "Eventos cadastrados". -->
               <h1>Eventos cadastrados</h1>
-              <!--
-               * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Organiza uma mensagem ou explicação como parágrafo. -->
               <p>Consulte os eventos, as vagas e a programação cadastrada.</p>
             </div>
           </header>
-          <!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
-           * padroniza o resumo e permite quebrar informações extensas; começa vazio para receber
-           * uma mensagem ou informação do JavaScript.
-           *
-           * Atributos e motivos:
-           * - class="evento-resumo": "evento-resumo" padroniza o resumo e permite quebrar
-           * informações extensas.
-           * - data-admin-resumo: é um marcador personalizado, sem efeito nativo de HTML; marca o
-           * parágrafo onde paginas-admin.js escreve nome, período e local do evento.
-           -->
+          <!-- Padroniza o resumo e permite quebrar informações extensas; recebe conteúdo do JavaScript. -->
           <p class="evento-resumo" data-admin-resumo></p>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o
-           * destino das fichas, tabelas e indicadores criados por paginas-admin.js.
-           *
-           * Atributos e motivos:
-           * - class="admin-consulta-paineis": "admin-consulta-paineis" distribui verticalmente as
-           * fichas e tabelas geradas pelo controlador.
-           * - id="admin-informacoes": é o destino das fichas, tabelas e indicadores criados por
-           * paginas-admin.js.
-           -->
+          <!-- É o destino das fichas, tabelas e indicadores criados por paginas-admin.js. -->
           <div class="admin-consulta-paineis" id="admin-informacoes"></div>
         </div>
       </main>
     </div>
 
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem de includes/footer.html em componente.js.
-     *
-     * Atributos e motivos:
-     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
-     -->
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
     <div id="footer-container"></div>
-    <!--
-     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
-     *
-     * Atributos e motivos:
-     * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
-     * as interações compartilhadas; o caminho é relativo a esta página.
-     -->
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
     <script src="../assets/js/componente.js"></script>
-    <!--
-     * Abertura <script>: monta o menu do painel, aplica permissões e destaca a página atual.
-     *
-     * Atributos e motivos:
-     * - src="../assets/js/paineladm.js": carrega o arquivo que monta o menu do painel, aplica
-     * permissões e destaca a página atual; o caminho é relativo a esta página.
-     -->
+    <!-- paineladm.js: monta o menu administrativo conforme as permissões. -->
     <script src="../assets/js/paineladm.js"></script>
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
-     * adiamento próprios desse formato.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
-     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
-     * evitando executá-la como alternativa nos que já suportam module.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
-     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

@@ -13,2357 +13,431 @@
  * estão na pasta includes.
  */
 
-/*
- * Seletor body:
- * Tipos de elemento envolvidos: <body>.
- * Este seletor também aparece em base.css, layout.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Define a aparência e as dimensões básicas da página. */
 body {
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: 100vh.
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   * vh representa uma porcentagem da altura de referência da área de visualização; uma declaração
-   * posterior em dvh pode oferecer o ajuste dinâmico.
-   * Esta propriedade é declarada novamente adiante no mesmo bloco: a última declaração válida
-   * prevalece. Aqui a primeira forma também serve como alternativa de compatibilidade.
-   */
   min-height: 100vh;
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: 100dvh.
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   * dvh acompanha a altura dinâmica da área visível, inclusive a variação das barras do navegador
-   * móvel.
-   */
   min-height: 100dvh;
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-   * Valor atual: column.
-   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-   * vertical e altera os eixos usados por alinhamento e distribuição.
-   */
   flex-direction: column;
 }
 
-/*
- * Seletor #footer-container:
- * ID footer-container: é o ponto de montagem de includes/footer.html em componente.js.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* É o ponto de montagem de includes/footer.html em componente.js. */
 #footer-container {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração margin-top: define o espaço externo para o lado superior.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * auto pode absorver o espaço livre acima de um item flexível, mantendo o rodapé ou as ações ao
-   * final da área disponível.
-   */
   margin-top: auto;
 }
 
-/*
- * Seletor body>.site-footer:
- * Classe site-footer: define o rodapé e permite identificar seus links no JavaScript.
- * Tipos de elemento envolvidos: <body>.
- * O combinador > exige um filho direto; inserir outro agrupamento no HTML pode fazer esse alvo
- * deixar de corresponder.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o rodapé e permite identificar seus links no JavaScript. */
 body>.site-footer {
-  /*
-   * Declaração margin-top: define o espaço externo para o lado superior.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * auto pode absorver o espaço livre acima de um item flexível, mantendo o rodapé ou as ações ao
-   * final da área disponível.
-   */
   margin-top: auto;
 }
 
-/*
- * Seletor .brand:
- * Classe brand: alinha o símbolo e o nome EAS com a tipografia da marca.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha o símbolo e o nome EAS com a tipografia da marca. */
 .brand {
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: inline-flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * inline-flex organiza os filhos como flex e mantém a caixa externa no contexto inline.
-   */
   display: inline-flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 14px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-marca).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-marca: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-marca);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 40px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 40px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 900.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 900;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1 corresponde a 100% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1;
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: none;
 }
 
-/*
- * Seletor .brand img:
- * Classe brand: alinha o símbolo e o nome EAS com a tipografia da marca.
- * Tipos de elemento envolvidos: <img>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha o símbolo e o nome EAS com a tipografia da marca. */
 .brand img {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * block gera uma caixa de bloco no fluxo.
-   */
   display: block;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 46px.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 46px;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 50px.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 50px;
-  /*
-   * Declaração object-fit: define como a imagem se ajusta à sua caixa sem alterar o arquivo
-   * original.
-   * Valor atual: contain.
-   * Se alterar esta declaração: trocar cover por contain evita cortes mas pode deixar áreas livres;
-   * cover preenche a caixa e pode cortar as bordas da imagem.
-   * Valor atual contain: preserva a imagem inteira e sua proporção, mesmo que sobre área livre na
-   * caixa.
-   */
   object-fit: contain;
 }
 
-/*
- * Seletor .site-header:
- * Classe site-header: define o cabeçalho fixo e suas cores.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o cabeçalho fixo e suas cores. */
 .site-header {
-  /*
-   * Declaração position: escolhe o esquema de posicionamento da caixa.
-   * Valor atual: fixed.
-   * Se alterar esta declaração: alterar pode mudar se o elemento participa do fluxo e qual
-   * referência orienta top, left e right; isso afeta sobreposição, menus e regiões fixas.
-   * fixed mantém o cabeçalho fixo em relação à área visível neste layout; a reserva de altura vem
-   * de spam-header.
-   */
   position: fixed;
-  /*
-   * Declaração top: define o afastamento superior de um elemento posicionado ou o limite de fixação
-   * sticky.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar um valor positivo afasta o elemento do topo; valores
-   * negativos podem sobrepor a borda e, em sticky, o valor determina a posição em que o item adere.
-   */
   top: 0;
-  /*
-   * Declaração left: define o afastamento da borda esquerda para um elemento posicionado.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar move a referência horizontal do elemento; em 50%, o ponto
-   * inicial fica no meio do contêiner e transform pode compensar metade da largura própria.
-   */
   left: 0;
-  /*
-   * Declaração z-index: define a ordem de sobreposição no contexto de empilhamento aplicável.
-   * Valor atual: 10.
-   * Se alterar esta declaração: aumentar pode colocar o elemento acima de vizinhos do mesmo
-   * contexto; não garante ultrapassar qualquer outro contexto ou a camada nativa dos modais.
-   */
   z-index: 10;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: var(--header-height).
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   * Depende de --header-height: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   height: var(--header-height);
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: linear-gradient(90deg, var(--marca-secundaria), var(--marca-primaria)).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * O degradê combina cores ao longo da direção indicada; alterar o ângulo muda a orientação e
-   * alterar as cores muda a transição visual.
-   * Depende de --marca-primaria, --marca-secundaria: alterar essas variáveis no escopo que alcança
-   * este elemento também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica
-   * que o substitua.
-   */
   background: linear-gradient(90deg, var(--marca-secundaria), var(--marca-primaria));
 }
 
-/*
- * Seletor .spam-header:
- * Classe spam-header: reserva a altura do cabeçalho fixo para o conteúdo não ficar sob ele.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Reserva a altura do cabeçalho fixo para o conteúdo não ficar sob ele. */
 .spam-header {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * block gera uma caixa de bloco no fluxo.
-   */
   display: block;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: var(--header-height).
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   * Depende de --header-height: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   height: var(--header-height);
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
 }
 
-/*
- * Seletor .header-inner:
- * Classe header-inner: alinha marca, navegação e botão do menu dentro do cabeçalho.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha marca, navegação e botão do menu dentro do cabeçalho. */
 .header-inner {
-  /*
-   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-   * faixas da grade.
-   * Valor atual: space-between.
-   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
-   * espaço disponível; no flex a direção depende de flex-direction.
-   */
   justify-content: space-between;
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 32px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 32px;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: var(--container).
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   * Depende de --container: alterar essas variáveis no escopo que alcança este elemento também muda
-   * o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   max-width: var(--container);
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 100%;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0 31px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 0 31px;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin: 0 auto;
 }
 
-/*
- * Seletor .main-nav:
- * Classe main-nav: define a navegação principal e a versão recolhível no celular.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define a navegação principal e a versão recolhível no celular. */
 .main-nav {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 0;
-  /*
-   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
-   * Valor atual: nowrap.
-   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
-   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
-   */
   white-space: nowrap;
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-corpo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-corpo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-corpo);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 18px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 18px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
 }
 
-/*
- * Seletor .main-nav a:
- * Classe main-nav: define a navegação principal e a versão recolhível no celular.
- * Tipos de elemento envolvidos: <a>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- * Seletor .main-nav .nav-location:
- * Classe main-nav: define a navegação principal e a versão recolhível no celular.
- * Classe nav-location: apresenta o seletor de localização junto dos links de navegação.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o seletor de localização junto dos links de navegação. */
 .main-nav a,
 .main-nav .nav-location {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: inline-flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * inline-flex organiza os filhos como flex e mantém a caixa externa no contexto inline.
-   */
   display: inline-flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-   * faixas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
-   * espaço disponível; no flex a direção depende de flex-direction.
-   */
   justify-content: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 9px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 9px;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 48px.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 48px;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0 18px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 0 18px;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: 0;
-  /*
-   * Declaração border-right: configura a borda direita usada na separação dos itens.
-   * Valor atual: 1px solid var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a divisória lateral e o espaço que ela ocupa entre os
-   * controles.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   border-right: 1px solid var(--texto-fundo-escuro);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   */
   background: none;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Declaração font: configura em conjunto os componentes tipográficos por meio de uma forma
-   * abreviada.
-   * Valor atual: inherit.
-   * Se alterar esta declaração: alterar pode mudar família, tamanho, peso e entrelinha dos
-   * controles; inherit mantém esses componentes coerentes com o elemento pai.
-   */
   font: inherit;
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: none;
-  /*
-   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
-   * Valor atual: nowrap.
-   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
-   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
-   */
   white-space: nowrap;
 }
 
-/*
- * Seletor .main-nav ion-icon:
- * Classe main-nav: define a navegação principal e a versão recolhível no celular.
- * Tipos de elemento envolvidos: <ion-icon>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define a navegação principal e a versão recolhível no celular. */
 .main-nav ion-icon {
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 22px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 22px;
 }
 
-/*
- * Seletor .nav-location ion-icon:first-child:
- * Classe nav-location: apresenta o seletor de localização junto dos links de navegação.
- * Tipos de elemento envolvidos: <ion-icon>.
- * A condição first-child limita o ajuste ao primeiro elemento entre os irmãos.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o seletor de localização junto dos links de navegação. */
 .nav-location ion-icon:first-child {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 26px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 26px;
 }
 
-/*
- * Seletor .nav-location span:
- * Classe nav-location: apresenta o seletor de localização junto dos links de navegação.
- * Tipos de elemento envolvidos: <span>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o seletor de localização junto dos links de navegação. */
 .nav-location span {
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 200px.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 200px;
-  /*
-   * Declaração overflow: define o tratamento do conteúdo que excede a caixa nos dois eixos.
-   * Valor atual: hidden.
-   * Se alterar esta declaração: alterar pode recortar conteúdo, permitir sua saída ou criar
-   * rolagem; no body com modal aberto controla a rolagem da página.
-   */
   overflow: hidden;
-  /*
-   * Declaração text-overflow: define o sinal visual para texto cortado na borda da linha.
-   * Valor atual: ellipsis.
-   * Se alterar esta declaração: trocar ellipsis por clip remove as reticências; o efeito depende
-   * também de largura limitada, excesso recortado e configuração de quebra de linha.
-   */
   text-overflow: ellipsis;
 }
 
-/*
- * Seletor .location-modal:
- * Classe location-modal: limita a altura do diálogo de localização e permite rolagem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Limita a altura do diálogo de localização e permite rolagem. */
 .location-modal {
-  /*
-   * Declaração max-height: impõe um limite superior de altura.
-   * Valor atual: calc(100dvh - 32px).
-   * Se alterar esta declaração: reduzir pode exigir rolagem ou recorte conforme overflow; aumentar
-   * permite que a região ocupe mais altura da tela.
-   * calc(...) calcula a medida combinando os termos da expressão; mudar um termo ou uma variável
-   * referenciada altera o resultado final.
-   * dvh acompanha a altura dinâmica da área visível, inclusive a variação das barras do navegador
-   * móvel.
-   */
   max-height: calc(100dvh - 32px);
-  /*
-   * Declaração overflow-y: define o tratamento de excesso vertical de conteúdo.
-   * Valor atual: auto.
-   * Se alterar esta declaração: alterar muda a possibilidade de rolar diálogos altos ou o recorte
-   * do que excede sua altura máxima.
-   */
   overflow-y: auto;
 }
 
-/*
- * Seletor .location-form:
- * Classe location-form: organiza verticalmente os campos de localização.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza verticalmente os campos de localização. */
 .location-form {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-   * Valor atual: column.
-   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-   * vertical e altera os eixos usados por alinhamento e distribuição.
-   */
   flex-direction: column;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 12px;
 }
 
-/*
- * Seletor .location-form label:
- * Classe location-form: organiza verticalmente os campos de localização.
- * Tipos de elemento envolvidos: <label>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza verticalmente os campos de localização. */
 .location-form label {
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 600.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 600;
 }
 
-/*
- * Seletor .location-form select:
- * Classe location-form: organiza verticalmente os campos de localização.
- * Tipos de elemento envolvidos: <select>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza verticalmente os campos de localização. */
 .location-form select {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: var(--campo-altura).
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   * Depende de --campo-altura: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   min-height: var(--campo-altura);
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 10px 12px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 10px 12px;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border: 1px solid var(--borda-padrao);
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: var(--radius-button).
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   * Depende de --radius-button: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-radius: var(--radius-button);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-campo).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-campo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-campo);
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
 }
 
-/*
- * Seletor #location-status:
- * ID location-status: recebe o estado da consulta e fornece uma descrição acessível dos municípios.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Recebe o estado da consulta e fornece uma descrição acessível dos municípios. */
 #location-status {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
 }
 
-/*
- * Seletor #location-retry:
- * ID location-retry: permite repetir uma consulta de localidades que falhou.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Permite repetir uma consulta de localidades que falhou. */
 #location-retry {
-  /*
-   * Declaração align-self: especializa o alinhamento deste item, em vez de usar o align-items do
-   * contêiner.
-   * Valor atual: flex-start.
-   * Se alterar esta declaração: alterar reposiciona este item no eixo de alinhamento, sem aplicar a
-   * mesma mudança aos seus irmãos.
-   */
   align-self: flex-start;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   padding: 0;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: 0;
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   */
   background: none;
-  /*
-   * Declaração font: configura em conjunto os componentes tipográficos por meio de uma forma
-   * abreviada.
-   * Valor atual: inherit.
-   * Se alterar esta declaração: alterar pode mudar família, tamanho, peso e entrelinha dos
-   * controles; inherit mantém esses componentes coerentes com o elemento pai.
-   */
   font: inherit;
 }
 
-/*
- * Seletor .location-actions:
- * Classe location-actions: organiza as ações de seleção e limpeza da localização.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza as ações de seleção e limpeza da localização. */
 .location-actions {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-wrap: define se os itens flexíveis podem passar para novas linhas.
-   * Valor atual: wrap.
-   * Se alterar esta declaração: alterar entre wrap e nowrap muda a quebra dos controles e pode
-   * aumentar a altura do grupo ou provocar excesso horizontal.
-   */
   flex-wrap: wrap;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 12px;
-  /*
-   * Declaração margin-top: define o espaço externo para o lado superior.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-top: 12px;
 }
 
-/*
- * Seletor .location-actions button:
- * Classe location-actions: organiza as ações de seleção e limpeza da localização.
- * Tipos de elemento envolvidos: <button>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza as ações de seleção e limpeza da localização. */
 .location-actions button {
-  /*
-   * Declaração flex: define em conjunto crescimento, encolhimento e tamanho-base do item flexível.
-   * Valor atual: 1 1 180px.
-   * Se alterar esta declaração: alterar os fatores ou a base redistribui o espaço entre os itens e
-   * pode mudar suas dimensões ou a necessidade de quebra de linha.
-   * Cada ação pode crescer e encolher a partir de uma base de 180px, permitindo dividir espaço ou
-   * passar para outra linha.
-   */
   flex: 1 1 180px;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: auto;
 }
 
-/*
- * Seletor .theme-button:
- * Classe theme-button: apresenta o controle de tema e permite selecioná-lo em tema.js.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o controle de tema e permite selecioná-lo em tema.js. */
 .theme-button {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: inline-flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * inline-flex organiza os filhos como flex e mantém a caixa externa no contexto inline.
-   */
   display: inline-flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-   * faixas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
-   * espaço disponível; no flex a direção depende de flex-direction.
-   */
   justify-content: center;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0 16px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 0 16px;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: 0;
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   */
   background: none;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
 }
 
-/*
- * Seletor .theme-button ion-icon:
- * Classe theme-button: apresenta o controle de tema e permite selecioná-lo em tema.js.
- * Tipos de elemento envolvidos: <ion-icon>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o controle de tema e permite selecioná-lo em tema.js. */
 .theme-button ion-icon {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 36px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 36px;
 }
 
-/*
- * Seletor .menu-toggle:
- * Classe menu-toggle: apresenta o botão que abre e fecha a navegação móvel.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o botão que abre e fecha a navegação móvel. */
 .menu-toggle {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: inline-flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * inline-flex organiza os filhos como flex e mantém a caixa externa no contexto inline.
-   */
   display: inline-flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-   * faixas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
-   * espaço disponível; no flex a direção depende de flex-direction.
-   */
   justify-content: center;
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   padding: 0;
-  /*
-   * Declaração margin-left: define o espaço externo para o lado esquerdo.
-   * Valor atual: 3px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-left: 3px;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: 0;
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   */
   background: none;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
 }
 
-/*
- * Seletor .menu-toggle ion-icon:
- * Classe menu-toggle: apresenta o botão que abre e fecha a navegação móvel.
- * Tipos de elemento envolvidos: <ion-icon>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o botão que abre e fecha a navegação móvel. */
 .menu-toggle ion-icon {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 43px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 43px;
 }
 
-/*
- * Seletor .site-footer:
- * Classe site-footer: define o rodapé e permite identificar seus links no JavaScript.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o rodapé e permite identificar seus links no JavaScript. */
 .site-footer {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: var(--footer-height).
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   * Depende de --footer-height: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   min-height: var(--footer-height);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: linear-gradient(105deg, var(--marca-secundaria), var(--marca-primaria)).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * O degradê combina cores ao longo da direção indicada; alterar o ângulo muda a orientação e
-   * alterar as cores muda a transição visual.
-   * Depende de --marca-primaria, --marca-secundaria: alterar essas variáveis no escopo que alcança
-   * este elemento também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica
-   * que o substitua.
-   */
   background: linear-gradient(105deg, var(--marca-secundaria), var(--marca-primaria));
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
 }
 
-/*
- * Seletor .footer-inner:
- * Classe footer-inner: alinha marca, navegação e identificação no rodapé.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha marca, navegação e identificação no rodapé. */
 .footer-inner {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 70px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 70px;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: var(--container).
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   * Depende de --container: alterar essas variáveis no escopo que alcança este elemento também muda
-   * o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   max-width: var(--container);
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: var(--footer-height).
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   * Depende de --footer-height: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   min-height: var(--footer-height);
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 24px 38px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 24px 38px;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin: 0 auto;
 }
 
-/*
- * Seletor .site-footer .brand-footer:
- * Classe site-footer: define o rodapé e permite identificar seus links no JavaScript.
- * Classe brand-footer: adapta o tamanho da marca ao rodapé.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Adapta o tamanho da marca ao rodapé. */
 .site-footer .brand-footer {
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 18px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 18px;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 64px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 64px;
 }
 
-/*
- * Seletor .site-footer .brand-footer img:
- * Classe site-footer: define o rodapé e permite identificar seus links no JavaScript.
- * Classe brand-footer: adapta o tamanho da marca ao rodapé.
- * Tipos de elemento envolvidos: <img>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Adapta o tamanho da marca ao rodapé. */
 .site-footer .brand-footer img {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 76px.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 76px;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 83px.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 83px;
 }
 
-/*
- * Seletor .footer-nav:
- * Classe footer-nav: organiza os links institucionais e permite selecionar seus cliques.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza os links institucionais e permite selecionar seus cliques. */
 .footer-nav {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração flex-wrap: define se os itens flexíveis podem passar para novas linhas.
-   * Valor atual: wrap.
-   * Se alterar esta declaração: alterar entre wrap e nowrap muda a quebra dos controles e pode
-   * aumentar a altura do grupo ou provocar excesso horizontal.
-   */
   flex-wrap: wrap;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: clamp(22px, 4vw, 72px).
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   * clamp(mínimo, preferido, máximo) permite variação fluida dentro dos dois limites, sem fixar um
-   * único tamanho para todas as telas.
-   * vw varia com a largura da área de visualização, produzindo uma medida proporcional à tela.
-   */
   gap: clamp(22px, 4vw, 72px);
 }
 
-/*
- * Seletor .footer-nav a:
- * Classe footer-nav: organiza os links institucionais e permite selecionar seus cliques.
- * Tipos de elemento envolvidos: <a>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza os links institucionais e permite selecionar seus cliques. */
 .footer-nav a {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-marca).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-marca: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-marca);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 30px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 30px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 900.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 900;
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: none;
 }
 
-/*
- * Seletor .footer-inner small:
- * Classe footer-inner: alinha marca, navegação e identificação no rodapé.
- * Tipos de elemento envolvidos: <small>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha marca, navegação e identificação no rodapé. */
 .footer-inner small {
-  /*
-   * Declaração margin-left: define o espaço externo para o lado esquerdo.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * auto absorve o espaço horizontal livre à esquerda no layout flexível, empurrando este item para
-   * a direita.
-   */
   margin-left: auto;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-fundo-escuro).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-fundo-escuro: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-fundo-escuro);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-marca).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-marca: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-marca);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 18px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 18px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 900.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 900;
-  /*
-   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
-   * Valor atual: nowrap.
-   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
-   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
-   */
   white-space: nowrap;
 }
 
-/*
- * Seletor h5:
- * Tipos de elemento envolvidos: <h5>.
- * Este seletor também aparece em base.css, layout.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor p:
- * Tipos de elemento envolvidos: <p>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor ul:
- * Tipos de elemento envolvidos: <ul>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Estiliza os elementos <h5>. */
 h5,
 p,
 ul {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
 }
 
-/*
- * Condição @media (max-width: 1200px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 1200 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 1200 px. */
 @media (max-width: 1200px) {
-  /*
-   * Seletor .header-inner:
-   * Classe header-inner: alinha marca, navegação e botão do menu dentro do cabeçalho.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 1200px). A especialização só participa da
-   * apresentação quando essas condições são aplicáveis.
-   */
+  /* Alinha marca, navegação e botão do menu dentro do cabeçalho. */
   .header-inner {
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 20px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 20px;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 0 18px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para
-     * esquerda/direita.
-     */
     padding: 0 18px;
   }
 
-  /*
-   * Seletor .main-nav:
-   * Classe main-nav: define a navegação principal e a versão recolhível no celular.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 1200px). A especialização só participa da
-   * apresentação quando essas condições são aplicáveis.
-   */
+  /* Define a navegação principal e a versão recolhível no celular. */
   .main-nav {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 13px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 13px;
   }
 
-  /*
-   * Seletor .main-nav a:
-   * Classe main-nav: define a navegação principal e a versão recolhível no celular.
-   * Tipos de elemento envolvidos: <a>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Seletor .main-nav .nav-location:
-   * Classe main-nav: define a navegação principal e a versão recolhível no celular.
-   * Classe nav-location: apresenta o seletor de localização junto dos links de navegação.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 1200px). A especialização só participa da
-   * apresentação quando essas condições são aplicáveis.
-   */
+  /* Apresenta o seletor de localização junto dos links de navegação. */
   .main-nav a,
   .main-nav .nav-location {
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 0 10px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para
-     * esquerda/direita.
-     */
     padding: 0 10px;
   }
 
-  /*
-   * Seletor .footer-inner:
-   * Classe footer-inner: alinha marca, navegação e identificação no rodapé.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 1200px). A especialização só participa da
-   * apresentação quando essas condições são aplicáveis.
-   */
+  /* Alinha marca, navegação e identificação no rodapé. */
   .footer-inner {
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 32px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 32px;
   }
 
-  /*
-   * Seletor .footer-nav a:
-   * Classe footer-nav: organiza os links institucionais e permite selecionar seus cliques.
-   * Tipos de elemento envolvidos: <a>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 1200px). A especialização só participa da
-   * apresentação quando essas condições são aplicáveis.
-   */
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
   .footer-nav a {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 22px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 22px;
   }
 
-  /*
-   * Seletor .site-footer .brand-footer:
-   * Classe site-footer: define o rodapé e permite identificar seus links no JavaScript.
-   * Classe brand-footer: adapta o tamanho da marca ao rodapé.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 1200px). A especialização só participa da
-   * apresentação quando essas condições são aplicáveis.
-   */
+  /* Adapta o tamanho da marca ao rodapé. */
   .site-footer .brand-footer {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 48px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 48px;
   }
 }
 
-/*
- * Condição @media (max-width: 850px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 850 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 850 px. */
 @media (max-width: 850px) {
-  /*
-   * Seletor .header-inner:
-   * Classe header-inner: alinha marca, navegação e botão do menu dentro do cabeçalho.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha marca, navegação e botão do menu dentro do cabeçalho. */
   .header-inner {
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 15px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 15px;
   }
 
-  /*
-   * Seletor .site-header .brand:
-   * Classe site-header: define o cabeçalho fixo e suas cores.
-   * Classe brand: alinha o símbolo e o nome EAS com a tipografia da marca.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha o símbolo e o nome EAS com a tipografia da marca. */
   .site-header .brand {
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 9px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 9px;
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 30px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 30px;
   }
 
-  /*
-   * Seletor .site-header .brand img:
-   * Classe site-header: define o cabeçalho fixo e suas cores.
-   * Classe brand: alinha o símbolo e o nome EAS com a tipografia da marca.
-   * Tipos de elemento envolvidos: <img>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha o símbolo e o nome EAS com a tipografia da marca. */
   .site-header .brand img {
-    /*
-     * Declaração width: define a largura da caixa.
-     * Valor atual: 38px.
-     * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-     * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-     */
     width: 38px;
-    /*
-     * Declaração height: define a altura da caixa.
-     * Valor atual: 42px.
-     * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-     * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-     */
     height: 42px;
   }
 
-  /*
-   * Seletor .main-nav:
-   * Classe main-nav: define a navegação principal e a versão recolhível no celular.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Define a navegação principal e a versão recolhível no celular. */
   .main-nav {
-    /*
-     * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-     * Valor atual: none.
-     * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none
-     * remove a caixa da apresentação e block ou flex podem voltar a exibi-la.
-     * none não gera a caixa e a retira da apresentação e da navegação assistiva.
-     */
     display: none;
-    /*
-     * Declaração position: escolhe o esquema de posicionamento da caixa.
-     * Valor atual: absolute.
-     * Se alterar esta declaração: alterar pode mudar se o elemento participa do fluxo e qual
-     * referência orienta top, left e right; isso afeta sobreposição, menus e regiões fixas.
-     * absolute retira a caixa do fluxo e a posiciona a partir do ancestral que fornece a referência
-     * apropriada.
-     */
     position: absolute;
-    /*
-     * Declaração top: define o afastamento superior de um elemento posicionado ou o limite de
-     * fixação sticky.
-     * Valor atual: var(--header-height).
-     * Se alterar esta declaração: aumentar um valor positivo afasta o elemento do topo; valores
-     * negativos podem sobrepor a borda e, em sticky, o valor determina a posição em que o item
-     * adere.
-     * Depende de --header-height: alterar essas variáveis no escopo que alcança este elemento
-     * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-     * substitua.
-     */
     top: var(--header-height);
-    /*
-     * Declaração right: define o afastamento da borda direita para um elemento posicionado.
-     * Valor atual: 0.
-     * Se alterar esta declaração: alterar muda a distância ao lado direito da referência e pode
-     * reposicionar o menu ou o controle sobreposto.
-     */
     right: 0;
-    /*
-     * Declaração z-index: define a ordem de sobreposição no contexto de empilhamento aplicável.
-     * Valor atual: 11.
-     * Se alterar esta declaração: aumentar pode colocar o elemento acima de vizinhos do mesmo
-     * contexto; não garante ultrapassar qualquer outro contexto ou a camada nativa dos modais.
-     */
     z-index: 11;
-    /*
-     * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-     * Valor atual: column.
-     * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-     * vertical e altera os eixos usados por alinhamento e distribuição.
-     */
     flex-direction: column;
-    /*
-     * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-     * das áreas da grade.
-     * Valor atual: stretch.
-     * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-     * flex-direction ou da organização da grade.
-     */
     align-items: stretch;
-    /*
-     * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-     * Valor atual: 100%.
-     * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço;
-     * reduzir contém o bloco, seus textos e suas imagens em uma largura menor.
-     */
     max-width: 100%;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 14px 12px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para
-     * esquerda/direita.
-     */
     padding: 14px 12px;
-    /*
-     * Declaração border-radius: arredonda os cantos da caixa.
-     * Valor atual: 0 0 0 14px.
-     * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um
-     * valor percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-     * Os raios seguem canto superior esquerdo, superior direito, inferior direito e inferior
-     * esquerdo; somente o último canto recebe 14px.
-     */
     border-radius: 0 0 0 14px;
-    /*
-     * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-     * Valor atual: var(--marca-hover).
-     * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-     * também redefine componentes de fundo não especificados.
-     * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
-     * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-     */
     background: var(--marca-hover);
-    /*
-     * Declaração box-shadow: desenha a sombra visual do elemento sem reservar espaço no fluxo.
-     * Valor atual: var(--sombra-card).
-     * Se alterar esta declaração: alterar deslocamentos move a sombra, desfoque muda sua suavidade
-     * e cor ou transparência muda a intensidade; none remove a sombra.
-     * Depende de --sombra-card: alterar essas variáveis no escopo que alcança este elemento também
-     * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-     */
     box-shadow: var(--sombra-card);
   }
 
-  /*
-   * Seletor .main-nav.open:
-   * Classe main-nav: define a navegação principal e a versão recolhível no celular.
-   * Classe open: marca o menu móvel aberto por componente.js.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Marca o menu móvel aberto por componente.js. */
   .main-nav.open {
-    /*
-     * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-     * Valor atual: flex.
-     * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none
-     * remove a caixa da apresentação e block ou flex podem voltar a exibi-la.
-     * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-     * demais declarações.
-     */
     display: flex;
   }
 
-  /*
-   * Seletor .main-nav a:
-   * Classe main-nav: define a navegação principal e a versão recolhível no celular.
-   * Tipos de elemento envolvidos: <a>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Seletor .main-nav .nav-location:
-   * Classe main-nav: define a navegação principal e a versão recolhível no celular.
-   * Classe nav-location: apresenta o seletor de localização junto dos links de navegação.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Apresenta o seletor de localização junto dos links de navegação. */
   .main-nav a,
   .main-nav .nav-location {
-    /*
-     * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-     * faixas da grade.
-     * Valor atual: flex-start.
-     * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando
-     * existe espaço disponível; no flex a direção depende de flex-direction.
-     */
     justify-content: flex-start;
-    /*
-     * Declaração border: configura espessura, estilo e cor das quatro bordas.
-     * Valor atual: 0.
-     * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-     * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-     */
     border: 0;
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 16px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 16px;
   }
 
-  /*
-   * Seletor .theme-button:
-   * Classe theme-button: apresenta o controle de tema e permite selecioná-lo em tema.js.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Apresenta o controle de tema e permite selecioná-lo em tema.js. */
   .theme-button {
-    /*
-     * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-     * faixas da grade.
-     * Valor atual: flex-start.
-     * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando
-     * existe espaço disponível; no flex a direção depende de flex-direction.
-     */
     justify-content: flex-start;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 8px 10px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para
-     * esquerda/direita.
-     */
     padding: 8px 10px;
   }
 
-  /*
-   * Seletor .menu-toggle:
-   * Classe menu-toggle: apresenta o botão que abre e fecha a navegação móvel.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Apresenta o botão que abre e fecha a navegação móvel. */
   .menu-toggle {
-    /*
-     * Declaração margin-left: define o espaço externo para o lado esquerdo.
-     * Valor atual: auto.
-     * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-     * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-     * layout.
-     * auto absorve o espaço horizontal livre à esquerda no layout flexível, empurrando este item
-     * para a direita.
-     */
     margin-left: auto;
   }
 
-  /*
-   * Seletor .menu-toggle ion-icon:
-   * Classe menu-toggle: apresenta o botão que abre e fecha a navegação móvel.
-   * Tipos de elemento envolvidos: <ion-icon>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Apresenta o botão que abre e fecha a navegação móvel. */
   .menu-toggle ion-icon {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 35px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 35px;
   }
 
-  /*
-   * Seletor .footer-inner:
-   * Classe footer-inner: alinha marca, navegação e identificação no rodapé.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha marca, navegação e identificação no rodapé. */
   .footer-inner {
-    /*
-     * Declaração flex-wrap: define se os itens flexíveis podem passar para novas linhas.
-     * Valor atual: wrap.
-     * Se alterar esta declaração: alterar entre wrap e nowrap muda a quebra dos controles e pode
-     * aumentar a altura do grupo ou provocar excesso horizontal.
-     */
     flex-wrap: wrap;
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 20px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 20px;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 25px 20px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para
-     * esquerda/direita.
-     */
     padding: 25px 20px;
   }
 
-  /*
-   * Seletor .site-footer .brand-footer:
-   * Classe site-footer: define o rodapé e permite identificar seus links no JavaScript.
-   * Classe brand-footer: adapta o tamanho da marca ao rodapé.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Adapta o tamanho da marca ao rodapé. */
   .site-footer .brand-footer {
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 9px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 9px;
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 35px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 35px;
   }
 
-  /*
-   * Seletor .site-footer .brand-footer img:
-   * Classe site-footer: define o rodapé e permite identificar seus links no JavaScript.
-   * Classe brand-footer: adapta o tamanho da marca ao rodapé.
-   * Tipos de elemento envolvidos: <img>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Adapta o tamanho da marca ao rodapé. */
   .site-footer .brand-footer img {
-    /*
-     * Declaração width: define a largura da caixa.
-     * Valor atual: 45px.
-     * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-     * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-     */
     width: 45px;
-    /*
-     * Declaração height: define a altura da caixa.
-     * Valor atual: 50px.
-     * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-     * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-     */
     height: 50px;
   }
 
-  /*
-   * Seletor .footer-nav:
-   * Classe footer-nav: organiza os links institucionais e permite selecionar seus cliques.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
   .footer-nav {
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 20px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 20px;
   }
 
-  /*
-   * Seletor .footer-nav a:
-   * Classe footer-nav: organiza os links institucionais e permite selecionar seus cliques.
-   * Tipos de elemento envolvidos: <a>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
   .footer-nav a {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 17px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 17px;
   }
 
-  /*
-   * Seletor .footer-inner small:
-   * Classe footer-inner: alinha marca, navegação e identificação no rodapé.
-   * Tipos de elemento envolvidos: <small>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha marca, navegação e identificação no rodapé. */
   .footer-inner small {
-    /*
-     * Declaração margin-left: define o espaço externo para o lado esquerdo.
-     * Valor atual: 0.
-     * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-     * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-     * layout.
-     */
     margin-left: 0;
   }
 }
 
-/*
- * Condição @media (max-width: 480px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 480 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 480 px. */
 @media (max-width: 480px) {
-  /*
-   * Seletor .menu-toggle:
-   * Classe menu-toggle: apresenta o botão que abre e fecha a navegação móvel.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Apresenta o botão que abre e fecha a navegação móvel. */
   .menu-toggle {
-    /*
-     * Declaração margin-left: define o espaço externo para o lado esquerdo.
-     * Valor atual: auto.
-     * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-     * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-     * layout.
-     * auto absorve o espaço horizontal livre à esquerda no layout flexível, empurrando este item
-     * para a direita.
-     */
     margin-left: auto;
   }
 
-  /*
-   * Seletor .footer-nav:
-   * Classe footer-nav: organiza os links institucionais e permite selecionar seus cliques.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza os links institucionais e permite selecionar seus cliques. */
   .footer-nav {
-    /*
-     * Declaração width: define a largura da caixa.
-     * Valor atual: 100%.
-     * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-     * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-     */
     width: 100%;
   }
 }

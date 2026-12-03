@@ -13,503 +13,104 @@
  * apresentação, e a decisão de permissão pertence ao JavaScript.
  */
 
-/*
- * Seletor [hidden]:
- * Seleciona elementos com o atributo hidden, usado nos HTMLs e alterado pelos scripts para
- * controlar visibilidade.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Oculta os elementos marcados com hidden. */
 [hidden] {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * none não gera a caixa e a retira da apresentação e da navegação assistiva.
-   * !important dá prioridade sobre declarações normais da mesma origem; removê-lo pode permitir que
-   * outra regra de display exponha um elemento marcado como hidden.
-   */
   display: none !important;
 }
 
-/*
- * Seletor html[data-acesso="verificando"] body:
- * Seleciona o corpo apenas enquanto autenticacao.js marca a verificação de acesso no html, evitando
- * apresentar a página restrita antes da decisão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Oculta a página durante a verificação de acesso. */
 html[data-acesso="verificando"] body {
-  /*
-   * Declaração visibility: define se a caixa é visível sem removê-la do espaço de layout.
-   * Valor atual: hidden.
-   * Se alterar esta declaração: trocar hidden por visible apresenta o conteúdo antes oculto; neste
-   * seletor de acesso, deve acompanhar o estado de verificação controlado pelo JavaScript.
-   */
   visibility: hidden;
 }
 
-/*
- * Seletor .acesso-mensagem:
- * Classe acesso-mensagem: apresenta o aviso de acesso negado com borda e espaçamento.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o aviso de acesso negado com borda e espaçamento. */
 .acesso-mensagem {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 16px auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin: 16px auto;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 12px 18px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 12px 18px;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: min(1120px, calc(100% - 36px)).
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   * min(...) escolhe o menor dos limites, impedindo que a dimensão desejada ultrapasse a restrição
-   * indicada.
-   * calc(...) calcula a medida combinando os termos da expressão; mudar um termo ou uma variável
-   * referenciada altera o resultado final.
-   */
   width: min(1120px, calc(100% - 36px));
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-pagina).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-pagina: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-pagina);
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 1px solid currentColor.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   * currentColor reutiliza a cor computada de color neste elemento; mudar essa cor também muda este
-   * recurso.
-   */
   border: 1px solid currentColor;
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: 8px.
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   */
   border-radius: 8px;
 }
 
-/*
- * Seletor *:
- * Alcança todos os elementos, padronizando seu cálculo de dimensões.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor *::before:
- * Alcança os pseudo-elementos before de todos os elementos, padronizando seu cálculo de dimensões.
- * before cria uma caixa de apresentação antes do conteúdo; sua geração depende de content.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor *::after:
- * Alcança os pseudo-elementos after de todos os elementos, padronizando seu cálculo de dimensões.
- * after cria uma caixa de apresentação após o conteúdo; sua geração depende de content.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Padroniza o cálculo de dimensões dos elementos e pseudo-elementos. */
 *,
 *::before,
 *::after {
-  /*
-   * Declaração box-sizing: define como bordas e preenchimento entram no cálculo de largura e
-   * altura.
-   * Valor atual: border-box.
-   * Se alterar esta declaração: trocar border-box por content-box faz padding e bordas se somarem
-   * às dimensões declaradas, podendo alargar campos e cartões além da medida prevista.
-   * border-box inclui padding e bordas nas dimensões declaradas, evitando que esses acréscimos
-   * alarguem a caixa além do previsto.
-   */
   box-sizing: border-box;
 }
 
-/*
- * Seletor html:
- * Tipos de elemento envolvidos: <html>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Suaviza a rolagem ao navegar entre seções da página. */
 html {
-  /*
-   * Declaração scroll-behavior: define a animação de rolagem por âncoras ou comandos que usam o
-   * comportamento da área.
-   * Valor atual: smooth.
-   * Se alterar esta declaração: trocar smooth por auto torna o deslocamento imediato; isso não muda
-   * o destino da âncora nem o conteúdo do documento.
-   */
   scroll-behavior: smooth;
 }
 
-/*
- * Seletor body:
- * Tipos de elemento envolvidos: <body>.
- * Este seletor também aparece em base.css, layout.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Define a aparência e as dimensões básicas da página. */
 body {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-pagina).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-pagina: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-pagina);
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-corpo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-corpo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-corpo);
 }
 
-/*
- * Seletor h1:
- * Tipos de elemento envolvidos: <h1>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor h2:
- * Tipos de elemento envolvidos: <h2>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor h3:
- * Tipos de elemento envolvidos: <h3>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor h4:
- * Tipos de elemento envolvidos: <h4>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor h5:
- * Tipos de elemento envolvidos: <h5>.
- * Este seletor também aparece em base.css, layout.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor h6:
- * Tipos de elemento envolvidos: <h6>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Padroniza a fonte dos títulos. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-titulo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-titulo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-titulo);
 }
 
-/*
- * Seletor a:
- * Tipos de elemento envolvidos: <a>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Padroniza a aparência dos links. */
 a {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: inherit.
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   */
   color: inherit;
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: none;
 }
 
-/*
- * Seletor :is(button, input, textarea, select):
- * Tipos de elemento envolvidos: <button>, <input>, <textarea>, <select>.
- * :is(...) reúne alternativas de seleção. Alterar seus argumentos muda o alcance e pode mudar a
- * especificidade da regra.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Padroniza a tipografia dos controles de formulário. */
 :is(button, input, textarea, select) {
-  /*
-   * Declaração font: configura em conjunto os componentes tipográficos por meio de uma forma
-   * abreviada.
-   * Valor atual: inherit.
-   * Se alterar esta declaração: alterar pode mudar família, tamanho, peso e entrelinha dos
-   * controles; inherit mantém esses componentes coerentes com o elemento pai.
-   */
   font: inherit;
 }
 
-/*
- * Seletor button:
- * Tipos de elemento envolvidos: <button>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Indica com o cursor que o botão pode ser acionado. */
 button {
-  /*
-   * Declaração cursor: escolhe o indicador visual do ponteiro sobre o elemento.
-   * Valor atual: pointer.
-   * Se alterar esta declaração: alterar muda a indicação de interação, mas não ativa nem desativa
-   * um botão ou link por si só.
-   */
   cursor: pointer;
 }
 
-/*
- * Seletor ion-icon:
- * Tipos de elemento envolvidos: <ion-icon>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Impede que os ícones encolham em contêineres flexíveis. */
 ion-icon {
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
 }
 
-/*
- * Seletor img:
- * Tipos de elemento envolvidos: <img>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Adapta as imagens ao espaço disponível. */
 img {
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 100%;
 }
 
-/*
- * Seletor .texto-oculto:
- * Classe texto-oculto: oculta visualmente o texto mantendo seu acesso por tecnologias assistivas.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Oculta visualmente o texto mantendo seu acesso por tecnologias assistivas. */
 .texto-oculto {
-  /*
-   * Declaração position: escolhe o esquema de posicionamento da caixa.
-   * Valor atual: absolute.
-   * Se alterar esta declaração: alterar pode mudar se o elemento participa do fluxo e qual
-   * referência orienta top, left e right; isso afeta sobreposição, menus e regiões fixas.
-   * absolute retira a caixa do fluxo e a posiciona a partir do ancestral que fornece a referência
-   * apropriada.
-   */
   position: absolute;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 1px.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 1px;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 1px.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 1px;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   padding: 0;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: -1px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: -1px;
-  /*
-   * Declaração overflow: define o tratamento do conteúdo que excede a caixa nos dois eixos.
-   * Valor atual: hidden.
-   * Se alterar esta declaração: alterar pode recortar conteúdo, permitir sua saída ou criar
-   * rolagem; no body com modal aberto controla a rolagem da página.
-   */
   overflow: hidden;
-  /*
-   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
-   * Valor atual: nowrap.
-   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
-   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
-   */
   white-space: nowrap;
-  /*
-   * Declaração clip-path: recorta a área visível do elemento sem removê-lo da árvore do documento.
-   * Valor atual: inset(50%).
-   * Se alterar esta declaração: alterar ou remover o recorte pode revelar partes dos rótulos
-   * visualmente ocultos; a técnica mantém o nome disponível para tecnologias assistivas.
-   */
   clip-path: inset(50%);
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: 0;
 }
 
-/*
- * Seletor input::placeholder:
- * Tipos de elemento envolvidos: <input>.
- * placeholder estiliza a dica da entrada vazia, não o valor digitado pelo usuário.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Define a aparência da sugestão de preenchimento do campo. */
 input::placeholder {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração opacity: define a transparência do elemento e de sua apresentação conjunta.
-   * Valor atual: 1.
-   * Se alterar esta declaração: valores menores tornam o grupo mais transparente e 1 o torna opaco;
-   * zero sozinho não remove sua área nem impede foco ou interação.
-   */
   opacity: 1;
 }
 
-/*
- * Seletor :focus-visible:
- * Aplica as declarações aos elementos que correspondem à condição indicada, sem criar novos
- * elementos.
- * A condição focus-visible aparece quando o navegador considera necessário indicar foco,
- * especialmente na navegação por teclado.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- */
+/* Destaca o controle durante o foco de navegação. */
 :focus-visible {
-  /*
-   * Declaração outline: desenha um contorno externo, usado para indicar foco.
-   * Valor atual: 2px solid var(--marca-hover).
-   * Se alterar esta declaração: alterar muda espessura, cor ou visibilidade do foco sem reservar
-   * espaço como uma borda; remover pode dificultar a navegação por teclado.
-   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   outline: 2px solid var(--marca-hover);
-  /*
-   * Declaração outline-offset: define a distância entre o contorno de foco e a borda da caixa.
-   * Valor atual: 2px.
-   * Se alterar esta declaração: aumentar afasta o contorno; valor negativo o desloca para dentro,
-   * influenciando sua visibilidade em regiões recortadas.
-   */
   outline-offset: 2px;
 }

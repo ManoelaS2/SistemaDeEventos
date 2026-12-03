@@ -17,214 +17,56 @@
  * parâmetro evento nos atalhos relacionados.
  -->
 
-<!--
- * Abertura <nav>: identifica uma região de links de navegação.
- *
- * Atributos e motivos:
- * - aria-labelledby="titulo-menu-admin": usa o texto de "titulo-menu-admin" como nome acessível da
- * região ("PAINEL DO ORGANIZADOR"), ligando-a ao título existente.
- -->
+<!-- Identifica uma região de links de navegação. -->
 <nav aria-labelledby="titulo-menu-admin">
-  <!--
-   * Abertura <h2>: define um título de seção subordinado ao título principal: "PAINEL DO
-   * ORGANIZADOR".
-   *
-   * Atributos e motivos:
-   * - class="admin-menu-titulo": "admin-menu-titulo" diferencia visualmente o título do menu
-   * conforme o perfil.
-   * - id="titulo-menu-admin": fornece o nome acessível do menu cujo texto é ajustado conforme o
-   * perfil.
-   * - data-titulo-painel: é um marcador personalizado, sem efeito nativo de HTML; permite que
-   * autenticacao.js adapte o título do menu ao perfil identificado.
-   -->
+  <!-- Define um título de seção subordinado ao título principal: "PAINEL DO ORGANIZADOR". -->
   <h2 class="admin-menu-titulo" id="titulo-menu-admin" data-titulo-painel>
     PAINEL DO ORGANIZADOR
   </h2>
-  <!--
-   * Abertura <ul>: organiza itens como lista sem ordem numérica.
-   *
-   * Atributos e motivos:
-   * - class="admin-menu": "admin-menu" organiza os atalhos verticalmente ou com rolagem horizontal
-   * no celular.
-   -->
+  <!-- Organiza itens como lista sem ordem numérica. -->
   <ul class="admin-menu">
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="eventos": permite que autenticacao.js mostre o item para o administrador; o
-     * atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="eventos" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/gerenciamento-evento.html": direciona para a consulta geral de eventos do
-       * painel; o carregador do fragmento resolve esse caminho a partir da raiz do projeto;
-       * eventos.js preserva o parâmetro evento quando existe contexto selecionado.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/gerenciamento-evento.html"
         >Eventos cadastrados</a
       >
     </li>
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="eventos": permite que autenticacao.js mostre o item para o administrador; o
-     * atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="eventos" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/criar-evento.html": direciona para a consulta dos dados de um evento existente;
-       * o carregador do fragmento resolve esse caminho a partir da raiz do projeto.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/criar-evento.html">Dados do evento</a>
     </li>
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="eventos": permite que autenticacao.js mostre o item para o administrador; o
-     * atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="eventos" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/adicionar-atividade.html": direciona para a consulta das atividades
-       * cadastradas; o carregador do fragmento resolve esse caminho a partir da raiz do projeto;
-       * eventos.js preserva o parâmetro evento quando existe contexto selecionado.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/adicionar-atividade.html"
         >Atividades</a
       >
     </li>
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="eventos": permite que autenticacao.js mostre o item para o administrador; o
-     * atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="eventos" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/gerenciamento-equipe.html": direciona para a consulta da equipe organizadora; o
-       * carregador do fragmento resolve esse caminho a partir da raiz do projeto; eventos.js
-       * preserva o parâmetro evento quando existe contexto selecionado.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/gerenciamento-equipe.html">Equipe</a>
     </li>
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="frequencia": permite que autenticacao.js mostre o item para o administrador
-     * ou o colaborador; o atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="frequencia" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/frequencia.html": direciona para a consulta dos registros de frequência; o
-       * carregador do fragmento resolve esse caminho a partir da raiz do projeto; eventos.js
-       * preserva o parâmetro evento quando existe contexto selecionado.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/frequencia.html">Frequência</a>
     </li>
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="usuario": permite que autenticacao.js mostre o item para qualquer um dos
-     * três perfis autenticados; o atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="usuario" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/programacao-evento.html": direciona para a programação acessível aos três
-       * perfis autenticados; o carregador do fragmento resolve esse caminho a partir da raiz do
-       * projeto; eventos.js preserva o parâmetro evento quando existe contexto selecionado.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/programacao-evento.html">Programação</a>
     </li>
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="credenciamento": permite que autenticacao.js mostre o item para o
-     * administrador ou o colaborador; o atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="credenciamento" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/credenciamento.html": direciona para a consulta dos registros de entrada; o
-       * carregador do fragmento resolve esse caminho a partir da raiz do projeto; eventos.js
-       * preserva o parâmetro evento quando existe contexto selecionado.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/credenciamento.html">Credenciamento</a>
     </li>
-    <!--
-     * Abertura <li>: representa um item da lista que o contém.
-     *
-     * Atributos e motivos:
-     * - data-permissao="eventos": permite que autenticacao.js mostre o item para o administrador; o
-     * atributo não concede acesso por si só.
-     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-     * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
-     -->
+    <!-- Representa um item da lista que o contém. -->
     <li data-permissao="eventos" hidden>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-painel": "link-painel" apresenta os atalhos do painel e seus estados de
-       * interação.
-       * - href="ADM/cadastrar-palestrante.html": direciona para a consulta dos perfis de
-       * palestrantes; o carregador do fragmento resolve esse caminho a partir da raiz do projeto;
-       * eventos.js preserva o parâmetro evento quando existe contexto selecionado.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-painel" href="ADM/cadastrar-palestrante.html"
         >Palestrantes</a
       >

@@ -11,487 +11,97 @@
  * estático ou os destinos dos links.
  */
 
-/*
- * Seletor .pagina-informacoes:
- * Classe pagina-informacoes: define o espaçamento dos textos institucionais.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o espaçamento dos textos institucionais. */
 .pagina-informacoes {
-  /*
-   * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
-   * Valor atual: 48px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   */
   padding-top: 48px;
-  /*
-   * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado inferior.
-   * Valor atual: 78px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   */
   padding-bottom: 78px;
 }
 
-/*
- * Seletor .informacoes-conteudo:
- * Classe informacoes-conteudo: limita a largura dos textos institucionais.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Limita a largura dos textos institucionais. */
 .informacoes-conteudo {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 900px.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 900px;
-  /*
-   * Declaração margin-inline: define o espaço externo para os lados do eixo de leitura horizontal
-   * nesta página.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * A propriedade usa os eixos lógicos: inline acompanha a direção da escrita e block acompanha a
-   * progressão das linhas; no português horizontal, correspondem aos lados e ao topo/base.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin-inline: auto;
 }
 
-/*
- * Seletor .informacoes-bloco:
- * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
 .informacoes-bloco {
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 22px 24px 34px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   padding: 22px 24px 34px;
-  /*
-   * Declaração border-bottom: configura a borda inferior como separador ou realce.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
-   * também participa do tamanho da caixa.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-bottom: 1px solid var(--borda-padrao);
-  /*
-   * Declaração scroll-margin-top: reserva um afastamento superior no alinhamento de rolagem até
-   * este elemento.
-   * Valor atual: calc(var(--header-height) + 24px).
-   * Se alterar esta declaração: aumentar deixa a seção mais abaixo do topo após navegar por âncora,
-   * evitando que fique sob o cabeçalho fixo; não adiciona padding ao conteúdo.
-   * calc(...) calcula a medida combinando os termos da expressão; mudar um termo ou uma variável
-   * referenciada altera o resultado final.
-   * Depende de --header-height: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
-/*
- * Seletor .informacoes-bloco:last-child:
- * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
- * A condição last-child limita o ajuste ao último elemento entre os irmãos, salvo quando aparece
- * dentro de not.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
 .informacoes-bloco:last-child {
-  /*
-   * Declaração border-bottom: configura a borda inferior como separador ou realce.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
-   * também participa do tamanho da caixa.
-   */
   border-bottom: 0;
 }
 
-/*
- * Seletor .informacoes-bloco h1:
- * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
- * Tipos de elemento envolvidos: <h1>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- * Seletor .informacoes-bloco h2:
- * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
- * Tipos de elemento envolvidos: <h2>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
 .informacoes-bloco h1,
 .informacoes-bloco h2 {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 0 18px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: 0 0 18px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-titulo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-titulo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-titulo);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 28px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 28px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.25.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.25 corresponde a 125% desse tamanho para
-   * a altura de linha.
-   */
   line-height: 1.25;
 }
 
-/*
- * Seletor .informacoes-bloco p:
- * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
- * Tipos de elemento envolvidos: <p>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
 .informacoes-bloco p {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-corpo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-corpo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-corpo);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 17px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 17px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.65.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.65 corresponde a 165% desse tamanho para
-   * a altura de linha.
-   */
   line-height: 1.65;
 }
 
-/*
- * Seletor .informacoes-bloco .link-destaque:hover:
- * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
- * Classe link-destaque: destaca links com a cor e o foco da marca.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .informacoes-bloco .link-destaque:hover {
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: underline.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: underline;
 }
 
-/*
- * Condição @media (max-width: 850px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 850 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 850 px. */
 @media (max-width: 850px) {
-  /*
-   * Seletor .pagina-informacoes:
-   * Classe pagina-informacoes: define o espaçamento dos textos institucionais.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Define o espaçamento dos textos institucionais. */
   .pagina-informacoes {
-    /*
-     * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
-     * Valor atual: 32px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     */
     padding-top: 32px;
-    /*
-     * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado
-     * inferior.
-     * Valor atual: 56px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     */
     padding-bottom: 56px;
   }
 
-  /*
-   * Seletor .informacoes-bloco:
-   * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
   .informacoes-bloco {
-    /*
-     * Declaração padding-inline: define o espaço interno entre conteúdo e borda para os lados do
-     * eixo de leitura horizontal nesta página.
-     * Valor atual: 12px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * A propriedade usa os eixos lógicos: inline acompanha a direção da escrita e block acompanha a
-     * progressão das linhas; no português horizontal, correspondem aos lados e ao topo/base.
-     */
     padding-inline: 12px;
   }
 
-  /*
-   * Seletor .informacoes-bloco h1:
-   * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
-   * Tipos de elemento envolvidos: <h1>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Seletor .informacoes-bloco h2:
-   * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
-   * Tipos de elemento envolvidos: <h2>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
   .informacoes-bloco h1,
   .informacoes-bloco h2 {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 24px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 24px;
   }
 
-  /*
-   * Seletor .informacoes-bloco p:
-   * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
-   * Tipos de elemento envolvidos: <p>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
   .informacoes-bloco p {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 16px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 16px;
   }
 }
 
-/*
- * Condição @media (max-width: 480px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 480 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 480 px. */
 @media (max-width: 480px) {
-  /*
-   * Seletor .pagina-informacoes:
-   * Classe pagina-informacoes: define o espaçamento dos textos institucionais.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Define o espaçamento dos textos institucionais. */
   .pagina-informacoes {
-    /*
-     * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
-     * Valor atual: 20px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     */
     padding-top: 20px;
-    /*
-     * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado
-     * inferior.
-     * Valor atual: 36px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     */
     padding-bottom: 36px;
   }
 
-  /*
-   * Seletor .informacoes-bloco:
-   * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
   .informacoes-bloco {
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 20px 4px 28px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-     */
     padding: 20px 4px 28px;
   }
 
-  /*
-   * Seletor .informacoes-bloco h1:
-   * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
-   * Tipos de elemento envolvidos: <h1>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Seletor .informacoes-bloco h2:
-   * Classe informacoes-bloco: separa as seções e compensa o cabeçalho na navegação por âncoras.
-   * Tipos de elemento envolvidos: <h2>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Separa as seções e compensa o cabeçalho na navegação por âncoras. */
   .informacoes-bloco h1,
   .informacoes-bloco h2 {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 22px.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     */
     font-size: 22px;
   }
 }

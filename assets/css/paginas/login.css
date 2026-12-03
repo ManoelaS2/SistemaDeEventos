@@ -11,599 +11,121 @@
  * apenas define a apresentação desses elementos.
  */
 
-/*
- * Seletor .cartao--login:
- * Classe cartao--login: ajusta altura e título do cartão de login.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Ajusta altura e título do cartão de login. */
 .cartao--login {
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: 586px.
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   */
   min-height: 586px;
 }
 
-/*
- * Seletor .cartao--login h1:
- * Classe cartao--login: ajusta altura e título do cartão de login.
- * Tipos de elemento envolvidos: <h1>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Ajusta altura e título do cartão de login. */
 .cartao--login h1 {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 0 46px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: 0 0 46px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 28px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 28px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
 }
 
-/*
- * Seletor .link-recuperar:
- * Classe link-recuperar: posiciona e diferencia a recuperação de senha.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Posiciona e diferencia a recuperação de senha. */
 .link-recuperar {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: inline-block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * inline-block permite dimensões de caixa mantendo sua participação junto do texto na mesma
-   * linha.
-   */
   display: inline-block;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: -5px 0 18px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: -5px 0 18px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-corpo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-corpo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-corpo);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 600.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 600;
 }
 
-/*
- * Seletor .link-recuperar:hover:
- * Classe link-recuperar: posiciona e diferencia a recuperação de senha.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- * Seletor .link-recuperar:focus-visible:
- * Classe link-recuperar: posiciona e diferencia a recuperação de senha.
- * A condição focus-visible aparece quando o navegador considera necessário indicar foco,
- * especialmente na navegação por teclado.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .link-recuperar:hover,
 .link-recuperar:focus-visible {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--marca-hover).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--marca-hover);
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: underline.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: underline;
 }
 
-/*
- * Seletor .botao-entrar:
- * Classe botao-entrar: centraliza a ação de envio do login.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Centraliza a ação de envio do login. */
 .botao-entrar {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin: 0 auto;
 }
 
-/*
- * Seletor .btn-google:
- * Classe btn-google: alinha a marca Google e o texto da opção de acesso.
- * Este seletor também aparece em componentes.css, paginas/cadastro.css, paginas/login.css; a
- * cascata, a ordem de importação e as condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha a marca Google e o texto da opção de acesso. */
 .btn-google {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração margin-inline: define o espaço externo para os lados do eixo de leitura horizontal
-   * nesta página.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * A propriedade usa os eixos lógicos: inline acompanha a direção da escrita e block acompanha a
-   * progressão das linhas; no português horizontal, correspondem aos lados e ao topo/base.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin-inline: auto;
 }
 
-/*
- * Seletor .botao-logins-demo:
- * Classe botao-logins-demo: faz o atalho das contas de teste ocupar a largura do cartão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Faz o atalho das contas de teste ocupar a largura do cartão. */
 .botao-logins-demo {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * block gera uma caixa de bloco no fluxo.
-   */
   display: block;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração margin-top: define o espaço externo para o lado superior.
-   * Valor atual: 18px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-top: 18px;
 }
 
-/*
- * Seletor .modal-logins-demo:
- * Classe modal-logins-demo: adapta largura e rolagem da lista de contas de teste.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Adapta largura e rolagem da lista de contas de teste. */
 .modal-logins-demo {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: min(560px, 92vw).
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   * min(...) escolhe o menor dos limites, impedindo que a dimensão desejada ultrapasse a restrição
-   * indicada.
-   * vw varia com a largura da área de visualização, produzindo uma medida proporcional à tela.
-   */
   width: min(560px, 92vw);
-  /*
-   * Declaração max-height: impõe um limite superior de altura.
-   * Valor atual: calc(100vh - 32px).
-   * Se alterar esta declaração: reduzir pode exigir rolagem ou recorte conforme overflow; aumentar
-   * permite que a região ocupe mais altura da tela.
-   * calc(...) calcula a medida combinando os termos da expressão; mudar um termo ou uma variável
-   * referenciada altera o resultado final.
-   * vh representa uma porcentagem da altura de referência da área de visualização; uma declaração
-   * posterior em dvh pode oferecer o ajuste dinâmico.
-   */
   max-height: calc(100vh - 32px);
-  /*
-   * Declaração overflow-y: define o tratamento de excesso vertical de conteúdo.
-   * Valor atual: auto.
-   * Se alterar esta declaração: alterar muda a possibilidade de rolar diálogos altos ou o recorte
-   * do que excede sua altura máxima.
-   */
   overflow-y: auto;
 }
 
-/*
- * Seletor .modal-logins-demo .modal-titulo:
- * Classe modal-logins-demo: adapta largura e rolagem da lista de contas de teste.
- * Classe modal-titulo: padroniza a hierarquia do título de diálogo.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Padroniza a hierarquia do título de diálogo. */
 .modal-logins-demo .modal-titulo {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 1.25rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 1.25rem;
 }
 
-/*
- * Seletor .login-demo-conta:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta {
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 16px 0.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 16px 0;
 }
 
-/*
- * Seletor .login-demo-conta + .login-demo-conta:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * O combinador + exige um irmão imediatamente posterior, evitando aplicar o mesmo espaço ao
- * primeiro item do grupo.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta + .login-demo-conta {
-  /*
-   * Declaração border-top: configura a borda superior como divisão entre áreas.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar modifica a separação acima do conteúdo e pode mudar a
-   * altura ocupada pela caixa.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-top: 1px solid var(--borda-padrao);
 }
 
-/*
- * Seletor .login-demo-conta h3:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * Tipos de elemento envolvidos: <h3>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta h3 {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 0 12px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: 0 0 12px;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 1rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 1rem;
 }
 
-/*
- * Seletor .login-demo-conta dl:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * Tipos de elemento envolvidos: <dl>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta dl {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
 }
 
-/*
- * Seletor .login-demo-conta dl > div:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * Tipos de elemento envolvidos: <dl>, <div>.
- * O combinador > exige um filho direto; inserir outro agrupamento no HTML pode fazer esse alvo
- * deixar de corresponder.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta dl > div {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: grid.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * grid organiza os filhos em uma grade cujas faixas são definidas pelas regras de colunas.
-   */
   display: grid;
-  /*
-   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
-   * Valor atual: 52px minmax(0, 1fr).
-   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-   * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
-   * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
-   */
   grid-template-columns: 52px minmax(0, 1fr);
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 12px;
-  /*
-   * Declaração margin-top: define o espaço externo para o lado superior.
-   * Valor atual: 8px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-top: 8px;
 }
 
-/*
- * Seletor .login-demo-conta dt:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * Tipos de elemento envolvidos: <dt>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta dt {
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 600.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 600;
 }
 
-/*
- * Seletor .login-demo-conta dd:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * Tipos de elemento envolvidos: <dd>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta dd {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração overflow-wrap: permite definir onde textos extensos podem ser quebrados para caber.
-   * Valor atual: anywhere.
-   * Se alterar esta declaração: retirar anywhere pode fazer nomes ou endereços longos excederem a
-   * largura disponível, especialmente em cartões e fichas estreitos.
-   */
   overflow-wrap: anywhere;
 }
 
-/*
- * Seletor .login-demo-conta code:
- * Classe login-demo-conta: separa visualmente as credenciais de cada perfil de teste.
- * Tipos de elemento envolvidos: <code>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Separa visualmente as credenciais de cada perfil de teste. */
 .login-demo-conta code {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 1rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 1rem;
 }
 
-/*
- * Condição @media (max-width: 600px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 600 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 600 px. */
 @media (max-width: 600px) {
-  /*
-   * Seletor .cartao--login:
-   * Classe cartao--login: ajusta altura e título do cartão de login.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 600px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Ajusta altura e título do cartão de login. */
   .cartao--login {
-    /*
-     * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-     * Valor atual: 0.
-     * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite
-     * encolher até os limites impostos por conteúdo, padding e outras regras.
-     */
     min-height: 0;
   }
 
-  /*
-   * Seletor .cartao--login h1:
-   * Classe cartao--login: ajusta altura e título do cartão de login.
-   * Tipos de elemento envolvidos: <h1>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 600px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Ajusta altura e título do cartão de login. */
   .cartao--login h1 {
-    /*
-     * Declaração margin-bottom: define o espaço externo para o lado inferior.
-     * Valor atual: 32px.
-     * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-     * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-     * layout.
-     */
     margin-bottom: 32px;
   }
 }

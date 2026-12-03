@@ -1,3 +1,22 @@
+<!--
+ * CONSULTA VISUAL E EDIÇÃO LOCAL DE PERFIL
+ *
+ * Responsabilidades: apresentar os campos de usuário, nome de tela, e-mail e senha, o
+ * atalho para certificados e os exemplos de ações de desativação e exclusão da conta.
+ *
+ * autenticacao.js exige a permissão usuario para abrir a página. gerenciamento-conta.js
+ * registra os cliques nos lápis para focar o campo correspondente e intercepta o envio
+ * do formulário.
+ *
+ * O envio verifica se Usuário está preenchido e apresenta uma mensagem local. Os campos
+ * e o nome exibido no perfil não são carregados do registro autenticado; a mensagem
+ * Alterações salvas não representa persistência.
+ *
+ * As alterações não atualizam assets/dados/usuarios.json nem a sessão. Ver perfil,
+ * Desabilitar conta e Apagar conta são links ilustrativos; componente.js monta os
+ * fragmentos compartilhados e tema.js controla a aparência.
+ -->
+
 <!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
@@ -8,732 +27,214 @@
  * revisão de texto.
  -->
 <html lang="pt-BR">
-  <!--
-   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <head>
-    <meta charset="UTF-8" /><!--
-     * Abertura <meta>: declara a codificação do documento.
-     *
-     * Atributos e motivos:
-     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
-     * e caracteres do documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
-
-    <!--
-     * CONSULTA VISUAL E EDIÇÃO LOCAL DE PERFIL
-     *
-     * Responsabilidades: apresentar os campos de usuário, nome de tela, e-mail e senha, o
-     * atalho para certificados e os exemplos de ações de desativação e exclusão da conta.
-     *
-     * autenticacao.js exige a permissão usuario para abrir a página. gerenciamento-conta.js
-     * registra os cliques nos lápis para focar o campo correspondente e intercepta o envio
-     * do formulário.
-     *
-     * O envio verifica se Usuário está preenchido e apresenta uma mensagem local. Os campos
-     * e o nome exibido no perfil não são carregados do registro autenticado; a mensagem
-     * Alterações salvas não representa persistência.
-     *
-     * As alterações não atualizam assets/dados/usuarios.json nem a sessão. Ver perfil,
-     * Desabilitar conta e Apagar conta são links ilustrativos; componente.js monta os
-     * fragmentos compartilhados e tema.js controla a aparência.
-     -->
+    <meta charset="UTF-8" />
 
 
-    <!--
-     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
-     *
-     * Atributos e motivos:
-     * - name="viewport": identifica a configuração de viewport, responsável pela área de
-     * visualização da página.
-     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
-     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
     <title>Gerenciamento de Conta | EAS</title>
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
-     * as paletas clara e escura; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
-     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
     <link rel="stylesheet" href="assets/css/base.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
-     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
-     * e rodapé responsivos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/paginas/gerenciamento-conta.css": aponta para a folha que apresenta
-     * perfil, campos, lápis e exemplos de ações de conta; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- gerenciamento-conta.css: apresenta perfil, campos, lápis e exemplos de ações de conta. -->
     <link rel="stylesheet" href="assets/css/paginas/gerenciamento-conta.css" />
-    <!--
-     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
-     * login.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
-     * permissões e valida o formulário de login; o caminho é relativo a esta página.
-     -->
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <!--
-   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
-   *
-   * Atributos e motivos:
-   * - class="page-details": "page-details" marca o contexto desta tela; não possui regra exclusiva
-   * nos CSS atuais, que são importados explicitamente.
-   -->
   <body class="page-details">
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem do cabeçalho e o alvo observado por tema.js.
-     *
-     * Atributos e motivos:
-     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
-     -->
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
-    <!--
-     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
-     * neste contexto, limita a largura e organiza o espaço da área de perfil.
-     *
-     * Atributos e motivos:
-     * - class="conta": "conta" limita a largura e organiza o espaço da área de perfil.
-     -->
+    <!-- Limita a largura e organiza o espaço da área de perfil. -->
     <main class="conta">
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, alinha o título da conta e o atalho de certificados.
-       *
-       * Atributos e motivos:
-       * - class="conta-cabecalho": "conta-cabecalho" alinha o título da conta e o atalho de
-       * certificados.
-       -->
+      <!-- Alinha o título da conta e o atalho de certificados. -->
       <div class="conta-cabecalho">
-        <!--
-         * Abertura <h1>: define o título principal do conteúdo da página: "Minha Conta".
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Define o título principal do conteúdo da página: "Minha Conta". -->
         <h1>Minha Conta</h1>
-        <!--
-         * Abertura <a>: oferece navegação por link quando possui um destino href.
-         *
-         * Atributos e motivos:
-         * - href="certificados.html": direciona para o exemplo visual de certificados; o caminho é
-         * relativo à página atual.
-         * - class="btn btn-segundario conta-certificados": "btn" aplica tamanho, alinhamento e
-         * formato comuns aos botões e links de ação; "btn-segundario" diferencia uma ação
-         * secundária com borda e fundo neutro; "conta-certificados" adapta o botão de certificados
-         * ao cabeçalho da conta.
-         -->
+        <!-- Oferece navegação por link quando possui um destino href. -->
         <a href="certificados.html" class="btn btn-segundario conta-certificados">
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - name="ribbon-outline": escolhe, no Ionicons, o desenho "ribbon-outline"
-           * correspondente à ação ou informação representada.
-           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-           * repetir o nome já fornecido pelo controle ou texto.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
           Meus certificados
         </a>
       </div>
 
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, alinha avatar e identificação visual do usuário.
-       *
-       * Atributos e motivos:
-       * - class="conta-perfil": "conta-perfil" alinha avatar e identificação visual do usuário.
-       -->
+      <!-- Alinha avatar e identificação visual do usuário. -->
       <div class="conta-perfil">
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, apresenta o símbolo circular do perfil.
-         *
-         * Atributos e motivos:
-         * - class="conta-avatar": "conta-avatar" apresenta o símbolo circular do perfil.
-         -->
+        <!-- Apresenta o símbolo circular do perfil. -->
         <div class="conta-avatar">
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - name="person-outline": escolhe, no Ionicons, o desenho "person-outline"
-           * correspondente à ação ou informação representada.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon name="person-outline"></ion-icon>
         </div>
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
-         * <div> para manter seus elementos reunidos.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Agrupa os elementos de <div>. -->
         <div>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
-           * <div> para manter seus elementos reunidos.
-           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-           * contexto.
-           -->
+          <!-- Agrupa os elementos de <div>. -->
           <div>Nome do Usuário</div>
-          <!--
-           * Abertura <a>: oferece navegação por link quando possui um destino href.
-           *
-           * Atributos e motivos:
-           * - href="#": é um destino provisório no próprio documento; não implementa visualização,
-           * desativação ou exclusão de conta.
-           * - class="conta-perfil-link": "conta-perfil-link" diferencia o atalho ilustrativo de
-           * perfil.
-           -->
+          <!-- Oferece navegação por link quando possui um destino href. -->
           <a href="#" class="conta-perfil-link">Ver perfil</a>
         </div>
       </div>
 
-      <!--
-       * Abertura <hr>: marca uma mudança temática entre as áreas da conta.
-       *
-       * Atributos e motivos:
-       * - class="conta-divisor": "conta-divisor" apresenta a separação visual entre as áreas do
-       * perfil.
-       * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-       * no HTML.
-       -->
+      <!-- Marca uma mudança temática entre as áreas da conta. -->
       <hr class="conta-divisor" />
 
-      <!--
-       * Abertura <h2>: define um título de seção subordinado ao título principal: "Configurações de
-       * perfil".
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Define um título de seção subordinado ao título principal: "Configurações de perfil". -->
       <h2>Configurações de perfil</h2>
-      <!--
-       * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
-       * diferencia a orientação de cada área da conta.
-       *
-       * Atributos e motivos:
-       * - class="conta-descricao": "conta-descricao" diferencia a orientação de cada área da conta.
-       -->
+      <!-- Diferencia a orientação de cada área da conta. -->
       <p class="conta-descricao">
         Alterar detalhes de identificação da sua conta
       </p>
 
-      <!--
-       * Abertura <form>: agrupa a edição de perfil com retorno local, sem gravação dos valores.
-       *
-       * Atributos e motivos:
-       * - class="cartao conta-caixa": "cartao" aplica o fundo, os cantos e a estrutura visual de
-       * cartão; "conta-caixa" define o espaço interno do formulário de perfil.
-       * - id="form-conta": permite que gerenciamento-conta.js intercepte a confirmação local de
-       * perfil.
-       -->
+      <!-- Agrupa a edição de perfil com retorno local, sem gravação dos valores. -->
       <form class="cartao conta-caixa" id="form-conta">
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, alinha rótulo, entrada e lápis, adaptando-os no celular.
-         *
-         * Atributos e motivos:
-         * - class="conta-linha-campo": "conta-linha-campo" alinha rótulo, entrada e lápis,
-         * adaptando-os no celular.
-         -->
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
         <div class="conta-linha-campo">
-          <!--
-           * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do rótulo.
-           *
-           * Atributos e motivos:
-           * - for="usuario": associa este label ao campo de id "usuario", fornecendo seu nome e
-           * permitindo focá-lo pelo rótulo.
-           -->
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
           <label for="usuario">Usuário:</label>
 
-          <!--
-           * Abertura <input>: recebe texto para "Nome completo".
-           *
-           * Atributos e motivos:
-           * - class="entrada": "entrada" identifica o campo para o destaque de foco compartilhado.
-           * - id="usuario": associa o rótulo ao campo de nome e permite sua validação e foco em
-           * gerenciamento-conta.js.
-           * - type="text": permite texto e preserva caracteres como zeros iniciais, sem conversão
-           * numérica automática.
-           * - placeholder="Nome completo": mostra "Nome completo" como dica quando o campo está
-           * vazio; não fornece um valor nem substitui seu rótulo acessível.
-           * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
-           * opcional no HTML.
-           * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
-           * validação nativa nem a consulta pelo JavaScript.
-           -->
+          <!-- Recebe texto para "Nome completo". -->
           <input class="entrada" id="usuario" type="text" placeholder="Nome completo" />
-          <!--
-           * Abertura <button>: oferece a ação "Editar usuário" com acionamento por ponteiro ou
-           * teclado.
-           *
-           * Atributos e motivos:
-           * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-           * formulário por padrão.
-           * - class="conta-lapis": "conta-lapis" apresenta o botão de foco de um campo e permite
-           * selecioná-lo no JavaScript.
-           * - data-campo="usuario": guarda o ID "usuario" que gerenciamento-conta.js usa para focar
-           * o campo ao clicar no lápis.
-           * - aria-label="Editar usuário": fornece o nome acessível "Editar usuário", esclarecendo
-           * a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um
-           * símbolo.
-           -->
+          <!-- Oferece a ação "Editar usuário". -->
           <button
             type="button"
             class="conta-lapis"
             data-campo="usuario"
             aria-label="Editar usuário"
           >
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon name="pencil-outline"></ion-icon>
           </button>
         </div>
 
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, alinha rótulo, entrada e lápis, adaptando-os no celular.
-         *
-         * Atributos e motivos:
-         * - class="conta-linha-campo": "conta-linha-campo" alinha rótulo, entrada e lápis,
-         * adaptando-os no celular.
-         -->
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
         <div class="conta-linha-campo">
-          <!--
-           * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do rótulo.
-           *
-           * Atributos e motivos:
-           * - for="nome-tela": associa este label ao campo de id "nome-tela", fornecendo seu nome e
-           * permitindo focá-lo pelo rótulo.
-           -->
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
           <label for="nome-tela">Nome de tela:</label>
 
-          <!--
-           * Abertura <input>: recebe texto para "Nome social / Apelido".
-           *
-           * Atributos e motivos:
-           * - class="entrada": "entrada" identifica o campo para o destaque de foco compartilhado.
-           * - id="nome-tela": associa o label ao nome de tela e permite focá-lo pelo lápis.
-           * - type="text": permite texto e preserva caracteres como zeros iniciais, sem conversão
-           * numérica automática.
-           * - placeholder="Nome social / Apelido": mostra "Nome social / Apelido" como dica quando
-           * o campo está vazio; não fornece um valor nem substitui seu rótulo acessível.
-           * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
-           * opcional no HTML.
-           * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
-           * validação nativa nem a consulta pelo JavaScript.
-           -->
+          <!-- Recebe texto para "Nome social / Apelido". -->
           <input class="entrada"
             id="nome-tela"
             type="text"
             placeholder="Nome social / Apelido"
           />
-          <!--
-           * Abertura <button>: oferece a ação "Editar nome de tela" com acionamento por ponteiro ou
-           * teclado.
-           *
-           * Atributos e motivos:
-           * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-           * formulário por padrão.
-           * - class="conta-lapis": "conta-lapis" apresenta o botão de foco de um campo e permite
-           * selecioná-lo no JavaScript.
-           * - data-campo="nome-tela": guarda o ID "nome-tela" que gerenciamento-conta.js usa para
-           * focar o campo ao clicar no lápis.
-           * - aria-label="Editar nome de tela": fornece o nome acessível "Editar nome de tela",
-           * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
-           * apenas um símbolo.
-           -->
+          <!-- Oferece a ação "Editar nome de tela". -->
           <button
             type="button"
             class="conta-lapis"
             data-campo="nome-tela"
             aria-label="Editar nome de tela"
           >
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon name="pencil-outline"></ion-icon>
           </button>
         </div>
 
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, alinha rótulo, entrada e lápis, adaptando-os no celular.
-         *
-         * Atributos e motivos:
-         * - class="conta-linha-campo": "conta-linha-campo" alinha rótulo, entrada e lápis,
-         * adaptando-os no celular.
-         -->
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
         <div class="conta-linha-campo">
-          <!--
-           * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do rótulo.
-           *
-           * Atributos e motivos:
-           * - for="email": associa este label ao campo de id "email", fornecendo seu nome e
-           * permitindo focá-lo pelo rótulo.
-           -->
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
           <label for="email">E-mail:</label>
 
-          <!--
-           * Abertura <input>: recebe um endereço de e-mail com verificação nativa de formato.
-           *
-           * Atributos e motivos:
-           * - class="entrada": "entrada" identifica o campo para o destaque de foco compartilhado.
-           * - id="email": associa o label ao e-mail e permite focar o campo pelo lápis.
-           * - type="email": ativa a validação nativa de formato de endereço de e-mail, sem
-           * comprovar que a conta existe.
-           * - placeholder="seuemail@gmail.com": mostra "seuemail@gmail.com" como dica quando o
-           * campo está vazio; não fornece um valor nem substitui seu rótulo acessível.
-           * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
-           * opcional no HTML.
-           * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
-           * validação nativa nem a consulta pelo JavaScript.
-           -->
+          <!-- Recebe um endereço de e-mail com verificação nativa de formato. -->
           <input class="entrada" id="email" type="email" placeholder="seuemail@gmail.com" />
-          <!--
-           * Abertura <button>: oferece a ação "Editar e-mail" com acionamento por ponteiro ou
-           * teclado.
-           *
-           * Atributos e motivos:
-           * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-           * formulário por padrão.
-           * - class="conta-lapis": "conta-lapis" apresenta o botão de foco de um campo e permite
-           * selecioná-lo no JavaScript.
-           * - data-campo="email": guarda o ID "email" que gerenciamento-conta.js usa para focar o
-           * campo ao clicar no lápis.
-           * - aria-label="Editar e-mail": fornece o nome acessível "Editar e-mail", esclarecendo a
-           * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-           -->
+          <!-- Oferece a ação "Editar e-mail". -->
           <button
             type="button"
             class="conta-lapis"
             data-campo="email"
             aria-label="Editar e-mail"
           >
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon name="pencil-outline"></ion-icon>
           </button>
         </div>
 
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, alinha rótulo, entrada e lápis, adaptando-os no celular.
-         *
-         * Atributos e motivos:
-         * - class="conta-linha-campo": "conta-linha-campo" alinha rótulo, entrada e lápis,
-         * adaptando-os no celular.
-         -->
+        <!-- Alinha rótulo, entrada e lápis, adaptando-os no celular. -->
         <div class="conta-linha-campo">
-          <!--
-           * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do rótulo.
-           *
-           * Atributos e motivos:
-           * - for="senha": associa este label ao campo de id "senha", fornecendo seu nome e
-           * permitindo focá-lo pelo rótulo.
-           -->
+          <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
           <label for="senha">Senha:</label>
 
-          <!--
-           * Abertura <input>: recebe a senha ocultando visualmente os caracteres digitados.
-           *
-           * Atributos e motivos:
-           * - class="entrada": "entrada" identifica o campo para o destaque de foco compartilhado.
-           * - id="senha": associa o label à senha e permite sua leitura ou foco pelos scripts da
-           * página.
-           * - type="password": oculta visualmente os caracteres da senha, sem criptografar ou
-           * persistir o valor por esse atributo.
-           * - placeholder="********": mostra "********" como dica quando o campo está vazio; não
-           * fornece um valor nem substitui seu rótulo acessível.
-           * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
-           * opcional no HTML.
-           * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
-           * validação nativa nem a consulta pelo JavaScript.
-           -->
+          <!-- Recebe a senha ocultando visualmente os caracteres digitados. -->
           <input class="entrada" id="senha" type="password" placeholder="********" />
-          <!--
-           * Abertura <button>: oferece a ação "Editar senha" com acionamento por ponteiro ou
-           * teclado.
-           *
-           * Atributos e motivos:
-           * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-           * formulário por padrão.
-           * - class="conta-lapis": "conta-lapis" apresenta o botão de foco de um campo e permite
-           * selecioná-lo no JavaScript.
-           * - data-campo="senha": guarda o ID "senha" que gerenciamento-conta.js usa para focar o
-           * campo ao clicar no lápis.
-           * - aria-label="Editar senha": fornece o nome acessível "Editar senha", esclarecendo a
-           * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-           -->
+          <!-- Oferece a ação "Editar senha". -->
           <button
             type="button"
             class="conta-lapis"
             data-campo="senha"
             aria-label="Editar senha"
           >
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon name="pencil-outline"></ion-icon>
           </button>
         </div>
 
-        <!--
-         * Abertura <button>: oferece a ação "Salvar alterações" com acionamento por ponteiro ou
-         * teclado.
-         *
-         * Atributos e motivos:
-         * - type="submit": aciona a submissão e a validação do formulário; o script da página pode
-         * interceptar esse envio.
-         * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
-         * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
-         -->
+        <!-- Oferece a ação "Salvar alterações". -->
         <button type="submit" class="btn btn-confirmacao">Salvar alterações</button>
 
-        <!--
-         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe a confirmação ou
-         * a orientação local de gerenciamento-conta.js; começa vazio para receber uma mensagem ou
-         * informação do JavaScript.
-         *
-         * Atributos e motivos:
-         * - class="conta-mensagem": "conta-mensagem" reserva espaço e diferencia o retorno local do
-         * formulário.
-         * - id="mensagem": recebe a confirmação ou a orientação local de gerenciamento-conta.js.
-         * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o
-         * foco; não exibe nem oculta o elemento por si só.
-         -->
+        <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a confirmação ou a orientação local de
+             gerenciamento-conta.js; recebe conteúdo do JavaScript. -->
         <p class="conta-mensagem" id="mensagem" role="status"></p>
       </form>
 
-      <!--
-       * Abertura <hr>: marca uma mudança temática entre as áreas da conta.
-       *
-       * Atributos e motivos:
-       * - class="conta-divisor": "conta-divisor" apresenta a separação visual entre as áreas do
-       * perfil.
-       * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-       * no HTML.
-       -->
+      <!-- Marca uma mudança temática entre as áreas da conta. -->
       <hr class="conta-divisor" />
 
-      <!--
-       * Abertura <h2>: define um título de seção subordinado ao título principal: "Zona de Perigo".
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Define um título de seção subordinado ao título principal: "Zona de Perigo". -->
       <h2>Zona de Perigo</h2>
-      <!--
-       * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
-       * diferencia a orientação de cada área da conta.
-       *
-       * Atributos e motivos:
-       * - class="conta-descricao": "conta-descricao" diferencia a orientação de cada área da conta.
-       -->
+      <!-- Diferencia a orientação de cada área da conta. -->
       <p class="conta-descricao">Desativar completamente a sua conta</p>
 
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, organiza os exemplos de desativação e exclusão.
-       *
-       * Atributos e motivos:
-       * - class="conta-perigo-linha": "conta-perigo-linha" organiza os exemplos de desativação e
-       * exclusão.
-       -->
+      <!-- Organiza os exemplos de desativação e exclusão. -->
       <div class="conta-perigo-linha">
-        <!--
-         * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em negrito.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
         <strong>Desabilitar a sua conta EAS:</strong>
-        <!--
-         * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Agrupa um trecho de texto ou símbolo. -->
         <span
           >Caso deseje desabilitar sua conta EAS, acesse a página
-          <!--
-           * Abertura <a>: oferece navegação por link quando possui um destino href.
-           *
-           * Atributos e motivos:
-           * - href="#": é um destino provisório no próprio documento; não implementa visualização,
-           * desativação ou exclusão de conta.
-           -->
+          <!-- Oferece navegação por link quando possui um destino href. -->
           <a href="#">Desabilitar conta.</a></span
         >
       </div>
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, organiza os exemplos de desativação e exclusão.
-       *
-       * Atributos e motivos:
-       * - class="conta-perigo-linha": "conta-perigo-linha" organiza os exemplos de desativação e
-       * exclusão.
-       -->
+      <!-- Organiza os exemplos de desativação e exclusão. -->
       <div class="conta-perigo-linha">
-        <!--
-         * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em negrito.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
         <strong>Excluir sua conta EAS:</strong>
-        <!--
-         * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Agrupa um trecho de texto ou símbolo. -->
         <span
           >Se quiser excluir sua conta EAS, você pode fazer isso na página
-          <!--
-           * Abertura <a>: oferece navegação por link quando possui um destino href.
-           *
-           * Atributos e motivos:
-           * - href="#": é um destino provisório no próprio documento; não implementa visualização,
-           * desativação ou exclusão de conta.
-           -->
+          <!-- Oferece navegação por link quando possui um destino href. -->
           <a href="#">Apagar conta.</a></span
         >
       </div>
     </main>
 
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem de includes/footer.html em componente.js.
-     *
-     * Atributos e motivos:
-     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
-     -->
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
     <div id="footer-container"></div>
 
-    <!--
-     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
-     * interações compartilhadas; o caminho é relativo a esta página.
-     -->
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
     <script src="assets/js/componente.js"></script>
 
-    <!--
-     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
-     * botão de tema sincronizado; o caminho é relativo a esta página.
-     -->
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
     <script src="assets/js/tema.js"></script>
 
-    <!--
-     * Abertura <script>: foca os campos pelos lápis e apresenta a confirmação local do perfil.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/gerenciamento-conta.js": carrega o arquivo que foca os campos pelos lápis e
-     * apresenta a confirmação local do perfil; o caminho é relativo a esta página.
-     -->
+    <!-- gerenciamento-conta.js: ativa os botões de edição e a confirmação demonstrativa do perfil. -->
     <script src="assets/js/gerenciamento-conta.js"></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
-     * adiamento próprios desse formato.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
-     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
-     * evitando executá-la como alternativa nos que já suportam module.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
-     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

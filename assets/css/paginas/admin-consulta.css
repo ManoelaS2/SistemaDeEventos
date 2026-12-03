@@ -11,319 +11,60 @@
  * adiciona ações de edição aos painéis.
  */
 
-/*
- * Seletor [data-admin-conteudo]:
- * Aplica as declarações aos elementos que correspondem à condição indicada, sem criar novos
- * elementos.
- * O atributo data marca uma região preenchida pelo controlador da página; seu estado hidden
- * continua sendo controlado pelo JavaScript.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- *
- * Seletor .admin-consulta-paineis:
- * Classe admin-consulta-paineis: distribui verticalmente as fichas e tabelas geradas pelo
- * controlador.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Distribui verticalmente as fichas e tabelas geradas pelo controlador. */
 [data-admin-conteudo],
 .admin-consulta-paineis {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-   * Valor atual: column.
-   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-   * vertical e altera os eixos usados por alinhamento e distribuição.
-   */
   flex-direction: column;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 24px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 24px;
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
 }
 
-/*
- * Seletor [data-admin-conteudo] > .evento-resumo:
- * Classe evento-resumo: padroniza o resumo e permite quebrar informações extensas.
- * O combinador > exige um filho direto; inserir outro agrupamento no HTML pode fazer esse alvo
- * deixar de corresponder.
- * O atributo data marca uma região preenchida pelo controlador da página; seu estado hidden
- * continua sendo controlado pelo JavaScript.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Padroniza o resumo e permite quebrar informações extensas. */
 [data-admin-conteudo] > .evento-resumo {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
 }
 
-/*
- * Seletor .admin-consulta-paineis .cartao:
- * Classe admin-consulta-paineis: distribui verticalmente as fichas e tabelas geradas pelo
- * controlador.
- * Classe cartao: aplica o fundo, os cantos e a estrutura visual de cartão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- * Seletor .admin-consulta-paineis .cartao-conteudo:
- * Classe admin-consulta-paineis: distribui verticalmente as fichas e tabelas geradas pelo
- * controlador.
- * Classe cartao-conteudo: organiza o corpo textual e as ações dentro de um cartão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza o corpo textual e as ações dentro de um cartão. */
 .admin-consulta-paineis .cartao,
 .admin-consulta-paineis .cartao-conteudo {
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
 }
 
-/*
- * Seletor .admin-consulta-paineis .cartao-titulo:
- * Classe admin-consulta-paineis: distribui verticalmente as fichas e tabelas geradas pelo
- * controlador.
- * Classe cartao-titulo: padroniza fonte e hierarquia do título de cartão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Padroniza fonte e hierarquia do título de cartão. */
 .admin-consulta-paineis .cartao-titulo {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 22px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 22px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.4.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.4 corresponde a 140% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.4;
-  /*
-   * Declaração overflow-wrap: permite definir onde textos extensos podem ser quebrados para caber.
-   * Valor atual: anywhere.
-   * Se alterar esta declaração: retirar anywhere pode fazer nomes ou endereços longos excederem a
-   * largura disponível, especialmente em cartões e fichas estreitos.
-   */
   overflow-wrap: anywhere;
 }
 
-/*
- * Seletor .admin-consulta-capa:
- * Classe admin-consulta-capa: apresenta a capa na consulta administrativa dos dados do evento.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta a capa na consulta administrativa dos dados do evento. */
 .admin-consulta-capa {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * block gera uma caixa de bloco no fluxo.
-   */
   display: block;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração max-height: impõe um limite superior de altura.
-   * Valor atual: 320px.
-   * Se alterar esta declaração: reduzir pode exigir rolagem ou recorte conforme overflow; aumentar
-   * permite que a região ocupe mais altura da tela.
-   */
   max-height: 320px;
-  /*
-   * Declaração object-fit: define como a imagem se ajusta à sua caixa sem alterar o arquivo
-   * original.
-   * Valor atual: cover.
-   * Se alterar esta declaração: trocar cover por contain evita cortes mas pode deixar áreas livres;
-   * cover preenche a caixa e pode cortar as bordas da imagem.
-   * Valor atual cover: preenche a caixa preservando a proporção e recortando o excesso.
-   */
   object-fit: cover;
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: var(--radius-button).
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   * Depende de --radius-button: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-radius: var(--radius-button);
 }
 
-/*
- * Seletor .admin-consulta-retrato:
- * Classe admin-consulta-retrato: apresenta o retrato circular na consulta administrativa de
- * palestrantes.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o retrato circular na consulta administrativa de palestrantes. */
 .admin-consulta-retrato {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * block gera uma caixa de bloco no fluxo.
-   */
   display: block;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 140px.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 140px;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 100%;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 140px.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 140px;
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: 50%.
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   */
   border-radius: 50%;
-  /*
-   * Declaração object-fit: define como a imagem se ajusta à sua caixa sem alterar o arquivo
-   * original.
-   * Valor atual: cover.
-   * Se alterar esta declaração: trocar cover por contain evita cortes mas pode deixar áreas livres;
-   * cover preenche a caixa e pode cortar as bordas da imagem.
-   * Valor atual cover: preenche a caixa preservando a proporção e recortando o excesso.
-   */
   object-fit: cover;
 }
 
-/*
- * Seletor .admin-consulta-paineis .evento-ficha:
- * Classe admin-consulta-paineis: distribui verticalmente as fichas e tabelas geradas pelo
- * controlador.
- * Classe evento-ficha: distribui pares de informações em colunas adaptáveis.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Distribui pares de informações em colunas adaptáveis. */
 .admin-consulta-paineis .evento-ficha {
-  /*
-   * Declaração margin-top: define o espaço externo para o lado superior.
-   * Valor atual: 8px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-top: 8px;
 }
 
-/*
- * Seletor .admin-consulta-paineis .tabela-painel th[scope="row"]:
- * Classe admin-consulta-paineis: distribui verticalmente as fichas e tabelas geradas pelo
- * controlador.
- * Classe tabela-painel: apresenta as tabelas geradas pelas consultas administrativas.
- * Tipos de elemento envolvidos: <th>.
- * scope row limita a especialização às células que identificam as linhas de dados da tabela.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
 .admin-consulta-paineis .tabela-painel th[scope="row"] {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
-   * Valor atual: normal.
-   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
-   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
-   */
   white-space: normal;
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 160px.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 160px;
 }

@@ -11,872 +11,163 @@
  * registros, gera PDFs ou realiza downloads.
  */
 
-/*
- * Seletor .certificados-main:
- * Classe certificados-main: organiza a área principal de certificados e seu espaçamento.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza a área principal de certificados e seu espaçamento. */
 .certificados-main {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-   * Valor atual: column.
-   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-   * vertical e altera os eixos usados por alinhamento e distribuição.
-   */
   flex-direction: column;
-  /*
-   * Declaração flex: define em conjunto crescimento, encolhimento e tamanho-base do item flexível.
-   * Valor atual: 1.
-   * Se alterar esta declaração: alterar os fatores ou a base redistribui o espaço entre os itens e
-   * pode mudar suas dimensões ou a necessidade de quebra de linha.
-   * A forma curta permite crescer e dividir o espaço livre com os demais itens flexíveis; não
-   * significa uma largura fixa de um pixel.
-   */
   flex: 1;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 40px 20px 60px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   padding: 40px 20px 60px;
 }
 
-/*
- * Seletor .certificados-container:
- * Classe certificados-container: limita e centraliza a largura da consulta de certificados.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Limita e centraliza a largura da consulta de certificados. */
 .certificados-container {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 800px.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 800px;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin: 0 auto;
 }
 
-/*
- * Seletor .page-title:
- * Classe page-title: define o título da área de certificados.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o título da área de certificados. */
 .page-title {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 1.3rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 1.3rem;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 0 24px 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores seguem topo, direita, base e esquerda.
-   */
   margin: 0 0 24px 0;
 }
 
-/*
- * Seletor .search-certificados-box:
- * Classe search-certificados-box: apresenta a área visual de pesquisa de certificados.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta a área visual de pesquisa de certificados. */
 .search-certificados-box {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 12px;
-  /*
-   * Declaração background-color: define somente a cor de fundo desta superfície.
-   * Valor atual: var(--fundo-elevado).
-   * Se alterar esta declaração: alterar muda a cor atrás do conteúdo sem substituir por si só uma
-   * imagem de fundo existente; confira o contraste do texto.
-   * Depende de --fundo-elevado: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background-color: var(--fundo-elevado);
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: 6px.
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   */
   border-radius: 6px;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 8px 16px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 8px 16px;
-  /*
-   * Declaração margin-bottom: define o espaço externo para o lado inferior.
-   * Valor atual: 24px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-bottom: 24px;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 1px solid transparent.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: 1px solid transparent;
 }
 
-/*
- * Seletor .search-certificados-box:focus-within:
- * Classe search-certificados-box: apresenta a área visual de pesquisa de certificados.
- * A condição focus-within vale quando o próprio elemento ou um descendente possui foco.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Destaca o controle durante o foco de navegação. */
 .search-certificados-box:focus-within {
-  /*
-   * Declaração border-color: define a cor das bordas existentes.
-   * Valor atual: var(--marca-primaria).
-   * Se alterar esta declaração: alterar muda o contorno de foco ou interação; sem uma borda com
-   * estilo e espessura visíveis, a cor sozinha não desenha o contorno.
-   * Depende de --marca-primaria: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-color: var(--marca-primaria);
 }
 
-/*
- * Seletor .search-icon:
- * Classe search-icon: dimensiona e diferencia o símbolo de pesquisa.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Dimensiona e diferencia o símbolo de pesquisa. */
 .search-icon {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 1.3rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 1.3rem;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
 }
 
-/*
- * Seletor .search-input-wrapper:
- * Classe search-input-wrapper: faz o campo de pesquisa ocupar o espaço disponível.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Faz o campo de pesquisa ocupar o espaço disponível. */
 .search-input-wrapper {
-  /*
-   * Declaração flex: define em conjunto crescimento, encolhimento e tamanho-base do item flexível.
-   * Valor atual: 1.
-   * Se alterar esta declaração: alterar os fatores ou a base redistribui o espaço entre os itens e
-   * pode mudar suas dimensões ou a necessidade de quebra de linha.
-   * A forma curta permite crescer e dividir o espaço livre com os demais itens flexíveis; não
-   * significa uma largura fixa de um pixel.
-   */
   flex: 1;
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
 }
 
-/*
- * Seletor .search-input-wrapper input:
- * Classe search-input-wrapper: faz o campo de pesquisa ocupar o espaço disponível.
- * Tipos de elemento envolvidos: <input>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Faz o campo de pesquisa ocupar o espaço disponível. */
 .search-input-wrapper input {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: none;
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: transparent.
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   */
   background: transparent;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 0.95rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 0.95rem;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-corpo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-corpo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-corpo);
 }
 
-/*
- * Seletor .table-responsive:
- * Classe table-responsive: permite rolagem horizontal da tabela em telas estreitas.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Permite rolagem horizontal da tabela em telas estreitas. */
 .table-responsive {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração overflow-x: define o tratamento de excesso horizontal de conteúdo.
-   * Valor atual: auto.
-   * Se alterar esta declaração: alterar auto para hidden pode impedir o acesso a colunas ou atalhos
-   * fora da largura visível; visible permite que ultrapassem a caixa.
-   */
   overflow-x: auto;
 }
 
-/*
- * Seletor .certificados-table:
- * Classe certificados-table: formata a tabela estática e suas células.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Formata a tabela estática e suas células. */
 .certificados-table {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração border-collapse: controla se as bordas das células ficam separadas ou compartilhadas
-   * na tabela.
-   * Valor atual: collapse.
-   * Se alterar esta declaração: alterar para separate muda o encontro das linhas e pode introduzir
-   * espaçamento entre células, modificando a aparência e as medidas da tabela.
-   */
   border-collapse: collapse;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 0.9rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 0.9rem;
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-corpo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-corpo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-corpo);
-  /*
-   * Declaração background-color: define somente a cor de fundo desta superfície.
-   * Valor atual: var(--fundo-cartao).
-   * Se alterar esta declaração: alterar muda a cor atrás do conteúdo sem substituir por si só uma
-   * imagem de fundo existente; confira o contraste do texto.
-   * Depende de --fundo-cartao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background-color: var(--fundo-cartao);
 }
 
-/*
- * Seletor .certificados-table thead:
- * Classe certificados-table: formata a tabela estática e suas células.
- * Tipos de elemento envolvidos: <thead>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Formata a tabela estática e suas células. */
 .certificados-table thead {
-  /*
-   * Declaração background-color: define somente a cor de fundo desta superfície.
-   * Valor atual: var(--fundo-elevado).
-   * Se alterar esta declaração: alterar muda a cor atrás do conteúdo sem substituir por si só uma
-   * imagem de fundo existente; confira o contraste do texto.
-   * Depende de --fundo-elevado: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background-color: var(--fundo-elevado);
 }
 
-/*
- * Seletor .certificados-table th:
- * Classe certificados-table: formata a tabela estática e suas células.
- * Tipos de elemento envolvidos: <th>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Formata a tabela estática e suas células. */
 .certificados-table th {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 1rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 1rem;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 600.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 600;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 10px 12px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 10px 12px;
-  /*
-   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
-   * Valor atual: left.
-   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
-   * por si só as colunas de grid ou os itens flexíveis.
-   */
   text-align: left;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border: 1px solid var(--borda-padrao);
 }
 
-/*
- * Seletor .certificados-table td:
- * Classe certificados-table: formata a tabela estática e suas células.
- * Tipos de elemento envolvidos: <td>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Formata a tabela estática e suas células. */
 .certificados-table td {
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 10px 12px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 10px 12px;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 0.85rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 0.85rem;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 400.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 400;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
-   * Valor atual: left.
-   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
-   * por si só as colunas de grid ou os itens flexíveis.
-   */
   text-align: left;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border: 1px solid var(--borda-padrao);
 }
 
-/*
- * Seletor .certificados-table tbody tr:
- * Classe certificados-table: formata a tabela estática e suas células.
- * Tipos de elemento envolvidos: <tbody>, <tr>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Formata a tabela estática e suas células. */
 .certificados-table tbody tr {
-  /*
-   * Declaração transition: define quais mudanças visuais devem ser interpoladas, sua duração e
-   * ritmo.
-   * Valor atual: background-color 0.2s ease.
-   * Se alterar esta declaração: alterar propriedades ou duração muda a velocidade e o tipo de
-   * animação; none aplica o estado final sem transição e não remove os estilos desse estado.
-   */
   transition: background-color 0.2s ease;
 }
 
-/*
- * Seletor .certificados-table tbody tr:hover:
- * Classe certificados-table: formata a tabela estática e suas células.
- * Tipos de elemento envolvidos: <tbody>, <tr>.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .certificados-table tbody tr:hover {
-  /*
-   * Declaração background-color: define somente a cor de fundo desta superfície.
-   * Valor atual: var(--fundo-elevado).
-   * Se alterar esta declaração: alterar muda a cor atrás do conteúdo sem substituir por si só uma
-   * imagem de fundo existente; confira o contraste do texto.
-   * Depende de --fundo-elevado: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background-color: var(--fundo-elevado);
 }
 
-/*
- * Seletor .btn-download:
- * Classe btn-download: organiza o símbolo e o nome do exemplo de PDF.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza o símbolo e o nome do exemplo de PDF. */
 .btn-download {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: inline-flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * inline-flex organiza os filhos como flex e mantém a caixa externa no contexto inline.
-   */
   display: inline-flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 6px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 6px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: none;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 500.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 500;
-  /*
-   * Declaração transition: define quais mudanças visuais devem ser interpoladas, sua duração e
-   * ritmo.
-   * Valor atual: color 0.2s ease.
-   * Se alterar esta declaração: alterar propriedades ou duração muda a velocidade e o tipo de
-   * animação; none aplica o estado final sem transição e não remove os estilos desse estado.
-   */
   transition: color 0.2s ease;
 }
 
-/*
- * Seletor .btn-download ion-icon:
- * Classe btn-download: organiza o símbolo e o nome do exemplo de PDF.
- * Tipos de elemento envolvidos: <ion-icon>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza o símbolo e o nome do exemplo de PDF. */
 .btn-download ion-icon {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 1.1rem.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-   */
   font-size: 1.1rem;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
 }
 
-/*
- * Seletor .btn-download:hover:
- * Classe btn-download: organiza o símbolo e o nome do exemplo de PDF.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .btn-download:hover {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--marca-primaria).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --marca-primaria: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--marca-primaria);
 }
 
-/*
- * Seletor .btn-download:hover ion-icon:
- * Classe btn-download: organiza o símbolo e o nome do exemplo de PDF.
- * Tipos de elemento envolvidos: <ion-icon>.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .btn-download:hover ion-icon {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--marca-primaria).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --marca-primaria: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--marca-primaria);
 }
 
-/*
- * Condição @media (max-width: 600px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 600 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 600 px. */
 @media (max-width: 600px) {
-  /*
-   * Seletor .certificados-main:
-   * Classe certificados-main: organiza a área principal de certificados e seu espaçamento.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 600px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza a área principal de certificados e seu espaçamento. */
   .certificados-main {
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 25px 15px 40px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-     */
     padding: 25px 15px 40px;
   }
 
-  /*
-   * Seletor .certificados-table th:
-   * Classe certificados-table: formata a tabela estática e suas células.
-   * Tipos de elemento envolvidos: <th>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 600px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Formata a tabela estática e suas células. */
   .certificados-table th {
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 0.9rem.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-     */
     font-size: 0.9rem;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 8px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, um valor vale para os quatro lados.
-     */
     padding: 8px;
   }
 
-  /*
-   * Seletor .certificados-table td:
-   * Classe certificados-table: formata a tabela estática e suas células.
-   * Tipos de elemento envolvidos: <td>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 600px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Formata a tabela estática e suas células. */
   .certificados-table td {
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 8px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, um valor vale para os quatro lados.
-     */
     padding: 8px;
-    /*
-     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-     * Valor atual: 0.8rem.
-     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-     * compacta a interface e deve preservar a legibilidade.
-     * rem é relativo ao tamanho da fonte raiz, permitindo acompanhar sua configuração.
-     */
     font-size: 0.8rem;
   }
 }

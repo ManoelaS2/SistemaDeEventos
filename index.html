@@ -1,3 +1,23 @@
+<!--
+ * PÁGINA INICIAL E CATÁLOGO DE EVENTOS
+ *
+ * Responsabilidades: apresentar os eventos em destaque, os atalhos de categorias e o
+ * catálogo público do EAS. Os cartões levam a evento.html com o identificador do evento
+ * na URL.
+ *
+ * eventos.js consulta assets/dados/eventos.json e paginas-eventos.js monta a interface
+ * após a verificação de acesso. O catálogo inclui eventos publicados e públicos com
+ * inscrições abertas ou futuras, conforme a data no fuso de cada evento.
+ *
+ * O seletor do cabeçalho consulta estados e cidades pelo componente.js. A localização
+ * fica em localStorage e filtra o catálogo e o destaque; as categorias apenas levam à
+ * seção de eventos, sem aplicar um filtro por categoria.
+ *
+ * O destaque alterna a cada cinco segundos, permite navegação manual e pausa, e
+ * considera a preferência por menos movimento. A página é pública; tema.js aplica a
+ * aparência e componente.js carrega cabeçalho e rodapé por HTTP.
+ -->
+
 <!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
@@ -8,433 +28,110 @@
  * revisão de texto.
  -->
 <html lang="pt-BR">
-  <!--
-   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <head>
-    <meta charset="UTF-8" /><!--
-     * Abertura <meta>: declara a codificação do documento.
-     *
-     * Atributos e motivos:
-     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
-     * e caracteres do documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <meta charset="UTF-8" />
 
-    <!--
-     * PÁGINA INICIAL E CATÁLOGO DE EVENTOS
-     *
-     * Responsabilidades: apresentar os eventos em destaque, os atalhos de categorias e o
-     * catálogo público do EAS. Os cartões levam a evento.html com o identificador do evento
-     * na URL.
-     *
-     * eventos.js consulta assets/dados/eventos.json e paginas-eventos.js monta a interface
-     * após a verificação de acesso. O catálogo inclui eventos publicados e públicos com
-     * inscrições abertas ou futuras, conforme a data no fuso de cada evento.
-     *
-     * O seletor do cabeçalho consulta estados e cidades pelo componente.js. A localização
-     * fica em localStorage e filtra o catálogo e o destaque; as categorias apenas levam à
-     * seção de eventos, sem aplicar um filtro por categoria.
-     *
-     * O destaque alterna a cada cinco segundos, permite navegação manual e pausa, e
-     * considera a preferência por menos movimento. A página é pública; tema.js aplica a
-     * aparência e componente.js carrega cabeçalho e rodapé por HTTP.
-     -->
 
-    <!--
-     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
-     *
-     * Atributos e motivos:
-     * - name="viewport": identifica a configuração de viewport, responsável pela área de
-     * visualização da página.
-     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
-     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos; algumas telas
-     * de evento atualizam esse texto após a consulta.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
     <title>EAS</title>
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
-     * as paletas clara e escura; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
-     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
     <link rel="stylesheet" href="assets/css/base.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
-     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
-     * e rodapé responsivos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/paginas/home.css": aponta para a folha que especializa o destaque, as
-     * categorias e o catálogo inicial; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- home.css: estiliza o destaque, as categorias e o catálogo inicial. -->
     <link rel="stylesheet" href="assets/css/paginas/home.css" />
 
-    <!--
-     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
-     * botão de tema sincronizado; o caminho é relativo a esta página.
-     -->
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
     <script src="assets/js/tema.js"></script>
-    <!--
-     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
-     * login.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
-     * permissões e valida o formulário de login; o caminho é relativo a esta página.
-     -->
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
     <script src="assets/js/autenticacao.js"></script>
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/eventos.css": aponta para a folha que apresenta fichas, resumos e estados
-     * dos dados dinâmicos de eventos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
     <link rel="stylesheet" href="assets/css/eventos.css" />
-    <!--
-     * Abertura <script>: disponibiliza window.EASEventos para consulta, contexto e formatação dos
-     * registros.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/eventos.js": carrega o arquivo que disponibiliza window.EASEventos para
-     * consulta, contexto e formatação dos registros; o caminho é relativo a esta página.
-     -->
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
     <script src="assets/js/eventos.js"></script>
-    <!--
-     * Abertura <script>: preenche o catálogo e as telas do participante conforme
-     * data-eventos-pagina.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/paginas-eventos.js": carrega o arquivo que preenche o catálogo e as telas do
-     * participante conforme data-eventos-pagina; o caminho é relativo a esta página.
-     * - defer: adia a execução deste script externo até o HTML terminar de ser analisado, para seus
-     * seletores encontrarem os elementos.
-     -->
+    <!-- paginas-eventos.js: preenche o catálogo e as páginas do participante. -->
     <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
-  <!--
-   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
-   *
-   * Atributos e motivos:
-   * - class="page-home": "page-home" marca o contexto desta tela; não possui regra exclusiva nos
-   * CSS atuais, que são importados explicitamente.
-   -->
   <body class="page-home">
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem do cabeçalho e o alvo observado por tema.js.
-     *
-     * Atributos e motivos:
-     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
-     -->
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
-    <!--
-     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
-     * identifica de forma estável a região principal da página.
-     *
-     * Atributos e motivos:
-     * - class="": mantém o atributo vazio; não aplica uma classe nem um estilo por si só.
-     * - id="conteudo-principal": identifica de forma estável a região principal da página.
-     * - data-eventos-pagina="home": é um atributo personalizado lido por paginas-eventos.js para
-     * montar o catálogo público, o destaque e os filtros de localização.
-     * - aria-busy="true": informa às tecnologias assistivas que a região está sendo atualizada; o
-     * controlador muda o valor após a consulta.
-     -->
+    <!-- Identifica o conteúdo principal da página. -->
     <main
       class=""
       id="conteudo-principal"
       data-eventos-pagina="home"
       aria-busy="true"
     >
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, diferencia a região de carregamento ou falha de consulta.
-       *
-       * Atributos e motivos:
-       * - class="eventos-estado": "eventos-estado" diferencia a região de carregamento ou falha de
-       * consulta.
-       * - data-eventos-estado: é um marcador personalizado, sem efeito nativo de HTML; marca a
-       * região de estado selecionada por paginas-eventos.js.
-       * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o foco;
-       * não exibe nem oculta o elemento por si só.
-       * - aria-live="polite": solicita anunciar as atualizações sem interromper uma leitura em
-       * andamento, útil para estados e resultados dinâmicos.
-       -->
+      <!-- Diferencia a região de carregamento ou falha de consulta. -->
       <div
         class="eventos-estado"
         data-eventos-estado
         role="status"
         aria-live="polite"
       >
-        <!--
-         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Organiza uma mensagem ou explicação como parágrafo. -->
         <p>Carregando dados do evento…</p>
-        <!--
-         * Abertura <button>: oferece a ação "Tentar novamente" com acionamento por ponteiro ou
-         * teclado.
-         *
-         * Atributos e motivos:
-         * - class="btn btn-segundario": "btn" aplica tamanho, alinhamento e formato comuns aos
-         * botões e links de ação; "btn-segundario" diferencia uma ação secundária com borda e fundo
-         * neutro.
-         * - data-eventos-tentar: é um marcador personalizado, sem efeito nativo de HTML; identifica
-         * a ação de nova tentativa; paginas-eventos.js registra o clique no botão da região de
-         * estado.
-         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-         * formulário por padrão.
-         * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-         * assistiva; o estado inicial não exige este elemento; o controlador pode revelá-lo
-         * conforme o resultado ou a navegação.
-         -->
+        <!-- Oferece a ação "Tentar novamente". -->
         <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
           Tentar novamente
         </button>
       </div>
-      <!--
-       * Abertura <noscript>: fornece uma orientação alternativa quando o JavaScript está
-       * desativado.
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
       <noscript
-        ><!--
-         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
       >
 
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
-       * <main> para manter seus elementos reunidos.
-       *
-       * Atributos e motivos:
-       * - data-eventos-conteudo: é um marcador personalizado, sem efeito nativo de HTML; marca o
-       * conteúdo que paginas-eventos.js oculta durante a consulta e mostra no sucesso.
-       * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-       * assistiva; o controlador consulta e preenche os dados antes de revelar a região.
-       -->
+      <!-- Agrupa os elementos de <main>. -->
       <div data-eventos-conteudo hidden>
-        <!--
-         * Abertura <section>: delimita uma seção temática identificada por um título; neste
-         * contexto, define a faixa de destaque e permite localizá-la no controlador.
-         *
-         * Atributos e motivos:
-         * - class="destaque": "destaque" define a faixa de destaque e permite localizá-la no
-         * controlador.
-         * - aria-labelledby="hero-title": usa o texto de "hero-title" como nome acessível da região
-         * ("Eventos em destaque"), ligando-a ao título existente.
-         -->
+        <!-- Define a faixa de destaque e permite localizá-la no controlador. -->
         <section class="destaque" aria-labelledby="hero-title">
-          <!--
-           * Abertura <h1>: define o título principal do conteúdo da página: "Eventos em destaque".
-           *
-           * Atributos e motivos:
-           * - class="destaque-titulo": "destaque-titulo" diferencia o título da faixa de destaque.
-           * - id="hero-title": identifica o título e permite referenciá-lo por aria-labelledby
-           * quando associado a uma região.
-           -->
+          <!-- Define o título principal do conteúdo da página: "Eventos em destaque". -->
           <h1 class="destaque-titulo" id="hero-title">Eventos em destaque</h1>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, alinha a capa e os controles e recebe o tratamento de foco do carrossel.
-           *
-           * Atributos e motivos:
-           * - class="destaque-carrossel": "destaque-carrossel" alinha a capa e os controles e
-           * recebe o tratamento de foco do carrossel.
-           * - role="group": agrupa controles ou itens relacionados para a navegação assistiva, sem
-           * transformá-los em um campo de formulário.
-           * - aria-roledescription="carrossel": descreve a região como "carrossel" para a navegação
-           * assistiva; o comportamento de alternância é implementado pelo script.
-           * - aria-label="Eventos em destaque": fornece o nome acessível "Eventos em destaque",
-           * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
-           * apenas um símbolo.
-           -->
+          <!-- Alinha a capa e os controles e recebe o tratamento de foco do carrossel. -->
           <div
             class="destaque-carrossel"
             role="group"
             aria-roledescription="carrossel"
             aria-label="Eventos em destaque"
           >
-            <!--
-             * Abertura <button>: oferece a ação "Evento anterior" com acionamento por ponteiro ou
-             * teclado.
-             *
-             * Atributos e motivos:
-             * - class="botao-icone botao-icone--carrossel": "botao-icone" cria um controle circular
-             * para um símbolo; "botao-icone--carrossel" dimensiona os controles anterior e próximo
-             * do destaque.
-             * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-             * formulário por padrão.
-             * - aria-label="Evento anterior": fornece o nome acessível "Evento anterior",
-             * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
-             * apenas um símbolo.
-             * - disabled: é um atributo booleano que impede interação e foco no controle;
-             * paginas-eventos.js habilita a navegação quando há eventos suficientes.
-             -->
+            <!-- Oferece a ação "Evento anterior". -->
             <button
               class="botao-icone botao-icone--carrossel"
               type="button"
               aria-label="Evento anterior"
               disabled
             >
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="chevron-back": escolhe, no Ionicons, o desenho "chevron-back"
-               * correspondente à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
             </button>
-            <!--
-             * Abertura <a>: reserva o link do destaque cujo destino será definido por
-             * paginas-eventos.js.
-             *
-             * Atributos e motivos:
-             * - class="destaque-imagem": "destaque-imagem" dimensiona o link com a capa do evento
-             * em destaque.
-             * - id="evento-destaque": recebe a capa, o nome e o endereço do destaque atual.
-             * - aria-label="Conhecer o evento em destaque": fornece o nome acessível "Conhecer o
-             * evento em destaque", esclarecendo a finalidade do controle, região ou campo,
-             * inclusive quando ele mostra apenas um símbolo.
-             -->
+            <!-- Reserva o link do destaque cujo destino será definido por paginas-eventos.js. -->
             <a
               class="destaque-imagem"
               id="evento-destaque"
               aria-label="Conhecer o evento em destaque"
             ></a>
-            <!--
-             * Abertura <button>: oferece a ação "Próximo evento" com acionamento por ponteiro ou
-             * teclado.
-             *
-             * Atributos e motivos:
-             * - class="botao-icone botao-icone--carrossel": "botao-icone" cria um controle circular
-             * para um símbolo; "botao-icone--carrossel" dimensiona os controles anterior e próximo
-             * do destaque.
-             * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-             * formulário por padrão.
-             * - aria-label="Próximo evento": fornece o nome acessível "Próximo evento",
-             * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
-             * apenas um símbolo.
-             * - disabled: é um atributo booleano que impede interação e foco no controle;
-             * paginas-eventos.js habilita a navegação quando há eventos suficientes.
-             -->
+            <!-- Oferece a ação "Próximo evento". -->
             <button
               class="botao-icone botao-icone--carrossel"
               type="button"
               aria-label="Próximo evento"
               disabled
             >
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
-               * correspondente à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
             </button>
           </div>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; permite
-           * mostrar os controles somente quando há mais de um destaque.
-           *
-           * Atributos e motivos:
-           * - class="destaque-controles": "destaque-controles" alinha o botão de pausa e o
-           * indicador de posição.
-           * - id="destaque-controles": permite mostrar os controles somente quando há mais de um
-           * destaque.
-           * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-           * assistiva; o estado inicial não exige este elemento; o controlador pode revelá-lo
-           * conforme o resultado ou a navegação.
-           -->
+          <!-- Permite mostrar os controles somente quando há mais de um destaque. -->
           <div class="destaque-controles" id="destaque-controles" hidden>
-            <!--
-             * Abertura <button>: oferece a ação "Pausar troca automática de eventos" com
-             * acionamento por ponteiro ou teclado.
-             *
-             * Atributos e motivos:
-             * - class="btn btn-segundario": "btn" aplica tamanho, alinhamento e formato comuns aos
-             * botões e links de ação; "btn-segundario" diferencia uma ação secundária com borda e
-             * fundo neutro.
-             * - id="destaque-rotacao": permite registrar pausa ou retomada da troca automática.
-             * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-             * formulário por padrão.
-             * - aria-label="Pausar troca automática de eventos": fornece o nome acessível "Pausar
-             * troca automática de eventos", esclarecendo a finalidade do controle, região ou campo,
-             * inclusive quando ele mostra apenas um símbolo.
-             -->
+            <!-- Oferece a ação "Pausar troca automática de eventos". -->
             <button
               class="btn btn-segundario"
               id="destaque-rotacao"
@@ -443,370 +140,107 @@
             >
               Pausar
             </button>
-            <!--
-             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-             * semântico; recebe o número do evento atual e o total do carrossel.
-             *
-             * Atributos e motivos:
-             * - id="destaque-posicao": recebe o número do evento atual e o total do carrossel.
-             * - aria-live="off": evita anúncios automáticos contínuos durante a rotação; o
-             * controlador ajusta a região quando a apresentação é pausada.
-             -->
+            <!-- Agrupa um trecho de texto ou símbolo; recebe o número do evento atual e o total do
+                 carrossel. -->
             <span id="destaque-posicao" aria-live="off"></span>
           </div>
         </section>
-        <!--
-         * Abertura <section>: delimita uma seção temática identificada por um título; neste
-         * contexto, centraliza o conteúdo e aplica limite de largura e margens laterais.
-         *
-         * Atributos e motivos:
-         * - class="secao secao--categorias": "secao" centraliza o conteúdo e aplica limite de
-         * largura e margens laterais; "secao--categorias" define o espaço vertical da área de
-         * categorias.
-         * - aria-labelledby="categories-title": usa o texto de "categories-title" como nome
-         * acessível da região ("Conheça nossas categorias"), ligando-a ao título existente.
-         -->
+        <!-- Centraliza o conteúdo e aplica limite de largura e margens laterais. -->
         <section
           class="secao secao--categorias"
           aria-labelledby="categories-title"
         >
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, alinha título de seção e link complementar.
-           *
-           * Atributos e motivos:
-           * - class="secao-cabecalho": "secao-cabecalho" alinha título de seção e link
-           * complementar.
-           -->
+          <!-- Alinha título de seção e link complementar. -->
           <div class="secao-cabecalho">
-            <!--
-             * Abertura <h2>: define um título de seção subordinado ao título principal: "Conheça
-             * nossas categorias".
-             *
-             * Atributos e motivos:
-             * - id="categories-title": identifica o título e permite referenciá-lo por
-             * aria-labelledby quando associado a uma região.
-             -->
+            <!-- Define um título de seção subordinado ao título principal: "Conheça nossas categorias". -->
             <h2 id="categories-title">Conheça nossas categorias</h2>
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
-             * - href="#eventos": leva à seção cujo id é eventos; o atalho não aplica filtro por
-             * categoria.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a class="link-destaque" href="#eventos">Ver tudo</a>
           </div>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, ativa uma grade com espaçamento compartilhado.
-           *
-           * Atributos e motivos:
-           * - class="grade grade--categorias": "grade" ativa uma grade com espaçamento
-           * compartilhado; "grade--categorias" distribui os cartões de categorias de acordo com a
-           * largura.
-           -->
+          <!-- Ativa uma grade com espaçamento compartilhado. -->
           <div class="grade grade--categorias">
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - href="#eventos": leva à seção cujo id é eventos; o atalho não aplica filtro por
-             * categoria.
-             * - class="cartao cartao--categoria": "cartao" aplica o fundo, os cantos e a estrutura
-             * visual de cartão; "cartao--categoria" apresenta o símbolo e o nome de uma categoria
-             * como cartão.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a href="#eventos" class="cartao cartao--categoria">
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="mic-outline": escolhe, no Ionicons, o desenho "mic-outline" correspondente
-               * à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="mic-outline" aria-hidden="true"></ion-icon>
-              <!--
-               * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-               * semântico.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Agrupa um trecho de texto ou símbolo. -->
               <span>Palestras e Seminários</span>
             </a>
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - href="#eventos": leva à seção cujo id é eventos; o atalho não aplica filtro por
-             * categoria.
-             * - class="cartao cartao--categoria": "cartao" aplica o fundo, os cantos e a estrutura
-             * visual de cartão; "cartao--categoria" apresenta o símbolo e o nome de uma categoria
-             * como cartão.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a href="#eventos" class="cartao cartao--categoria">
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="ribbon-outline": escolhe, no Ionicons, o desenho "ribbon-outline"
-               * correspondente à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
-              <!--
-               * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-               * semântico.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Agrupa um trecho de texto ou símbolo. -->
               <span>Minicursos e Workshops</span>
             </a>
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - href="#eventos": leva à seção cujo id é eventos; o atalho não aplica filtro por
-             * categoria.
-             * - class="cartao cartao--categoria": "cartao" aplica o fundo, os cantos e a estrutura
-             * visual de cartão; "cartao--categoria" apresenta o símbolo e o nome de uma categoria
-             * como cartão.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a href="#eventos" class="cartao cartao--categoria">
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="trophy-outline": escolhe, no Ionicons, o desenho "trophy-outline"
-               * correspondente à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
-              <!--
-               * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-               * semântico.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Agrupa um trecho de texto ou símbolo. -->
               <span>Atléticas e Esportes</span>
             </a>
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - href="#eventos": leva à seção cujo id é eventos; o atalho não aplica filtro por
-             * categoria.
-             * - class="cartao cartao--categoria": "cartao" aplica o fundo, os cantos e a estrutura
-             * visual de cartão; "cartao--categoria" apresenta o símbolo e o nome de uma categoria
-             * como cartão.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a href="#eventos" class="cartao cartao--categoria">
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="wine-outline": escolhe, no Ionicons, o desenho "wine-outline"
-               * correspondente à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="wine-outline" aria-hidden="true"></ion-icon>
-              <!--
-               * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-               * semântico.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Agrupa um trecho de texto ou símbolo. -->
               <span>Festas Universitárias</span>
             </a>
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - href="#eventos": leva à seção cujo id é eventos; o atalho não aplica filtro por
-             * categoria.
-             * - class="cartao cartao--categoria": "cartao" aplica o fundo, os cantos e a estrutura
-             * visual de cartão; "cartao--categoria" apresenta o símbolo e o nome de uma categoria
-             * como cartão.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a href="#eventos" class="cartao cartao--categoria">
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="laptop-outline": escolhe, no Ionicons, o desenho "laptop-outline"
-               * correspondente à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="laptop-outline" aria-hidden="true"></ion-icon>
-              <!--
-               * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-               * semântico.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Agrupa um trecho de texto ou símbolo. -->
               <span>Hackathons e Maratonas</span>
             </a>
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - class="botao-icone botao-icone--proximo categorias-proximo": "botao-icone" cria um
-             * controle circular para um símbolo; "botao-icone--proximo" diferencia o atalho
-             * circular de mais categorias; "categorias-proximo" identifica o atalho de mais
-             * categorias, oculto em telas menores.
-             * - href="#eventos": leva à seção cujo id é eventos; o atalho não aplica filtro por
-             * categoria.
-             * - aria-label="Mais categorias": fornece o nome acessível "Mais categorias",
-             * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
-             * apenas um símbolo.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a
               class="botao-icone botao-icone--proximo categorias-proximo"
               href="#eventos"
               aria-label="Mais categorias"
             >
-              <!--
-               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
-               * da interface.
-               *
-               * Atributos e motivos:
-               * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
-               * correspondente à ação ou informação representada.
-               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-               * repetir o nome já fornecido pelo controle ou texto.
-               -->
+              <!-- Exibe um ícone da biblioteca Ionicons. -->
               <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
             </a>
           </div>
         </section>
-        <!--
-         * Abertura <section>: delimita uma seção temática identificada por um título; é o destino
-         * das âncoras que levam ao catálogo sem filtrar categorias.
-         *
-         * Atributos e motivos:
-         * - class="secao secao--eventos": "secao" centraliza o conteúdo e aplica limite de largura
-         * e margens laterais; "secao--eventos" define o espaço inferior do catálogo.
-         * - id="eventos": é o destino das âncoras que levam ao catálogo sem filtrar categorias.
-         * - aria-labelledby="events-title": usa o texto de "events-title" como nome acessível da
-         * região ("Eventos disponíveis"), ligando-a ao título existente.
-         -->
+        <!-- Delimita uma seção temática identificada por um título; é o destino das âncoras que levam ao
+             catálogo sem filtrar categorias. -->
         <section
           class="secao secao--eventos"
           id="eventos"
           aria-labelledby="events-title"
         >
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, alinha título de seção e link complementar.
-           *
-           * Atributos e motivos:
-           * - class="secao-cabecalho": "secao-cabecalho" alinha título de seção e link
-           * complementar.
-           -->
+          <!-- Alinha título de seção e link complementar. -->
           <div class="secao-cabecalho">
-            <!--
-             * Abertura <h2>: define um título de seção subordinado ao título principal: "Eventos
-             * disponíveis".
-             *
-             * Atributos e motivos:
-             * - id="events-title": identifica o título e permite referenciá-lo por aria-labelledby
-             * quando associado a uma região.
-             -->
+            <!-- Define um título de seção subordinado ao título principal: "Eventos disponíveis". -->
             <h2 id="events-title">Eventos disponíveis</h2>
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
-             * - href="index.html#eventos": direciona para o catálogo inicial de eventos,
-             * diretamente à seção #eventos; o caminho é relativo à página atual.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a class="link-destaque" href="index.html#eventos">Ver tudo</a>
           </div>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; recebe os
-           * cartões públicos após o filtro de datas e localização.
-           *
-           * Atributos e motivos:
-           * - class="grade grade--eventos": "grade" ativa uma grade com espaçamento compartilhado;
-           * "grade--eventos" distribui os cartões do catálogo em colunas responsivas.
-           * - id="catalogo-eventos": recebe os cartões públicos após o filtro de datas e
-           * localização.
-           -->
+          <!-- Recebe os cartões públicos após o filtro de datas e localização. -->
           <div class="grade grade--eventos" id="catalogo-eventos"></div>
-          <!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe a orientação
-           * quando o catálogo não possui resultados; começa vazio para receber uma mensagem ou
-           * informação do JavaScript.
-           *
-           * Atributos e motivos:
-           * - class="evento-resumo": "evento-resumo" padroniza o resumo e permite quebrar
-           * informações extensas.
-           * - id="catalogo-vazio": recebe a orientação quando o catálogo não possui resultados.
-           * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o
-           * foco; não exibe nem oculta o elemento por si só.
-           * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-           * assistiva; o estado inicial não exige este elemento; o controlador pode revelá-lo
-           * conforme o resultado ou a navegação.
-           -->
+          <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a orientação quando o catálogo não
+               possui resultados; recebe conteúdo do JavaScript. -->
           <p class="evento-resumo" id="catalogo-vazio" role="status" hidden></p>
         </section>
       </div>
     </main>
 
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem de includes/footer.html em componente.js.
-     *
-     * Atributos e motivos:
-     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
-     -->
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
     <div id="footer-container"></div>
 
-    <!--
-     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
-     *
-     * Atributos e motivos:
-     * - src="./assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
-     * as interações compartilhadas; o caminho é relativo a esta página.
-     -->
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
     <script src="./assets/js/componente.js"></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
-     * adiamento próprios desse formato.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
-     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
-     * evitando executá-la como alternativa nos que já suportam module.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
-     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

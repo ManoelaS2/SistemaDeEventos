@@ -1,3 +1,23 @@
+<!--
+ * CENTRAL DE AJUDA E PERGUNTAS FREQUENTES
+ *
+ * Responsabilidades: reunir dúvidas sobre acesso, recuperação de senha, inscrições,
+ * comprovantes e organização de eventos. Cada resposta é aberta ou fechada pelos
+ * elementos nativos details e summary.
+ *
+ * A página é pública e seu conteúdo está no próprio HTML. Os scripts compartilhados
+ * carregam cabeçalho e rodapé, ajustam os atalhos conforme o perfil e permitem trocar o
+ * tema.
+ *
+ * As respostas descrevem fluxos previstos para o sistema completo. No protótipo,
+ * recuperação não envia e-mail, seleção de atividades não gera inscrição ou comprovante
+ * e o painel administrativo apenas consulta os registros.
+ *
+ * Os botões de paginação representam a navegação visual, sem rotina para trocar
+ * perguntas. central-ajuda.css controla os cartões, os indicadores de expansão e os
+ * ajustes para telas menores.
+ -->
+
 <!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
@@ -8,654 +28,205 @@
  * revisão de texto.
  -->
 <html lang="pt-BR">
-  <!--
-   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <head>
-    <meta charset="utf-8" /><!--
-     * Abertura <meta>: declara a codificação do documento.
-     *
-     * Atributos e motivos:
-     * - charset="utf-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
-     * e caracteres do documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <meta charset="utf-8" />
 
-    <!--
-     * CENTRAL DE AJUDA E PERGUNTAS FREQUENTES
-     *
-     * Responsabilidades: reunir dúvidas sobre acesso, recuperação de senha, inscrições,
-     * comprovantes e organização de eventos. Cada resposta é aberta ou fechada pelos
-     * elementos nativos details e summary.
-     *
-     * A página é pública e seu conteúdo está no próprio HTML. Os scripts compartilhados
-     * carregam cabeçalho e rodapé, ajustam os atalhos conforme o perfil e permitem trocar o
-     * tema.
-     *
-     * As respostas descrevem fluxos previstos para o sistema completo. No protótipo,
-     * recuperação não envia e-mail, seleção de atividades não gera inscrição ou comprovante
-     * e o painel administrativo apenas consulta os registros.
-     *
-     * Os botões de paginação representam a navegação visual, sem rotina para trocar
-     * perguntas. central-ajuda.css controla os cartões, os indicadores de expansão e os
-     * ajustes para telas menores.
-     -->
 
-    <!--
-     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
-     *
-     * Atributos e motivos:
-     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
-     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
-     * - name="viewport": identifica a configuração de viewport, responsável pela área de
-     * visualização da página.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <!--
-     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
     <title>Ajuda | EAS</title>
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
-     * as paletas clara e escura; o caminho é relativo ao HTML.
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
     <link href="assets/css/variaveis.css" rel="stylesheet" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
-     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
     <link href="assets/css/base.css" rel="stylesheet" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
-     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
     <link href="assets/css/componentes.css" rel="stylesheet" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
-     * e rodapé responsivos; o caminho é relativo ao HTML.
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
     <link href="assets/css/layout.css" rel="stylesheet" />
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - href="assets/css/paginas/central-ajuda.css": aponta para a folha que apresenta perguntas
-     * expansíveis, respostas e paginação visual; o caminho é relativo ao HTML.
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- central-ajuda.css: apresenta perguntas expansíveis, respostas e paginação visual. -->
     <link href="assets/css/paginas/central-ajuda.css" rel="stylesheet" />
 
-    <!--
-     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
-     * botão de tema sincronizado; o caminho é relativo a esta página.
-     -->
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
     <script src="assets/js/tema.js"></script>
-    <!--
-     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
-     * login.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
-     * permissões e valida o formulário de login; o caminho é relativo a esta página.
-     -->
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <!--
-   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
-   *
-   * Atributos e motivos:
-   * - class="page-details page-ajuda": "page-details" marca o contexto desta tela; não possui regra
-   * exclusiva nos CSS atuais, que são importados explicitamente; "page-ajuda" marca o contexto
-   * desta tela; não possui regra exclusiva nos CSS atuais, que são importados explicitamente.
-   -->
   <body class="page-details page-ajuda">
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem do cabeçalho e o alvo observado por tema.js.
-     *
-     * Atributos e motivos:
-     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
-     -->
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
-    <!--
-     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
-     * identifica de forma estável a região principal da página.
-     *
-     * Atributos e motivos:
-     * - class="secao pagina-ajuda": "secao" centraliza o conteúdo e aplica limite de largura e
-     * margens laterais; "pagina-ajuda" limita a largura e define o espaçamento das perguntas.
-     * - id="conteudo-principal": identifica de forma estável a região principal da página.
-     -->
+    <!-- Identifica o conteúdo principal da página. -->
     <main class="secao pagina-ajuda" id="conteudo-principal">
-      <!--
-       * Abertura <h1>: define o título principal do conteúdo da página: "Precisa de ajuda?".
-       *
-       * Atributos e motivos:
-       * - class="titulo-acesso": "titulo-acesso" padroniza o título dos cartões de acesso e telas
-       * relacionadas.
-       -->
+      <!-- Define o título principal do conteúdo da página: "Precisa de ajuda?". -->
       <h1 class="titulo-acesso">Precisa de ajuda?</h1>
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, distribui verticalmente as perguntas ou opções de atividades.
-       *
-       * Atributos e motivos:
-       * - class="lista-opcoes": "lista-opcoes" distribui verticalmente as perguntas ou opções de
-       * atividades.
-       -->
+      <!-- Distribui verticalmente as perguntas ou opções de atividades. -->
       <div class="lista-opcoes">
-        <!--
-         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
-         *
-         * Atributos e motivos:
-         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
-         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
-         -->
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
         <details class="cartao ajuda-item">
-          <!--
-           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
-           * indicadores.
-           -->
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
           <summary class="ajuda-pergunta">
-            <!--
-             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
-             *
-             * Atributos e motivos:
-             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
-             * descrição do cartão.
-             -->
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
             <span class="cartao-descricao">
               Como recupero minha senha se eu esquecer?
             </span>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
-             * resposta está fechada.
-             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
-             * ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
             ></ion-icon>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
-             * resposta está aberta.
-             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
             ></ion-icon>
           </summary>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, diferencia o fundo e o espaço da resposta expandida.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
-           * expandida.
-           -->
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
           <div class="ajuda-resposta">
-            <!--
-             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
             <p>
               Na tela de Login, clique em
-              <!--
-               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
-               * negrito.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
               <strong> "Esqueci minha senha" </strong>
               , digite seu e-mail e insira o
-              <!--
-               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
-               * negrito.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
               <strong> código de verificação </strong>
               que enviaremos para criar uma nova senha.
             </p>
           </div>
         </details>
-        <!--
-         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
-         *
-         * Atributos e motivos:
-         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
-         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
-         -->
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
         <details class="cartao ajuda-item">
-          <!--
-           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
-           * indicadores.
-           -->
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
           <summary class="ajuda-pergunta">
-            <!--
-             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
-             *
-             * Atributos e motivos:
-             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
-             * descrição do cartão.
-             -->
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
             <span class="cartao-descricao">
               Como faço para me inscrever em um evento?
             </span>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
-             * resposta está fechada.
-             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
-             * ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
             ></ion-icon>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
-             * resposta está aberta.
-             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
             ></ion-icon>
           </summary>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, diferencia o fundo e o espaço da resposta expandida.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
-           * expandida.
-           -->
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
           <div class="ajuda-resposta">
-            <!--
-             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
             <p>
               Na página inicial, escolha o evento desejado e clique em
-              <!--
-               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
-               * negrito.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
               <strong> "Inscrever-se" </strong>
               . Depois, selecione as atividades de que deseja participar e
               confirme a inscrição.
             </p>
           </div>
         </details>
-        <!--
-         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
-         *
-         * Atributos e motivos:
-         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
-         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
-         -->
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
         <details class="cartao ajuda-item">
-          <!--
-           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
-           * indicadores.
-           -->
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
           <summary class="ajuda-pergunta">
-            <!--
-             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
-             *
-             * Atributos e motivos:
-             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
-             * descrição do cartão.
-             -->
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
             <span class="cartao-descricao">
               Onde encontro o comprovante do meu evento?
             </span>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
-             * resposta está fechada.
-             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
-             * ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
             ></ion-icon>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
-             * resposta está aberta.
-             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
             ></ion-icon>
           </summary>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, diferencia o fundo e o espaço da resposta expandida.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
-           * expandida.
-           -->
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
           <div class="ajuda-resposta">
-            <!--
-             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
             <p>
               Acesse
-              <!--
-               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
-               * negrito.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
               <strong> "Meus Eventos" </strong>
               no menu superior e selecione o evento. O comprovante da inscrição
               fica disponível nos detalhes dele.
             </p>
           </div>
         </details>
-        <!--
-         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
-         *
-         * Atributos e motivos:
-         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
-         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
-         -->
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
         <details class="cartao ajuda-item">
-          <!--
-           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
-           * indicadores.
-           -->
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
           <summary class="ajuda-pergunta">
-            <!--
-             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
-             *
-             * Atributos e motivos:
-             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
-             * descrição do cartão.
-             -->
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
             <span class="cartao-descricao">
               Como faço para criar e divulgar meu próprio evento?
             </span>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
-             * resposta está fechada.
-             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
-             * ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
             ></ion-icon>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
-             * resposta está aberta.
-             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
             ></ion-icon>
           </summary>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, diferencia o fundo e o espaço da resposta expandida.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
-           * expandida.
-           -->
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
           <div class="ajuda-resposta">
-            <!--
-             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
             <p>
               Com a conta de organizador, abra o menu, clique em
-              <!--
-               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
-               * negrito.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
               <strong> "Criar evento" </strong>
               e preencha título, local, datas e programação. Depois de
               publicado, ele aparece na lista de eventos.
             </p>
           </div>
         </details>
-        <!--
-         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
-         *
-         * Atributos e motivos:
-         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
-         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
-         -->
+        <!-- Cria uma resposta expansível controlada nativamente pelo navegador. -->
         <details class="cartao ajuda-item">
-          <!--
-           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
-           * indicadores.
-           -->
+          <!-- É o controle e o resumo clicável que abre ou fecha seu details. -->
           <summary class="ajuda-pergunta">
-            <!--
-             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
-             *
-             * Atributos e motivos:
-             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
-             * descrição do cartão.
-             -->
+            <!-- Aplica a apresentação textual da descrição do cartão. -->
             <span class="cartao-descricao">
               Posso alterar ou cancelar minha inscrição?
             </span>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
-             * resposta está fechada.
-             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
-             * ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
             ></ion-icon>
-            <!--
-             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-             * interface.
-             *
-             * Atributos e motivos:
-             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-             * repetir o nome já fornecido pelo controle ou texto.
-             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
-             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
-             * resposta está aberta.
-             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
-             * correspondente à ação ou informação representada.
-             -->
+            <!-- Exibe um ícone da biblioteca Ionicons. -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
             ></ion-icon>
           </summary>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, diferencia o fundo e o espaço da resposta expandida.
-           *
-           * Atributos e motivos:
-           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
-           * expandida.
-           -->
+          <!-- Diferencia o fundo e o espaço da resposta expandida. -->
           <div class="ajuda-resposta">
-            <!--
-             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Organiza uma mensagem ou explicação como parágrafo. -->
             <p>
               Sim. Em
-              <!--
-               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
-               * negrito.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
               <strong> "Meus Eventos" </strong>
               , escolha o evento e clique em
-              <!--
-               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
-               * negrito.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Atribui importância ao trecho, além da apresentação usual em negrito. -->
               <strong> "Atualizar inscrição" </strong>
               para manter ou remover atividades, dentro do prazo de inscrição.
             </p>
@@ -663,180 +234,48 @@
         </details>
       </div>
 
-      <!--
-       * Abertura <nav>: identifica uma região de links de navegação; neste contexto, alinha os
-       * botões visuais de navegação entre perguntas.
-       *
-       * Atributos e motivos:
-       * - aria-label="Paginação das perguntas": fornece o nome acessível "Paginação das perguntas",
-       * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra apenas
-       * um símbolo.
-       * - class="ajuda-paginacao": "ajuda-paginacao" alinha os botões visuais de navegação entre
-       * perguntas.
-       -->
+      <!-- Alinha os botões visuais de navegação entre perguntas. -->
       <nav aria-label="Paginação das perguntas" class="ajuda-paginacao">
-        <!--
-         * Abertura <button>: oferece a ação "Primeira página" com acionamento por ponteiro ou
-         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
-         *
-         * Atributos e motivos:
-         * - aria-label="Primeira página": fornece o nome acessível "Primeira página", esclarecendo
-         * a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-         * - disabled="": é um atributo booleano que impede interação e foco no controle; a
-         * navegação correspondente está indisponível no estado inicial desta interface.
-         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-         * formulário por padrão.
-         -->
+        <!-- Oferece a ação "Primeira página"; a paginação é ilustrativa e não possui manipulador de clique. -->
         <button aria-label="Primeira página" disabled="" type="button">
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-           * repetir o nome já fornecido pelo controle ou texto.
-           * - name="chevron-back": escolhe, no Ionicons, o desenho "chevron-back" correspondente à
-           * ação ou informação representada.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-           * repetir o nome já fornecido pelo controle ou texto.
-           * - name="chevron-back": escolhe, no Ionicons, o desenho "chevron-back" correspondente à
-           * ação ou informação representada.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
         </button>
-        <!--
-         * Abertura <button>: oferece a ação "Página anterior" com acionamento por ponteiro ou
-         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
-         *
-         * Atributos e motivos:
-         * - aria-label="Página anterior": fornece o nome acessível "Página anterior", esclarecendo
-         * a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-         * - disabled="": é um atributo booleano que impede interação e foco no controle; a
-         * navegação correspondente está indisponível no estado inicial desta interface.
-         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-         * formulário por padrão.
-         -->
+        <!-- Oferece a ação "Página anterior"; a paginação é ilustrativa e não possui manipulador de clique. -->
         <button aria-label="Página anterior" disabled="" type="button">
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-           * repetir o nome já fornecido pelo controle ou texto.
-           * - name="chevron-back": escolhe, no Ionicons, o desenho "chevron-back" correspondente à
-           * ação ou informação representada.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
         </button>
-        <!--
-         * Abertura <button>: oferece a ação "Próxima página" com acionamento por ponteiro ou
-         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
-         *
-         * Atributos e motivos:
-         * - aria-label="Próxima página": fornece o nome acessível "Próxima página", esclarecendo a
-         * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-         * formulário por padrão.
-         -->
+        <!-- Oferece a ação "Próxima página"; a paginação é ilustrativa e não possui manipulador de clique. -->
         <button aria-label="Próxima página" type="button">
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-           * repetir o nome já fornecido pelo controle ou texto.
-           * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
-           * correspondente à ação ou informação representada.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
         </button>
-        <!--
-         * Abertura <button>: oferece a ação "Última página" com acionamento por ponteiro ou
-         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
-         *
-         * Atributos e motivos:
-         * - aria-label="Última página": fornece o nome acessível "Última página", esclarecendo a
-         * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-         * formulário por padrão.
-         -->
+        <!-- Oferece a ação "Última página"; a paginação é ilustrativa e não possui manipulador de clique. -->
         <button aria-label="Última página" type="button">
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-           * repetir o nome já fornecido pelo controle ou texto.
-           * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
-           * correspondente à ação ou informação representada.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
-           * repetir o nome já fornecido pelo controle ou texto.
-           * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
-           * correspondente à ação ou informação representada.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
         </button>
       </nav>
     </main>
 
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem de includes/footer.html em componente.js.
-     *
-     * Atributos e motivos:
-     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
-     -->
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
     <div id="footer-container"></div>
 
-    <!--
-     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
-     * interações compartilhadas; o caminho é relativo a esta página.
-     -->
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
     <script src="assets/js/componente.js"></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
-     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
-     * adiamento próprios desse formato.
-     -->
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
     <script
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
     ></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - nomodule="": reserva a distribuição alternativa para navegadores sem suporte a módulos,
-     * evitando executá-la como alternativa nos que já suportam module.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
-     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
     <script
       nomodule=""
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

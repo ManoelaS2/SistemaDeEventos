@@ -17,233 +17,78 @@
  * mantêm os endereços das seções em informacoes.html.
  -->
 
-<!--
- * Abertura <footer>: identifica o rodapé com navegação institucional e dados do projeto.
- *
- * Atributos e motivos:
- * - class="site-footer": "site-footer" define o rodapé e permite identificar seus links no
- * JavaScript.
- -->
+<!-- Identifica o rodapé com navegação institucional e dados do projeto. -->
 <footer class="site-footer">
-  <!--
-   * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
-   * alinha marca, navegação e identificação no rodapé.
-   *
-   * Atributos e motivos:
-   * - class="footer-inner": "footer-inner" alinha marca, navegação e identificação no rodapé.
-   -->
+  <!-- Alinha marca, navegação e identificação no rodapé. -->
   <div class="footer-inner">
-    <!--
-     * Abertura <a>: oferece navegação por link quando possui um destino href.
-     *
-     * Atributos e motivos:
-     * - aria-label="EAS - Página inicial": fornece o nome acessível "EAS - Página inicial",
-     * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um
-     * símbolo.
-     * - class="brand brand-footer": "brand" alinha o símbolo e o nome EAS com a tipografia da
-     * marca; "brand-footer" adapta o tamanho da marca ao rodapé.
-     * - href="index.html": direciona para o catálogo inicial de eventos; o carregador do fragmento
-     * resolve esse caminho a partir da raiz do projeto.
-     -->
+    <!-- Oferece navegação por link quando possui um destino href. -->
     <a
       aria-label="EAS - Página inicial"
       class="brand brand-footer"
       href="index.html"
     >
-      <!--
-       * Abertura <img>: apresenta o símbolo EAS, com identificação textual no link que contém a
-       * imagem.
-       *
-       * Atributos e motivos:
-       * - alt="": vazio evita repetir uma imagem decorativa; a marca ou a ação já possui texto ou
-       * nome acessível no elemento que a contém.
-       * - height="83": informa a altura intrínseca de 83 pixels, ajudando a reservar espaço; o CSS
-       * pode ajustar o tamanho apresentado.
-       * - src="assets/img/logo-eas-transparente.png": aponta para a imagem local da marca;
-       * componente.js ajusta o caminho do fragmento para a raiz.
-       * - width="76": informa a largura intrínseca de 76 pixels, ajudando a reservar espaço; o CSS
-       * pode ajustar o tamanho apresentado.
-       * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-       * no HTML.
-       -->
+      <!-- Apresenta o símbolo EAS, com identificação textual no link que contém a imagem. -->
       <img
         alt=""
         height="83"
         src="assets/img/logo-eas-transparente.png"
         width="76"
       />
-      <!--
-       * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Agrupa um trecho de texto ou símbolo. -->
       <span> EAS </span>
     </a>
 
-    <!--
-     * Abertura <nav>: identifica uma região de links de navegação; neste contexto, organiza os
-     * links institucionais e permite selecionar seus cliques.
-     *
-     * Atributos e motivos:
-     * - aria-label="Links do rodapé": fornece o nome acessível "Links do rodapé", esclarecendo a
-     * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-     * - class="footer-nav": "footer-nav" organiza os links institucionais e permite selecionar seus
-     * cliques.
-     -->
+    <!-- Organiza os links institucionais e permite selecionar seus cliques. -->
     <nav aria-label="Links do rodapé" class="footer-nav">
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - href="informacoes.html#sobre": direciona para as informações institucionais, diretamente
-       * à seção #sobre; componente.js intercepta este link para abrir o modal correspondente; o
-       * carregador do fragmento resolve esse caminho a partir da raiz do projeto.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a href="informacoes.html#sobre"> Sobre </a>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - href="informacoes.html#contato": direciona para as informações institucionais,
-       * diretamente à seção #contato; componente.js intercepta este link para abrir o modal
-       * correspondente; o carregador do fragmento resolve esse caminho a partir da raiz do projeto.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a href="informacoes.html#contato"> Contato </a>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - href="informacoes.html#termos": direciona para as informações institucionais, diretamente
-       * à seção #termos; componente.js intercepta este link para abrir o modal correspondente; o
-       * carregador do fragmento resolve esse caminho a partir da raiz do projeto.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a href="informacoes.html#termos"> Termos </a>
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - href="central-ajuda.html": direciona para as perguntas frequentes; o carregador do
-       * fragmento resolve esse caminho a partir da raiz do projeto.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a href="central-ajuda.html"> Ajuda </a>
     </nav>
-    <!--
-     * Abertura <small>: identifica informação complementar de menor destaque, como os direitos do
-     * projeto.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Identifica informação complementar de menor destaque, como os direitos do projeto. -->
     <small> © EAS 2026 </small>
   </div>
 </footer>
 
-<!--
- * Abertura <dialog>: fornece a estrutura nativa de uma janela que pode ser aberta como modal;
- * permite abrir o diálogo de apresentação do projeto pelo rodapé.
- *
- * Atributos e motivos:
- * - class="modal": "modal" aplica apresentação, fundo e transição do diálogo e identifica seu fundo
- * clicável.
- * - id="modal-sobre": permite abrir o diálogo de apresentação do projeto pelo rodapé.
- * - aria-labelledby="modal-sobre-titulo": usa o texto de "modal-sobre-titulo" como nome acessível
- * da região ("Sobre o EAS"), ligando-a ao título existente.
- -->
+<!-- Fornece a estrutura nativa de uma janela que pode ser aberta como modal; permite abrir o diálogo de
+     apresentação do projeto pelo rodapé. -->
 <dialog class="modal" id="modal-sobre" aria-labelledby="modal-sobre-titulo">
-  <!--
-   * Abertura <form>: usa o envio nativo para fechar o diálogo, sem transmitir dados.
-   *
-   * Atributos e motivos:
-   * - method="dialog": faz a submissão fechar o dialog que contém o formulário, em vez de enviar
-   * dados pela rede.
-   * - class="modal-cabecalho": "modal-cabecalho" organiza o título e o botão de fechar do diálogo.
-   -->
+  <!-- Usa o envio nativo para fechar o diálogo, sem transmitir dados. -->
   <form method="dialog" class="modal-cabecalho">
-    <!--
-     * Abertura <h2>: define um título de seção subordinado ao título principal: "Sobre o EAS".
-     *
-     * Atributos e motivos:
-     * - class="modal-titulo": "modal-titulo" padroniza a hierarquia do título de diálogo.
-     * - id="modal-sobre-titulo": identifica o título e permite referenciá-lo por aria-labelledby
-     * quando associado a uma região.
-     -->
+    <!-- Define um título de seção subordinado ao título principal: "Sobre o EAS". -->
     <h2 class="modal-titulo" id="modal-sobre-titulo">Sobre o EAS</h2>
-    <!--
-     * Abertura <button>: oferece a ação "Fechar" com acionamento por ponteiro ou teclado.
-     *
-     * Atributos e motivos:
-     * - class="modal-fechar": "modal-fechar" apresenta o controle de fechamento sem o estilo de
-     * botão principal.
-     * - aria-label="Fechar": fornece o nome acessível "Fechar", esclarecendo a finalidade do
-     * controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-     * - type="submit": aciona o formulário method dialog para fechar a janela nativamente.
-     -->
+    <!-- Oferece a ação "Fechar". -->
     <button class="modal-fechar" aria-label="Fechar" type="submit">
-      <!--
-       * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-       * interface.
-       *
-       * Atributos e motivos:
-       * - name="close": escolhe, no Ionicons, o desenho "close" correspondente à ação ou informação
-       * representada.
-       * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não repetir
-       * o nome já fornecido pelo controle ou texto.
-       -->
+      <!-- Exibe um ícone da biblioteca Ionicons. -->
       <ion-icon name="close" aria-hidden="true"></ion-icon>
     </button>
   </form>
-  <!--
-   * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
-   * define o espaço e a tipografia do conteúdo do diálogo.
-   *
-   * Atributos e motivos:
-   * - class="modal-corpo": "modal-corpo" define o espaço e a tipografia do conteúdo do diálogo.
-   -->
+  <!-- Define o espaço e a tipografia do conteúdo do diálogo. -->
   <div class="modal-corpo">
-    <!--
-     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Organiza uma mensagem ou explicação como parágrafo. -->
     <p>
       O EAS é um protótipo acadêmico de sistema para organização, divulgação e
       participação em eventos, pensado para aproximar quem organiza de quem
       participa.
     </p>
-    <!--
-     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Organiza uma mensagem ou explicação como parágrafo. -->
     <p>Com ele, você pode:</p>
-    <!--
-     * Abertura <ul>: organiza itens como lista sem ordem numérica.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Organiza itens como lista sem ordem numérica. -->
     <ul>
-      <!--
-       * Abertura <li>: representa um item da lista que o contém.
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Representa um item da lista que o contém. -->
       <li>conhecer os eventos em andamento e suas categorias;</li>
-      <!--
-       * Abertura <li>: representa um item da lista que o contém.
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Representa um item da lista que o contém. -->
       <li>consultar a programação, o local e os palestrantes;</li>
-      <!--
-       * Abertura <li>: representa um item da lista que o contém.
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Representa um item da lista que o contém. -->
       <li>inscrever-se escolhendo as atividades de seu interesse;</li>
-      <!--
-       * Abertura <li>: representa um item da lista que o contém.
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
-      <li>atualizar sua inscrição em <!--
-         * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em negrito.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         --><strong>Meus Eventos</strong>.</li>
+      <!-- Representa um item da lista que o contém. -->
+      <li>atualizar sua inscrição em <!-- Atribui importância ao trecho, além da apresentação usual em negrito. --><strong>Meus Eventos</strong>.</li>
     </ul>
-    <!--
-     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Organiza uma mensagem ou explicação como parágrafo. -->
     <p>
       Esta é uma versão de demonstração com login e inscrições simulados neste
       navegador. Não há pagamentos reais. Explore as telas para conhecer as
@@ -252,111 +97,37 @@
   </div>
 </dialog>
 
-<!--
- * Abertura <dialog>: fornece a estrutura nativa de uma janela que pode ser aberta como modal;
- * permite abrir o diálogo institucional de contato a partir do rodapé.
- *
- * Atributos e motivos:
- * - class="modal": "modal" aplica apresentação, fundo e transição do diálogo e identifica seu fundo
- * clicável.
- * - id="modal-contato": permite abrir o diálogo institucional de contato a partir do rodapé.
- * - aria-labelledby="modal-contato-titulo": usa o texto de "modal-contato-titulo" como nome
- * acessível da região ("Contato"), ligando-a ao título existente.
- -->
+<!-- Fornece a estrutura nativa de uma janela que pode ser aberta como modal; permite abrir o diálogo
+     institucional de contato a partir do rodapé. -->
 <dialog class="modal" id="modal-contato" aria-labelledby="modal-contato-titulo">
-  <!--
-   * Abertura <form>: usa o envio nativo para fechar o diálogo, sem transmitir dados.
-   *
-   * Atributos e motivos:
-   * - method="dialog": faz a submissão fechar o dialog que contém o formulário, em vez de enviar
-   * dados pela rede.
-   * - class="modal-cabecalho": "modal-cabecalho" organiza o título e o botão de fechar do diálogo.
-   -->
+  <!-- Usa o envio nativo para fechar o diálogo, sem transmitir dados. -->
   <form method="dialog" class="modal-cabecalho">
-    <!--
-     * Abertura <h2>: define um título de seção subordinado ao título principal: "Contato".
-     *
-     * Atributos e motivos:
-     * - class="modal-titulo": "modal-titulo" padroniza a hierarquia do título de diálogo.
-     * - id="modal-contato-titulo": identifica o título e permite referenciá-lo por aria-labelledby
-     * quando associado a uma região.
-     -->
+    <!-- Define um título de seção subordinado ao título principal: "Contato". -->
     <h2 class="modal-titulo" id="modal-contato-titulo">Contato</h2>
-    <!--
-     * Abertura <button>: oferece a ação "Fechar" com acionamento por ponteiro ou teclado.
-     *
-     * Atributos e motivos:
-     * - class="modal-fechar": "modal-fechar" apresenta o controle de fechamento sem o estilo de
-     * botão principal.
-     * - aria-label="Fechar": fornece o nome acessível "Fechar", esclarecendo a finalidade do
-     * controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-     * - type="submit": aciona o formulário method dialog para fechar a janela nativamente.
-     -->
+    <!-- Oferece a ação "Fechar". -->
     <button class="modal-fechar" aria-label="Fechar" type="submit">
-      <!--
-       * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-       * interface.
-       *
-       * Atributos e motivos:
-       * - name="close": escolhe, no Ionicons, o desenho "close" correspondente à ação ou informação
-       * representada.
-       * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não repetir
-       * o nome já fornecido pelo controle ou texto.
-       -->
+      <!-- Exibe um ícone da biblioteca Ionicons. -->
       <ion-icon name="close" aria-hidden="true"></ion-icon>
     </button>
   </form>
-  <!--
-   * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
-   * define o espaço e a tipografia do conteúdo do diálogo.
-   *
-   * Atributos e motivos:
-   * - class="modal-corpo": "modal-corpo" define o espaço e a tipografia do conteúdo do diálogo.
-   -->
+  <!-- Define o espaço e a tipografia do conteúdo do diálogo. -->
   <div class="modal-corpo">
-    <!--
-     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Organiza uma mensagem ou explicação como parágrafo. -->
     <p>
       Canal de atendimento institucional:
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
-       * - href="mailto:equipe.eas10@gmail.com": solicita a abertura do cliente de e-mail para esse
-       * destinatário, sem enviar uma mensagem automaticamente.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="link-destaque" href="mailto:equipe.eas10@gmail.com"
         >equipe.eas10@gmail.com</a
       >.
     </p>
-    <!--
-     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Organiza uma mensagem ou explicação como parágrafo. -->
     <p>
       Antes de escrever, confira as dúvidas mais comuns na Central de Ajuda:
       muitas respostas já estão lá.
     </p>
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
-     * centraliza as ações ao final do diálogo.
-     *
-     * Atributos e motivos:
-     * - class="modal-acoes": "modal-acoes" centraliza as ações ao final do diálogo.
-     -->
+    <!-- Centraliza as ações ao final do diálogo. -->
     <div class="modal-acoes">
-      <!--
-       * Abertura <a>: oferece navegação por link quando possui um destino href.
-       *
-       * Atributos e motivos:
-       * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
-       * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
-       * - href="central-ajuda.html": direciona para as perguntas frequentes; o carregador do
-       * fragmento resolve esse caminho a partir da raiz do projeto.
-       -->
+      <!-- Oferece navegação por link quando possui um destino href. -->
       <a class="btn btn-confirmacao" href="central-ajuda.html"
         >Abrir Central de Ajuda</a
       >
@@ -364,72 +135,22 @@
   </div>
 </dialog>
 
-<!--
- * Abertura <dialog>: fornece a estrutura nativa de uma janela que pode ser aberta como modal;
- * permite abrir o diálogo de termos pelo rodapé.
- *
- * Atributos e motivos:
- * - class="modal": "modal" aplica apresentação, fundo e transição do diálogo e identifica seu fundo
- * clicável.
- * - id="modal-termos": permite abrir o diálogo de termos pelo rodapé.
- * - aria-labelledby="modal-termos-titulo": usa o texto de "modal-termos-titulo" como nome acessível
- * da região ("Termos"), ligando-a ao título existente.
- -->
+<!-- Fornece a estrutura nativa de uma janela que pode ser aberta como modal; permite abrir o diálogo de termos
+     pelo rodapé. -->
 <dialog class="modal" id="modal-termos" aria-labelledby="modal-termos-titulo">
-  <!--
-   * Abertura <form>: usa o envio nativo para fechar o diálogo, sem transmitir dados.
-   *
-   * Atributos e motivos:
-   * - method="dialog": faz a submissão fechar o dialog que contém o formulário, em vez de enviar
-   * dados pela rede.
-   * - class="modal-cabecalho": "modal-cabecalho" organiza o título e o botão de fechar do diálogo.
-   -->
+  <!-- Usa o envio nativo para fechar o diálogo, sem transmitir dados. -->
   <form method="dialog" class="modal-cabecalho">
-    <!--
-     * Abertura <h2>: define um título de seção subordinado ao título principal: "Termos".
-     *
-     * Atributos e motivos:
-     * - class="modal-titulo": "modal-titulo" padroniza a hierarquia do título de diálogo.
-     * - id="modal-termos-titulo": identifica o título e permite referenciá-lo por aria-labelledby
-     * quando associado a uma região.
-     -->
+    <!-- Define um título de seção subordinado ao título principal: "Termos". -->
     <h2 class="modal-titulo" id="modal-termos-titulo">Termos</h2>
-    <!--
-     * Abertura <button>: oferece a ação "Fechar" com acionamento por ponteiro ou teclado.
-     *
-     * Atributos e motivos:
-     * - class="modal-fechar": "modal-fechar" apresenta o controle de fechamento sem o estilo de
-     * botão principal.
-     * - aria-label="Fechar": fornece o nome acessível "Fechar", esclarecendo a finalidade do
-     * controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
-     * - type="submit": aciona o formulário method dialog para fechar a janela nativamente.
-     -->
+    <!-- Oferece a ação "Fechar". -->
     <button class="modal-fechar" aria-label="Fechar" type="submit">
-      <!--
-       * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-       * interface.
-       *
-       * Atributos e motivos:
-       * - name="close": escolhe, no Ionicons, o desenho "close" correspondente à ação ou informação
-       * representada.
-       * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não repetir
-       * o nome já fornecido pelo controle ou texto.
-       -->
+      <!-- Exibe um ícone da biblioteca Ionicons. -->
       <ion-icon name="close" aria-hidden="true"></ion-icon>
     </button>
   </form>
-  <!--
-   * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
-   * define o espaço e a tipografia do conteúdo do diálogo.
-   *
-   * Atributos e motivos:
-   * - class="modal-corpo": "modal-corpo" define o espaço e a tipografia do conteúdo do diálogo.
-   -->
+  <!-- Define o espaço e a tipografia do conteúdo do diálogo. -->
   <div class="modal-corpo">
-    <!--
-     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
+    <!-- Organiza uma mensagem ou explicação como parágrafo. -->
     <p>
       Esta versão é uma demonstração acadêmica. O login e as inscrições são
       simulados, e os dados fictícios são armazenados somente neste navegador.

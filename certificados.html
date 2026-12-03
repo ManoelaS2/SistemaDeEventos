@@ -1,3 +1,22 @@
+<!--
+ * LISTAGEM VISUAL DE CERTIFICADOS
+ *
+ * Responsabilidades: representar a área de consulta de certificados com um campo de
+ * pesquisa e uma tabela contendo certificado, tipo de evento, data e exemplo de
+ * download.
+ *
+ * autenticacao.js exige a permissão usuario, disponível para os três perfis
+ * autenticados. A tabela é fixa no HTML e não consulta eventos.json, administracao.json
+ * ou registros de participação da conta.
+ *
+ * O campo Consultar Certificados não possui lógica de filtragem nesta versão. O exemplo
+ * de PDF não tem endereço de download e está marcado como indisponível; a página não
+ * gera nem baixa certificados.
+ *
+ * componente.js carrega cabeçalho e rodapé e tema.js aplica o tema. certificados.css
+ * controla a tabela, a aparência do campo e a rolagem horizontal em telas menores.
+ -->
+
 <!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
@@ -8,238 +27,54 @@
  * revisão de texto.
  -->
 <html lang="pt-BR">
-  <!--
-   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <head>
-    <meta charset="UTF-8" /><!--
-     * Abertura <meta>: declara a codificação do documento.
-     *
-     * Atributos e motivos:
-     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
-     * e caracteres do documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <meta charset="UTF-8" />
 
-    <!--
-     * LISTAGEM VISUAL DE CERTIFICADOS
-     *
-     * Responsabilidades: representar a área de consulta de certificados com um campo de
-     * pesquisa e uma tabela contendo certificado, tipo de evento, data e exemplo de
-     * download.
-     *
-     * autenticacao.js exige a permissão usuario, disponível para os três perfis
-     * autenticados. A tabela é fixa no HTML e não consulta eventos.json, administracao.json
-     * ou registros de participação da conta.
-     *
-     * O campo Consultar Certificados não possui lógica de filtragem nesta versão. O exemplo
-     * de PDF não tem endereço de download e está marcado como indisponível; a página não
-     * gera nem baixa certificados.
-     *
-     * componente.js carrega cabeçalho e rodapé e tema.js aplica o tema. certificados.css
-     * controla a tabela, a aparência do campo e a rolagem horizontal em telas menores.
-     -->
 
-    <!--
-     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
-     *
-     * Atributos e motivos:
-     * - name="viewport": identifica a configuração de viewport, responsável pela área de
-     * visualização da página.
-     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
-     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
     <title>Certificados | EAS</title>
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
-     * as paletas clara e escura; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
-     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
     <link rel="stylesheet" href="assets/css/base.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
-     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
-     * e rodapé responsivos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/paginas/certificados.css": aponta para a folha que apresenta o campo de
-     * consulta e a tabela estática de certificados; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- certificados.css: apresenta o campo de consulta e a tabela estática de certificados. -->
     <link rel="stylesheet" href="assets/css/paginas/certificados.css" />
 
-    <!--
-     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
-     * botão de tema sincronizado; o caminho é relativo a esta página.
-     -->
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
     <script src="assets/js/tema.js"></script>
-    <!--
-     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
-     * login.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
-     * permissões e valida o formulário de login; o caminho é relativo a esta página.
-     -->
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <!--
-   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <body>
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem do cabeçalho e o alvo observado por tema.js.
-     *
-     * Atributos e motivos:
-     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
-     -->
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
-    <!--
-     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
-     * neste contexto, organiza a área principal de certificados e seu espaçamento.
-     *
-     * Atributos e motivos:
-     * - class="certificados-main": "certificados-main" organiza a área principal de certificados e
-     * seu espaçamento.
-     -->
+    <!-- Organiza a área principal de certificados e seu espaçamento. -->
     <main class="certificados-main">
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, limita e centraliza a largura da consulta de certificados.
-       *
-       * Atributos e motivos:
-       * - class="certificados-container": "certificados-container" limita e centraliza a largura da
-       * consulta de certificados.
-       -->
+      <!-- Limita e centraliza a largura da consulta de certificados. -->
       <div class="certificados-container">
-        <!--
-         * Abertura <h1>: define o título principal do conteúdo da página: "Certificados".
-         *
-         * Atributos e motivos:
-         * - class="page-title": "page-title" define o título da área de certificados.
-         -->
+        <!-- Define o título principal do conteúdo da página: "Certificados". -->
         <h1 class="page-title">Certificados</h1>
 
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, apresenta a área visual de pesquisa de certificados.
-         *
-         * Atributos e motivos:
-         * - class="search-certificados-box": "search-certificados-box" apresenta a área visual de
-         * pesquisa de certificados.
-         -->
+        <!-- Apresenta a área visual de pesquisa de certificados. -->
         <div class="search-certificados-box">
-          <!--
-           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
-           * interface.
-           *
-           * Atributos e motivos:
-           * - name="search-outline": escolhe, no Ionicons, o desenho "search-outline"
-           * correspondente à ação ou informação representada.
-           * - class="search-icon": "search-icon" dimensiona e diferencia o símbolo de pesquisa.
-           -->
+          <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon name="search-outline" class="search-icon"></ion-icon>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, faz o campo de pesquisa ocupar o espaço disponível.
-           *
-           * Atributos e motivos:
-           * - class="search-input-wrapper": "search-input-wrapper" faz o campo de pesquisa ocupar o
-           * espaço disponível.
-           -->
+          <!-- Faz o campo de pesquisa ocupar o espaço disponível. -->
           <div class="search-input-wrapper">
-            <!--
-             * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
-             * rótulo.
-             *
-             * Atributos e motivos:
-             * - for="filtro-certificado": associa este label ao campo de id "filtro-certificado",
-             * fornecendo seu nome e permitindo focá-lo pelo rótulo.
-             * - class="texto-oculto": "texto-oculto" oculta visualmente o texto mantendo seu acesso
-             * por tecnologias assistivas.
-             -->
+            <!-- Fornece o nome de um campo e facilita seu foco pelo texto do rótulo. -->
             <label for="filtro-certificado" class="texto-oculto"
               >Consultar Certificados</label
             >
 
-            <!--
-             * Abertura <input>: recebe texto para "Consultar Certificados:".
-             *
-             * Atributos e motivos:
-             * - type="text": permite texto e preserva caracteres como zeros iniciais, sem conversão
-             * numérica automática.
-             * - id="filtro-certificado": associa o campo a seu label; não há rotina de filtragem
-             * neste protótipo.
-             * - placeholder="Consultar Certificados:": mostra "Consultar Certificados:" como dica
-             * quando o campo está vazio; não fornece um valor nem substitui seu rótulo acessível.
-             * - autocomplete="off": solicita não sugerir valores anteriores neste campo ou
-             * formulário; o navegador pode aplicar sua própria política.
-             * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
-             * opcional no HTML.
-             * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
-             * validação nativa nem a consulta pelo JavaScript.
-             -->
+            <!-- Recebe texto para "Consultar Certificados:". -->
             <input
               type="text"
               id="filtro-certificado"
@@ -249,136 +84,45 @@
           </div>
         </div>
 
-        <!--
-         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-         * contexto, permite rolagem horizontal da tabela em telas estreitas.
-         *
-         * Atributos e motivos:
-         * - class="table-responsive": "table-responsive" permite rolagem horizontal da tabela em
-         * telas estreitas.
-         -->
+        <!-- Permite rolagem horizontal da tabela em telas estreitas. -->
         <div class="table-responsive">
-          <!--
-           * Abertura <table>: organiza informações tabulares em linhas e colunas.
-           *
-           * Atributos e motivos:
-           * - class="certificados-table": "certificados-table" formata a tabela estática e suas
-           * células.
-           * - id="tabela-certificados": identifica a tabela estática, sem controlador de pesquisa
-           * nesta versão.
-           -->
+          <!-- Organiza informações tabulares em linhas e colunas. -->
           <table class="certificados-table" id="tabela-certificados">
-            <!--
-             * Abertura <thead>: agrupa as linhas de cabeçalho da tabela.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Agrupa as linhas de cabeçalho da tabela. -->
             <thead>
-              <!--
-               * Abertura <tr>: define uma linha de células da tabela.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Define uma linha de células da tabela. -->
               <tr>
-                <!--
-                 * Abertura <th>: define uma célula de cabeçalho que identifica a coluna
-                 * correspondente.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
                 <th>Certificado</th>
-                <!--
-                 * Abertura <th>: define uma célula de cabeçalho que identifica a coluna
-                 * correspondente.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
                 <th>Tipo Evento</th>
-                <!--
-                 * Abertura <th>: define uma célula de cabeçalho que identifica a coluna
-                 * correspondente.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
                 <th>Data</th>
-                <!--
-                 * Abertura <th>: define uma célula de cabeçalho que identifica a coluna
-                 * correspondente.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula de cabeçalho que identifica a coluna correspondente. -->
                 <th>Baixar</th>
               </tr>
             </thead>
-            <!--
-             * Abertura <tbody>: agrupa as linhas de dados da tabela.
-             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-             * contexto.
-             -->
+            <!-- Agrupa as linhas de dados da tabela. -->
             <tbody>
-              <!--
-               * Abertura <tr>: define uma linha de células da tabela.
-               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-               * contexto.
-               -->
+              <!-- Define uma linha de células da tabela. -->
               <tr>
-                <!--
-                 * Abertura <td>: define uma célula com o valor de um registro da tabela.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula com o valor de um registro da tabela. -->
                 <td>Certificado de Ecologia</td>
-                <!--
-                 * Abertura <td>: define uma célula com o valor de um registro da tabela.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula com o valor de um registro da tabela. -->
                 <td>Evento de Ecologia</td>
-                <!--
-                 * Abertura <td>: define uma célula com o valor de um registro da tabela.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula com o valor de um registro da tabela. -->
                 <td>30/10/2026</td>
-                <!--
-                 * Abertura <td>: define uma célula com o valor de um registro da tabela.
-                 * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-                 * contexto.
-                 -->
+                <!-- Define uma célula com o valor de um registro da tabela. -->
                 <td>
-                  <!--
-                   * Abertura <a>: representa um download de certificado apenas visual, sem endereço
-                   * de arquivo.
-                   *
-                   * Atributos e motivos:
-                   * - aria-disabled="true": comunica indisponibilidade às tecnologias assistivas;
-                   * não bloqueia uma ação sozinho, e este exemplo também não possui href.
-                   * - title="Exemplo visual de certificado": oferece a dica complementar "Exemplo
-                   * visual de certificado" sobre a demonstração ou a indisponibilidade; não é o
-                   * único rótulo do controle.
-                   * - class="btn-download": "btn-download" organiza o símbolo e o nome do exemplo
-                   * de PDF.
-                   -->
+                  <!-- Representa um download de certificado apenas visual, sem endereço de arquivo. -->
                   <a
                     aria-disabled="true"
                     title="Exemplo visual de certificado"
                     class="btn-download"
                   >
-                    <!--
-                     * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um
-                     * símbolo da interface.
-                     *
-                     * Atributos e motivos:
-                     * - name="download-outline": escolhe, no Ionicons, o desenho "download-outline"
-                     * correspondente à ação ou informação representada.
-                     -->
+                    <!-- Exibe um ícone da biblioteca Ionicons. -->
                     <ion-icon name="download-outline"></ion-icon>
-                    <!--
-                     * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-                     * semântico.
-                     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de
-                     * seu contexto.
-                     -->
+                    <!-- Agrupa um trecho de texto ou símbolo. -->
                     <span>nomecertificado.pdf</span>
                   </a>
                 </td>
@@ -389,45 +133,17 @@
       </div>
     </main>
 
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem de includes/footer.html em componente.js.
-     *
-     * Atributos e motivos:
-     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
-     -->
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
     <div id="footer-container"></div>
 
-    <!--
-     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
-     * interações compartilhadas; o caminho é relativo a esta página.
-     -->
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
     <script src="assets/js/componente.js"></script>
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
-     * adiamento próprios desse formato.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
-     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
-     * evitando executá-la como alternativa nos que já suportam module.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
-     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

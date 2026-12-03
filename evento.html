@@ -1,3 +1,23 @@
+<!--
+ * DETALHES PÚBLICOS E PROGRAMAÇÃO DO EVENTO
+ *
+ * Responsabilidades: mostrar descrição, capa, datas, local, modalidade, preço,
+ * capacidade, período de inscrição, palestrantes e agenda do evento selecionado. O
+ * botão Inscrever-se leva à seleção de atividades.
+ *
+ * eventos.js lê assets/dados/eventos.json e resolve o parâmetro evento; sem esse
+ * parâmetro, seleciona o primeiro registro disponível. paginas-eventos.js preenche os
+ * campos, ordena as atividades e permite filtrar a agenda por dia.
+ *
+ * A consulta de visitantes e participantes usa eventos publicados e públicos; o
+ * administrador pode consultar os demais registros. O carrossel de palestrantes aceita
+ * botões, teclado e toque, além de pausa e redução de movimento.
+ *
+ * A página é pública e preserva o identificador do evento nos links relacionados. Os
+ * dados são de demonstração: o acesso à seleção exige login, e o botão não cria uma
+ * inscrição nem realiza pagamento.
+ -->
+
 <!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
@@ -8,453 +28,116 @@
  * revisão de texto.
  -->
 <html lang="pt-BR">
-  <!--
-   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <head>
-    <meta charset="UTF-8" /><!--
-     * Abertura <meta>: declara a codificação do documento.
-     *
-     * Atributos e motivos:
-     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
-     * e caracteres do documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <meta charset="UTF-8" />
 
-    <!--
-     * DETALHES PÚBLICOS E PROGRAMAÇÃO DO EVENTO
-     *
-     * Responsabilidades: mostrar descrição, capa, datas, local, modalidade, preço,
-     * capacidade, período de inscrição, palestrantes e agenda do evento selecionado. O
-     * botão Inscrever-se leva à seleção de atividades.
-     *
-     * eventos.js lê assets/dados/eventos.json e resolve o parâmetro evento; sem esse
-     * parâmetro, seleciona o primeiro registro disponível. paginas-eventos.js preenche os
-     * campos, ordena as atividades e permite filtrar a agenda por dia.
-     *
-     * A consulta de visitantes e participantes usa eventos publicados e públicos; o
-     * administrador pode consultar os demais registros. O carrossel de palestrantes aceita
-     * botões, teclado e toque, além de pausa e redução de movimento.
-     *
-     * A página é pública e preserva o identificador do evento nos links relacionados. Os
-     * dados são de demonstração: o acesso à seleção exige login, e o botão não cria uma
-     * inscrição nem realiza pagamento.
-     -->
 
-    <!--
-     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
-     *
-     * Atributos e motivos:
-     * - name="viewport": identifica a configuração de viewport, responsável pela área de
-     * visualização da página.
-     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
-     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos; algumas telas
-     * de evento atualizam esse texto após a consulta.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
     <title>Sobre o evento | EAS</title>
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
-     * as paletas clara e escura; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
-     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
     <link rel="stylesheet" href="assets/css/base.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
-     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
-     * e rodapé responsivos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/paginas/programacao-evento.css": aponta para a folha que apresenta
-     * horários e descrições da agenda pública; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- programacao-evento.css: apresenta horários e descrições da agenda pública. -->
     <link rel="stylesheet" href="assets/css/paginas/programacao-evento.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/paginas/evento.css": aponta para a folha que organiza a ficha do evento e
-     * o carrossel de palestrantes; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- evento.css: organiza a ficha do evento e o carrossel de palestrantes. -->
     <link rel="stylesheet" href="assets/css/paginas/evento.css" />
 
-    <!--
-     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
-     * botão de tema sincronizado; o caminho é relativo a esta página.
-     -->
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
     <script src="assets/js/tema.js"></script>
-    <!--
-     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
-     * login.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
-     * permissões e valida o formulário de login; o caminho é relativo a esta página.
-     -->
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
     <script src="assets/js/autenticacao.js"></script>
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/eventos.css": aponta para a folha que apresenta fichas, resumos e estados
-     * dos dados dinâmicos de eventos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- eventos.css: estiliza fichas, resumos e mensagens dos eventos. -->
     <link rel="stylesheet" href="assets/css/eventos.css" />
-    <!--
-     * Abertura <script>: disponibiliza window.EASEventos para consulta, contexto e formatação dos
-     * registros.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/eventos.js": carrega o arquivo que disponibiliza window.EASEventos para
-     * consulta, contexto e formatação dos registros; o caminho é relativo a esta página.
-     -->
+    <!-- eventos.js: consulta e formata os dados dos eventos. -->
     <script src="assets/js/eventos.js"></script>
-    <!--
-     * Abertura <script>: preenche o catálogo e as telas do participante conforme
-     * data-eventos-pagina.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/paginas-eventos.js": carrega o arquivo que preenche o catálogo e as telas do
-     * participante conforme data-eventos-pagina; o caminho é relativo a esta página.
-     * - defer: adia a execução deste script externo até o HTML terminar de ser analisado, para seus
-     * seletores encontrarem os elementos.
-     -->
+    <!-- paginas-eventos.js: preenche o catálogo e as páginas do participante. -->
     <script src="assets/js/paginas-eventos.js" defer></script>
   </head>
 
-  <!--
-   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
-   *
-   * Atributos e motivos:
-   * - class="page-details page-evento": "page-details" marca o contexto desta tela; não possui
-   * regra exclusiva nos CSS atuais, que são importados explicitamente; "page-evento" marca o
-   * contexto desta tela; não possui regra exclusiva nos CSS atuais, que são importados
-   * explicitamente.
-   -->
   <body class="page-details page-evento">
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem do cabeçalho e o alvo observado por tema.js.
-     *
-     * Atributos e motivos:
-     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
-     -->
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
-    <!--
-     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
-     * identifica de forma estável a região principal da página.
-     *
-     * Atributos e motivos:
-     * - class="secao pagina-evento": "secao" centraliza o conteúdo e aplica limite de largura e
-     * margens laterais; "pagina-evento" dimensiona e espaça a ficha pública do evento.
-     * - id="conteudo-principal": identifica de forma estável a região principal da página.
-     * - data-eventos-pagina="detalhes": é um atributo personalizado lido por paginas-eventos.js
-     * para montar a ficha pública, o carrossel de palestrantes e a agenda por dia.
-     * - aria-busy="true": informa às tecnologias assistivas que a região está sendo atualizada; o
-     * controlador muda o valor após a consulta.
-     -->
+    <!-- Identifica o conteúdo principal da página. -->
     <main
       class="secao pagina-evento"
       id="conteudo-principal"
       data-eventos-pagina="detalhes"
       aria-busy="true"
     >
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, diferencia a região de carregamento ou falha de consulta.
-       *
-       * Atributos e motivos:
-       * - class="eventos-estado": "eventos-estado" diferencia a região de carregamento ou falha de
-       * consulta.
-       * - data-eventos-estado: é um marcador personalizado, sem efeito nativo de HTML; marca a
-       * região de estado selecionada por paginas-eventos.js.
-       * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o foco;
-       * não exibe nem oculta o elemento por si só.
-       * - aria-live="polite": solicita anunciar as atualizações sem interromper uma leitura em
-       * andamento, útil para estados e resultados dinâmicos.
-       -->
+      <!-- Diferencia a região de carregamento ou falha de consulta. -->
       <div
         class="eventos-estado"
         data-eventos-estado
         role="status"
         aria-live="polite"
       >
-        <!--
-         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         -->
+        <!-- Organiza uma mensagem ou explicação como parágrafo. -->
         <p>Carregando dados do evento…</p>
-        <!--
-         * Abertura <button>: oferece a ação "Tentar novamente" com acionamento por ponteiro ou
-         * teclado.
-         *
-         * Atributos e motivos:
-         * - class="btn btn-segundario": "btn" aplica tamanho, alinhamento e formato comuns aos
-         * botões e links de ação; "btn-segundario" diferencia uma ação secundária com borda e fundo
-         * neutro.
-         * - data-eventos-tentar: é um marcador personalizado, sem efeito nativo de HTML; identifica
-         * a ação de nova tentativa; paginas-eventos.js registra o clique no botão da região de
-         * estado.
-         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
-         * formulário por padrão.
-         * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-         * assistiva; o estado inicial não exige este elemento; o controlador pode revelá-lo
-         * conforme o resultado ou a navegação.
-         -->
+        <!-- Oferece a ação "Tentar novamente". -->
         <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
           Tentar novamente
         </button>
       </div>
-      <!--
-       * Abertura <noscript>: fornece uma orientação alternativa quando o JavaScript está
-       * desativado.
-       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-       -->
+      <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
       <noscript
-        ><!--
-         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
       >
 
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
-       * <main> para manter seus elementos reunidos.
-       *
-       * Atributos e motivos:
-       * - data-eventos-conteudo: é um marcador personalizado, sem efeito nativo de HTML; marca o
-       * conteúdo que paginas-eventos.js oculta durante a consulta e mostra no sucesso.
-       * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
-       * assistiva; o controlador consulta e preenche os dados antes de revelar a região.
-       -->
+      <!-- Agrupa os elementos de <main>. -->
       <div data-eventos-conteudo hidden>
-        <!--
-         * Abertura <h1>: define o título principal do conteúdo da página: "Sobre o evento".
-         *
-         * Atributos e motivos:
-         * - class="pagina-evento-titulo": "pagina-evento-titulo" apresenta o título da consulta
-         * pública do evento.
-         -->
+        <!-- Define o título principal do conteúdo da página: "Sobre o evento". -->
         <h1 class="pagina-evento-titulo">Sobre o evento</h1>
-        <!--
-         * Abertura <article>: delimita uma unidade de conteúdo que pode ser compreendida por si
-         * mesma; neste contexto, aplica o fundo, os cantos e a estrutura visual de cartão.
-         *
-         * Atributos e motivos:
-         * - class="cartao grade cartao--detalhe-evento": "cartao" aplica o fundo, os cantos e a
-         * estrutura visual de cartão; "grade" ativa uma grade com espaçamento compartilhado;
-         * "cartao--detalhe-evento" organiza a ficha, a mídia e a programação do evento.
-         * - aria-labelledby="event-detail-name": usa o texto de "event-detail-name" como nome
-         * acessível da região ("event-detail-name"), ligando-a ao título existente.
-         -->
+        <!-- Aplica o fundo, os cantos e a estrutura visual de cartão. -->
         <article
           class="cartao grade cartao--detalhe-evento"
           aria-labelledby="event-detail-name"
         >
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, delimita a coluna textual do evento.
-           *
-           * Atributos e motivos:
-           * - class="detalhe-evento-descricao": "detalhe-evento-descricao" delimita a coluna
-           * textual do evento.
-           -->
+          <!-- Delimita a coluna textual do evento. -->
           <div class="detalhe-evento-descricao">
-            <!--
-             * Abertura <h2>: define um título de seção subordinado ao título principal: "texto
-             * preenchido dinamicamente".
-             *
-             * Atributos e motivos:
-             * - class="cartao-titulo detalhe-evento-nome evento-titulo-dinamico": "cartao-titulo"
-             * padroniza fonte e hierarquia do título de cartão; "detalhe-evento-nome" destaca o
-             * nome dinâmico do evento; "evento-titulo-dinamico" permite quebrar nomes de eventos
-             * extensos.
-             * - id="event-detail-name": recebe o nome do evento e fornece o rótulo acessível do
-             * artigo.
-             -->
+            <!-- Define um título de seção subordinado ao título principal: "texto preenchido
+                 dinamicamente". -->
             <h2
               class="cartao-titulo detalhe-evento-nome evento-titulo-dinamico"
               id="event-detail-name"
             ></h2>
-            <!--
-             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe a descrição
-             * do evento consultado; começa vazio para receber uma mensagem ou informação do
-             * JavaScript.
-             *
-             * Atributos e motivos:
-             * - class="cartao-descricao detalhe-evento-texto": "cartao-descricao" aplica a
-             * apresentação textual da descrição do cartão; "detalhe-evento-texto" define tamanho e
-             * entrelinha da descrição do evento.
-             * - id="evento-descricao": recebe a descrição do evento consultado.
-             -->
+            <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a descrição do evento consultado;
+                 recebe conteúdo do JavaScript. -->
             <p
               class="cartao-descricao detalhe-evento-texto"
               id="evento-descricao"
             ></p>
-            <!--
-             * Abertura <dl>: agrupa termos e seus valores ou descrições.
-             *
-             * Atributos e motivos:
-             * - class="evento-ficha": "evento-ficha" distribui pares de informações em colunas
-             * adaptáveis.
-             * - id="evento-ficha": recebe os pares de rótulos e valores da ficha do evento.
-             -->
+            <!-- Agrupa termos e seus valores ou descrições. -->
             <dl class="evento-ficha" id="evento-ficha"></dl>
           </div>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, organiza capa e carrossel de palestrantes em coluna.
-           *
-           * Atributos e motivos:
-           * - class="detalhe-evento-midia": "detalhe-evento-midia" organiza capa e carrossel de
-           * palestrantes em coluna.
-           -->
+          <!-- Organiza capa e carrossel de palestrantes em coluna. -->
           <div class="detalhe-evento-midia">
-            <!--
-             * Abertura <img>: reserva a posição da capa, substituída pela imagem e descrição do
-             * evento carregado.
-             *
-             * Atributos e motivos:
-             * - class="cartao-imagem detalhe-evento-capa": "cartao-imagem" reserva e alinha a área
-             * de mídia do cartão; "detalhe-evento-capa" dimensiona e recorta a capa da ficha do
-             * evento.
-             * - id="evento-capa": marca a imagem provisória substituída pela capa carregada do
-             * JSON.
-             * - alt="": começa vazio porque a imagem é provisória; paginas-eventos.js a substitui
-             * pela capa e pela descrição alternativa do JSON.
-             * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
-             * opcional no HTML.
-             -->
+            <!-- Reserva a posição da capa, substituída pela imagem e descrição do evento carregado. -->
             <img
               class="cartao-imagem detalhe-evento-capa"
               id="evento-capa"
               alt=""
             />
-            <!--
-             * Abertura <section>: delimita uma seção temática identificada por um título; permite
-             * configurar a navegação por teclado e a pausa por foco.
-             *
-             * Atributos e motivos:
-             * - class="palestrantes-carrossel": "palestrantes-carrossel" delimita a área do
-             * carrossel dos perfis.
-             * - id="palestrantes-carrossel": permite configurar a navegação por teclado e a pausa
-             * por foco.
-             * - aria-labelledby="titulo-palestrantes": usa o texto de "titulo-palestrantes" como
-             * nome acessível da região ("Palestrantes"), ligando-a ao título existente.
-             * - aria-roledescription="carrossel": descreve a região como "carrossel" para a
-             * navegação assistiva; o comportamento de alternância é implementado pelo script.
-             -->
+            <!-- Delimita uma seção temática identificada por um título; permite configurar a navegação por
+                 teclado e a pausa por foco. -->
             <section
               class="palestrantes-carrossel"
               id="palestrantes-carrossel"
               aria-labelledby="titulo-palestrantes"
               aria-roledescription="carrossel"
             >
-              <!--
-               * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-               * contexto, alinha o título da seção e o controle de rotação.
-               *
-               * Atributos e motivos:
-               * - class="palestrantes-cabecalho": "palestrantes-cabecalho" alinha o título da seção
-               * e o controle de rotação.
-               -->
+              <!-- Alinha o título da seção e o controle de rotação. -->
               <div class="palestrantes-cabecalho">
-                <!--
-                 * Abertura <h3>: define o título de uma subseção ou grupo dentro de uma seção:
-                 * "Palestrantes".
-                 *
-                 * Atributos e motivos:
-                 * - id="titulo-palestrantes": identifica o título e permite referenciá-lo por
-                 * aria-labelledby quando associado a uma região.
-                 -->
+                <!-- Define o título de uma subseção ou grupo dentro de uma seção: "Palestrantes". -->
                 <h3 id="titulo-palestrantes">Palestrantes</h3>
-                <!--
-                 * Abertura <button>: oferece a ação "Pausar troca automática de palestrantes" com
-                 * acionamento por ponteiro ou teclado.
-                 *
-                 * Atributos e motivos:
-                 * - class="palestrante-controle": "palestrante-controle" dimensiona os botões de
-                 * navegação e pausa dos palestrantes.
-                 * - id="palestrantes-rotacao": permite pausar ou retomar a alternância automática
-                 * dos perfis.
-                 * - type="button": faz o controle executar somente sua ação de clique, sem enviar
-                 * um formulário por padrão.
-                 * - aria-label="Pausar troca automática de palestrantes": fornece o nome acessível
-                 * "Pausar troca automática de palestrantes", esclarecendo a finalidade do controle,
-                 * região ou campo, inclusive quando ele mostra apenas um símbolo.
-                 * - aria-controls="evento-palestrantes": relaciona o controle ao elemento
-                 * "evento-palestrantes" que ele opera; a abertura ou alternância continua sendo
-                 * executada pelo JavaScript.
-                 * - hidden: é um atributo booleano que oculta o elemento da apresentação e da
-                 * navegação assistiva; o estado inicial não exige este elemento; o controlador pode
-                 * revelá-lo conforme o resultado ou a navegação.
-                 -->
+                <!-- Oferece a ação "Pausar troca automática de palestrantes". -->
                 <button
                   class="palestrante-controle"
                   id="palestrantes-rotacao"
@@ -466,46 +149,15 @@
                   Pausar
                 </button>
               </div>
-              <!--
-               * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; fornece a
-               * orientação de teclado associada ao carrossel pelo script.
-               *
-               * Atributos e motivos:
-               * - class="texto-oculto": "texto-oculto" oculta visualmente o texto mantendo seu
-               * acesso por tecnologias assistivas.
-               * - id="palestrantes-instrucoes": fornece a orientação de teclado associada ao
-               * carrossel pelo script.
-               * - hidden: é um atributo booleano que oculta o elemento da apresentação e da
-               * navegação assistiva; o estado inicial não exige este elemento; o controlador pode
-               * revelá-lo conforme o resultado ou a navegação.
-               -->
+              <!-- Organiza uma mensagem ou explicação como parágrafo; fornece a orientação de teclado associada
+                   ao carrossel pelo script. -->
               <p class="texto-oculto" id="palestrantes-instrucoes" hidden>
                 Use as teclas esquerda e direita para alternar entre os
                 palestrantes.
               </p>
-              <!--
-               * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-               * contexto, oculta as partes dos slides que ficam fora da janela.
-               *
-               * Atributos e motivos:
-               * - class="palestrantes-janela": "palestrantes-janela" oculta as partes dos slides
-               * que ficam fora da janela.
-               -->
+              <!-- Oculta as partes dos slides que ficam fora da janela. -->
               <div class="palestrantes-janela">
-                <!--
-                 * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional;
-                 * recebe os perfis e a transformação que alterna os slides.
-                 *
-                 * Atributos e motivos:
-                 * - class="palestrantes-slides": "palestrantes-slides" organiza os perfis em linha
-                 * e permite o deslocamento por transformação.
-                 * - id="evento-palestrantes": recebe os perfis e a transformação que alterna os
-                 * slides.
-                 * - aria-live="off": evita anúncios automáticos contínuos durante a rotação; o
-                 * controlador ajusta a região quando a apresentação é pausada.
-                 * - aria-atomic="true": orienta a anunciar o conteúdo atualizado como uma unidade
-                 * quando a região tiver anúncios ativos.
-                 -->
+                <!-- Recebe os perfis e a transformação que alterna os slides. -->
                 <div
                   class="palestrantes-slides"
                   id="evento-palestrantes"
@@ -513,42 +165,13 @@
                   aria-atomic="true"
                 ></div>
               </div>
-              <!--
-               * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional;
-               * permite ocultar a navegação quando não há vários perfis.
-               *
-               * Atributos e motivos:
-               * - class="palestrantes-controles": "palestrantes-controles" alinha os botões e o
-               * indicador da apresentação.
-               * - id="palestrantes-controles": permite ocultar a navegação quando não há vários
-               * perfis.
-               * - hidden: é um atributo booleano que oculta o elemento da apresentação e da
-               * navegação assistiva; o estado inicial não exige este elemento; o controlador pode
-               * revelá-lo conforme o resultado ou a navegação.
-               -->
+              <!-- Permite ocultar a navegação quando não há vários perfis. -->
               <div
                 class="palestrantes-controles"
                 id="palestrantes-controles"
                 hidden
               >
-                <!--
-                 * Abertura <button>: oferece a ação "Palestrante anterior" com acionamento por
-                 * ponteiro ou teclado.
-                 *
-                 * Atributos e motivos:
-                 * - class="palestrante-controle": "palestrante-controle" dimensiona os botões de
-                 * navegação e pausa dos palestrantes.
-                 * - id="palestrante-anterior": permite voltar ao perfil anterior pelo controlador
-                 * do carrossel.
-                 * - type="button": faz o controle executar somente sua ação de clique, sem enviar
-                 * um formulário por padrão.
-                 * - aria-label="Palestrante anterior": fornece o nome acessível "Palestrante
-                 * anterior", esclarecendo a finalidade do controle, região ou campo, inclusive
-                 * quando ele mostra apenas um símbolo.
-                 * - aria-controls="evento-palestrantes": relaciona o controle ao elemento
-                 * "evento-palestrantes" que ele opera; a abertura ou alternância continua sendo
-                 * executada pelo JavaScript.
-                 -->
+                <!-- Oferece a ação "Palestrante anterior". -->
                 <button
                   class="palestrante-controle"
                   id="palestrante-anterior"
@@ -558,38 +181,13 @@
                 >
                   Anterior
                 </button>
-                <!--
-                 * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
-                 * semântico; recebe o número do perfil atual e o total de palestrantes.
-                 *
-                 * Atributos e motivos:
-                 * - class="palestrantes-posicao": "palestrantes-posicao" diferencia o indicador da
-                 * posição atual.
-                 * - id="palestrantes-posicao": recebe o número do perfil atual e o total de
-                 * palestrantes.
-                 -->
+                <!-- Agrupa um trecho de texto ou símbolo; recebe o número do perfil atual e o total de
+                     palestrantes. -->
                 <span
                   class="palestrantes-posicao"
                   id="palestrantes-posicao"
                 ></span>
-                <!--
-                 * Abertura <button>: oferece a ação "Próximo palestrante" com acionamento por
-                 * ponteiro ou teclado.
-                 *
-                 * Atributos e motivos:
-                 * - class="palestrante-controle": "palestrante-controle" dimensiona os botões de
-                 * navegação e pausa dos palestrantes.
-                 * - id="palestrante-proximo": permite avançar ao próximo perfil pelo controlador do
-                 * carrossel.
-                 * - type="button": faz o controle executar somente sua ação de clique, sem enviar
-                 * um formulário por padrão.
-                 * - aria-label="Próximo palestrante": fornece o nome acessível "Próximo
-                 * palestrante", esclarecendo a finalidade do controle, região ou campo, inclusive
-                 * quando ele mostra apenas um símbolo.
-                 * - aria-controls="evento-palestrantes": relaciona o controle ao elemento
-                 * "evento-palestrantes" que ele opera; a abertura ou alternância continua sendo
-                 * executada pelo JavaScript.
-                 -->
+                <!-- Oferece a ação "Próximo palestrante". -->
                 <button
                   class="palestrante-controle"
                   id="palestrante-proximo"
@@ -602,71 +200,23 @@
               </div>
             </section>
           </div>
-          <!--
-           * Abertura <section>: delimita uma seção temática identificada por um título; neste
-           * contexto, faz a agenda ocupar a largura do cartão e separa-a da ficha.
-           *
-           * Atributos e motivos:
-           * - class="detalhe-evento-programacao": "detalhe-evento-programacao" faz a agenda ocupar
-           * a largura do cartão e separa-a da ficha.
-           * - aria-labelledby="titulo-programacao-evento": usa o texto de
-           * "titulo-programacao-evento" como nome acessível da região ("Programação do evento"),
-           * ligando-a ao título existente.
-           -->
+          <!-- Faz a agenda ocupar a largura do cartão e separa-a da ficha. -->
           <section
             class="detalhe-evento-programacao"
             aria-labelledby="titulo-programacao-evento"
           >
-            <!--
-             * Abertura <h2>: define um título de seção subordinado ao título principal:
-             * "Programação do evento".
-             *
-             * Atributos e motivos:
-             * - id="titulo-programacao-evento": identifica o título e permite referenciá-lo por
-             * aria-labelledby quando associado a uma região.
-             -->
+            <!-- Define um título de seção subordinado ao título principal: "Programação do evento". -->
             <h2 id="titulo-programacao-evento">Programação do evento</h2>
-            <!--
-             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; recebe
-             * os botões de todos os dias e de cada data da agenda.
-             *
-             * Atributos e motivos:
-             * - class="grupo-acoes evento-dias": "grupo-acoes" alinha e permite quebrar os
-             * controles de uma mesma tarefa; "evento-dias" organiza os botões de filtragem por dia.
-             * - id="programacao-dias": recebe os botões de todos os dias e de cada data da agenda.
-             * - role="group": agrupa controles ou itens relacionados para a navegação assistiva,
-             * sem transformá-los em um campo de formulário.
-             * - aria-label="Filtrar programação por dia": fornece o nome acessível "Filtrar
-             * programação por dia", esclarecendo a finalidade do controle, região ou campo,
-             * inclusive quando ele mostra apenas um símbolo.
-             -->
+            <!-- Recebe os botões de todos os dias e de cada data da agenda. -->
             <div
               class="grupo-acoes evento-dias"
               id="programacao-dias"
               role="group"
               aria-label="Filtrar programação por dia"
             ></div>
-            <!--
-             * Abertura <h3>: define o título de uma subseção ou grupo dentro de uma seção: "Agenda
-             * completa".
-             *
-             * Atributos e motivos:
-             * - id="titulo-agenda": recebe Agenda completa ou a data escolhida pelo filtro.
-             -->
+            <!-- Define o título de uma subseção ou grupo dentro de uma seção: "Agenda completa". -->
             <h3 id="titulo-agenda">Agenda completa</h3>
-            <!--
-             * Abertura <ol>: organiza itens como lista ordenada.
-             *
-             * Atributos e motivos:
-             * - class="agenda-lista": "agenda-lista" remove marcadores e espaçamentos nativos da
-             * lista de atividades.
-             * - id="programacao-agenda": recebe as atividades ordenadas e filtradas por dia.
-             * - aria-label="Atividades do evento": fornece o nome acessível "Atividades do evento",
-             * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
-             * apenas um símbolo.
-             * - aria-live="polite": solicita anunciar as atualizações sem interromper uma leitura
-             * em andamento, útil para estados e resultados dinâmicos.
-             -->
+            <!-- Organiza itens como lista ordenada. -->
             <ol
               class="agenda-lista"
               id="programacao-agenda"
@@ -674,39 +224,13 @@
               aria-live="polite"
             ></ol>
           </section>
-          <!--
-           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-           * contexto, alinha e permite quebrar os controles de uma mesma tarefa.
-           *
-           * Atributos e motivos:
-           * - class="grupo-acoes grupo-acoes--evento": "grupo-acoes" alinha e permite quebrar os
-           * controles de uma mesma tarefa; "grupo-acoes--evento" posiciona as ações ao final do
-           * cartão de detalhes.
-           -->
+          <!-- Alinha e permite quebrar os controles de uma mesma tarefa. -->
           <div class="grupo-acoes grupo-acoes--evento">
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - class="btn btn-segundario": "btn" aplica tamanho, alinhamento e formato comuns aos
-             * botões e links de ação; "btn-segundario" diferencia uma ação secundária com borda e
-             * fundo neutro.
-             * - href="index.html#eventos": direciona para o catálogo inicial de eventos,
-             * diretamente à seção #eventos; o caminho é relativo à página atual.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a class="btn btn-segundario" href="index.html#eventos"
               >Voltar aos eventos</a
             >
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
-             * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
-             * - href="inscricao-atividade-evento.html": direciona para a seleção demonstrativa de
-             * atividades, com acesso autenticado; o caminho é relativo à página atual; eventos.js
-             * preserva o parâmetro evento quando existe contexto selecionado.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a class="btn btn-confirmacao" href="inscricao-atividade-evento.html"
               >Inscrever-se</a
             >
@@ -715,47 +239,19 @@
       </div>
     </main>
 
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem de includes/footer.html em componente.js.
-     *
-     * Atributos e motivos:
-     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
-     -->
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
     <div id="footer-container"></div>
 
-    <!--
-     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
-     * interações compartilhadas; o caminho é relativo a esta página.
-     -->
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
     <script src="assets/js/componente.js"></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
-     * adiamento próprios desse formato.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
-     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
-     * evitando executá-la como alternativa nos que já suportam module.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
-     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"

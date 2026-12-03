@@ -13,2011 +13,363 @@
  * paineladm.js, sem conceder acesso ou alterar registros.
  */
 
-/*
- * Seletor .page-admin:
- * Classe page-admin: define o contexto visual e as variáveis locais do painel.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o contexto visual e as variáveis locais do painel. */
 .page-admin {
-  /*
-   * Variável --admin-destaque: define cor de destaque e de foco dentro do painel administrativo.
-   * Valor atual: color-mix(in srgb, var(--marca-hover) 85%, #000).
-   * Se alterar esta declaração: a mudança muda indicadores, destino selecionado, trilha de
-   * navegação e foco dos consumidores; o tema escuro possui uma sobrescrita própria.
-   * Escopo: .page-admin. A propriedade é herdada pelos descendentes e pode ser sobrescrita em
-   * escopos mais específicos; só produz efeito onde é consumida por var(...).
-   * Onde é utilizada no código:
-   * - admin.css -> .painel-selecionado (border-left-color).
-   * - admin.css -> .painel-selecionado (color).
-   * - admin.css -> .admin-breadcrumb [aria-current="page"] (color).
-   * - admin.css -> .page-admin :is(a, button, input, select, textarea, [tabindex]):focus-visible
-   * (outline).
-   * - admin.css -> .admin-stats .cartao-dado (color).
-   * - admin.css -> .tabela-painel :is(a, button) (color).
-   * - admin.css -> .painel-selecionado (border-bottom-color).
-   * - paginas/programacao-evento.css -> .agenda-horario (color).
-   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   --admin-destaque: color-mix(in srgb, var(--marca-hover) 85%, #000);
 }
 
-/*
- * Seletor [data-theme="dark"] .page-admin:
- * Classe page-admin: define o contexto visual e as variáveis locais do painel.
- * O ancestral com data-theme dark limita esta especialização à paleta escura.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o contexto visual e as variáveis locais do painel. */
 [data-theme="dark"] .page-admin {
-  /*
-   * Variável --admin-destaque: define cor de destaque e de foco dentro do painel administrativo.
-   * Valor atual: var(--marca-secundaria).
-   * Se alterar esta declaração: a mudança muda indicadores, destino selecionado, trilha de
-   * navegação e foco dos consumidores; o tema escuro possui uma sobrescrita própria.
-   * Escopo: [data-theme="dark"] .page-admin. A propriedade é herdada pelos descendentes e pode ser
-   * sobrescrita em escopos mais específicos; só produz efeito onde é consumida por var(...).
-   * Onde é utilizada no código:
-   * - admin.css -> .painel-selecionado (border-left-color).
-   * - admin.css -> .painel-selecionado (color).
-   * - admin.css -> .admin-breadcrumb [aria-current="page"] (color).
-   * - admin.css -> .page-admin :is(a, button, input, select, textarea, [tabindex]):focus-visible
-   * (outline).
-   * - admin.css -> .admin-stats .cartao-dado (color).
-   * - admin.css -> .tabela-painel :is(a, button) (color).
-   * - admin.css -> .painel-selecionado (border-bottom-color).
-   * - paginas/programacao-evento.css -> .agenda-horario (color).
-   * Depende de --marca-secundaria: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   --admin-destaque: var(--marca-secundaria);
 }
 
-/*
- * Seletor .admin-layout:
- * Classe admin-layout: distribui menu e conteúdo em duas colunas, adaptadas no celular.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Distribui menu e conteúdo em duas colunas, adaptadas no celular. */
 .admin-layout {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: grid.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * grid organiza os filhos em uma grade cujas faixas são definidas pelas regras de colunas.
-   */
   display: grid;
-  /*
-   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
-   * Valor atual: 220px minmax(0, 1fr).
-   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-   * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
-   * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
-   */
   grid-template-columns: 220px minmax(0, 1fr);
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: start.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: start;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 28px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 28px;
-  /*
-   * Declaração flex: define em conjunto crescimento, encolhimento e tamanho-base do item flexível.
-   * Valor atual: 1.
-   * Se alterar esta declaração: alterar os fatores ou a base redistribui o espaço entre os itens e
-   * pode mudar suas dimensões ou a necessidade de quebra de linha.
-   * A forma curta permite crescer e dividir o espaço livre com os demais itens flexíveis; não
-   * significa uma largura fixa de um pixel.
-   */
   flex: 1;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: var(--largura-secao).
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   * Depende de --largura-secao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   max-width: var(--largura-secao);
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin: 0 auto;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 28px 20px 48px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   padding: 28px 20px 48px;
 }
 
-/*
- * Seletor #painel-adm:
- * ID painel-adm: é o ponto de montagem do menu compartilhado por paineladm.js.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* É o ponto de montagem do menu compartilhado por paineladm.js. */
 #painel-adm {
-  /*
-   * Declaração position: escolhe o esquema de posicionamento da caixa.
-   * Valor atual: sticky.
-   * Se alterar esta declaração: alterar pode mudar se o elemento participa do fluxo e qual
-   * referência orienta top, left e right; isso afeta sobreposição, menus e regiões fixas.
-   * sticky mantém o item no fluxo e o prende ao limite de top durante a rolagem, respeitando seu
-   * contêiner.
-   */
   position: sticky;
-  /*
-   * Declaração top: define o afastamento superior de um elemento posicionado ou o limite de fixação
-   * sticky.
-   * Valor atual: calc(var(--header-height) + 28px).
-   * Se alterar esta declaração: aumentar um valor positivo afasta o elemento do topo; valores
-   * negativos podem sobrepor a borda e, em sticky, o valor determina a posição em que o item adere.
-   * calc(...) calcula a medida combinando os termos da expressão; mudar um termo ou uma variável
-   * referenciada altera o resultado final.
-   * Depende de --header-height: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   top: calc(var(--header-height) + 28px);
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * block gera uma caixa de bloco no fluxo.
-   */
   display: block;
-  /*
-   * Declaração align-self: especializa o alinhamento deste item, em vez de usar o align-items do
-   * contêiner.
-   * Valor atual: start.
-   * Se alterar esta declaração: alterar reposiciona este item no eixo de alinhamento, sem aplicar a
-   * mesma mudança aos seus irmãos.
-   */
   align-self: start;
-  /*
-   * Declaração justify-self: especializa o alinhamento deste item dentro da sua área de grade.
-   * Valor atual: stretch.
-   * Se alterar esta declaração: alterar reposiciona somente esse item, podendo mudar seu
-   * alongamento ou sua centralização na célula.
-   */
   justify-self: stretch;
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: auto;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 20px 12px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 20px 12px;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border: 1px solid var(--borda-padrao);
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: var(--radius-button).
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   * Depende de --radius-button: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-radius: var(--radius-button);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-elevado).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-elevado: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-elevado);
 }
 
-/*
- * Seletor .admin-menu-titulo:
- * Classe admin-menu-titulo: diferencia visualmente o título do menu conforme o perfil.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Diferencia visualmente o título do menu conforme o perfil. */
 .admin-menu-titulo {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 8px 16px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: 0 8px 16px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 11px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 11px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 600.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 600;
-  /*
-   * Declaração letter-spacing: define o espaçamento adicional entre caracteres.
-   * Valor atual: 0.04em.
-   * Se alterar esta declaração: aumentar espalha as letras e pode alongar o título; reduzir
-   * aproxima os caracteres e muda a densidade da leitura.
-   * em é relativo ao tamanho da fonte pertinente a esta propriedade; alterar a fonte pode modificar
-   * também esta medida.
-   */
   letter-spacing: 0.04em;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.5.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.5;
 }
 
-/*
- * Seletor .admin-menu:
- * Classe admin-menu: organiza os atalhos verticalmente ou com rolagem horizontal no celular.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
 .admin-menu {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-   * Valor atual: column.
-   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-   * vertical e altera os eixos usados por alinhamento e distribuição.
-   */
   flex-direction: column;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 4px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 4px;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   padding: 0;
-  /*
-   * Declaração list-style: configura marcadores e sua apresentação nas listas.
-   * Valor atual: none.
-   * Se alterar esta declaração: trocar none por marcadores pode introduzir números ou símbolos e
-   * exigir espaço lateral, alterando menus e agendas.
-   */
   list-style: none;
 }
 
-/*
- * Seletor .admin-menu li:
- * Classe admin-menu: organiza os atalhos verticalmente ou com rolagem horizontal no celular.
- * Tipos de elemento envolvidos: <li>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
 .admin-menu li {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: block.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * block gera uma caixa de bloco no fluxo.
-   */
   display: block;
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
 }
 
-/*
- * Seletor .link-painel:
- * Classe link-painel: apresenta os atalhos do painel e seus estados de interação.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta os atalhos do painel e seus estados de interação. */
 .link-painel {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: 44px.
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   */
   min-height: 44px;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: auto;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 10px 12px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 10px 12px;
-  /*
-   * Declaração border-left: configura a borda esquerda do elemento.
-   * Valor atual: 3px solid transparent.
-   * Se alterar esta declaração: alterar muda o indicador lateral e seu espaço; uma borda
-   * transparente ainda ocupa sua espessura e evita deslocamento ao ser colorida.
-   */
   border-left: 3px solid transparent;
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: 6px.
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   */
   border-radius: 6px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.5.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.5;
-  /*
-   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
-   * Valor atual: nowrap.
-   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
-   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
-   */
   white-space: nowrap;
 }
 
-/*
- * Seletor .link-painel:hover:
- * Classe link-painel: apresenta os atalhos do painel e seus estados de interação.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .link-painel:hover {
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-campo).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-campo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-campo);
 }
 
-/*
- * Seletor .painel-selecionado:
- * Classe painel-selecionado: realça o destino atual marcado por paineladm.js.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça o destino atual marcado por paineladm.js. */
 .painel-selecionado {
-  /*
-   * Declaração border-left-color: define somente a cor da borda esquerda já configurada.
-   * Valor atual: var(--admin-destaque).
-   * Se alterar esta declaração: alterar muda o indicador lateral do destino selecionado sem
-   * deslocar o conteúdo.
-   * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-left-color: var(--admin-destaque);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: color-mix( in srgb, var(--marca-primaria) 12%, var(--fundo-elevado) ).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * color-mix(...) combina as cores indicadas no espaço sRGB; mudar a proporção ou uma cor de
-   * entrada altera o tom resultante.
-   * Depende de --fundo-elevado, --marca-primaria: alterar essas variáveis no escopo que alcança
-   * este elemento também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica
-   * que o substitua.
-   */
   background: color-mix( in srgb, var(--marca-primaria) 12%, var(--fundo-elevado) );
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--admin-destaque).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--admin-destaque);
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
 }
 
-/*
- * Seletor .admin-content:
- * Classe admin-content: organiza o conteúdo do painel em coluna sem exceder a largura disponível.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza o conteúdo do painel em coluna sem exceder a largura disponível. */
 .admin-content {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-   * Valor atual: column.
-   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-   * vertical e altera os eixos usados por alinhamento e distribuição.
-   */
   flex-direction: column;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 24px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 24px;
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
 }
 
-/*
- * Seletor .admin-breadcrumb:
- * Classe admin-breadcrumb: organiza a trilha de navegação e diferencia a página atual.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza a trilha de navegação e diferencia a página atual. */
 .admin-breadcrumb {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 12px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.5.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.5;
 }
 
-/*
- * Seletor .admin-breadcrumb ol:
- * Classe admin-breadcrumb: organiza a trilha de navegação e diferencia a página atual.
- * Tipos de elemento envolvidos: <ol>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza a trilha de navegação e diferencia a página atual. */
 .admin-breadcrumb ol {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração flex-wrap: define se os itens flexíveis podem passar para novas linhas.
-   * Valor atual: wrap.
-   * Se alterar esta declaração: alterar entre wrap e nowrap muda a quebra dos controles e pode
-   * aumentar a altura do grupo ou provocar excesso horizontal.
-   */
   flex-wrap: wrap;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 7px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 7px;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   padding: 0;
-  /*
-   * Declaração list-style: configura marcadores e sua apresentação nas listas.
-   * Valor atual: none.
-   * Se alterar esta declaração: trocar none por marcadores pode introduzir números ou símbolos e
-   * exigir espaço lateral, alterando menus e agendas.
-   */
   list-style: none;
 }
 
-/*
- * Seletor .admin-breadcrumb li:not(:last-child)::after:
- * Classe admin-breadcrumb: organiza a trilha de navegação e diferencia a página atual.
- * Tipos de elemento envolvidos: <li>.
- * not(:last-child) exclui o último item, para que não receba o separador após a trilha.
- * after cria uma caixa de apresentação após o conteúdo; sua geração depende de content.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza a trilha de navegação e diferencia a página atual. */
 .admin-breadcrumb li:not(:last-child)::after {
-  /*
-   * Declaração content: cria o conteúdo de um pseudo-elemento como before ou after.
-   * Valor atual: "/".
-   * Se alterar esta declaração: alterar muda o símbolo ou texto gerado; none pode impedir a geração
-   * da caixa e texto vazio permite desenhar um separador sem letras.
-   * O texto é apenas apresentação gerada pelo CSS; não altera o HTML gravado nem os registros de
-   * dados.
-   */
   content: "/";
-  /*
-   * Declaração margin-left: define o espaço externo para o lado esquerdo.
-   * Valor atual: 7px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-left: 7px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
 }
 
-/*
- * Seletor .admin-breadcrumb [aria-current="page"]:
- * Classe admin-breadcrumb: organiza a trilha de navegação e diferencia a página atual.
- * O atributo aria-current identifica a página atual; o seletor muda sua apresentação, sem conceder
- * acesso.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Destaca o item correspondente à página atual. */
 .admin-breadcrumb [aria-current="page"] {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--admin-destaque).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--admin-destaque);
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
 }
 
-/*
- * Seletor .admin-breadcrumb a:hover:
- * Classe admin-breadcrumb: organiza a trilha de navegação e diferencia a página atual.
- * Tipos de elemento envolvidos: <a>.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .admin-breadcrumb a:hover {
-  /*
-   * Declaração text-decoration: configura a linha decorativa do texto, como o sublinhado dos links.
-   * Valor atual: underline.
-   * Se alterar esta declaração: alterar muda a identificação visual de links e de seus estados, sem
-   * mudar seu endereço ou o resultado do clique.
-   */
   text-decoration: underline;
 }
 
-/*
- * Seletor .admin-header:
- * Classe admin-header: alinha o título e a descrição da consulta administrativa.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha o título e a descrição da consulta administrativa. */
 .admin-header {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: flex-start.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: flex-start;
-  /*
-   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-   * faixas da grade.
-   * Valor atual: space-between.
-   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
-   * espaço disponível; no flex a direção depende de flex-direction.
-   */
   justify-content: space-between;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 20px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 20px;
 }
 
-/*
- * Seletor .admin-header h1:
- * Classe admin-header: alinha o título e a descrição da consulta administrativa.
- * Tipos de elemento envolvidos: <h1>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha o título e a descrição da consulta administrativa. */
 .admin-header h1 {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 0 8px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: 0 0 8px;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: clamp(24px, 2.5vw, 32px).
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   * clamp(mínimo, preferido, máximo) permite variação fluida dentro dos dois limites, sem fixar um
-   * único tamanho para todas as telas.
-   * vw varia com a largura da área de visualização, produzindo uma medida proporcional à tela.
-   */
   font-size: clamp(24px, 2.5vw, 32px);
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.25.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.25 corresponde a 125% desse tamanho para
-   * a altura de linha.
-   */
   line-height: 1.25;
 }
 
-/*
- * Seletor .admin-header p:
- * Classe admin-header: alinha o título e a descrição da consulta administrativa.
- * Tipos de elemento envolvidos: <p>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha o título e a descrição da consulta administrativa. */
 .admin-header p {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.6.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.6 corresponde a 160% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.6;
 }
 
-/*
- * Seletor .cartao:
- * Classe cartao: aplica o fundo, os cantos e a estrutura visual de cartão.
- * Este seletor também aparece em admin.css, componentes.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Aplica o fundo, os cantos e a estrutura visual de cartão. */
 .cartao {
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border: 1px solid var(--borda-padrao);
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: var(--radius-button).
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   * Depende de --radius-button: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-radius: var(--radius-button);
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-elevado).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-elevado: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-elevado);
-  /*
-   * Declaração box-shadow: desenha a sombra visual do elemento sem reservar espaço no fluxo.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar deslocamentos move a sombra, desfoque muda sua suavidade e
-   * cor ou transparência muda a intensidade; none remove a sombra.
-   */
   box-shadow: none;
 }
 
-/*
- * Seletor .cartao-conteudo:
- * Classe cartao-conteudo: organiza o corpo textual e as ações dentro de um cartão.
- * Este seletor também aparece em admin.css, componentes.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza o corpo textual e as ações dentro de um cartão. */
 .cartao-conteudo {
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 100%;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 16px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 16px;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 22px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   padding: 22px;
 }
 
-/*
- * Seletor .cartao-titulo:
- * Classe cartao-titulo: padroniza fonte e hierarquia do título de cartão.
- * Este seletor também aparece em admin.css, componentes.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Padroniza fonte e hierarquia do título de cartão. */
 .cartao-titulo {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 18px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 18px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.4.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.4 corresponde a 140% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.4;
 }
 
-/*
- * Seletor .texto-auxiliar:
- * Classe texto-auxiliar: diferencia informações complementares e seus links.
- * Este seletor também aparece em admin.css, componentes.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Diferencia informações complementares e seus links. */
 .texto-auxiliar {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 13px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 13px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.6.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.6 corresponde a 160% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.6;
 }
 
-/*
- * Seletor .page-admin :is(a, button, input, select, textarea, [tabindex]):focus-visible:
- * Classe page-admin: define o contexto visual e as variáveis locais do painel.
- * Tipos de elemento envolvidos: <a>, <button>, <input>, <select>, <textarea>.
- * :is(...) reúne alternativas de seleção. Alterar seus argumentos muda o alcance e pode mudar a
- * especificidade da regra.
- * A condição focus-visible aparece quando o navegador considera necessário indicar foco,
- * especialmente na navegação por teclado.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Destaca o controle durante o foco de navegação. */
 .page-admin :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-  /*
-   * Declaração outline: desenha um contorno externo, usado para indicar foco.
-   * Valor atual: 2px solid var(--admin-destaque).
-   * Se alterar esta declaração: alterar muda espessura, cor ou visibilidade do foco sem reservar
-   * espaço como uma borda; remover pode dificultar a navegação por teclado.
-   * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   outline: 2px solid var(--admin-destaque);
-  /*
-   * Declaração outline-offset: define a distância entre o contorno de foco e a borda da caixa.
-   * Valor atual: 3px.
-   * Se alterar esta declaração: aumentar afasta o contorno; valor negativo o desloca para dentro,
-   * influenciando sua visibilidade em regiões recortadas.
-   */
   outline-offset: 3px;
 }
 
-/*
- * Seletor .page-admin .btn:
- * Classe page-admin: define o contexto visual e as variáveis locais do painel.
- * Classe btn: aplica tamanho, alinhamento e formato comuns aos botões e links de ação.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Aplica tamanho, alinhamento e formato comuns aos botões e links de ação. */
 .page-admin .btn {
-  /*
-   * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-   * contêiner flexível.
-   * Valor atual: 0.
-   * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-   * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-   */
   flex-shrink: 0;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 8px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 8px;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: auto;
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: 44px.
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   */
   min-height: 44px;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 100%;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 10px 18px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 10px 18px;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.5.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.5;
-  /*
-   * Declaração box-shadow: desenha a sombra visual do elemento sem reservar espaço no fluxo.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar deslocamentos move a sombra, desfoque muda sua suavidade e
-   * cor ou transparência muda a intensidade; none remove a sombra.
-   */
   box-shadow: none;
 }
 
-/*
- * Seletor .btn-confirmacao:
- * Classe btn-confirmacao: destaca visualmente a ação principal.
- * Este seletor também aparece em admin.css, componentes.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Destaca visualmente a ação principal. */
 .btn-confirmacao {
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: color-mix(in srgb, var(--marca-hover) 85%, #000).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * color-mix(...) combina as cores indicadas no espaço sRGB; mudar a proporção ou uma cor de
-   * entrada altera o tom resultante.
-   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: color-mix(in srgb, var(--marca-hover) 85%, #000);
 }
 
-/*
- * Seletor .btn-confirmacao:hover:
- * Classe btn-confirmacao: destaca visualmente a ação principal.
- * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
- * do controle.
- * Este seletor também aparece em admin.css, componentes.css; a cascata, a ordem de importação e as
- * condições ativas determinam quais declarações prevalecem.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Realça a interação ao passar o ponteiro. */
 .btn-confirmacao:hover {
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: color-mix(in srgb, var(--marca-hover) 75%, #000).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * color-mix(...) combina as cores indicadas no espaço sRGB; mudar a proporção ou uma cor de
-   * entrada altera o tom resultante.
-   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: color-mix(in srgb, var(--marca-hover) 75%, #000);
 }
 
-/*
- * Seletor .admin-stats:
- * Classe admin-stats: distribui os indicadores de resumo do painel.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Distribui os indicadores de resumo do painel. */
 .admin-stats {
-  /*
-   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
-   * Valor atual: repeat(4, minmax(0, 1fr)).
-   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-   * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
-   * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
-   * repeat(...) repete as faixas indicadas; mudar a contagem altera quantos itens cabem lado a
-   * lado.
-   */
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 16px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 16px;
 }
 
-/*
- * Seletor .admin-stats .cartao-conteudo:
- * Classe admin-stats: distribui os indicadores de resumo do painel.
- * Classe cartao-conteudo: organiza o corpo textual e as ações dentro de um cartão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza o corpo textual e as ações dentro de um cartão. */
 .admin-stats .cartao-conteudo {
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 8px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 8px;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 18px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   padding: 18px;
 }
 
-/*
- * Seletor .admin-stats .cartao-legenda:
- * Classe admin-stats: distribui os indicadores de resumo do painel.
- * Classe cartao-legenda: apresenta o rótulo de uma informação do cartão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o rótulo de uma informação do cartão. */
 .admin-stats .cartao-legenda {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 13px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 13px;
 }
 
-/*
- * Seletor .admin-stats .cartao-dado:
- * Classe admin-stats: distribui os indicadores de resumo do painel.
- * Classe cartao-dado: destaca o valor principal de uma informação do cartão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Destaca o valor principal de uma informação do cartão. */
 .admin-stats .cartao-dado {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--admin-destaque).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--admin-destaque);
-  /*
-   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
-   * Valor atual: var(--fonte-titulo).
-   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
-   * podendo alterar quebras de linha, larguras e alturas das caixas.
-   * Depende de --fonte-titulo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   font-family: var(--fonte-titulo);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 28px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 28px;
-  /*
-   * Declaração line-height: define a altura de cada linha de texto.
-   * Valor atual: 1.3.
-   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
-   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
-   * O número sem unidade multiplica o tamanho da fonte: 1.3 corresponde a 130% desse tamanho para a
-   * altura de linha.
-   */
   line-height: 1.3;
 }
 
-/*
- * Seletor .tabela-rolagem:
- * Classe tabela-rolagem: permite navegar horizontalmente em tabelas largas do painel.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Permite navegar horizontalmente em tabelas largas do painel. */
 .tabela-rolagem {
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 100%;
-  /*
-   * Declaração overflow-x: define o tratamento de excesso horizontal de conteúdo.
-   * Valor atual: auto.
-   * Se alterar esta declaração: alterar auto para hidden pode impedir o acesso a colunas ou atalhos
-   * fora da largura visível; visible permite que ultrapassem a caixa.
-   */
   overflow-x: auto;
 }
 
-/*
- * Seletor .tabela-painel:
- * Classe tabela-painel: apresenta as tabelas geradas pelas consultas administrativas.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
 .tabela-painel {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração border-collapse: controla se as bordas das células ficam separadas ou compartilhadas
-   * na tabela.
-   * Valor atual: collapse.
-   * Se alterar esta declaração: alterar para separate muda o encontro das linhas e pode introduzir
-   * espaçamento entre células, modificando a aparência e as medidas da tabela.
-   */
   border-collapse: collapse;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
-   * Valor atual: left.
-   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
-   * por si só as colunas de grid ou os itens flexíveis.
-   */
   text-align: left;
 }
 
-/*
- * Seletor .tabela-painel th:
- * Classe tabela-painel: apresenta as tabelas geradas pelas consultas administrativas.
- * Tipos de elemento envolvidos: <th>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- * Seletor .tabela-painel td:
- * Classe tabela-painel: apresenta as tabelas geradas pelas consultas administrativas.
- * Tipos de elemento envolvidos: <td>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
 .tabela-painel th,
 .tabela-painel td {
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 14px 12px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 14px 12px;
-  /*
-   * Declaração border-bottom: configura a borda inferior como separador ou realce.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
-   * também participa do tamanho da caixa.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-bottom: 1px solid var(--borda-padrao);
-  /*
-   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
-   * Valor atual: nowrap.
-   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
-   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
-   */
   white-space: nowrap;
 }
 
-/*
- * Seletor .tabela-painel th:
- * Classe tabela-painel: apresenta as tabelas geradas pelas consultas administrativas.
- * Tipos de elemento envolvidos: <th>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
 .tabela-painel th {
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-campo).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-campo: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-campo);
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 12px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
 }
 
-/*
- * Seletor .tabela-painel tbody tr:last-child td:
- * Classe tabela-painel: apresenta as tabelas geradas pelas consultas administrativas.
- * Tipos de elemento envolvidos: <tbody>, <tr>, <td>.
- * A condição last-child limita o ajuste ao último elemento entre os irmãos, salvo quando aparece
- * dentro de not.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
 .tabela-painel tbody tr:last-child td {
-  /*
-   * Declaração border-bottom: configura a borda inferior como separador ou realce.
-   * Valor atual: 0.
-   * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
-   * também participa do tamanho da caixa.
-   */
   border-bottom: 0;
 }
 
-/*
- * Seletor .tabela-painel :is(a, button):
- * Classe tabela-painel: apresenta as tabelas geradas pelas consultas administrativas.
- * Tipos de elemento envolvidos: <a>, <button>.
- * :is(...) reúne alternativas de seleção. Alterar seus argumentos muda o alcance e pode mudar a
- * especificidade da regra.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta as tabelas geradas pelas consultas administrativas. */
 .tabela-painel :is(a, button) {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--admin-destaque).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--admin-destaque);
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 700.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 700;
 }
 
-/*
- * Condição @media (max-width: 1100px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 1100 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 1100 px. */
 @media (max-width: 1100px) {
-  /*
-   * Seletor .admin-stats:
-   * Classe admin-stats: distribui os indicadores de resumo do painel.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 1100px). A especialização só participa da
-   * apresentação quando essas condições são aplicáveis.
-   */
+  /* Distribui os indicadores de resumo do painel. */
   .admin-stats {
-    /*
-     * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da
-     * grade.
-     * Valor atual: repeat(2, minmax(0, 1fr)).
-     * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-     * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-     * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
-     * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
-     * repeat(...) repete as faixas indicadas; mudar a contagem altera quantos itens cabem lado a
-     * lado.
-     */
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/*
- * Condição @media (max-width: 900px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 900 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 900 px. */
 @media (max-width: 900px) {
-  /*
-   * Seletor .admin-layout:
-   * Classe admin-layout: distribui menu e conteúdo em duas colunas, adaptadas no celular.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 900px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Distribui menu e conteúdo em duas colunas, adaptadas no celular. */
   .admin-layout {
-    /*
-     * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da
-     * grade.
-     * Valor atual: minmax(0, 1fr).
-     * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-     * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-     * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
-     * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
-     */
     grid-template-columns: minmax(0, 1fr);
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 24px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 24px;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 24px 18px 40px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-     */
     padding: 24px 18px 40px;
   }
 
-  /*
-   * Seletor #painel-adm:
-   * ID painel-adm: é o ponto de montagem do menu compartilhado por paineladm.js.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 900px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* É o ponto de montagem do menu compartilhado por paineladm.js. */
   #painel-adm {
-    /*
-     * Declaração position: escolhe o esquema de posicionamento da caixa.
-     * Valor atual: static.
-     * Se alterar esta declaração: alterar pode mudar se o elemento participa do fluxo e qual
-     * referência orienta top, left e right; isso afeta sobreposição, menus e regiões fixas.
-     * static devolve a caixa ao posicionamento normal; top, left e right deixam de deslocá-la por
-     * esse esquema.
-     */
     position: static;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 14px 12px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para
-     * esquerda/direita.
-     */
     padding: 14px 12px;
   }
 
-  /*
-   * Seletor .admin-menu-titulo:
-   * Classe admin-menu-titulo: diferencia visualmente o título do menu conforme o perfil.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 900px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Diferencia visualmente o título do menu conforme o perfil. */
   .admin-menu-titulo {
-    /*
-     * Declaração margin-bottom: define o espaço externo para o lado inferior.
-     * Valor atual: 10px.
-     * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-     * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-     * layout.
-     */
     margin-bottom: 10px;
   }
 
-  /*
-   * Seletor .admin-menu:
-   * Classe admin-menu: organiza os atalhos verticalmente ou com rolagem horizontal no celular.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 900px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
   .admin-menu {
-    /*
-     * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-     * Valor atual: row.
-     * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-     * vertical e altera os eixos usados por alinhamento e distribuição.
-     */
     flex-direction: row;
-    /*
-     * Declaração overflow-x: define o tratamento de excesso horizontal de conteúdo.
-     * Valor atual: auto.
-     * Se alterar esta declaração: alterar auto para hidden pode impedir o acesso a colunas ou
-     * atalhos fora da largura visível; visible permite que ultrapassem a caixa.
-     */
     overflow-x: auto;
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 3px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, um valor vale para os quatro lados.
-     */
     padding: 3px;
   }
 
-  /*
-   * Seletor .admin-menu li:
-   * Classe admin-menu: organiza os atalhos verticalmente ou com rolagem horizontal no celular.
-   * Tipos de elemento envolvidos: <li>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 900px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza os atalhos verticalmente ou com rolagem horizontal no celular. */
   .admin-menu li {
-    /*
-     * Declaração flex-shrink: define quanto este item pode encolher diante de falta de espaço no
-     * contêiner flexível.
-     * Valor atual: 0.
-     * Se alterar esta declaração: zero impede esse encolhimento; permitir encolher pode comprimir
-     * símbolos ou controles, enquanto impedir em itens largos pode exigir rolagem.
-     */
     flex-shrink: 0;
   }
 
-  /*
-   * Seletor .link-painel:
-   * Classe link-painel: apresenta os atalhos do painel e seus estados de interação.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 900px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Apresenta os atalhos do painel e seus estados de interação. */
   .link-painel {
-    /*
-     * Declaração border-left: configura a borda esquerda do elemento.
-     * Valor atual: 0.
-     * Se alterar esta declaração: alterar muda o indicador lateral e seu espaço; uma borda
-     * transparente ainda ocupa sua espessura e evita deslocamento ao ser colorida.
-     */
     border-left: 0;
-    /*
-     * Declaração border-bottom: configura a borda inferior como separador ou realce.
-     * Valor atual: 3px solid transparent.
-     * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
-     * também participa do tamanho da caixa.
-     */
     border-bottom: 3px solid transparent;
   }
 
-  /*
-   * Seletor .painel-selecionado:
-   * Classe painel-selecionado: realça o destino atual marcado por paineladm.js.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 900px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Realça o destino atual marcado por paineladm.js. */
   .painel-selecionado {
-    /*
-     * Declaração border-bottom-color: define somente a cor da borda inferior já configurada.
-     * Valor atual: var(--admin-destaque).
-     * Se alterar esta declaração: alterar muda o realce ou estado de foco sem mudar a espessura ou
-     * o estilo da borda.
-     * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento
-     * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-     * substitua.
-     */
     border-bottom-color: var(--admin-destaque);
   }
 }
 
-/*
- * Condição @media (max-width: 560px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 560 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 560 px. */
 @media (max-width: 560px) {
-  /*
-   * Seletor .admin-header:
-   * Classe admin-header: alinha o título e a descrição da consulta administrativa.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 560px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha o título e a descrição da consulta administrativa. */
   .admin-header {
-    /*
-     * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
-     * Valor atual: column.
-     * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
-     * vertical e altera os eixos usados por alinhamento e distribuição.
-     */
     flex-direction: column;
-    /*
-     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-     * Valor atual: 14px.
-     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
-     * reduzir deixa o grupo mais compacto, sem criar margem externa.
-     */
     gap: 14px;
   }
 
-  /*
-   * Seletor .cartao-conteudo:
-   * Classe cartao-conteudo: organiza o corpo textual e as ações dentro de um cartão.
-   * Este seletor também aparece em admin.css, componentes.css; a cascata, a ordem de importação e
-   * as condições ativas determinam quais declarações prevalecem.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 560px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza o corpo textual e as ações dentro de um cartão. */
   .cartao-conteudo {
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 18px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, um valor vale para os quatro lados.
-     */
     padding: 18px;
   }
 
-  /*
-   * Seletor .admin-stats .cartao-conteudo:
-   * Classe admin-stats: distribui os indicadores de resumo do painel.
-   * Classe cartao-conteudo: organiza o corpo textual e as ações dentro de um cartão.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 560px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza o corpo textual e as ações dentro de um cartão. */
   .admin-stats .cartao-conteudo {
-    /*
-     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-     * Valor atual: 14px.
-     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-     * Nesta forma abreviada, um valor vale para os quatro lados.
-     */
     padding: 14px;
   }
 }

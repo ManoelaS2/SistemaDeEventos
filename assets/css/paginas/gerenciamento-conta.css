@@ -11,925 +11,181 @@
  * carrega nem salva dados da conta.
  */
 
-/*
- * Seletor .conta:
- * Classe conta: limita a largura e organiza o espaço da área de perfil.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Limita a largura e organiza o espaço da área de perfil. */
 .conta {
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 100%;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 560px.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 560px;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0 auto.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   * As margens horizontais auto permitem centralizar a caixa quando sua largura deixa espaço livre
-   * no contêiner.
-   */
   margin: 0 auto;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 40px 20px 60px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   padding: 40px 20px 60px;
 }
 
-/*
- * Seletor .conta h1:
- * Classe conta: limita a largura e organiza o espaço da área de perfil.
- * Tipos de elemento envolvidos: <h1>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Limita a largura e organiza o espaço da área de perfil. */
 .conta h1 {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
 }
 
-/*
- * Seletor .conta-cabecalho:
- * Classe conta-cabecalho: alinha o título da conta e o atalho de certificados.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha o título da conta e o atalho de certificados. */
 .conta-cabecalho {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
-   * faixas da grade.
-   * Valor atual: space-between.
-   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
-   * espaço disponível; no flex a direção depende de flex-direction.
-   */
   justify-content: space-between;
-  /*
-   * Declaração flex-wrap: define se os itens flexíveis podem passar para novas linhas.
-   * Valor atual: wrap.
-   * Se alterar esta declaração: alterar entre wrap e nowrap muda a quebra dos controles e pode
-   * aumentar a altura do grupo ou provocar excesso horizontal.
-   */
   flex-wrap: wrap;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 12px;
-  /*
-   * Declaração margin-bottom: define o espaço externo para o lado inferior.
-   * Valor atual: 18px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-bottom: 18px;
 }
 
-/*
- * Seletor .conta-certificados:
- * Classe conta-certificados: adapta o botão de certificados ao cabeçalho da conta.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Adapta o botão de certificados ao cabeçalho da conta. */
 .conta-certificados {
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 8px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 8px;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: auto.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: auto;
-  /*
-   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
-   * Valor atual: 100%.
-   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
-   * contém o bloco, seus textos e suas imagens em uma largura menor.
-   */
   max-width: 100%;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 10px 16px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 10px 16px;
 }
 
-/*
- * Seletor .conta h2:
- * Classe conta: limita a largura e organiza o espaço da área de perfil.
- * Tipos de elemento envolvidos: <h2>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Limita a largura e organiza o espaço da área de perfil. */
 .conta h2 {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, um valor vale para os quatro lados.
-   */
   margin: 0;
 }
 
-/*
- * Seletor .conta-perfil:
- * Classe conta-perfil: alinha avatar e identificação visual do usuário.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha avatar e identificação visual do usuário. */
 .conta-perfil {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: flex.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
-   * demais declarações.
-   */
   display: flex;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 12px;
 }
 
-/*
- * Seletor .conta-avatar:
- * Classe conta-avatar: apresenta o símbolo circular do perfil.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o símbolo circular do perfil. */
 .conta-avatar {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: grid.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * grid organiza os filhos em uma grade cujas faixas são definidas pelas regras de colunas.
-   */
   display: grid;
-  /*
-   * Declaração place-items: define em conjunto align-items e justify-items.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar center muda a posição do conteúdo dentro da célula; neste
-   * uso de grid, as duas direções são centralizadas.
-   */
   place-items: center;
-  /*
-   * Declaração width: define a largura da caixa.
-   * Valor atual: 48px.
-   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-   */
   width: 48px;
-  /*
-   * Declaração height: define a altura da caixa.
-   * Valor atual: 48px.
-   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
-   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
-   */
   height: 48px;
-  /*
-   * Declaração border-radius: arredonda os cantos da caixa.
-   * Valor atual: 50%.
-   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
-   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
-   */
   border-radius: 50%;
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: var(--fundo-cartao).
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   * Depende de --fundo-cartao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   background: var(--fundo-cartao);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 24px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 24px;
 }
 
-/*
- * Seletor .conta-perfil-link:
- * Classe conta-perfil-link: diferencia o atalho ilustrativo de perfil.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Diferencia o atalho ilustrativo de perfil. */
 .conta-perfil-link {
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-secundario).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-secundario);
 }
 
-/*
- * Seletor .conta-divisor:
- * Classe conta-divisor: apresenta a separação visual entre as áreas do perfil.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta a separação visual entre as áreas do perfil. */
 .conta-divisor {
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: none;
-  /*
-   * Declaração border-top: configura a borda superior como divisão entre áreas.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar modifica a separação acima do conteúdo e pode mudar a
-   * altura ocupada pela caixa.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-top: 1px solid var(--borda-padrao);
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 18px 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   margin: 18px 0;
 }
 
-/*
- * Seletor .conta-descricao:
- * Classe conta-descricao: diferencia a orientação de cada área da conta.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Diferencia a orientação de cada área da conta. */
 .conta-descricao {
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 4px 0 14px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: 4px 0 14px;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
 }
 
-/*
- * Seletor .conta-caixa:
- * Classe conta-caixa: define o espaço interno do formulário de perfil.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Define o espaço interno do formulário de perfil. */
 .conta-caixa {
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 22px 18px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 22px 18px;
 }
 
-/*
- * Seletor .conta-linha-campo:
- * Classe conta-linha-campo: alinha rótulo, entrada e lápis, adaptando-os no celular.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
 .conta-linha-campo {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: grid.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * grid organiza os filhos em uma grade cujas faixas são definidas pelas regras de colunas.
-   */
   display: grid;
-  /*
-   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
-   * Valor atual: 110px 1fr 24px.
-   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-   */
   grid-template-columns: 110px 1fr 24px;
-  /*
-   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
-   * das áreas da grade.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
-   * flex-direction ou da organização da grade.
-   */
   align-items: center;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 10px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 10px;
-  /*
-   * Declaração margin-bottom: define o espaço externo para o lado inferior.
-   * Valor atual: 16px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-bottom: 16px;
 }
 
-/*
- * Seletor .conta-linha-campo label:
- * Classe conta-linha-campo: alinha rótulo, entrada e lápis, adaptando-os no celular.
- * Tipos de elemento envolvidos: <label>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
 .conta-linha-campo label {
-  /*
-   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
-   * Valor atual: right.
-   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
-   * por si só as colunas de grid ou os itens flexíveis.
-   */
   text-align: right;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: bold.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: bold;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
 }
 
-/*
- * Seletor .conta-linha-campo input:
- * Classe conta-linha-campo: alinha rótulo, entrada e lápis, adaptando-os no celular.
- * Tipos de elemento envolvidos: <input>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
 .conta-linha-campo input {
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: transparent.
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   */
   background: transparent;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: none;
-  /*
-   * Declaração border-bottom: configura a borda inferior como separador ou realce.
-   * Valor atual: 1px solid var(--borda-padrao).
-   * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
-   * também participa do tamanho da caixa.
-   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-bottom: 1px solid var(--borda-padrao);
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
-   * Valor atual: 4px 2px.
-   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
-   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
-   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
-   */
   padding: 4px 2px;
-  /*
-   * Declaração min-width: define o limite inferior da largura.
-   * Valor atual: 0.
-   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
-   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
-   */
   min-width: 0;
 }
 
-/*
- * Seletor .conta-linha-campo input:focus:
- * Classe conta-linha-campo: alinha rótulo, entrada e lápis, adaptando-os no celular.
- * Tipos de elemento envolvidos: <input>.
- * A condição focus vale enquanto o elemento recebe foco, inclusive quando alcançado por clique ou
- * script.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Destaca o controle durante o foco de navegação. */
 .conta-linha-campo input:focus {
-  /*
-   * Declaração border-bottom-color: define somente a cor da borda inferior já configurada.
-   * Valor atual: var(--marca-primaria).
-   * Se alterar esta declaração: alterar muda o realce ou estado de foco sem mudar a espessura ou o
-   * estilo da borda.
-   * Depende de --marca-primaria: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   border-bottom-color: var(--marca-primaria);
 }
 
-/*
- * Seletor .conta-lapis:
- * Classe conta-lapis: apresenta o botão de foco de um campo e permite selecioná-lo no JavaScript.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Apresenta o botão de foco de um campo e permite selecioná-lo no JavaScript. */
 .conta-lapis {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: grid.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * grid organiza os filhos em uma grade cujas faixas são definidas pelas regras de colunas.
-   */
   display: grid;
-  /*
-   * Declaração place-items: define em conjunto align-items e justify-items.
-   * Valor atual: center.
-   * Se alterar esta declaração: alterar center muda a posição do conteúdo dentro da célula; neste
-   * uso de grid, as duas direções são centralizadas.
-   */
   place-items: center;
-  /*
-   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
-   * também redefine componentes de fundo não especificados.
-   */
   background: none;
-  /*
-   * Declaração border: configura espessura, estilo e cor das quatro bordas.
-   * Valor atual: none.
-   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
-   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
-   */
   border: none;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--texto-principal).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
-   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
-   * substitua.
-   */
   color: var(--texto-principal);
-  /*
-   * Declaração cursor: escolhe o indicador visual do ponteiro sobre o elemento.
-   * Valor atual: pointer.
-   * Se alterar esta declaração: alterar muda a indicação de interação, mas não ativa nem desativa
-   * um botão ou link por si só.
-   */
   cursor: pointer;
 }
 
-/*
- * Seletor .conta-mensagem:
- * Classe conta-mensagem: reserva espaço e diferencia o retorno local do formulário.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Reserva espaço e diferencia o retorno local do formulário. */
 .conta-mensagem {
-  /*
-   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
-   * Valor atual: 20px.
-   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
-   * até os limites impostos por conteúdo, padding e outras regras.
-   */
   min-height: 20px;
-  /*
-   * Declaração margin: define o espaço externo para todos os lados.
-   * Valor atual: 10px 0 0.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
-   */
   margin: 10px 0 0;
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--marca-primaria).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --marca-primaria: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--marca-primaria);
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 14px;
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: 600.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: 600;
 }
 
-/*
- * Seletor .conta-perigo-linha:
- * Classe conta-perigo-linha: organiza os exemplos de desativação e exclusão.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza os exemplos de desativação e exclusão. */
 .conta-perigo-linha {
-  /*
-   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
-   * Valor atual: grid.
-   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
-   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
-   * grid organiza os filhos em uma grade cujas faixas são definidas pelas regras de colunas.
-   */
   display: grid;
-  /*
-   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
-   * Valor atual: 150px 1fr.
-   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-   */
   grid-template-columns: 150px 1fr;
-  /*
-   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
-   * Valor atual: 12px.
-   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
-   * deixa o grupo mais compacto, sem criar margem externa.
-   */
   gap: 12px;
-  /*
-   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
-   * Valor atual: 13px.
-   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
-   * compacta a interface e deve preservar a legibilidade.
-   */
   font-size: 13px;
-  /*
-   * Declaração margin-bottom: define o espaço externo para o lado inferior.
-   * Valor atual: 14px.
-   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
-   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
-   * layout.
-   */
   margin-bottom: 14px;
 }
 
-/*
- * Seletor .conta-perigo-linha strong:
- * Classe conta-perigo-linha: organiza os exemplos de desativação e exclusão.
- * Tipos de elemento envolvidos: <strong>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza os exemplos de desativação e exclusão. */
 .conta-perigo-linha strong {
-  /*
-   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
-   * Valor atual: right.
-   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
-   * por si só as colunas de grid ou os itens flexíveis.
-   */
   text-align: right;
 }
 
-/*
- * Seletor .conta-perigo-linha a:
- * Classe conta-perigo-linha: organiza os exemplos de desativação e exclusão.
- * Tipos de elemento envolvidos: <a>.
- * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
- * ou receber as declarações deste bloco.
- * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
- * para montar e marcar a interface.
- *
- */
+/* Organiza os exemplos de desativação e exclusão. */
 .conta-perigo-linha a {
-  /*
-   * Declaração color: define a cor de texto e de recursos que usam currentColor.
-   * Valor atual: var(--marca-primaria).
-   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
-   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
-   * Depende de --marca-primaria: alterar essas variáveis no escopo que alcança este elemento também
-   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
-   */
   color: var(--marca-primaria);
-  /*
-   * Declaração font-weight: define o peso visual da fonte.
-   * Valor atual: bold.
-   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
-   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
-   */
   font-weight: bold;
 }
 
-/*
- * Condição @media (max-width: 480px): aplica os ajustes internos quando a largura da área de
- * visualização é de até 480 pixels, inclusive.
- * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
- * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
- * componentes mudam.
- */
+/* Ajusta o layout para telas de até 480 px. */
 @media (max-width: 480px) {
-  /*
-   * Seletor .conta-certificados:
-   * Classe conta-certificados: adapta o botão de certificados ao cabeçalho da conta.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Adapta o botão de certificados ao cabeçalho da conta. */
   .conta-certificados {
-    /*
-     * Declaração width: define a largura da caixa.
-     * Valor atual: 100%.
-     * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
-     * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
-     */
     width: 100%;
   }
 
-  /*
-   * Seletor .conta-linha-campo:
-   * Classe conta-linha-campo: alinha rótulo, entrada e lápis, adaptando-os no celular.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
   .conta-linha-campo {
-    /*
-     * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da
-     * grade.
-     * Valor atual: 1fr 24px.
-     * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-     * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-     */
     grid-template-columns: 1fr 24px;
   }
 
-  /*
-   * Seletor .conta-linha-campo label:
-   * Classe conta-linha-campo: alinha rótulo, entrada e lápis, adaptando-os no celular.
-   * Tipos de elemento envolvidos: <label>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Alinha rótulo, entrada e lápis, adaptando-os no celular. */
   .conta-linha-campo label {
-    /*
-     * Declaração grid-column: define a coluna ou o intervalo de linhas verticais ocupado pelo item
-     * na grade.
-     * Valor atual: 1 / 3.
-     * Se alterar esta declaração: alterar muda onde o item aparece e quantas colunas ocupa; isso
-     * pode tirar botões, programação ou um perfil da largura total prevista.
-     * O intervalo de 1 a 3 ocupa as duas primeiras faixas da grade.
-     */
     grid-column: 1 / 3;
-    /*
-     * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
-     * Valor atual: left.
-     * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem
-     * reorganizar por si só as colunas de grid ou os itens flexíveis.
-     */
     text-align: left;
   }
 
-  /*
-   * Seletor .conta-perigo-linha:
-   * Classe conta-perigo-linha: organiza os exemplos de desativação e exclusão.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza os exemplos de desativação e exclusão. */
   .conta-perigo-linha {
-    /*
-     * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da
-     * grade.
-     * Valor atual: 1fr.
-     * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
-     * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
-     */
     grid-template-columns: 1fr;
   }
 
-  /*
-   * Seletor .conta-perigo-linha strong:
-   * Classe conta-perigo-linha: organiza os exemplos de desativação e exclusão.
-   * Tipos de elemento envolvidos: <strong>.
-   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
-   * perder ou receber as declarações deste bloco.
-   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
-   * para montar e marcar a interface.
-   *
-   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
-   * quando essas condições são aplicáveis.
-   */
+  /* Organiza os exemplos de desativação e exclusão. */
   .conta-perigo-linha strong {
-    /*
-     * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
-     * Valor atual: left.
-     * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem
-     * reorganizar por si só as colunas de grid ou os itens flexíveis.
-     */
     text-align: left;
   }
 }

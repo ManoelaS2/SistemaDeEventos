@@ -1,3 +1,23 @@
+<!--
+ * INFORMAÇÕES INSTITUCIONAIS DO EAS
+ *
+ * Responsabilidades: apresentar a descrição do projeto, o espaço de contato, os termos
+ * e as orientações básicas de navegação. As seções sobre, contato, termos e ajuda podem
+ * ser acessadas por âncoras na URL.
+ *
+ * O conteúdo é estático e público. componente.js carrega os fragmentos de navegação e
+ * tema.js aplica a preferência visual; a página não consulta os JSONs para preencher
+ * seus textos.
+ *
+ * Os textos apresentam uma demonstração acadêmica. O login existente é uma verificação
+ * local no navegador; inscrições, pagamentos e atendimento por formulário não são
+ * serviços implementados nesta página.
+ *
+ * informacoes.css organiza a leitura e compensa a altura do cabeçalho ao navegar pelas
+ * âncoras. Os links de ajuda levam ao catálogo e ao login; os modais institucionais do
+ * rodapé ficam em includes/footer.html.
+ -->
+
 <!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
@@ -8,378 +28,119 @@
  * revisão de texto.
  -->
 <html lang="pt-BR">
-  <!--
-   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
-   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-   -->
   <head>
-    <meta charset="UTF-8" /><!--
-     * Abertura <meta>: declara a codificação do documento.
-     *
-     * Atributos e motivos:
-     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
-     * e caracteres do documento.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <meta charset="UTF-8" />
 
-    <!--
-     * INFORMAÇÕES INSTITUCIONAIS DO EAS
-     *
-     * Responsabilidades: apresentar a descrição do projeto, o espaço de contato, os termos
-     * e as orientações básicas de navegação. As seções sobre, contato, termos e ajuda podem
-     * ser acessadas por âncoras na URL.
-     *
-     * O conteúdo é estático e público. componente.js carrega os fragmentos de navegação e
-     * tema.js aplica a preferência visual; a página não consulta os JSONs para preencher
-     * seus textos.
-     *
-     * Os textos apresentam uma demonstração acadêmica. O login existente é uma verificação
-     * local no navegador; inscrições, pagamentos e atendimento por formulário não são
-     * serviços implementados nesta página.
-     *
-     * informacoes.css organiza a leitura e compensa a altura do cabeçalho ao navegar pelas
-     * âncoras. Os links de ajuda levam ao catálogo e ao login; os modais institucionais do
-     * rodapé ficam em includes/footer.html.
-     -->
 
-    <!--
-     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
-     *
-     * Atributos e motivos:
-     * - name="viewport": identifica a configuração de viewport, responsável pela área de
-     * visualização da página.
-     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
-     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
-     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-     -->
     <title>Informações | EAS</title>
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
-     * as paletas clara e escura; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- variaveis.css: define fontes, cores e medidas compartilhadas. -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
-     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- base.css: aplica os estilos básicos e os recursos de acessibilidade. -->
     <link rel="stylesheet" href="assets/css/base.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
-     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- componentes.css: estiliza botões, campos, cartões e outros componentes reutilizáveis. -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
-     * e rodapé responsivos; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- layout.css: organiza o cabeçalho, a navegação e o rodapé responsivos. -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
-    <!--
-     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
-     *
-     * Atributos e motivos:
-     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
-     * aplicada ao documento.
-     * - href="assets/css/paginas/informacoes.css": aponta para a folha que organiza textos
-     * institucionais e suas âncoras; o caminho é relativo ao HTML.
-     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
-     * no HTML.
-     -->
+    <!-- informacoes.css: organiza textos institucionais e suas âncoras. -->
     <link rel="stylesheet" href="assets/css/paginas/informacoes.css" />
 
-    <!--
-     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
-     * botão de tema sincronizado; o caminho é relativo a esta página.
-     -->
+    <!-- tema.js: aplica a preferência de tema e sincroniza o botão de aparência. -->
     <script src="assets/js/tema.js"></script>
-    <!--
-     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
-     * login.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
-     * permissões e valida o formulário de login; o caminho é relativo a esta página.
-     -->
+    <!-- autenticacao.js: restaura a sessão, verifica permissões e valida o login. -->
     <script src="assets/js/autenticacao.js"></script>
   </head>
 
-  <!--
-   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
-   *
-   * Atributos e motivos:
-   * - class="page-info": "page-info" marca o contexto desta tela; não possui regra exclusiva nos
-   * CSS atuais, que são importados explicitamente.
-   -->
   <body class="page-info">
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem do cabeçalho e o alvo observado por tema.js.
-     *
-     * Atributos e motivos:
-     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
-     -->
+    <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
-    <!--
-     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
-     * identifica de forma estável a região principal da página.
-     *
-     * Atributos e motivos:
-     * - class="secao pagina-informacoes": "secao" centraliza o conteúdo e aplica limite de largura
-     * e margens laterais; "pagina-informacoes" define o espaçamento dos textos institucionais.
-     * - id="conteudo-principal": identifica de forma estável a região principal da página.
-     -->
+    <!-- Identifica o conteúdo principal da página. -->
     <main class="secao pagina-informacoes" id="conteudo-principal">
-      <!--
-       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
-       * contexto, limita a largura dos textos institucionais.
-       *
-       * Atributos e motivos:
-       * - class="informacoes-conteudo": "informacoes-conteudo" limita a largura dos textos
-       * institucionais.
-       -->
+      <!-- Limita a largura dos textos institucionais. -->
       <div class="informacoes-conteudo">
-        <!--
-         * Abertura <section>: delimita uma seção temática identificada por um título; neste
-         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
-         *
-         * Atributos e motivos:
-         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
-         * na navegação por âncoras.
-         * - id="sobre": permite navegar diretamente à seção pelo fragmento #sobre da URL.
-         * - aria-labelledby="titulo-sobre": usa o texto de "titulo-sobre" como nome acessível da
-         * região ("Sobre o EAS"), ligando-a ao título existente.
-         -->
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
         <section
           class="informacoes-bloco"
           id="sobre"
           aria-labelledby="titulo-sobre"
         >
-          <!--
-           * Abertura <h1>: define o título principal do conteúdo da página: "Sobre o EAS".
-           *
-           * Atributos e motivos:
-           * - id="titulo-sobre": identifica o título e permite referenciá-lo por aria-labelledby
-           * quando associado a uma região.
-           -->
+          <!-- Define o título principal do conteúdo da página: "Sobre o EAS". -->
           <h1 id="titulo-sobre">Sobre o EAS</h1>
-          <!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-           * contexto.
-           -->
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
           <p>
             O EAS é um protótipo acadêmico de sistema para organização,
             divulgação e participação em eventos.
           </p>
         </section>
 
-        <!--
-         * Abertura <section>: delimita uma seção temática identificada por um título; neste
-         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
-         *
-         * Atributos e motivos:
-         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
-         * na navegação por âncoras.
-         * - id="contato": permite navegar diretamente à seção pelo fragmento #contato da URL.
-         * - aria-labelledby="titulo-contato": usa o texto de "titulo-contato" como nome acessível
-         * da região ("Contato"), ligando-a ao título existente.
-         -->
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
         <section
           class="informacoes-bloco"
           id="contato"
           aria-labelledby="titulo-contato"
         >
-          <!--
-           * Abertura <h2>: define um título de seção subordinado ao título principal: "Contato".
-           *
-           * Atributos e motivos:
-           * - id="titulo-contato": identifica o título e permite referenciá-lo por aria-labelledby
-           * quando associado a uma região.
-           -->
+          <!-- Define um título de seção subordinado ao título principal: "Contato". -->
           <h2 id="titulo-contato">Contato</h2>
-          <!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-           * contexto.
-           -->
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
           <p>
             Informações de contato serão disponibilizadas pela equipe
             responsável pelo projeto.
           </p>
         </section>
 
-        <!--
-         * Abertura <section>: delimita uma seção temática identificada por um título; neste
-         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
-         *
-         * Atributos e motivos:
-         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
-         * na navegação por âncoras.
-         * - id="termos": permite navegar diretamente à seção pelo fragmento #termos da URL.
-         * - aria-labelledby="titulo-termos": usa o texto de "titulo-termos" como nome acessível da
-         * região ("Termos"), ligando-a ao título existente.
-         -->
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
         <section
           class="informacoes-bloco"
           id="termos"
           aria-labelledby="titulo-termos"
         >
-          <!--
-           * Abertura <h2>: define um título de seção subordinado ao título principal: "Termos".
-           *
-           * Atributos e motivos:
-           * - id="titulo-termos": identifica o título e permite referenciá-lo por aria-labelledby
-           * quando associado a uma região.
-           -->
+          <!-- Define um título de seção subordinado ao título principal: "Termos". -->
           <h2 id="titulo-termos">Termos</h2>
-          <!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-           * contexto.
-           -->
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
           <p>
             Esta versão é uma demonstração acadêmica. Não há autenticação,
             pagamentos ou inscrições reais.
           </p>
         </section>
 
-        <!--
-         * Abertura <section>: delimita uma seção temática identificada por um título; neste
-         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
-         *
-         * Atributos e motivos:
-         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
-         * na navegação por âncoras.
-         * - id="ajuda": permite navegar diretamente à seção pelo fragmento #ajuda da URL.
-         * - aria-labelledby="titulo-ajuda": usa o texto de "titulo-ajuda" como nome acessível da
-         * região ("Ajuda"), ligando-a ao título existente.
-         -->
+        <!-- Separa as seções e compensa o cabeçalho na navegação por âncoras. -->
         <section
           class="informacoes-bloco"
           id="ajuda"
           aria-labelledby="titulo-ajuda"
         >
-          <!--
-           * Abertura <h2>: define um título de seção subordinado ao título principal: "Ajuda".
-           *
-           * Atributos e motivos:
-           * - id="titulo-ajuda": identifica o título e permite referenciá-lo por aria-labelledby
-           * quando associado a uma região.
-           -->
+          <!-- Define um título de seção subordinado ao título principal: "Ajuda". -->
           <h2 id="titulo-ajuda">Ajuda</h2>
-          <!--
-           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
-           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
-           * contexto.
-           -->
+          <!-- Organiza uma mensagem ou explicação como parágrafo. -->
           <p>
             Para conhecer eventos, consulte a
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
-             * - href="index.html#eventos": direciona para o catálogo inicial de eventos,
-             * diretamente à seção #eventos; o caminho é relativo à página atual.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a class="link-destaque" href="index.html#eventos"
               >lista de eventos</a
             >. Para acessar sua conta, abra a
-            <!--
-             * Abertura <a>: oferece navegação por link quando possui um destino href.
-             *
-             * Atributos e motivos:
-             * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
-             * - href="login/login.html": direciona para o formulário de login; o caminho é relativo
-             * à página atual.
-             -->
+            <!-- Oferece navegação por link quando possui um destino href. -->
             <a class="link-destaque" href="login/login.html">tela de login</a>.
           </p>
         </section>
       </div>
     </main>
 
-    <!--
-     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
-     * montagem de includes/footer.html em componente.js.
-     *
-     * Atributos e motivos:
-     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
-     -->
+    <!-- É o ponto de montagem de includes/footer.html em componente.js. -->
     <div id="footer-container"></div>
 
-    <!--
-     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
-     *
-     * Atributos e motivos:
-     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
-     * interações compartilhadas; o caminho é relativo a esta página.
-     -->
+    <!-- componente.js: carrega o cabeçalho e o rodapé e ativa suas interações. -->
     <script src="assets/js/componente.js"></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
-     * adiamento próprios desse formato.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
-     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.esm.js: carrega os ícones em navegadores com suporte a módulos. -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
     ></script>
 
-    <!--
-     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
-     *
-     * Atributos e motivos:
-     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
-     * evitando executá-la como alternativa nos que já suportam module.
-     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
-     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
-     -->
+    <!-- ionicons.js: carrega os ícones em navegadores sem suporte a módulos. -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
