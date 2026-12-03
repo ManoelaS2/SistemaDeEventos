@@ -1,98 +1,290 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
-  CADASTRO DEMONSTRATIVO — Após preencher os campos obrigatórios, Criar conta navega para login.html
-  por GET. Os inputs não têm name e não compõem os dados da URL. Não há criação de usuário nem
-  comparação das senhas; acrescentar name muda o que o navegador enviará.
--->
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
   <!--
-  Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a aba.
-  Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível do
-  conteúdo.
--->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Criar conta | EAS</title>
+    <meta charset="UTF-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-    Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-    um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-    mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-  -->
+     * FORMULÁRIO VISUAL DE CADASTRO
+     *
+     * Responsabilidades: representar a criação de conta com nome completo, e-mail, CPF,
+     * senha e confirmação, além de oferecer acesso aos termos e à tela de login.
+     *
+     * A validação nativa do HTML exige o preenchimento e o formato de e-mail. Ao enviar, o
+     * formulário usa GET para abrir login.html; os campos não possuem name e seus valores
+     * não são incluídos como parâmetros.
+     *
+     * Nenhum usuário é cadastrado em assets/dados/usuarios.json ou em armazenamento do
+     * navegador. Não existe comparação entre as senhas, validação dos dígitos do CPF ou
+     * atribuição de perfil ao visitante.
+     *
+     * O cadastro com Google está desabilitado. cadastro.css ajusta o cartão de acesso,
+     * enquanto os scripts compartilhados fornecem tema, identificação da aba e cabeçalho e
+     * rodapé.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>Criar conta | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões
+     * e as paletas clara e escura; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/base.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/componentes.css": aponta para a folha que fornece cartões, botões,
+     * campos, perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu,
+     * localização e rodapé responsivos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/layout.css" />
 
     <!--
-    Ajustes de cadastro.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
-    suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
-    correspondente no CSS.
-  -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/paginas/cadastro.css": aponta para a folha que ajusta o cartão e os
+     * campos do cadastro visual; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/paginas/cadastro.css" />
 
     <!--
-    Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-    sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-    repetir a inclusão cria listeners adicionais para o mesmo clique.
-  -->
-    <script src="../assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
+     * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-    AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-    a conferência de acesso antes de os controles da tela serem apresentados.
-    A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-    novamente nos registros de assets/dados/usuarios.json ao navegar.
-    Esta tela continua pública e estática: enviar o formulário não cadastra uma conta no JSON.
-    O login usa exclusivamente os três registros predefinidos; este script não conecta o formulário de cadastro.
-    Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-    um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-    Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-    pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-  -->
-    <script src="../assets/js/autenticacao.js"></script>
-  </head>
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-  page-acesso preserva o contexto das telas de acesso; page-cadastro limita os ajustes deste cartão.
-  Os atalhos do cabeçalho dependem da sessão e dos marcadores do fragmento, não destas classes.
-  O formulário continua estático: preencher esta tela não inclui uma conta em usuarios.json.
--->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-acesso page-cadastro": "page-acesso" marca o contexto desta tela; não possui
+   * regra exclusiva nos CSS atuais, que são importados explicitamente; "page-cadastro" marca o
+   * contexto desta tela; não possui regra exclusiva nos CSS atuais, que são importados
+   * explicitamente.
+   -->
   <body class="page-acesso page-cadastro">
     <!--
-    Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-    aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-    são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-  -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
+    <!--
+     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
+     * neste contexto, centraliza o cartão de acesso e reserva espaço para seu avatar.
+     *
+     * Atributos e motivos:
+     * - class="area-acesso": "area-acesso" centraliza o cartão de acesso e reserva espaço para seu
+     * avatar.
+     -->
     <main class="area-acesso">
+      <!--
+       * Abertura <section>: delimita uma seção temática identificada por um título; neste contexto,
+       * aplica o fundo, os cantos e a estrutura visual de cartão.
+       *
+       * Atributos e motivos:
+       * - class="cartao cartao--acesso cartao--cadastro": "cartao" aplica o fundo, os cantos e a
+       * estrutura visual de cartão; "cartao--acesso" configura largura, preenchimento e alinhamento
+       * do cartão de acesso; "cartao--cadastro" especializa largura e espaço interno do cadastro.
+       * - aria-labelledby="titulo-cadastro": usa o texto de "titulo-cadastro" como nome acessível
+       * da região ("Cadastre-se"), ligando-a ao título existente.
+       -->
       <section
         class="cartao cartao--acesso cartao--cadastro"
         aria-labelledby="titulo-cadastro"
       >
+        <!--
+         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+         * contexto, cria a base visual do símbolo de perfil.
+         *
+         * Atributos e motivos:
+         * - class="avatar avatar--acesso": "avatar" cria a base visual do símbolo de perfil;
+         * "avatar--acesso" posiciona o avatar sobre a borda superior do cartão de acesso.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
         <div class="avatar avatar--acesso" aria-hidden="true">
-          <ion-icon name="person-add-outline"></ion-icon>
-        </div>
-
-        <h1 class="titulo-acesso" id="titulo-cadastro">Cadastre-se</h1>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - name="person-add-outline": escolhe, no Ionicons, o desenho "person-add-outline"
+           * correspondente à ação ou informação representada.
+           -->
+          <ion-icon name="person-add-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </div>: encerra o elemento identificado por class="avatar avatar--acesso". Não recebe atributos; eles pertencem à abertura. --></div>
 
         <!--
-        GET para login.html, usando validação nativa de required. Os inputs não têm name e
-        não são serializados; acrescentar name muda os dados enviados na URL. Não existe script para
-        comparar as senhas ou salvar um usuário.
-      -->
+         * Abertura <h1>: define o título principal do conteúdo da página: "Cadastre-se".
+         *
+         * Atributos e motivos:
+         * - class="titulo-acesso": "titulo-acesso" padroniza o título dos cartões de acesso e telas
+         * relacionadas.
+         * - id="titulo-cadastro": identifica o título e permite referenciá-lo por aria-labelledby
+         * quando associado a uma região.
+         -->
+        <h1 class="titulo-acesso" id="titulo-cadastro">Cadastre-se<!-- Fechamento </h1>: encerra o elemento de id "titulo-cadastro". Não recebe atributos; eles pertencem à abertura. --></h1>
+
+        <!--
+         * Abertura <form>: representa o cadastro visual que apenas encaminha ao login.
+         *
+         * Atributos e motivos:
+         * - class="formulario-acesso formulario-acesso--cadastro": "formulario-acesso" define a
+         * apresentação comum dos formulários de acesso; "formulario-acesso--cadastro" organiza os
+         * campos e ações da criação de conta visual.
+         * - action="login.html": define como destino do envio "login.html", que abre o formulário
+         * de login; neste fluxo o avanço é demonstrativo, sem gravação de cadastro ou recuperação.
+         * - method="get": envia os campos com name como parâmetros da URL; campos sem name não são
+         * incluídos.
+         * - id="form-cadastro": identifica o formulário visual que encaminha ao login sem cadastrar
+         * uma conta.
+         -->
         <form
           class="formulario-acesso formulario-acesso--cadastro"
           action="login.html"
           method="get"
           id="form-cadastro"
         >
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, agrupa os campos de cadastro com espaçamento regular.
+           *
+           * Atributos e motivos:
+           * - class="formulario-campos": "formulario-campos" agrupa os campos de cadastro com
+           * espaçamento regular.
+           -->
           <div class="formulario-campos">
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+             * contexto, organiza rótulo e entrada verticalmente.
+             *
+             * Atributos e motivos:
+             * - class="campo-formulario": "campo-formulario" organiza rótulo e entrada
+             * verticalmente.
+             -->
             <div class="campo-formulario">
-              <label for="cadastro-nome">Nome completo</label>
+              <!--
+               * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+               * rótulo.
+               *
+               * Atributos e motivos:
+               * - for="cadastro-nome": associa este label ao campo de id "cadastro-nome",
+               * fornecendo seu nome e permitindo focá-lo pelo rótulo.
+               -->
+              <label for="cadastro-nome">Nome completo<!-- Fechamento </label>: encerra o trecho "Nome completo". Não recebe atributos; eles pertencem à abertura. --></label>
 
+              <!--
+               * Abertura <input>: recebe texto para "Nome completo".
+               *
+               * Atributos e motivos:
+               * - class="entrada": "entrada" identifica o campo para o destaque de foco
+               * compartilhado.
+               * - id="cadastro-nome": liga o rótulo ao nome completo do formulário visual de
+               * cadastro.
+               * - type="text": permite texto e preserva caracteres como zeros iniciais, sem
+               * conversão numérica automática.
+               * - autocomplete="name": identifica um nome completo para o preenchimento automático.
+               * - placeholder="Nome completo": mostra "Nome completo" como dica quando o campo está
+               * vazio; não fornece um valor nem substitui seu rótulo acessível.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input class="entrada"
                 id="cadastro-nome"
                 type="text"
@@ -100,11 +292,47 @@
                 placeholder="Nome completo"
                 required
               />
-            </div>
+            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
 
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+             * contexto, organiza rótulo e entrada verticalmente.
+             *
+             * Atributos e motivos:
+             * - class="campo-formulario": "campo-formulario" organiza rótulo e entrada
+             * verticalmente.
+             -->
             <div class="campo-formulario">
-              <label for="cadastro-email">E-mail</label>
+              <!--
+               * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+               * rótulo.
+               *
+               * Atributos e motivos:
+               * - for="cadastro-email": associa este label ao campo de id "cadastro-email",
+               * fornecendo seu nome e permitindo focá-lo pelo rótulo.
+               -->
+              <label for="cadastro-email">E-mail<!-- Fechamento </label>: encerra o trecho "E-mail". Não recebe atributos; eles pertencem à abertura. --></label>
 
+              <!--
+               * Abertura <input>: recebe um endereço de e-mail com verificação nativa de formato.
+               *
+               * Atributos e motivos:
+               * - class="entrada": "entrada" identifica o campo para o destaque de foco
+               * compartilhado.
+               * - id="cadastro-email": liga o rótulo ao e-mail do formulário visual de cadastro.
+               * - type="email": ativa a validação nativa de formato de endereço de e-mail, sem
+               * comprovar que a conta existe.
+               * - autocomplete="email": identifica um endereço de e-mail para o preenchimento
+               * automático.
+               * - placeholder="seuemail@exemplo.com": mostra "seuemail@exemplo.com" como dica
+               * quando o campo está vazio; não fornece um valor nem substitui seu rótulo acessível.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input class="entrada"
                 id="cadastro-email"
                 type="email"
@@ -112,11 +340,50 @@
                 placeholder="seuemail@exemplo.com"
                 required
               />
-            </div>
+            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
 
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+             * contexto, organiza rótulo e entrada verticalmente.
+             *
+             * Atributos e motivos:
+             * - class="campo-formulario": "campo-formulario" organiza rótulo e entrada
+             * verticalmente.
+             -->
             <div class="campo-formulario">
-              <label for="cadastro-cpf">CPF</label>
+              <!--
+               * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+               * rótulo.
+               *
+               * Atributos e motivos:
+               * - for="cadastro-cpf": associa este label ao campo de id "cadastro-cpf", fornecendo
+               * seu nome e permitindo focá-lo pelo rótulo.
+               -->
+              <label for="cadastro-cpf">CPF<!-- Fechamento </label>: encerra o trecho "CPF". Não recebe atributos; eles pertencem à abertura. --></label>
 
+              <!--
+               * Abertura <input>: recebe texto para "000.000.000-00".
+               *
+               * Atributos e motivos:
+               * - class="entrada": "entrada" identifica o campo para o destaque de foco
+               * compartilhado.
+               * - id="cadastro-cpf": liga o rótulo ao CPF demonstrativo, sem validação de seus
+               * dígitos.
+               * - type="text": permite texto e preserva caracteres como zeros iniciais, sem
+               * conversão numérica automática.
+               * - inputmode="numeric": sugere um teclado numérico em dispositivos móveis; sozinho
+               * não restringe caracteres nem valida CPF ou código.
+               * - maxlength="14": limita a entrada a 14 caracteres, permitindo o comprimento de um
+               * CPF com pontuação sem validar seus dígitos.
+               * - placeholder="000.000.000-00": mostra "000.000.000-00" como dica quando o campo
+               * está vazio; não fornece um valor nem substitui seu rótulo acessível.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input class="entrada"
                 id="cadastro-cpf"
                 type="text"
@@ -125,16 +392,47 @@
                 placeholder="000.000.000-00"
                 required
               />
-            </div>
+            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
 
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+             * contexto, organiza rótulo e entrada verticalmente.
+             *
+             * Atributos e motivos:
+             * - class="campo-formulario": "campo-formulario" organiza rótulo e entrada
+             * verticalmente.
+             -->
             <div class="campo-formulario">
-              <label for="cadastro-senha">Crie uma senha</label>
+              <!--
+               * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+               * rótulo.
+               *
+               * Atributos e motivos:
+               * - for="cadastro-senha": associa este label ao campo de id "cadastro-senha",
+               * fornecendo seu nome e permitindo focá-lo pelo rótulo.
+               -->
+              <label for="cadastro-senha">Crie uma senha<!-- Fechamento </label>: encerra o trecho "Crie uma senha". Não recebe atributos; eles pertencem à abertura. --></label>
 
               <!--
-              Senha e confirmação são campos independentes, ambos obrigatórios. Digitar valores
-              diferentes ainda permite o envio; mudar o placeholder não acrescenta comparação. Os
-              IDs precisam permanecer ligados aos label for correspondentes.
-            -->
+               * Abertura <input>: recebe a senha ocultando visualmente os caracteres digitados.
+               *
+               * Atributos e motivos:
+               * - class="entrada": "entrada" identifica o campo para o destaque de foco
+               * compartilhado.
+               * - id="cadastro-senha": liga o rótulo à primeira senha do cadastro visual.
+               * - type="password": oculta visualmente os caracteres da senha, sem criptografar ou
+               * persistir o valor por esse atributo.
+               * - autocomplete="new-password": identifica uma senha nova, evitando tratá-la como a
+               * senha atual já salva.
+               * - placeholder="Crie uma senha": mostra "Crie uma senha" como dica quando o campo
+               * está vazio; não fornece um valor nem substitui seu rótulo acessível.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input class="entrada"
                 id="cadastro-senha"
                 type="password"
@@ -142,11 +440,48 @@
                 placeholder="Crie uma senha"
                 required
               />
-            </div>
+            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
 
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+             * contexto, organiza rótulo e entrada verticalmente.
+             *
+             * Atributos e motivos:
+             * - class="campo-formulario": "campo-formulario" organiza rótulo e entrada
+             * verticalmente.
+             -->
             <div class="campo-formulario">
-              <label for="cadastro-confirmar-senha">Confirmar senha</label>
+              <!--
+               * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+               * rótulo.
+               *
+               * Atributos e motivos:
+               * - for="cadastro-confirmar-senha": associa este label ao campo de id
+               * "cadastro-confirmar-senha", fornecendo seu nome e permitindo focá-lo pelo rótulo.
+               -->
+              <label for="cadastro-confirmar-senha">Confirmar senha<!-- Fechamento </label>: encerra o trecho "Confirmar senha". Não recebe atributos; eles pertencem à abertura. --></label>
 
+              <!--
+               * Abertura <input>: recebe a senha ocultando visualmente os caracteres digitados.
+               *
+               * Atributos e motivos:
+               * - class="entrada": "entrada" identifica o campo para o destaque de foco
+               * compartilhado.
+               * - id="cadastro-confirmar-senha": liga o rótulo à confirmação; o protótipo não
+               * compara as senhas.
+               * - type="password": oculta visualmente os caracteres da senha, sem criptografar ou
+               * persistir o valor por esse atributo.
+               * - autocomplete="new-password": identifica uma senha nova, evitando tratá-la como a
+               * senha atual já salva.
+               * - placeholder="Confirmar senha": mostra "Confirmar senha" como dica quando o campo
+               * está vazio; não fornece um valor nem substitui seu rótulo acessível.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input class="entrada"
                 id="cadastro-confirmar-senha"
                 type="password"
@@ -154,79 +489,175 @@
                 placeholder="Confirmar senha"
                 required
               />
-            </div>
-          </div>
+            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="formulario-campos". Não recebe atributos; eles pertencem à abertura. --></div>
 
           <!--
-          Link direto para informacoes.html#termos, sem modal, pois está fora do rodapé. Renomear o
-          ID da seção institucional exige acompanhar este href.
-        -->
+           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+           * diferencia informações complementares e seus links.
+           *
+           * Atributos e motivos:
+           * - class="texto-auxiliar termos-cadastro": "texto-auxiliar" diferencia informações
+           * complementares e seus links; "termos-cadastro" posiciona a indicação dos termos no
+           * formulário.
+           -->
           <p class="texto-auxiliar termos-cadastro">
             Ao criar sua conta, você concorda com os
-            <a href="../informacoes.html#termos">Termos de Uso</a>.
-          </p>
+            <!--
+             * Abertura <a>: oferece navegação por link quando possui um destino href.
+             *
+             * Atributos e motivos:
+             * - href="../informacoes.html#termos": direciona para as informações institucionais,
+             * diretamente à seção #termos; o caminho é relativo à página atual.
+             -->
+            <a href="../informacoes.html#termos">Termos de Uso<!-- Fechamento </a>: encerra o trecho "Termos de Uso". Não recebe atributos; eles pertencem à abertura. --></a>.
+          <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar termos-cadastro". Não recebe atributos; eles pertencem à abertura. --></p>
 
-          <button class="btn btn-confirmacao" type="submit">Criar conta</button>
-        </form>
-
-        <div class="separador-texto" aria-hidden="true"><span>ou</span></div>
+          <!--
+           * Abertura <button>: oferece a ação "Criar conta" com acionamento por ponteiro ou
+           * teclado.
+           *
+           * Atributos e motivos:
+           * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
+           * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
+           * - type="submit": aciona a submissão e a validação do formulário; o script da página
+           * pode interceptar esse envio.
+           -->
+          <button class="btn btn-confirmacao" type="submit">Criar conta<!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
+        <!-- Fechamento </form>: encerra o elemento de id "form-cadastro". Não recebe atributos; eles pertencem à abertura. --></form>
 
         <!--
-        Controle demonstrativo desabilitado. Remover disabled permite o clique, mas não registra
-        usuário nem executa OAuth, pois não há listener conectado.
-      -->
+         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+         * contexto, apresenta a alternativa entre formulários e acesso com Google.
+         *
+         * Atributos e motivos:
+         * - class="separador-texto": "separador-texto" apresenta a alternativa entre formulários e
+         * acesso com Google.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
+        <div class="separador-texto" aria-hidden="true"><!--
+           * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><span>ou<!-- Fechamento </span>: encerra o trecho "ou". Não recebe atributos; eles pertencem à abertura. --></span><!-- Fechamento </div>: encerra o elemento identificado por class="separador-texto". Não recebe atributos; eles pertencem à abertura. --></div>
+
+        <!--
+         * Abertura <button>: representa a opção visual de acesso com Google, desabilitada por não
+         * haver integração.
+         *
+         * Atributos e motivos:
+         * - class="btn btn-segundario btn-google": "btn" aplica tamanho, alinhamento e formato
+         * comuns aos botões e links de ação; "btn-segundario" diferencia uma ação secundária com
+         * borda e fundo neutro; "btn-google" alinha a marca Google e o texto da opção de acesso.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         * - disabled: é um atributo booleano que impede interação e foco no controle; a integração
+         * com Google não existe nesta versão.
+         * - title="Cadastro com Google indisponível neste protótipo": oferece a dica complementar
+         * "Cadastro com Google indisponível neste protótipo" sobre a demonstração ou a
+         * indisponibilidade; não é o único rótulo do controle.
+         -->
         <button
           class="btn btn-segundario btn-google"
           type="button"
           disabled
           title="Cadastro com Google indisponível neste protótipo"
         >
+          <!--
+           * Abertura <img>: apresenta a marca Google ao lado do texto do botão demonstrativo.
+           *
+           * Atributos e motivos:
+           * - src="../assets/img/google.png": aponta para o símbolo local do Google usado como
+           * imagem do botão.
+           * - alt="": vazio evita repetir uma imagem decorativa; a marca ou a ação já possui texto
+           * ou nome acessível no elemento que a contém.
+           * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+           * opcional no HTML.
+           -->
           <img src="../assets/img/google.png" alt="" />
           Cadastrar com Google
-        </button>
+        <!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-segundario btn-google". Não recebe atributos; eles pertencem à abertura. --></button>
 
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+         * apresenta a orientação de alternância entre cadastro e login.
+         *
+         * Atributos e motivos:
+         * - class="texto-acesso": "texto-acesso" apresenta a orientação de alternância entre
+         * cadastro e login.
+         -->
         <p class="texto-acesso">
           Já tem conta?
-          <a class="link-destaque" href="login.html">Entrar</a>
-        </p>
+          <!--
+           * Abertura <a>: oferece navegação por link quando possui um destino href.
+           *
+           * Atributos e motivos:
+           * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
+           * - href="login.html": direciona para o formulário de login; o caminho é relativo à
+           * página atual.
+           -->
+          <a class="link-destaque" href="login.html">Entrar<!-- Fechamento </a>: encerra o elemento identificado por class="link-destaque". Não recebe atributos; eles pertencem à abertura. --></a>
+        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-acesso". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+         * diferencia o aviso sobre os limites da demonstração.
+         *
+         * Atributos e motivos:
+         * - class="texto-prototipo": "texto-prototipo" diferencia o aviso sobre os limites da
+         * demonstração.
+         -->
         <p class="texto-prototipo">
           Protótipo: o botão Criar conta abre o Login sem cadastrar usuários. A
           comparação entre as senhas dependerá do backend.
-        </p>
-      </section>
-    </main>
+        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-prototipo". Não recebe atributos; eles pertencem à abertura. --></p>
+      <!-- Fechamento </section>: encerra o elemento identificado por class="cartao cartao--acesso cartao--cadastro". Não recebe atributos; eles pertencem à abertura. --></section>
+    <!-- Fechamento </main>: encerra o elemento identificado por class="area-acesso". Não recebe atributos; eles pertencem à abertura. --></main>
 
     <!--
-    Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-    montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-    rodapé de todas as telas que o carregam.
-  -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-    Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no fim
-    do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-    procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-  -->
-    <script src="../assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
+     * as interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-    Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-    outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus rótulos
-    acessíveis continuam definidos no HTML.
-  -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-    Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a versão
-    module em navegadores modernos; retirar esse atributo permite carregar ambas.
-  -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-acesso page-cadastro". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

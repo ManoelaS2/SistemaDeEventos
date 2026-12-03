@@ -1,269 +1,845 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
-  PERGUNTAS FREQUENTES — Os details abrem e fecham nativamente pelo summary; o CSS alterna os
-  ícones. As respostas descrevem o fluxo proposto, enquanto cadastro, e-mail e inscrições continuam
-  demonstrativos. As setas de paginação não trocam o conteúdo, pois não há script para isso.
--->
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
   <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Ajuda | EAS</title>
+    <meta charset="utf-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="utf-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-    -->
+     * CENTRAL DE AJUDA E PERGUNTAS FREQUENTES
+     *
+     * Responsabilidades: reunir dúvidas sobre acesso, recuperação de senha, inscrições,
+     * comprovantes e organização de eventos. Cada resposta é aberta ou fechada pelos
+     * elementos nativos details e summary.
+     *
+     * A página é pública e seu conteúdo está no próprio HTML. Os scripts compartilhados
+     * carregam cabeçalho e rodapé, ajustam os atalhos conforme o perfil e permitem trocar o
+     * tema.
+     *
+     * As respostas descrevem fluxos previstos para o sistema completo. No protótipo,
+     * recuperação não envia e-mail, seleção de atividades não gera inscrição ou comprovante
+     * e o painel administrativo apenas consulta os registros.
+     *
+     * Os botões de paginação representam a navegação visual, sem rotina para trocar
+     * perguntas. central-ajuda.css controla os cartões, os indicadores de expansão e os
+     * ajustes para telas menores.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>Ajuda | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
+     * as paletas clara e escura; o caminho é relativo ao HTML.
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link href="assets/css/variaveis.css" rel="stylesheet" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link href="assets/css/base.css" rel="stylesheet" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
+     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link href="assets/css/componentes.css" rel="stylesheet" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
+     * e rodapé responsivos; o caminho é relativo ao HTML.
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link href="assets/css/layout.css" rel="stylesheet" />
 
     <!--
-      Ajustes de central-ajuda.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
-      perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o
-      seletor correspondente no CSS.
-    -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - href="assets/css/paginas/central-ajuda.css": aponta para a folha que apresenta perguntas
+     * expansíveis, respostas e paginação visual; o caminho é relativo ao HTML.
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link href="assets/css/paginas/central-ajuda.css" rel="stylesheet" />
 
     <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
+     * botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      A central de ajuda permanece pública, inclusive para visitantes sem sessão.
-      A sessão, quando existir, serve somente para ajustar a navegação e a identificação da conta.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="assets/js/autenticacao.js"></script>
-  </head>
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-    page-details preserva o contexto visual compartilhado e page-ajuda identifica esta tela.
-    Os atalhos do cabeçalho são ajustados pela sessão em autenticacao.js, sem exigir login para
-    ler a ajuda. A abertura das respostas depende de details/summary, sem JavaScript específico.
-  -->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-details page-ajuda": "page-details" marca o contexto desta tela; não possui regra
+   * exclusiva nos CSS atuais, que são importados explicitamente; "page-ajuda" marca o contexto
+   * desta tela; não possui regra exclusiva nos CSS atuais, que são importados explicitamente.
+   -->
   <body class="page-details page-ajuda">
     <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
+    <!--
+     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
+     * identifica de forma estável a região principal da página.
+     *
+     * Atributos e motivos:
+     * - class="secao pagina-ajuda": "secao" centraliza o conteúdo e aplica limite de largura e
+     * margens laterais; "pagina-ajuda" limita a largura e define o espaçamento das perguntas.
+     * - id="conteudo-principal": identifica de forma estável a região principal da página.
+     -->
     <main class="secao pagina-ajuda" id="conteudo-principal">
-      <h1 class="titulo-acesso">Precisa de ajuda?</h1>
+      <!--
+       * Abertura <h1>: define o título principal do conteúdo da página: "Precisa de ajuda?".
+       *
+       * Atributos e motivos:
+       * - class="titulo-acesso": "titulo-acesso" padroniza o título dos cartões de acesso e telas
+       * relacionadas.
+       -->
+      <h1 class="titulo-acesso">Precisa de ajuda?<!-- Fechamento </h1>: encerra o elemento identificado por class="titulo-acesso". Não recebe atributos; eles pertencem à abertura. --></h1>
+      <!--
+       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+       * contexto, distribui verticalmente as perguntas ou opções de atividades.
+       *
+       * Atributos e motivos:
+       * - class="lista-opcoes": "lista-opcoes" distribui verticalmente as perguntas ou opções de
+       * atividades.
+       -->
       <div class="lista-opcoes">
         <!--
-          Cada details agrupa uma pergunta e sua resposta; summary alterna open com clique ou
-          teclado, sem script. Sem um name comum, vários itens podem permanecer abertos. Adicionar
-          open ao HTML deixa o item inicialmente expandido; as classes de ícone respondem a esse
-          estado.
-        -->
+         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
+         *
+         * Atributos e motivos:
+         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
+         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
+         -->
         <details class="cartao ajuda-item">
+          <!--
+           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
+           * indicadores.
+           -->
           <summary class="ajuda-pergunta">
+            <!--
+             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
+             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
+             *
+             * Atributos e motivos:
+             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
+             * descrição do cartão.
+             -->
             <span class="cartao-descricao">
               Como recupero minha senha se eu esquecer?
-            </span>
+            <!-- Fechamento </span>: encerra o elemento identificado por class="cartao-descricao". Não recebe atributos; eles pertencem à abertura. --></span>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
+             * resposta está fechada.
+             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
+             * ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
-            ></ion-icon>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--mais". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
+             * resposta está aberta.
+             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
+             * correspondente à ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
-            ></ion-icon>
-          </summary>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--menos". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <!-- Fechamento </summary>: encerra o elemento identificado por class="ajuda-pergunta". Não recebe atributos; eles pertencem à abertura. --></summary>
           <!--
-            Texto de orientação do fluxo pretendido. E-mail, autenticação e inscrições reais ainda
-            não existem neste protótipo; mudar esta resposta não implementa o processo descrito.
-            Mantenha pergunta e resposta no mesmo details.
-          -->
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, diferencia o fundo e o espaço da resposta expandida.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
+           * expandida.
+           -->
           <div class="ajuda-resposta">
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <p>
               Na tela de Login, clique em
-              <strong> "Esqueci minha senha" </strong>
+              <!--
+               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
+               * negrito.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <strong> "Esqueci minha senha" <!-- Fechamento </strong>: encerra o trecho "'Esqueci minha senha'". Não recebe atributos; eles pertencem à abertura. --></strong>
               , digite seu e-mail e insira o
-              <strong> código de verificação </strong>
+              <!--
+               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
+               * negrito.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <strong> código de verificação <!-- Fechamento </strong>: encerra o trecho "código de verificação". Não recebe atributos; eles pertencem à abertura. --></strong>
               que enviaremos para criar uma nova senha.
-            </p>
-          </div>
-        </details>
+            <!-- Fechamento </p>: encerra o trecho "Na tela de Login, clique em 'Esqueci minha senha' , digite seu e…". Não recebe atributos; eles pertencem à abertura. --></p>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="ajuda-resposta". Não recebe atributos; eles pertencem à abertura. --></div>
+        <!-- Fechamento </details>: encerra o elemento identificado por class="cartao ajuda-item". Não recebe atributos; eles pertencem à abertura. --></details>
+        <!--
+         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
+         *
+         * Atributos e motivos:
+         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
+         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
+         -->
         <details class="cartao ajuda-item">
+          <!--
+           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
+           * indicadores.
+           -->
           <summary class="ajuda-pergunta">
+            <!--
+             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
+             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
+             *
+             * Atributos e motivos:
+             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
+             * descrição do cartão.
+             -->
             <span class="cartao-descricao">
               Como faço para me inscrever em um evento?
-            </span>
+            <!-- Fechamento </span>: encerra o elemento identificado por class="cartao-descricao". Não recebe atributos; eles pertencem à abertura. --></span>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
+             * resposta está fechada.
+             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
+             * ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
-            ></ion-icon>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--mais". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
+             * resposta está aberta.
+             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
+             * correspondente à ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
-            ></ion-icon>
-          </summary>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--menos". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <!-- Fechamento </summary>: encerra o elemento identificado por class="ajuda-pergunta". Não recebe atributos; eles pertencem à abertura. --></summary>
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, diferencia o fundo e o espaço da resposta expandida.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
+           * expandida.
+           -->
           <div class="ajuda-resposta">
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <p>
               Na página inicial, escolha o evento desejado e clique em
-              <strong> "Inscrever-se" </strong>
+              <!--
+               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
+               * negrito.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <strong> "Inscrever-se" <!-- Fechamento </strong>: encerra o trecho "'Inscrever-se'". Não recebe atributos; eles pertencem à abertura. --></strong>
               . Depois, selecione as atividades de que deseja participar e
               confirme a inscrição.
-            </p>
-          </div>
-        </details>
+            <!-- Fechamento </p>: encerra o trecho "Na página inicial, escolha o evento desejado e clique em 'Inscre…". Não recebe atributos; eles pertencem à abertura. --></p>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="ajuda-resposta". Não recebe atributos; eles pertencem à abertura. --></div>
+        <!-- Fechamento </details>: encerra o elemento identificado por class="cartao ajuda-item". Não recebe atributos; eles pertencem à abertura. --></details>
+        <!--
+         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
+         *
+         * Atributos e motivos:
+         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
+         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
+         -->
         <details class="cartao ajuda-item">
+          <!--
+           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
+           * indicadores.
+           -->
           <summary class="ajuda-pergunta">
+            <!--
+             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
+             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
+             *
+             * Atributos e motivos:
+             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
+             * descrição do cartão.
+             -->
             <span class="cartao-descricao">
               Onde encontro o comprovante do meu evento?
-            </span>
+            <!-- Fechamento </span>: encerra o elemento identificado por class="cartao-descricao". Não recebe atributos; eles pertencem à abertura. --></span>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
+             * resposta está fechada.
+             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
+             * ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
-            ></ion-icon>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--mais". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
+             * resposta está aberta.
+             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
+             * correspondente à ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
-            ></ion-icon>
-          </summary>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--menos". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <!-- Fechamento </summary>: encerra o elemento identificado por class="ajuda-pergunta". Não recebe atributos; eles pertencem à abertura. --></summary>
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, diferencia o fundo e o espaço da resposta expandida.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
+           * expandida.
+           -->
           <div class="ajuda-resposta">
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <p>
               Acesse
-              <strong> "Meus Eventos" </strong>
+              <!--
+               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
+               * negrito.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <strong> "Meus Eventos" <!-- Fechamento </strong>: encerra o trecho "'Meus Eventos'". Não recebe atributos; eles pertencem à abertura. --></strong>
               no menu superior e selecione o evento. O comprovante da inscrição
               fica disponível nos detalhes dele.
-            </p>
-          </div>
-        </details>
+            <!-- Fechamento </p>: encerra o trecho "Acesse 'Meus Eventos' no menu superior e selecione o evento. O c…". Não recebe atributos; eles pertencem à abertura. --></p>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="ajuda-resposta". Não recebe atributos; eles pertencem à abertura. --></div>
+        <!-- Fechamento </details>: encerra o elemento identificado por class="cartao ajuda-item". Não recebe atributos; eles pertencem à abertura. --></details>
+        <!--
+         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
+         *
+         * Atributos e motivos:
+         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
+         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
+         -->
         <details class="cartao ajuda-item">
+          <!--
+           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
+           * indicadores.
+           -->
           <summary class="ajuda-pergunta">
+            <!--
+             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
+             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
+             *
+             * Atributos e motivos:
+             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
+             * descrição do cartão.
+             -->
             <span class="cartao-descricao">
               Como faço para criar e divulgar meu próprio evento?
-            </span>
+            <!-- Fechamento </span>: encerra o elemento identificado por class="cartao-descricao". Não recebe atributos; eles pertencem à abertura. --></span>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
+             * resposta está fechada.
+             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
+             * ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
-            ></ion-icon>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--mais". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
+             * resposta está aberta.
+             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
+             * correspondente à ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
-            ></ion-icon>
-          </summary>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--menos". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <!-- Fechamento </summary>: encerra o elemento identificado por class="ajuda-pergunta". Não recebe atributos; eles pertencem à abertura. --></summary>
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, diferencia o fundo e o espaço da resposta expandida.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
+           * expandida.
+           -->
           <div class="ajuda-resposta">
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <p>
               Com a conta de organizador, abra o menu, clique em
-              <strong> "Criar evento" </strong>
+              <!--
+               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
+               * negrito.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <strong> "Criar evento" <!-- Fechamento </strong>: encerra o trecho "'Criar evento'". Não recebe atributos; eles pertencem à abertura. --></strong>
               e preencha título, local, datas e programação. Depois de
               publicado, ele aparece na lista de eventos.
-            </p>
-          </div>
-        </details>
+            <!-- Fechamento </p>: encerra o trecho "Com a conta de organizador, abra o menu, clique em 'Criar evento…". Não recebe atributos; eles pertencem à abertura. --></p>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="ajuda-resposta". Não recebe atributos; eles pertencem à abertura. --></div>
+        <!-- Fechamento </details>: encerra o elemento identificado por class="cartao ajuda-item". Não recebe atributos; eles pertencem à abertura. --></details>
+        <!--
+         * Abertura <details>: cria uma resposta expansível controlada nativamente pelo navegador.
+         *
+         * Atributos e motivos:
+         * - class="cartao ajuda-item": "cartao" aplica o fundo, os cantos e a estrutura visual de
+         * cartão; "ajuda-item" identifica o cartão expansível e contém seus limites visuais.
+         -->
         <details class="cartao ajuda-item">
+          <!--
+           * Abertura <summary>: é o controle e o resumo clicável que abre ou fecha seu details.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-pergunta": "ajuda-pergunta" organiza a pergunta clicável e seus
+           * indicadores.
+           -->
           <summary class="ajuda-pergunta">
+            <!--
+             * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
+             * semântico; neste contexto, aplica a apresentação textual da descrição do cartão.
+             *
+             * Atributos e motivos:
+             * - class="cartao-descricao": "cartao-descricao" aplica a apresentação textual da
+             * descrição do cartão.
+             -->
             <span class="cartao-descricao">
               Posso alterar ou cancelar minha inscrição?
-            </span>
+            <!-- Fechamento </span>: encerra o elemento identificado por class="cartao-descricao". Não recebe atributos; eles pertencem à abertura. --></span>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--mais": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--mais" mostra o símbolo de expansão quando a
+             * resposta está fechada.
+             * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à
+             * ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--mais"
               name="add-outline"
-            ></ion-icon>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--mais". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             * - class="ajuda-icone ajuda-icone--menos": "ajuda-icone" dimensiona os indicadores de
+             * expansão da pergunta; "ajuda-icone--menos" mostra o símbolo de recolhimento quando a
+             * resposta está aberta.
+             * - name="remove-outline": escolhe, no Ionicons, o desenho "remove-outline"
+             * correspondente à ação ou informação representada.
+             -->
             <ion-icon
               aria-hidden="true"
               class="ajuda-icone ajuda-icone--menos"
               name="remove-outline"
-            ></ion-icon>
-          </summary>
+            ><!-- Fechamento </ion-icon>: encerra o elemento identificado por class="ajuda-icone ajuda-icone--menos". Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <!-- Fechamento </summary>: encerra o elemento identificado por class="ajuda-pergunta". Não recebe atributos; eles pertencem à abertura. --></summary>
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, diferencia o fundo e o espaço da resposta expandida.
+           *
+           * Atributos e motivos:
+           * - class="ajuda-resposta": "ajuda-resposta" diferencia o fundo e o espaço da resposta
+           * expandida.
+           -->
           <div class="ajuda-resposta">
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <p>
               Sim. Em
-              <strong> "Meus Eventos" </strong>
+              <!--
+               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
+               * negrito.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <strong> "Meus Eventos" <!-- Fechamento </strong>: encerra o trecho "'Meus Eventos'". Não recebe atributos; eles pertencem à abertura. --></strong>
               , escolha o evento e clique em
-              <strong> "Atualizar inscrição" </strong>
+              <!--
+               * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em
+               * negrito.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <strong> "Atualizar inscrição" <!-- Fechamento </strong>: encerra o trecho "'Atualizar inscrição'". Não recebe atributos; eles pertencem à abertura. --></strong>
               para manter ou remover atividades, dentro do prazo de inscrição.
-            </p>
-          </div>
-        </details>
-      </div>
+            <!-- Fechamento </p>: encerra o trecho "Sim. Em 'Meus Eventos' , escolha o evento e clique em 'Atualizar…". Não recebe atributos; eles pertencem à abertura. --></p>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="ajuda-resposta". Não recebe atributos; eles pertencem à abertura. --></div>
+        <!-- Fechamento </details>: encerra o elemento identificado por class="cartao ajuda-item". Não recebe atributos; eles pertencem à abertura. --></details>
+      <!-- Fechamento </div>: encerra o elemento identificado por class="lista-opcoes". Não recebe atributos; eles pertencem à abertura. --></div>
 
       <!--
-        Primeiro e anterior têm disabled, enquanto próximo e último estão ativos visualmente, mas
-        sem listeners. Retirar disabled não cria paginação; acrescentar perguntas ao HTML apenas
-        aumenta a lista atual.
-      -->
+       * Abertura <nav>: identifica uma região de links de navegação; neste contexto, alinha os
+       * botões visuais de navegação entre perguntas.
+       *
+       * Atributos e motivos:
+       * - aria-label="Paginação das perguntas": fornece o nome acessível "Paginação das perguntas",
+       * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra apenas
+       * um símbolo.
+       * - class="ajuda-paginacao": "ajuda-paginacao" alinha os botões visuais de navegação entre
+       * perguntas.
+       -->
       <nav aria-label="Paginação das perguntas" class="ajuda-paginacao">
+        <!--
+         * Abertura <button>: oferece a ação "Primeira página" com acionamento por ponteiro ou
+         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
+         *
+         * Atributos e motivos:
+         * - aria-label="Primeira página": fornece o nome acessível "Primeira página", esclarecendo
+         * a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
+         * - disabled="": é um atributo booleano que impede interação e foco no controle; a
+         * navegação correspondente está indisponível no estado inicial desta interface.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         -->
         <button aria-label="Primeira página" disabled="" type="button">
-          <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
-          <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
-        </button>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           * - name="chevron-back": escolhe, no Ionicons, o desenho "chevron-back" correspondente à
+           * ação ou informação representada.
+           -->
+          <ion-icon aria-hidden="true" name="chevron-back"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           * - name="chevron-back": escolhe, no Ionicons, o desenho "chevron-back" correspondente à
+           * ação ou informação representada.
+           -->
+          <ion-icon aria-hidden="true" name="chevron-back"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </button>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></button>
+        <!--
+         * Abertura <button>: oferece a ação "Página anterior" com acionamento por ponteiro ou
+         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
+         *
+         * Atributos e motivos:
+         * - aria-label="Página anterior": fornece o nome acessível "Página anterior", esclarecendo
+         * a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
+         * - disabled="": é um atributo booleano que impede interação e foco no controle; a
+         * navegação correspondente está indisponível no estado inicial desta interface.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         -->
         <button aria-label="Página anterior" disabled="" type="button">
-          <ion-icon aria-hidden="true" name="chevron-back"></ion-icon>
-        </button>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           * - name="chevron-back": escolhe, no Ionicons, o desenho "chevron-back" correspondente à
+           * ação ou informação representada.
+           -->
+          <ion-icon aria-hidden="true" name="chevron-back"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </button>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></button>
+        <!--
+         * Abertura <button>: oferece a ação "Próxima página" com acionamento por ponteiro ou
+         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
+         *
+         * Atributos e motivos:
+         * - aria-label="Próxima página": fornece o nome acessível "Próxima página", esclarecendo a
+         * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         -->
         <button aria-label="Próxima página" type="button">
-          <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
-        </button>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
+           * correspondente à ação ou informação representada.
+           -->
+          <ion-icon aria-hidden="true" name="chevron-forward"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </button>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></button>
+        <!--
+         * Abertura <button>: oferece a ação "Última página" com acionamento por ponteiro ou
+         * teclado; a paginação é ilustrativa e não possui manipulador de clique.
+         *
+         * Atributos e motivos:
+         * - aria-label="Última página": fornece o nome acessível "Última página", esclarecendo a
+         * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         -->
         <button aria-label="Última página" type="button">
-          <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
-          <ion-icon aria-hidden="true" name="chevron-forward"></ion-icon>
-        </button>
-      </nav>
-    </main>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
+           * correspondente à ação ou informação representada.
+           -->
+          <ion-icon aria-hidden="true" name="chevron-forward"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           * - name="chevron-forward": escolhe, no Ionicons, o desenho "chevron-forward"
+           * correspondente à ação ou informação representada.
+           -->
+          <ion-icon aria-hidden="true" name="chevron-forward"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </button>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></button>
+      <!-- Fechamento </nav>: encerra o elemento identificado por class="ajuda-paginacao". Não recebe atributos; eles pertencem à abertura. --></nav>
+    <!-- Fechamento </main>: encerra o elemento de id "conteudo-principal". Não recebe atributos; eles pertencem à abertura. --></main>
 
     <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
-    <script src="assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
+     * interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     -->
     <script
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       type="module"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule="": reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule=""
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-details page-ajuda". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

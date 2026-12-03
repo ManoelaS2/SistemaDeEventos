@@ -1,103 +1,208 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
-  MODELO DE PÁGINA — Estrutura mínima com cabeçalho e rodapé, sem main ou eventos. Carrega home.css
-  por servir de base visual à home. Ao reutilizar o modelo, acrescente o conteúdo principal e
-  escolha o CSS e as classes da nova tela; copiar o arquivo não cria uma ligação automática com
-  index.html.
--->
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
   <!--
-  Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a aba.
-  Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível do
-  conteúdo.
--->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EAS</title>
+    <meta charset="UTF-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-    Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-    um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-    mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-  -->
+     * ESTRUTURA BASE PARA PÁGINAS DO PROTÓTIPO
+     *
+     * Responsabilidades: servir de esqueleto HTML com idioma, metadados, estilos comuns,
+     * preferência de tema, autenticação compartilhada e pontos de montagem do cabeçalho e
+     * do rodapé.
+     *
+     * componente.js busca includes/header.html e includes/footer.html por HTTP e corrige os
+     * caminhos relativos para a raiz do projeto. Os scripts de ícones fornecem os símbolos
+     * usados nos fragmentos.
+     *
+     * O arquivo não possui conteúdo principal, formulário ou consulta de eventos. Embora
+     * carregue home.css e use a classe page-home, não executa a montagem do catálogo de
+     * index.html.
+     *
+     * Para utilizá-lo como referência de uma nova tela, o conteúdo e as dependências
+     * específicos devem ser definidos, assim como a exigência de acesso em autenticacao.js
+     * quando a página for restrita.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
+     * as paletas clara e escura; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/base.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
+     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
+     * e rodapé responsivos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
     <!--
-    Ajustes de home.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
-    suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
-    correspondente no CSS.
-  -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/paginas/home.css": aponta para a folha que especializa o destaque, as
+     * categorias e o catálogo inicial; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/paginas/home.css" />
 
     <!--
-    Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-    sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-    repetir a inclusão cria listeners adicionais para o mesmo clique.
-  -->
-    <script src="assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
+     * botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-    AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-    a conferência de acesso antes de os controles da tela serem apresentados.
-    A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-    novamente nos registros de assets/dados/usuarios.json ao navegar.
-    Este arquivo-base não exige uma permissão própria e mantém a estrutura reutilizável.
-    O script reconhece uma sessão existente para ajustar os atalhos do cabeçalho compartilhado.
-    Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-    um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-    Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-    pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-  -->
-    <script src="assets/js/autenticacao.js"></script>
-  </head>
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-  page-home aplica os mesmos atalhos do cabeçalho da home. Trocar essa classe muda a visibilidade
-  dos links controlados por layout.css.
--->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-home": "page-home" marca o contexto desta tela; não possui regra exclusiva nos
+   * CSS atuais, que são importados explicitamente.
+   -->
   <body class="page-home">
     <!--
-    Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-    aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-    são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-  -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-    Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-    montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-    rodapé de todas as telas que o carregam.
-  -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-    Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no fim
-    do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-    procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-  -->
-    <script src="./assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="./assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
+     * as interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="./assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "./assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-    Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-    outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus rótulos
-    acessíveis continuam definidos no HTML.
-  -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-    Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a versão
-    module em navegadores modernos; retirar esse atributo permite carregar ambas.
-  -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-home". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

@@ -1,87 +1,523 @@
-/* Ajustes específicos da página; o restante é compartilhado. */
+/*
+ * ESTILOS DA SELEÇÃO E DA ATUALIZAÇÃO DE ATIVIDADES
+ *
+ * Responsabilidades: organizar o formulário de atividades, o campo de seleção, as
+ * instruções, os perfis de palestrantes e os botões de envio.
+ *
+ * É compartilhado por inscricao-atividade-evento.html e editar-atividade-evento.html.
+ * Complementa componentes.css e eventos.css com duas colunas no formulário e uma coluna
+ * em telas menores.
+ *
+ * Os checkboxes são criados por paginas-eventos.js; esta folha não valida vagas, prazos
+ * ou inscrições e não persiste a seleção.
+ */
 
+/*
+ * Seletor .pagina-atividades-evento:
+ * Classe pagina-atividades-evento: dimensiona e espaça as telas de seleção de atividades.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .pagina-atividades-evento {
+  /*
+   * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado inferior.
+   * Valor atual: 65px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-bottom: 65px;
 }
 
+/*
+ * Seletor .formulario-atividades-evento:
+ * Classe formulario-atividades-evento: distribui seleção e palestrantes no formulário.
+ * Este seletor também aparece em componentes.css, paginas/inscricao-evento.css; a cascata, a ordem
+ * de importação e as condições ativas determinam quais declarações prevalecem.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .formulario-atividades-evento {
+  /*
+   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
+   * Valor atual: minmax(0, 1.3fr) minmax(0, 0.85fr).
+   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
+   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
+   * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
+   * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
+   */
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
 }
 
+/*
+ * Seletor .grupo-selecao-atividades:
+ * Classe grupo-selecao-atividades: remove a borda nativa do fieldset e organiza sua legenda.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .grupo-selecao-atividades {
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   margin: 0;
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   padding: 0;
+  /*
+   * Declaração border: configura espessura, estilo e cor das quatro bordas.
+   * Valor atual: 0.
+   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
+   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
+   */
   border: 0;
 }
 
+/*
+ * Seletor .grupo-selecao-atividades legend:
+ * Classe grupo-selecao-atividades: remove a borda nativa do fieldset e organiza sua legenda.
+ * Tipos de elemento envolvidos: <legend>.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .grupo-selecao-atividades legend {
+  /*
+   * Declaração margin-bottom: define o espaço externo para o lado inferior.
+   * Valor atual: 12px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-bottom: 12px;
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   padding: 0;
+  /*
+   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
+   * Valor atual: var(--fonte-titulo).
+   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
+   * podendo alterar quebras de linha, larguras e alturas das caixas.
+   * Depende de --fonte-titulo: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   font-family: var(--fonte-titulo);
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 20px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 20px;
+  /*
+   * Declaração font-weight: define o peso visual da fonte.
+   * Valor atual: 700.
+   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
+   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
+   */
   font-weight: 700;
 }
 
+/*
+ * Seletor .pagina-atividades-instrucao:
+ * Classe pagina-atividades-instrucao: diferencia a orientação para selecionar atividades.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .pagina-atividades-instrucao {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0 0 18px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
+   */
   margin: 0 0 18px;
+  /*
+   * Declaração font-family: define a família tipográfica e suas alternativas de substituição.
+   * Valor atual: var(--fonte-corpo).
+   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos caracteres,
+   * podendo alterar quebras de linha, larguras e alturas das caixas.
+   * Depende de --fonte-corpo: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   font-family: var(--fonte-corpo);
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--texto-secundario).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   color: var(--texto-secundario);
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 15px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 15px;
+  /*
+   * Declaração line-height: define a altura de cada linha de texto.
+   * Valor atual: 1.5.
+   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
+   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
+   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
+   * altura de linha.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Seletor .painel-palestrantes:
+ * Classe painel-palestrantes: distribui os perfis ao lado da seleção de atividades.
+ * Este seletor também aparece em componentes.css, paginas/inscricao-evento.css; a cascata, a ordem
+ * de importação e as condições ativas determinam quais declarações prevalecem.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .painel-palestrantes {
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 22px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 22px;
+  /*
+   * Declaração align-content: distribui o conjunto de faixas da grade ou linhas flexíveis no espaço
+   * disponível.
+   * Valor atual: start.
+   * Se alterar esta declaração: alterar muda a concentração ou distribuição do conjunto quando
+   * existe espaço livre; não substitui o alinhamento individual dos itens.
+   */
   align-content: start;
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
 }
 
+/*
+ * Seletor .painel-palestrantes .perfil:last-child:nth-child(odd):
+ * Classe painel-palestrantes: distribui os perfis ao lado da seleção de atividades.
+ * Classe perfil: organiza imagem, nome e cargo de um palestrante.
+ * A condição last-child limita o ajuste ao último elemento entre os irmãos, salvo quando aparece
+ * dentro de not.
+ * A posição ímpar, combinada com last-child, reconhece o último perfil sem par para especializar
+ * sua largura.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .painel-palestrantes .perfil:last-child:nth-child(odd) {
+  /*
+   * Declaração grid-column: define a coluna ou o intervalo de linhas verticais ocupado pelo item na
+   * grade.
+   * Valor atual: 1 / -1.
+   * Se alterar esta declaração: alterar muda onde o item aparece e quantas colunas ocupa; isso pode
+   * tirar botões, programação ou um perfil da largura total prevista.
+   * O intervalo de 1 a -1 percorre da primeira à última linha da grade, ocupando todas as colunas.
+   */
   grid-column: 1 / -1;
+  /*
+   * Declaração width: define a largura da caixa.
+   * Valor atual: 50%.
+   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
+   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
+   */
   width: 50%;
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
 }
 
+/*
+ * Seletor .grupo-acoes--atividades:
+ * Classe grupo-acoes--atividades: posiciona as ações abaixo das duas áreas do formulário.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .grupo-acoes--atividades {
+  /*
+   * Declaração grid-column: define a coluna ou o intervalo de linhas verticais ocupado pelo item na
+   * grade.
+   * Valor atual: 1 / -1.
+   * Se alterar esta declaração: alterar muda onde o item aparece e quantas colunas ocupa; isso pode
+   * tirar botões, programação ou um perfil da largura total prevista.
+   * O intervalo de 1 a -1 percorre da primeira à última linha da grade, ocupando todas as colunas.
+   */
   grid-column: 1 / -1;
+  /*
+   * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
+   * Valor atual: 6px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-top: 6px;
 }
 
+/*
+ * Condição @media (max-width: 850px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 850 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 850px) {
+  /*
+   * Seletor .pagina-atividades-evento:
+   * Classe pagina-atividades-evento: dimensiona e espaça as telas de seleção de atividades.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-atividades-evento {
+    /*
+     * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado
+     * inferior.
+     * Valor atual: 50px.
+     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+     */
     padding-bottom: 50px;
   }
 
+  /*
+   * Seletor .formulario-atividades-evento:
+   * Classe formulario-atividades-evento: distribui seleção e palestrantes no formulário.
+   * Este seletor também aparece em componentes.css, paginas/inscricao-evento.css; a cascata, a
+   * ordem de importação e as condições ativas determinam quais declarações prevalecem.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .formulario-atividades-evento {
+    /*
+     * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da
+     * grade.
+     * Valor atual: minmax(0, 1fr).
+     * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
+     * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
+     * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
+     * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
+     */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /*
+   * Seletor .painel-palestrantes:
+   * Classe painel-palestrantes: distribui os perfis ao lado da seleção de atividades.
+   * Este seletor também aparece em componentes.css, paginas/inscricao-evento.css; a cascata, a
+   * ordem de importação e as condições ativas determinam quais declarações prevalecem.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .painel-palestrantes {
+    /*
+     * Declaração width: define a largura da caixa.
+     * Valor atual: 100%.
+     * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
+     * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
+     */
     width: 100%;
+    /*
+     * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
+     * Valor atual: 450px.
+     * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço;
+     * reduzir contém o bloco, seus textos e suas imagens em uma largura menor.
+     */
     max-width: 450px;
+    /*
+     * Declaração justify-self: especializa o alinhamento deste item dentro da sua área de grade.
+     * Valor atual: center.
+     * Se alterar esta declaração: alterar reposiciona somente esse item, podendo mudar seu
+     * alongamento ou sua centralização na célula.
+     */
     justify-self: center;
   }
 }
 
+/*
+ * Condição @media (max-width: 480px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 480 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 480px) {
+  /*
+   * Seletor .pagina-atividades-evento:
+   * Classe pagina-atividades-evento: dimensiona e espaça as telas de seleção de atividades.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-atividades-evento {
+    /*
+     * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado
+     * inferior.
+     * Valor atual: 40px.
+     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+     */
     padding-bottom: 40px;
   }
 
+  /*
+   * Seletor .pagina-atividades-titulo:
+   * Classe pagina-atividades-titulo: apresenta o título das telas de seleção.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-atividades-titulo {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 23px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 23px;
   }
 
+  /*
+   * Seletor .grupo-selecao-atividades legend:
+   * Classe grupo-selecao-atividades: remove a borda nativa do fieldset e organiza sua legenda.
+   * Tipos de elemento envolvidos: <legend>.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .grupo-selecao-atividades legend {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 18px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 18px;
   }
 
+  /*
+   * Seletor .painel-palestrantes:
+   * Classe painel-palestrantes: distribui os perfis ao lado da seleção de atividades.
+   * Este seletor também aparece em componentes.css, paginas/inscricao-evento.css; a cascata, a
+   * ordem de importação e as condições ativas determinam quais declarações prevalecem.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .painel-palestrantes {
+    /*
+     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+     * Valor atual: 12px.
+     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
+     * reduzir deixa o grupo mais compacto, sem criar margem externa.
+     */
     gap: 12px;
   }
 
+  /*
+   * Seletor .grupo-acoes--atividades .btn-confirmacao:
+   * Classe grupo-acoes--atividades: posiciona as ações abaixo das duas áreas do formulário.
+   * Classe btn-confirmacao: destaca visualmente a ação principal.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .grupo-acoes--atividades .btn-confirmacao {
+    /*
+     * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
+     * Valor atual: 100%.
+     * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço;
+     * reduzir contém o bloco, seus textos e suas imagens em uma largura menor.
+     */
     max-width: 100%;
   }
 }

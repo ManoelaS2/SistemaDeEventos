@@ -1,94 +1,253 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
-  VERIFICAÇÃO DEMONSTRATIVA — Exibe um e-mail ilustrativo e quatro entradas numéricas de um dígito.
-  O envio verifica o formato pelo navegador e navega para index.html, sem comparar código ou
-  redefinir senha. Alterar o e-mail no título muda somente o texto exibido.
--->
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
 
   <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verificar código | EAS</title>
+    <meta charset="UTF-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-    -->
+     * ETAPA VISUAL DE VERIFICAÇÃO DE CÓDIGO
+     *
+     * Responsabilidades: apresentar quatro campos para um código numérico, os atalhos para
+     * atualizar o e-mail ou reenviar o código e um link de ajuda para contato.
+     *
+     * Cada campo aceita um dígito e usa a validação nativa de preenchimento e padrão do
+     * HTML. Ao enviar, o formulário abre index.html; os campos não têm name e não enviam um
+     * código para verificação.
+     *
+     * O endereço mascarado exibido no título é fixo, sem ligação com a etapa anterior.
+     * Nenhum código é comparado, reenviado ou associado a uma conta, e nenhuma senha é
+     * redefinida.
+     *
+     * verificar-codigo.css complementa os estilos compartilhados do formulário. Os links de
+     * atualização e reenvio retornam à recuperação de senha; componente.js e tema.js
+     * fornecem navegação comum e aparência.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>Verificar código | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões
+     * e as paletas clara e escura; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/base.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/componentes.css": aponta para a folha que fornece cartões, botões,
+     * campos, perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu,
+     * localização e rodapé responsivos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/layout.css" />
 
     <!--
-      Ajustes de verificar-codigo.css sobre os estilos compartilhados. Retirar esta inclusão faz a
-      tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
-      conferir o seletor correspondente no CSS.
-    -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/paginas/verificar-codigo.css": aponta para a folha que ajusta o cartão
+     * e as opções da verificação visual; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/paginas/verificar-codigo.css" />
 
     <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="../assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
+     * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      Esta tela permanece pública e mantém a demonstração de verificação de código.
-      Seus campos não validam códigos de autenticação nem alteram as senhas das contas predefinidas.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="../assets/js/autenticacao.js"></script>
-  </head>
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-    page-acesso preserva o contexto das telas de acesso e page-verificar-codigo aplica o cartão
-    específico. Os atalhos do cabeçalho dependem da sessão em autenticacao.js, e os campos de
-    código continuam demonstrativos. Sua quantidade e tamanho também dependem de componentes.css.
-  -->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-acesso page-verificar-codigo": "page-acesso" marca o contexto desta tela; não
+   * possui regra exclusiva nos CSS atuais, que são importados explicitamente;
+   * "page-verificar-codigo" marca o contexto desta tela; não possui regra exclusiva nos CSS atuais,
+   * que são importados explicitamente.
+   -->
   <body class="page-acesso page-verificar-codigo">
 
     <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
+    <!--
+     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
+     * identifica a região da etapa visual de verificação.
+     *
+     * Atributos e motivos:
+     * - class="area-acesso": "area-acesso" centraliza o cartão de acesso e reserva espaço para seu
+     * avatar.
+     * - id="section-verificar-codigo": identifica a região da etapa visual de verificação.
+     -->
     <main class="area-acesso" id="section-verificar-codigo">
 
+      <!--
+       * Abertura <section>: delimita uma seção temática identificada por um título; neste contexto,
+       * aplica o fundo, os cantos e a estrutura visual de cartão.
+       *
+       * Atributos e motivos:
+       * - class="cartao cartao--acesso cartao--verificacao": "cartao" aplica o fundo, os cantos e a
+       * estrutura visual de cartão; "cartao--acesso" configura largura, preenchimento e alinhamento
+       * do cartão de acesso; "cartao--verificacao" ajusta dimensões do cartão de verificação do
+       * código.
+       * - aria-labelledby="titulo-verificacao": usa o texto de "titulo-verificacao" como nome
+       * acessível da região ("Enviamos um código para xx*@gmail.com"), ligando-a ao título
+       * existente.
+       -->
       <section
         class="cartao cartao--acesso cartao--verificacao"
         aria-labelledby="titulo-verificacao"
       >
+        <!--
+         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+         * contexto, cria a base visual do símbolo de perfil.
+         *
+         * Atributos e motivos:
+         * - class="avatar avatar--acesso": "avatar" cria a base visual do símbolo de perfil;
+         * "avatar--acesso" posiciona o avatar sobre a borda superior do cartão de acesso.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
         <div class="avatar avatar--acesso" aria-hidden="true">
-          <ion-icon name="mail-unread-outline"></ion-icon>
-        </div>
-
-        <h1 class="titulo-acesso" id="titulo-verificacao">
-          Enviamos um código para
-          <span class="email-enviado">xx*@gmail.com</span>
-        </h1>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - name="mail-unread-outline": escolhe, no Ionicons, o desenho "mail-unread-outline"
+           * correspondente à ação ou informação representada.
+           -->
+          <ion-icon name="mail-unread-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </div>: encerra o elemento identificado por class="avatar avatar--acesso". Não recebe atributos; eles pertencem à abertura. --></div>
 
         <!--
-          Usa GET por padrão para index.html e valida apenas as restrições dos inputs. Os campos não
-          têm name e o código não é encaminhado na URL. Alterar action só troca o destino, sem
-          validar a combinação nem redefinir senha.
-        -->
+         * Abertura <h1>: define o título principal do conteúdo da página: "Enviamos um código para
+         * xx*@gmail.com".
+         *
+         * Atributos e motivos:
+         * - class="titulo-acesso": "titulo-acesso" padroniza o título dos cartões de acesso e telas
+         * relacionadas.
+         * - id="titulo-verificacao": identifica o título e permite referenciá-lo por
+         * aria-labelledby quando associado a uma região.
+         -->
+        <h1 class="titulo-acesso" id="titulo-verificacao">
+          Enviamos um código para
+          <!--
+           * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico;
+           * neste contexto, mostra o endereço mascarado em linha própria e permite quebra de texto.
+           *
+           * Atributos e motivos:
+           * - class="email-enviado": "email-enviado" mostra o endereço mascarado em linha própria e
+           * permite quebra de texto.
+           -->
+          <span class="email-enviado">xx*@gmail.com<!-- Fechamento </span>: encerra o elemento identificado por class="email-enviado". Não recebe atributos; eles pertencem à abertura. --></span>
+        <!-- Fechamento </h1>: encerra o elemento de id "titulo-verificacao". Não recebe atributos; eles pertencem à abertura. --></h1>
+
+        <!--
+         * Abertura <form>: agrupa os quatro dígitos e apenas encaminha à página inicial.
+         *
+         * Atributos e motivos:
+         * - class="formulario-acesso formulario-acesso--centralizado": "formulario-acesso" define a
+         * apresentação comum dos formulários de acesso; "formulario-acesso--centralizado"
+         * centraliza os controles de recuperação e verificação.
+         * - id="form-verificar-codigo": identifica o formulário que valida o formato dos campos e
+         * abre a página inicial.
+         * - action="../index.html": define como destino do envio "../index.html", que abre o
+         * catálogo inicial de eventos; neste fluxo o avanço é demonstrativo, sem gravação de
+         * cadastro ou recuperação.
+         -->
         <form
           class="formulario-acesso formulario-acesso--centralizado"
           id="form-verificar-codigo"
@@ -96,19 +255,58 @@
         >
 
           <!--
-            Agrupa quatro entradas, uma por dígito. A grade compartilhada usa repeat(4,...); mudar a
-            quantidade de inputs exige ajustar esse número para preservar a disposição.
-          -->
+           * Abertura <fieldset>: agrupa campos relacionados e os associa à descrição de legend.
+           *
+           * Atributos e motivos:
+           * - class="grupo-verificacao": "grupo-verificacao" organiza a legenda e os campos da
+           * verificação.
+           -->
           <fieldset class="grupo-verificacao">
-            <legend>Digite o código para redefinir sua senha.</legend>
+            <!--
+             * Abertura <legend>: fornece o nome do grupo de campos definido pelo fieldset.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
+            <legend>Digite o código para redefinir sua senha.<!-- Fechamento </legend>: encerra o trecho "Digite o código para redefinir sua senha.". Não recebe atributos; eles pertencem à abertura. --></legend>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+             * contexto, organiza os quatro dígitos em uma grade centralizada.
+             *
+             * Atributos e motivos:
+             * - class="grupo-codigo": "grupo-codigo" organiza os quatro dígitos em uma grade
+             * centralizada.
+             -->
             <div class="grupo-codigo">
 
               <!--
-                inputmode="numeric" sugere teclado numérico; pattern="[0-9]", maxlength="1" e
-                required verificam um dígito por campo. Esses atributos não conferem um código
-                emitido. Não existe avanço automático de foco; aumentar maxlength muda a entrada
-                permitida.
-              -->
+               * Abertura <input>: recebe texto para "0".
+               *
+               * Atributos e motivos:
+               * - class="entrada campo-codigo": "entrada" identifica o campo para o destaque de
+               * foco compartilhado; "campo-codigo" dimensiona e centraliza um dígito do código de
+               * demonstração.
+               * - type="text": permite texto e preserva caracteres como zeros iniciais, sem
+               * conversão numérica automática.
+               * - inputmode="numeric": sugere um teclado numérico em dispositivos móveis; sozinho
+               * não restringe caracteres nem valida CPF ou código.
+               * - pattern="[0-9]": exige um dígito de 0 a 9 na validação nativa; essa verificação
+               * de formato não compara o código com um serviço ou registro.
+               * - maxlength="1": limita a entrada a 1 caractere, pois este campo representa um
+               * único dígito.
+               * - autocomplete="one-time-code": identifica o campo como parte de um código
+               * temporário para facilitar sugestões do navegador; não valida um código real.
+               * - placeholder="0": mostra "0" como dica quando o campo está vazio; não fornece um
+               * valor nem substitui seu rótulo acessível.
+               * - aria-label="Primeiro dígito": fornece o nome acessível "Primeiro dígito",
+               * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
+               * apenas um símbolo.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input
                 class="entrada campo-codigo"
                 type="text"
@@ -120,6 +318,33 @@
                 aria-label="Primeiro dígito"
                 required
               />
+              <!--
+               * Abertura <input>: recebe texto para "0".
+               *
+               * Atributos e motivos:
+               * - class="entrada campo-codigo": "entrada" identifica o campo para o destaque de
+               * foco compartilhado; "campo-codigo" dimensiona e centraliza um dígito do código de
+               * demonstração.
+               * - type="text": permite texto e preserva caracteres como zeros iniciais, sem
+               * conversão numérica automática.
+               * - inputmode="numeric": sugere um teclado numérico em dispositivos móveis; sozinho
+               * não restringe caracteres nem valida CPF ou código.
+               * - pattern="[0-9]": exige um dígito de 0 a 9 na validação nativa; essa verificação
+               * de formato não compara o código com um serviço ou registro.
+               * - maxlength="1": limita a entrada a 1 caractere, pois este campo representa um
+               * único dígito.
+               * - placeholder="0": mostra "0" como dica quando o campo está vazio; não fornece um
+               * valor nem substitui seu rótulo acessível.
+               * - aria-label="Segundo dígito": fornece o nome acessível "Segundo dígito",
+               * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
+               * apenas um símbolo.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input
                 class="entrada campo-codigo"
                 type="text"
@@ -130,6 +355,33 @@
                 aria-label="Segundo dígito"
                 required
               />
+              <!--
+               * Abertura <input>: recebe texto para "0".
+               *
+               * Atributos e motivos:
+               * - class="entrada campo-codigo": "entrada" identifica o campo para o destaque de
+               * foco compartilhado; "campo-codigo" dimensiona e centraliza um dígito do código de
+               * demonstração.
+               * - type="text": permite texto e preserva caracteres como zeros iniciais, sem
+               * conversão numérica automática.
+               * - inputmode="numeric": sugere um teclado numérico em dispositivos móveis; sozinho
+               * não restringe caracteres nem valida CPF ou código.
+               * - pattern="[0-9]": exige um dígito de 0 a 9 na validação nativa; essa verificação
+               * de formato não compara o código com um serviço ou registro.
+               * - maxlength="1": limita a entrada a 1 caractere, pois este campo representa um
+               * único dígito.
+               * - placeholder="0": mostra "0" como dica quando o campo está vazio; não fornece um
+               * valor nem substitui seu rótulo acessível.
+               * - aria-label="Terceiro dígito": fornece o nome acessível "Terceiro dígito",
+               * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
+               * apenas um símbolo.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input
                 class="entrada campo-codigo"
                 type="text"
@@ -140,6 +392,33 @@
                 aria-label="Terceiro dígito"
                 required
               />
+              <!--
+               * Abertura <input>: recebe texto para "0".
+               *
+               * Atributos e motivos:
+               * - class="entrada campo-codigo": "entrada" identifica o campo para o destaque de
+               * foco compartilhado; "campo-codigo" dimensiona e centraliza um dígito do código de
+               * demonstração.
+               * - type="text": permite texto e preserva caracteres como zeros iniciais, sem
+               * conversão numérica automática.
+               * - inputmode="numeric": sugere um teclado numérico em dispositivos móveis; sozinho
+               * não restringe caracteres nem valida CPF ou código.
+               * - pattern="[0-9]": exige um dígito de 0 a 9 na validação nativa; essa verificação
+               * de formato não compara o código com um serviço ou registro.
+               * - maxlength="1": limita a entrada a 1 caractere, pois este campo representa um
+               * único dígito.
+               * - placeholder="0": mostra "0" como dica quando o campo está vazio; não fornece um
+               * valor nem substitui seu rótulo acessível.
+               * - aria-label="Quarto dígito": fornece o nome acessível "Quarto dígito",
+               * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra
+               * apenas um símbolo.
+               * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+               * navegador; não confirma a existência ou a correção dos dados no JSON.
+               * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+               * opcional no HTML.
+               * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+               * validação nativa nem a consulta pelo JavaScript.
+               -->
               <input
                 class="entrada campo-codigo"
                 type="text"
@@ -150,69 +429,148 @@
                 aria-label="Quarto dígito"
                 required
               />
-            </div>
-          </fieldset>
+            <!-- Fechamento </div>: encerra o elemento identificado por class="grupo-codigo". Não recebe atributos; eles pertencem à abertura. --></div>
+          <!-- Fechamento </fieldset>: encerra o elemento identificado por class="grupo-verificacao". Não recebe atributos; eles pertencem à abertura. --></fieldset>
 
           <!--
-            Atualizar e-mail e Reenviar código apontam para a recuperação. Não há disparo de envio
-            nem alteração de conta nesses links; mudar seu texto preserva o mesmo comportamento do
-            href.
-          -->
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, alinha os atalhos de atualização e reenvio do código.
+           *
+           * Atributos e motivos:
+           * - class="opcoes-codigo": "opcoes-codigo" alinha os atalhos de atualização e reenvio do
+           * código.
+           -->
           <div class="opcoes-codigo">
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+             * diferencia informações complementares e seus links.
+             *
+             * Atributos e motivos:
+             * - class="texto-auxiliar": "texto-auxiliar" diferencia informações complementares e
+             * seus links.
+             -->
             <p class="texto-auxiliar">
               Mudou de e-mail?
-              <a href="recuperar-senha.html">Atualizar e-mail</a>
-            </p>
+              <!--
+               * Abertura <a>: oferece navegação por link quando possui um destino href.
+               *
+               * Atributos e motivos:
+               * - href="recuperar-senha.html": direciona para a recuperação visual, que não envia
+               * e-mail; o caminho é relativo à página atual.
+               -->
+              <a href="recuperar-senha.html">Atualizar e-mail<!-- Fechamento </a>: encerra o trecho "Atualizar e-mail". Não recebe atributos; eles pertencem à abertura. --></a>
+            <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar". Não recebe atributos; eles pertencem à abertura. --></p>
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+             * diferencia informações complementares e seus links.
+             *
+             * Atributos e motivos:
+             * - class="texto-auxiliar": "texto-auxiliar" diferencia informações complementares e
+             * seus links.
+             -->
             <p class="texto-auxiliar">
               Não recebeu o código?
-              <a href="recuperar-senha.html">Reenviar código</a>
-            </p>
-          </div>
+              <!--
+               * Abertura <a>: oferece navegação por link quando possui um destino href.
+               *
+               * Atributos e motivos:
+               * - href="recuperar-senha.html": direciona para a recuperação visual, que não envia
+               * e-mail; o caminho é relativo à página atual.
+               -->
+              <a href="recuperar-senha.html">Reenviar código<!-- Fechamento </a>: encerra o trecho "Reenviar código". Não recebe atributos; eles pertencem à abertura. --></a>
+            <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar". Não recebe atributos; eles pertencem à abertura. --></p>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="opcoes-codigo". Não recebe atributos; eles pertencem à abertura. --></div>
 
-          <button type="submit" class="btn btn-confirmacao">Verificar</button>
-        </form>
+          <!--
+           * Abertura <button>: oferece a ação "Verificar" com acionamento por ponteiro ou teclado.
+           *
+           * Atributos e motivos:
+           * - type="submit": aciona a submissão e a validação do formulário; o script da página
+           * pode interceptar esse envio.
+           * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
+           * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
+           -->
+          <button type="submit" class="btn btn-confirmacao">Verificar<!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
+        <!-- Fechamento </form>: encerra o elemento de id "form-verificar-codigo". Não recebe atributos; eles pertencem à abertura. --></form>
 
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+         * diferencia informações complementares e seus links.
+         *
+         * Atributos e motivos:
+         * - class="texto-auxiliar suporte-acesso": "texto-auxiliar" diferencia informações
+         * complementares e seus links; "suporte-acesso" espaça a orientação de contato da
+         * verificação de código.
+         -->
         <p class="texto-auxiliar suporte-acesso">
           Ainda precisa de ajuda?
-          <a href="../informacoes.html#contato">Fale conosco</a>
-        </p>
+          <!--
+           * Abertura <a>: oferece navegação por link quando possui um destino href.
+           *
+           * Atributos e motivos:
+           * - href="../informacoes.html#contato": direciona para as informações institucionais,
+           * diretamente à seção #contato; o caminho é relativo à página atual.
+           -->
+          <a href="../informacoes.html#contato">Fale conosco<!-- Fechamento </a>: encerra o trecho "Fale conosco". Não recebe atributos; eles pertencem à abertura. --></a>
+        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar suporte-acesso". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+         * diferencia o aviso sobre os limites da demonstração.
+         *
+         * Atributos e motivos:
+         * - class="texto-prototipo": "texto-prototipo" diferencia o aviso sobre os limites da
+         * demonstração.
+         -->
         <p class="texto-prototipo">
           Protótipo: o código não é validado nesta versão.
-        </p>
-      </section>
-    </main>
+        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-prototipo". Não recebe atributos; eles pertencem à abertura. --></p>
+      <!-- Fechamento </section>: encerra o elemento identificado por class="cartao cartao--acesso cartao--verificacao". Não recebe atributos; eles pertencem à abertura. --></section>
+    <!-- Fechamento </main>: encerra o elemento de id "section-verificar-codigo". Não recebe atributos; eles pertencem à abertura. --></main>
 
     <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
-    <script src="../assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
+     * as interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-acesso page-verificar-codigo". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

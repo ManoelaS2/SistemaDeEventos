@@ -1,119 +1,700 @@
-/* Ajustes específicos da página; o restante é compartilhado. */
+/*
+ * ESTILOS DAS PERGUNTAS FREQUENTES
+ *
+ * Responsabilidades: definir os cartões de perguntas, as áreas de resposta, os símbolos
+ * de expansão e os controles visuais de paginação em central-ajuda.html.
+ *
+ * O atributo open dos elementos details alterna os ícones de mais e menos. A abertura
+ * das respostas é nativa do HTML e não depende de um script específico.
+ *
+ * Os ajustes responsivos mantêm os textos legíveis em telas menores. Os botões de
+ * paginação são apenas visuais e não recebem comportamento desta folha.
+ */
 
+/*
+ * Seletor .pagina-ajuda:
+ * Classe pagina-ajuda: limita a largura e define o espaçamento das perguntas.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .pagina-ajuda {
+  /*
+   * Declaração max-width: limita a largura sem obrigar o elemento a ocupar todo esse limite.
+   * Valor atual: 780px.
+   * Se alterar esta declaração: aumentar permite uma área mais larga quando houver espaço; reduzir
+   * contém o bloco, seus textos e suas imagens em uma largura menor.
+   */
   max-width: 780px;
+  /*
+   * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
+   * Valor atual: 50px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-top: 50px;
+  /*
+   * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado inferior.
+   * Valor atual: 50px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-bottom: 50px;
 }
 
+/*
+ * Seletor .pagina-ajuda .titulo-acesso:
+ * Classe pagina-ajuda: limita a largura e define o espaçamento das perguntas.
+ * Classe titulo-acesso: padroniza o título dos cartões de acesso e telas relacionadas.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .pagina-ajuda .titulo-acesso {
+  /*
+   * Declaração margin-bottom: define o espaço externo para o lado inferior.
+   * Valor atual: 32px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-bottom: 32px;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 30px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 30px;
 }
 
+/*
+ * Seletor .ajuda-item:
+ * Classe ajuda-item: identifica o cartão expansível e contém seus limites visuais.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-item {
+  /*
+   * Declaração overflow: define o tratamento do conteúdo que excede a caixa nos dois eixos.
+   * Valor atual: hidden.
+   * Se alterar esta declaração: alterar pode recortar conteúdo, permitir sua saída ou criar
+   * rolagem; no body com modal aberto controla a rolagem da página.
+   */
   overflow: hidden;
 }
 
+/*
+ * Seletor .ajuda-pergunta:
+ * Classe ajuda-pergunta: organiza a pergunta clicável e seus indicadores.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-pergunta {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
+   * demais declarações.
+   */
   display: flex;
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: center;
+  /*
+   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
+   * faixas da grade.
+   * Valor atual: space-between.
+   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
+   * espaço disponível; no flex a direção depende de flex-direction.
+   */
   justify-content: space-between;
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 20px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 20px;
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 10px 20px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
+   */
   padding: 10px 20px;
+  /*
+   * Declaração list-style: configura marcadores e sua apresentação nas listas.
+   * Valor atual: none.
+   * Se alterar esta declaração: trocar none por marcadores pode introduzir números ou símbolos e
+   * exigir espaço lateral, alterando menus e agendas.
+   */
   list-style: none;
+  /*
+   * Declaração cursor: escolhe o indicador visual do ponteiro sobre o elemento.
+   * Valor atual: pointer.
+   * Se alterar esta declaração: alterar muda a indicação de interação, mas não ativa nem desativa
+   * um botão ou link por si só.
+   */
   cursor: pointer;
 }
 
+/*
+ * Seletor .ajuda-pergunta::-webkit-details-marker:
+ * Classe ajuda-pergunta: organiza a pergunta clicável e seus indicadores.
+ * Este pseudo-elemento específico do mecanismo remove o marcador nativo de summary onde é
+ * suportado, pois a interface fornece seus próprios ícones.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-pergunta::-webkit-details-marker {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: none.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * none não gera a caixa e a retira da apresentação e da navegação assistiva.
+   */
   display: none;
 }
 
+/*
+ * Seletor .ajuda-pergunta:focus-visible:
+ * Classe ajuda-pergunta: organiza a pergunta clicável e seus indicadores.
+ * A condição focus-visible aparece quando o navegador considera necessário indicar foco,
+ * especialmente na navegação por teclado.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-pergunta:focus-visible {
+  /*
+   * Declaração outline: desenha um contorno externo, usado para indicar foco.
+   * Valor atual: 2px solid var(--marca-hover).
+   * Se alterar esta declaração: alterar muda espessura, cor ou visibilidade do foco sem reservar
+   * espaço como uma borda; remover pode dificultar a navegação por teclado.
+   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   outline: 2px solid var(--marca-hover);
+  /*
+   * Declaração outline-offset: define a distância entre o contorno de foco e a borda da caixa.
+   * Valor atual: -2px.
+   * Se alterar esta declaração: aumentar afasta o contorno; valor negativo o desloca para dentro,
+   * influenciando sua visibilidade em regiões recortadas.
+   */
   outline-offset: -2px;
 }
 
+/*
+ * Seletor .ajuda-resposta:
+ * Classe ajuda-resposta: diferencia o fundo e o espaço da resposta expandida.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-resposta {
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 14px 24px 34px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
+   */
   padding: 14px 24px 34px;
+  /*
+   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
+   * Valor atual: color-mix(in srgb, var(--fundo-cartao), var(--texto-principal) 7%).
+   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
+   * também redefine componentes de fundo não especificados.
+   * color-mix(...) combina as cores indicadas no espaço sRGB; mudar a proporção ou uma cor de
+   * entrada altera o tom resultante.
+   * Depende de --fundo-cartao, --texto-principal: alterar essas variáveis no escopo que alcança
+   * este elemento também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica
+   * que o substitua.
+   */
   background: color-mix(in srgb, var(--fundo-cartao), var(--texto-principal) 7%);
 }
 
+/*
+ * Seletor .ajuda-resposta p:
+ * Classe ajuda-resposta: diferencia o fundo e o espaço da resposta expandida.
+ * Tipos de elemento envolvidos: <p>.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-resposta p {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   margin: 0;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 15px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 15px;
+  /*
+   * Declaração line-height: define a altura de cada linha de texto.
+   * Valor atual: 1.5.
+   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
+   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
+   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
+   * altura de linha.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Seletor .ajuda-icone:
+ * Classe ajuda-icone: dimensiona os indicadores de expansão da pergunta.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-icone {
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 34px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 34px;
 }
 
+/*
+ * Seletor .ajuda-icone--menos:
+ * Classe ajuda-icone--menos: mostra o símbolo de recolhimento quando a resposta está aberta.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ * Seletor .ajuda-item[open] .ajuda-icone--mais:
+ * Classe ajuda-item: identifica o cartão expansível e contém seus limites visuais.
+ * Classe ajuda-icone--mais: mostra o símbolo de expansão quando a resposta está fechada.
+ * O atributo open limita este estado ao details expandido ou dialog aberto pelo navegador.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-icone--menos,
 .ajuda-item[open] .ajuda-icone--mais {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: none.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * none não gera a caixa e a retira da apresentação e da navegação assistiva.
+   */
   display: none;
 }
 
+/*
+ * Seletor .ajuda-item[open] .ajuda-icone--menos:
+ * Classe ajuda-item: identifica o cartão expansível e contém seus limites visuais.
+ * Classe ajuda-icone--menos: mostra o símbolo de recolhimento quando a resposta está aberta.
+ * O atributo open limita este estado ao details expandido ou dialog aberto pelo navegador.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-item[open] .ajuda-icone--menos {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: block.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * block gera uma caixa de bloco no fluxo.
+   */
   display: block;
 }
 
+/*
+ * Seletor .ajuda-paginacao:
+ * Classe ajuda-paginacao: alinha os botões visuais de navegação entre perguntas.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-paginacao {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
+   * demais declarações.
+   */
   display: flex;
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: center;
+  /*
+   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
+   * faixas da grade.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
+   * espaço disponível; no flex a direção depende de flex-direction.
+   */
   justify-content: center;
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 18px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 18px;
+  /*
+   * Declaração margin-top: define o espaço externo para o lado superior.
+   * Valor atual: 22px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-top: 22px;
 }
 
+/*
+ * Seletor .ajuda-paginacao button:
+ * Classe ajuda-paginacao: alinha os botões visuais de navegação entre perguntas.
+ * Tipos de elemento envolvidos: <button>.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-paginacao button {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: inline-flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * inline-flex organiza os filhos como flex e mantém a caixa externa no contexto inline.
+   */
   display: inline-flex;
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: center;
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 4px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   padding: 4px;
+  /*
+   * Declaração border: configura espessura, estilo e cor das quatro bordas.
+   * Valor atual: 0.
+   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
+   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
+   */
   border: 0;
+  /*
+   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
+   * Valor atual: none.
+   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
+   * também redefine componentes de fundo não especificados.
+   */
   background: none;
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--texto-principal).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   color: var(--texto-principal);
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 24px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 24px;
 }
 
+/*
+ * Seletor .ajuda-paginacao button ion-icon+ion-icon:
+ * Classe ajuda-paginacao: alinha os botões visuais de navegação entre perguntas.
+ * Tipos de elemento envolvidos: <button>, <ion-icon>.
+ * O combinador + exige um irmão imediatamente posterior, evitando aplicar o mesmo espaço ao
+ * primeiro item do grupo.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-paginacao button ion-icon+ion-icon {
+  /*
+   * Declaração margin-left: define o espaço externo para o lado esquerdo.
+   * Valor atual: -14px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-left: -14px;
 }
 
+/*
+ * Seletor .ajuda-paginacao button:disabled:
+ * Classe ajuda-paginacao: alinha os botões visuais de navegação entre perguntas.
+ * Tipos de elemento envolvidos: <button>.
+ * A condição disabled depende do estado nativo do controle; mudar o CSS não habilita o botão.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .ajuda-paginacao button:disabled {
+  /*
+   * Declaração opacity: define a transparência do elemento e de sua apresentação conjunta.
+   * Valor atual: 0.4.
+   * Se alterar esta declaração: valores menores tornam o grupo mais transparente e 1 o torna opaco;
+   * zero sozinho não remove sua área nem impede foco ou interação.
+   */
   opacity: 0.4;
+  /*
+   * Declaração cursor: escolhe o indicador visual do ponteiro sobre o elemento.
+   * Valor atual: not-allowed.
+   * Se alterar esta declaração: alterar muda a indicação de interação, mas não ativa nem desativa
+   * um botão ou link por si só.
+   */
   cursor: not-allowed;
 }
 
+/*
+ * Condição @media (max-width: 850px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 850 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 850px) {
+  /*
+   * Seletor .pagina-ajuda:
+   * Classe pagina-ajuda: limita a largura e define o espaçamento das perguntas.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-ajuda {
+    /*
+     * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
+     * Valor atual: 40px.
+     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+     */
     padding-top: 40px;
   }
 
+  /*
+   * Seletor .pagina-ajuda .titulo-acesso:
+   * Classe pagina-ajuda: limita a largura e define o espaçamento das perguntas.
+   * Classe titulo-acesso: padroniza o título dos cartões de acesso e telas relacionadas.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-ajuda .titulo-acesso {
+    /*
+     * Declaração margin-bottom: define o espaço externo para o lado inferior.
+     * Valor atual: 26px.
+     * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+     * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+     * layout.
+     */
     margin-bottom: 26px;
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 25px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 25px;
   }
 
+  /*
+   * Seletor .ajuda-pergunta .cartao-descricao:
+   * Classe ajuda-pergunta: organiza a pergunta clicável e seus indicadores.
+   * Classe cartao-descricao: aplica a apresentação textual da descrição do cartão.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .ajuda-pergunta .cartao-descricao {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 16px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 16px;
   }
 }
 
+/*
+ * Condição @media (max-width: 480px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 480 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 480px) {
+  /*
+   * Seletor .pagina-ajuda:
+   * Classe pagina-ajuda: limita a largura e define o espaçamento das perguntas.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-ajuda {
+    /*
+     * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
+     * Valor atual: 28px.
+     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+     */
     padding-top: 28px;
   }
 
+  /*
+   * Seletor .ajuda-pergunta:
+   * Classe ajuda-pergunta: organiza a pergunta clicável e seus indicadores.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .ajuda-pergunta {
+    /*
+     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+     * Valor atual: 10px 14px.
+     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+     * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para
+     * esquerda/direita.
+     */
     padding: 10px 14px;
   }
 
+  /*
+   * Seletor .ajuda-resposta:
+   * Classe ajuda-resposta: diferencia o fundo e o espaço da resposta expandida.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .ajuda-resposta {
+    /*
+     * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+     * Valor atual: 12px 14px 24px.
+     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+     * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
+     */
     padding: 12px 14px 24px;
   }
 
+  /*
+   * Seletor .ajuda-icone:
+   * Classe ajuda-icone: dimensiona os indicadores de expansão da pergunta.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .ajuda-icone {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 28px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 28px;
   }
 }

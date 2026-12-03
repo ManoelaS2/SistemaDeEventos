@@ -1,35 +1,100 @@
 <!--
-  CABEÇALHO COMPARTILHADO — Fragmento inserido por componente.js em #header-container. Não é um
-  documento completo: usa as folhas e a biblioteca de ícones da página hospedeira. componente.js
-  resolve seus caminhos a partir da raiz do projeto para compartilhá-lo entre as pastas das páginas.
--->
+ * FRAGMENTO COMPARTILHADO DO CABEÇALHO
+ *
+ * Responsabilidades: fornecer a marca, a navegação principal, os atalhos de conta e
+ * painel, a saída da sessão, a troca de tema e o diálogo de seleção de estado e cidade.
+ *
+ * Este fragmento não é uma página completa. componente.js o carrega em
+ * header-container, resolve os caminhos relativos e aguarda EASAutenticacao.pronta para
+ * mostrar os itens permitidos ao perfil.
+ *
+ * Os atributos data-permissao, data-autenticado e data-visitante controlam os atalhos.
+ * data-painel-evento recebe o destino adequado ao administrador ou colaborador;
+ * acesso-estado apresenta o aviso de permissão negada.
+ *
+ * O diálogo usa os IDs esperados por componente.js para consultar o IBGE e salvar a
+ * localização em localStorage. A seleção filtra o catálogo inicial; tema.js acompanha a
+ * montagem do cabeçalho para atualizar seu botão.
+ -->
 
 <!--
-  Cabeçalho fixo no topo por layout.css. O espaçador após o header reserva sua altura no fluxo;
-  mudar a variável de altura do cabeçalho mantém as duas medidas sincronizadas.
--->
+ * Abertura <header>: introduz a página ou a região com título e informações iniciais; neste
+ * contexto, define o cabeçalho fixo e suas cores.
+ *
+ * Atributos e motivos:
+ * - class="site-header": "site-header" define o cabeçalho fixo e suas cores.
+ -->
 <header class="site-header">
+  <!--
+   * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
+   * alinha marca, navegação e botão do menu dentro do cabeçalho.
+   *
+   * Atributos e motivos:
+   * - class="header-inner": "header-inner" alinha marca, navegação e botão do menu dentro do
+   * cabeçalho.
+   -->
   <div class="header-inner">
     <!--
-      Marca que navega para index.html. aria-label já nomeia a ação, por isso a imagem usa alt
-      vazio. Trocar href muda o destino em todas as telas que montam este fragmento.
-    -->
+     * Abertura <a>: oferece navegação por link quando possui um destino href.
+     *
+     * Atributos e motivos:
+     * - aria-label="EAS - Página inicial": fornece o nome acessível "EAS - Página inicial",
+     * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um
+     * símbolo.
+     * - class="brand": "brand" alinha o símbolo e o nome EAS com a tipografia da marca.
+     * - href="index.html": direciona para o catálogo inicial de eventos; o carregador do fragmento
+     * resolve esse caminho a partir da raiz do projeto.
+     -->
     <a aria-label="EAS - Página inicial" class="brand" href="index.html">
+      <!--
+       * Abertura <img>: apresenta o símbolo EAS, com identificação textual no link que contém a
+       * imagem.
+       *
+       * Atributos e motivos:
+       * - alt="": vazio evita repetir uma imagem decorativa; a marca ou a ação já possui texto ou
+       * nome acessível no elemento que a contém.
+       * - src="assets/img/logo-icon.png": aponta para a imagem local da marca; componente.js ajusta
+       * o caminho do fragmento para a raiz.
+       * - class="brand-img": "brand-img" identifica a imagem da marca, dimensionada pelo seletor
+       * .brand img.
+       * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+       * no HTML.
+       -->
       <img alt="" src="assets/img/logo-icon.png" class="brand-img" />
-      <span> EAS </span>
-    </a>
+      <!--
+       * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
+       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+       -->
+      <span> EAS <!-- Fechamento </span>: encerra o trecho "EAS". Não recebe atributos; eles pertencem à abertura. --></span>
+    <!-- Fechamento </a>: encerra o elemento identificado por class="brand". Não recebe atributos; eles pertencem à abertura. --></a>
 
     <!--
-      Navegação em linha no desktop e recolhida até 850px. componente.js alterna a classe open neste
-      ID; renomear ID, classe ou o vínculo aria-controls do botão exige atualizar os pontos
-      correspondentes.
-    -->
+     * Abertura <nav>: identifica uma região de links de navegação; é o alvo do botão móvel e recebe
+     * a classe open em componente.js.
+     *
+     * Atributos e motivos:
+     * - aria-label="Navegação principal": fornece o nome acessível "Navegação principal",
+     * esclarecendo a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um
+     * símbolo.
+     * - class="main-nav": "main-nav" define a navegação principal e a versão recolhível no celular.
+     * - id="main-nav": é o alvo do botão móvel e recebe a classe open em componente.js.
+     -->
     <nav aria-label="Navegação principal" class="main-nav" id="main-nav">
       <!--
-        Abre #modal-localizacao após a montagem do fragmento. aria-haspopup informa que a ação abre
-        diálogo e aria-controls aponta ao destino. Renomear o ID do botão exige acompanhar
-        iniciarLocalizacao() em componente.js.
-      -->
+       * Abertura <button>: oferece a ação "Todos os lugares" com acionamento por ponteiro ou
+       * teclado.
+       *
+       * Atributos e motivos:
+       * - aria-controls="modal-localizacao": relaciona o controle ao elemento "modal-localizacao"
+       * que ele opera; a abertura ou alternância continua sendo executada pelo JavaScript.
+       * - aria-haspopup="dialog": avisa que o acionamento abre um diálogo, preparando a navegação
+       * por tecnologia assistiva.
+       * - class="nav-location": "nav-location" apresenta o seletor de localização junto dos links
+       * de navegação.
+       * - id="location-toggle": permite abrir o diálogo de localização pelo cabeçalho.
+       * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+       * formulário por padrão.
+       -->
       <button
         aria-controls="modal-localizacao"
         aria-haspopup="dialog"
@@ -37,85 +102,225 @@
         id="location-toggle"
         type="button"
       >
-        <ion-icon aria-hidden="true" name="location"></ion-icon>
-        <span id="location-label">Todos os lugares</span>
-        <ion-icon aria-hidden="true" name="chevron-down-outline"></ion-icon>
-      </button>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         * - name="location": escolhe, no Ionicons, o desenho "location" correspondente à ação ou
+         * informação representada.
+         -->
+        <ion-icon aria-hidden="true" name="location"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!--
+         * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico;
+         * recebe a cidade ou o estado escolhido para o cabeçalho.
+         *
+         * Atributos e motivos:
+         * - id="location-label": recebe a cidade ou o estado escolhido para o cabeçalho.
+         -->
+        <span id="location-label">Todos os lugares<!-- Fechamento </span>: encerra o elemento de id "location-label". Não recebe atributos; eles pertencem à abertura. --></span>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         * - name="chevron-down-outline": escolhe, no Ionicons, o desenho "chevron-down-outline"
+         * correspondente à ação ou informação representada.
+         -->
+        <ion-icon aria-hidden="true" name="chevron-down-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+      <!-- Fechamento </button>: encerra o elemento de id "location-toggle". Não recebe atributos; eles pertencem à abertura. --></button>
       <!--
-        Atalhos autenticados começam ocultos. autenticacao.js libera os acessos conforme o perfil
-        após carregar o fragmento; Meus Eventos abre a lista de eventos do participante.
-        data-permissao="usuario" corresponde à permissão básica presente nos três perfis.
-        O atributo hidden permanece até carregarComponente aguardar a sessão e atualizarInterface
-        conferir esse marcador. Ocultar o atalho complementa a verificação feita na página de destino.
-      -->
+       * Abertura <a>: oferece navegação por link quando possui um destino href.
+       *
+       * Atributos e motivos:
+       * - href="meus-eventos.html": direciona para a lista demonstrativa do participante; o
+       * carregador do fragmento resolve esse caminho a partir da raiz do projeto.
+       * - data-permissao="usuario": permite que autenticacao.js mostre o item para qualquer um dos
+       * três perfis autenticados; o atributo não concede acesso por si só.
+       * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
+       * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
+       -->
       <a href="meus-eventos.html" data-permissao="usuario" hidden>
-        <ion-icon name="calendar-outline"></ion-icon>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - name="calendar-outline": escolhe, no Ionicons, o desenho "calendar-outline"
+         * correspondente à ação ou informação representada.
+         -->
+        <ion-icon name="calendar-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
         Meus Eventos
-      </a>
+      <!-- Fechamento </a>: encerra o trecho "Meus Eventos". Não recebe atributos; eles pertencem à abertura. --></a>
       <!--
-        data-painel-evento identifica um atalho cujo href será substituído por autenticacao.js.
-        O administrador abre Gerenciar eventos e o colaborador abre Frequência; o usuário comum
-        mantém este elemento oculto. O href inicial aponta a uma página existente, mas não decide
-        qual perfil terá acesso: a decisão utiliza as permissões lidas para a sessão.
-      -->
+       * Abertura <a>: oferece navegação por link quando possui um destino href.
+       *
+       * Atributos e motivos:
+       * - href="ADM/gerenciamento-evento.html": direciona para a consulta geral de eventos do
+       * painel; o carregador do fragmento resolve esse caminho a partir da raiz do projeto;
+       * eventos.js preserva o parâmetro evento quando existe contexto selecionado.
+       * - data-painel-evento: é um marcador personalizado, sem efeito nativo de HTML; permite que
+       * autenticacao.js mostre o painel aos perfis autorizados e defina seu destino.
+       * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
+       * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
+       -->
       <a href="ADM/gerenciamento-evento.html" data-painel-evento hidden>
-        <ion-icon name="grid-outline" aria-hidden="true"></ion-icon>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - name="grid-outline": escolhe, no Ionicons, o desenho "grid-outline" correspondente à
+         * ação ou informação representada.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
+        <ion-icon name="grid-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
         Painel do evento
-      </a>
+      <!-- Fechamento </a>: encerra o trecho "Painel do evento". Não recebe atributos; eles pertencem à abertura. --></a>
       <!--
-        data-autenticado exige uma conta restaurada, sem exigir um papel administrativo.
-        data-conta-usuario permite preencher title com nome e perfil da conta para identificá-la.
-        O destino continua sendo a tela demonstrativa já existente de gerenciamento de conta.
-      -->
+       * Abertura <a>: oferece navegação por link quando possui um destino href.
+       *
+       * Atributos e motivos:
+       * - href="gerenciamento-conta.html": direciona para o formulário local de perfil; o
+       * carregador do fragmento resolve esse caminho a partir da raiz do projeto.
+       * - data-autenticado: é um marcador personalizado, sem efeito nativo de HTML; permite que
+       * autenticacao.js mostre o atalho somente quando uma conta foi restaurada.
+       * - data-conta-usuario: é um marcador personalizado, sem efeito nativo de HTML; permite que
+       * autenticacao.js acrescente nome e perfil ao título do atalho da conta.
+       * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
+       * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
+       -->
       <a
         href="gerenciamento-conta.html"
         data-autenticado
         data-conta-usuario
         hidden
       >
-        <ion-icon name="person-circle-outline"></ion-icon>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - name="person-circle-outline": escolhe, no Ionicons, o desenho "person-circle-outline"
+         * correspondente à ação ou informação representada.
+         -->
+        <ion-icon name="person-circle-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
         Minha conta
-      </a>
+      <!-- Fechamento </a>: encerra o trecho "Minha conta". Não recebe atributos; eles pertencem à abertura. --></a>
       <!--
-        data-sair é reconhecido pelo listener delegado de autenticacao.js, inclusive quando o clique
-        acontece no ícone. O script cancela a navegação padrão, remove eas-sessao da aba e usa
-        replace para abrir login.html. O arquivo de contas, o tema e a localização são preservados.
-        data-autenticado oculta o atalho quando não há sessão identificada nesta página.
-      -->
+       * Abertura <a>: oferece navegação por link quando possui um destino href.
+       *
+       * Atributos e motivos:
+       * - href="login/login.html": direciona para o formulário de login; o carregador do fragmento
+       * resolve esse caminho a partir da raiz do projeto.
+       * - data-autenticado: é um marcador personalizado, sem efeito nativo de HTML; permite que
+       * autenticacao.js mostre o atalho somente quando uma conta foi restaurada.
+       * - data-sair: é um marcador personalizado, sem efeito nativo de HTML; permite que
+       * autenticacao.js intercepte o clique, limpe a sessão da aba e abra o login.
+       * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
+       * assistiva; autenticacao.js restaura a conta e decide se o atalho pode aparecer.
+       -->
       <a href="login/login.html" data-autenticado data-sair hidden>
-        <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - name="log-out-outline": escolhe, no Ionicons, o desenho "log-out-outline"
+         * correspondente à ação ou informação representada.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
+        <ion-icon name="log-out-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
         Sair
-      </a>
+      <!-- Fechamento </a>: encerra o trecho "Sair". Não recebe atributos; eles pertencem à abertura. --></a>
       <!--
-        Visitantes continuam vendo os links para as telas existentes de cadastro e login.
-        O cadastro permanece uma página estática e não grava novos usuários no JSON.
-        data-visitante é o inverso de data-autenticado: atualizarInterface aplica hidden a estes
-        links ao reconhecer uma conta, sem remover os documentos ou alterar seus formulários.
-      -->
+       * Abertura <a>: oferece navegação por link quando possui um destino href.
+       *
+       * Atributos e motivos:
+       * - href="login/cadastro.html": direciona para o cadastro visual, que não cria contas; o
+       * carregador do fragmento resolve esse caminho a partir da raiz do projeto.
+       * - data-visitante: é um marcador personalizado, sem efeito nativo de HTML; permite que
+       * autenticacao.js mostre o atalho apenas quando não há uma conta identificada.
+       -->
       <a href="login/cadastro.html" data-visitante>
-        <ion-icon name="add-outline"></ion-icon>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - name="add-outline": escolhe, no Ionicons, o desenho "add-outline" correspondente à ação
+         * ou informação representada.
+         -->
+        <ion-icon name="add-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
         Criar conta
-      </a>
+      <!-- Fechamento </a>: encerra o trecho "Criar conta". Não recebe atributos; eles pertencem à abertura. --></a>
+      <!--
+       * Abertura <a>: oferece navegação por link quando possui um destino href.
+       *
+       * Atributos e motivos:
+       * - href="login/login.html": direciona para o formulário de login; o carregador do fragmento
+       * resolve esse caminho a partir da raiz do projeto.
+       * - data-visitante: é um marcador personalizado, sem efeito nativo de HTML; permite que
+       * autenticacao.js mostre o atalho apenas quando não há uma conta identificada.
+       -->
       <a href="login/login.html" data-visitante>
-        <ion-icon name="log-in-outline"></ion-icon>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - name="log-in-outline": escolhe, no Ionicons, o desenho "log-in-outline" correspondente
+         * à ação ou informação representada.
+         -->
+        <ion-icon name="log-in-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
         Entrar
-      </a>
+      <!-- Fechamento </a>: encerra o trecho "Entrar". Não recebe atributos; eles pertencem à abertura. --></a>
 
       <!--
-        Controle atendido por delegação em tema.js, mesmo inserido por fetch. O script substitui o
-        ion-icon inicial por sol/lua em texto e atualiza aria-label. Renomear a classe exige adaptar
-        o seletor do tema.
-      -->
+       * Abertura <button>: oferece a ação "Alternar tema" com acionamento por ponteiro ou teclado.
+       *
+       * Atributos e motivos:
+       * - aria-label="Alternar tema": fornece o nome acessível "Alternar tema", esclarecendo a
+       * finalidade do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
+       * - class="theme-button": "theme-button" apresenta o controle de tema e permite selecioná-lo
+       * em tema.js.
+       * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+       * formulário por padrão.
+       -->
       <button aria-label="Alternar tema" class="theme-button" type="button">
-        <ion-icon name="moon"></ion-icon>
-      </button>
-    </nav>
+        <!--
+         * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+         * interface.
+         *
+         * Atributos e motivos:
+         * - name="moon": escolhe, no Ionicons, o desenho "moon" correspondente à ação ou informação
+         * representada.
+         -->
+        <ion-icon name="moon"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+      <!-- Fechamento </button>: encerra o elemento identificado por class="theme-button". Não recebe atributos; eles pertencem à abertura. --></button>
+    <!-- Fechamento </nav>: encerra o elemento de id "main-nav". Não recebe atributos; eles pertencem à abertura. --></nav>
 
     <!--
-      Alterna .main-nav.open e aria-expanded. type="button" evita envio de formulário; aria-controls
-      precisa continuar apontando para main-nav. Alterar só o atributo acessível não muda a
-      visibilidade do menu.
-    -->
+     * Abertura <button>: oferece a ação "Abrir menu" com acionamento por ponteiro ou teclado.
+     *
+     * Atributos e motivos:
+     * - aria-controls="main-nav": relaciona o controle ao elemento "main-nav" que ele opera; a
+     * abertura ou alternância continua sendo executada pelo JavaScript.
+     * - aria-expanded="false": informa que o menu começa recolhido; componente.js atualiza esse
+     * estado ao alternar sua exibição.
+     * - aria-label="Abrir menu": fornece o nome acessível "Abrir menu", esclarecendo a finalidade
+     * do controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
+     * - class="menu-toggle": "menu-toggle" apresenta o botão que abre e fecha a navegação móvel.
+     * - id="menu-toggle": permite registrar a alternância do menu e do estado aria-expanded.
+     * - type="button": faz o controle executar somente sua ação de clique, sem enviar um formulário
+     * por padrão.
+     -->
     <button
       aria-controls="main-nav"
       aria-expanded="false"
@@ -124,103 +329,252 @@
       id="menu-toggle"
       type="button"
     >
-      <span aria-hidden="true"> ☰ </span>
-    </button>
-  </div>
-</header>
+      <!--
+       * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
+       *
+       * Atributos e motivos:
+       * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não repetir
+       * o nome já fornecido pelo controle ou texto.
+       -->
+      <span aria-hidden="true"> ☰ <!-- Fechamento </span>: encerra o trecho "☰". Não recebe atributos; eles pertencem à abertura. --></span>
+    <!-- Fechamento </button>: encerra o elemento de id "menu-toggle". Não recebe atributos; eles pertencem à abertura. --></button>
+  <!-- Fechamento </div>: encerra o elemento identificado por class="header-inner". Não recebe atributos; eles pertencem à abertura. --></div>
+<!-- Fechamento </header>: encerra o elemento identificado por class="site-header". Não recebe atributos; eles pertencem à abertura. --></header>
 
 <!--
-  Espaçador com a mesma altura do cabeçalho fixo. A grafia spam-header é usada em layout.css;
-  renomear apenas aqui retira a reserva e pode deixar o início da página encoberto.
--->
-<span class="spam-header"></span>
+ * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico; neste
+ * contexto, reserva a altura do cabeçalho fixo para o conteúdo não ficar sob ele.
+ *
+ * Atributos e motivos:
+ * - class="spam-header": "spam-header" reserva a altura do cabeçalho fixo para o conteúdo não ficar
+ * sob ele.
+ -->
+<span class="spam-header"><!-- Fechamento </span>: encerra o elemento identificado por class="spam-header". Não recebe atributos; eles pertencem à abertura. --></span>
 
 <!--
-  Mensagem de autorização compartilhada. Começa vazia e fora do layout por hidden; se a URL contém
-  acesso=negado, atualizarInterface insere o aviso com textContent e o torna visível. role="status"
-  permite anunciar o motivo do redirecionamento sem abrir outro popup ou deslocar o foco.
-  O ID deve acompanhar o seletor de autenticacao.js e a classe recebe os estilos de base.css.
--->
-<p class="acesso-mensagem" id="acesso-estado" role="status" hidden></p>
+ * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe de autenticacao.js o
+ * aviso de permissão negada; começa vazio para receber uma mensagem ou informação do JavaScript.
+ *
+ * Atributos e motivos:
+ * - class="acesso-mensagem": "acesso-mensagem" apresenta o aviso de acesso negado com borda e
+ * espaçamento.
+ * - id="acesso-estado": recebe de autenticacao.js o aviso de permissão negada.
+ * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o foco; não
+ * exibe nem oculta o elemento por si só.
+ * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação assistiva;
+ * o estado inicial não exige este elemento; o controlador pode revelá-lo conforme o resultado ou a
+ * navegação.
+ -->
+<p class="acesso-mensagem" id="acesso-estado" role="status" hidden><!-- Fechamento </p>: encerra o elemento de id "acesso-estado". Não recebe atributos; eles pertencem à abertura. --></p>
 
 <!--
-  Diálogo nativo de seleção de local, fechado inicialmente. showModal() abre com fundo e foco modal;
-  a classe modal também é usada pelo CSS e pelo fechamento delegado. Alterar o ID exige acompanhar o
-  botão e componente.js.
--->
+ * Abertura <dialog>: fornece a estrutura nativa de uma janela que pode ser aberta como modal;
+ * permite abrir, preencher e fechar o diálogo de seleção de local.
+ *
+ * Atributos e motivos:
+ * - aria-labelledby="location-title": usa o texto de "location-title" como nome acessível da região
+ * ("Pesquisar local"), ligando-a ao título existente.
+ * - class="modal location-modal": "modal" aplica apresentação, fundo e transição do diálogo e
+ * identifica seu fundo clicável; "location-modal" limita a altura do diálogo de localização e
+ * permite rolagem.
+ * - id="modal-localizacao": permite abrir, preencher e fechar o diálogo de seleção de local.
+ -->
 <dialog
   aria-labelledby="location-title"
   class="modal location-modal"
   id="modal-localizacao"
 >
   <!--
-    method="dialog" fecha a janela ao enviar o botão X, sem requisição HTTP e sem confirmar a
-    localização. Trocar esse método muda o comportamento nativo do fechamento.
-  -->
+   * Abertura <form>: usa o envio nativo para fechar o diálogo, sem transmitir dados.
+   *
+   * Atributos e motivos:
+   * - class="modal-cabecalho": "modal-cabecalho" organiza o título e o botão de fechar do diálogo.
+   * - method="dialog": faz a submissão fechar o dialog que contém o formulário, em vez de enviar
+   * dados pela rede.
+   -->
   <form class="modal-cabecalho" method="dialog">
-    <h2 class="modal-titulo" id="location-title">Pesquisar local</h2>
+    <!--
+     * Abertura <h2>: define um título de seção subordinado ao título principal: "Pesquisar local".
+     *
+     * Atributos e motivos:
+     * - class="modal-titulo": "modal-titulo" padroniza a hierarquia do título de diálogo.
+     * - id="location-title": identifica o título e permite referenciá-lo por aria-labelledby quando
+     * associado a uma região.
+     -->
+    <h2 class="modal-titulo" id="location-title">Pesquisar local<!-- Fechamento </h2>: encerra o elemento de id "location-title". Não recebe atributos; eles pertencem à abertura. --></h2>
+    <!--
+     * Abertura <button>: oferece a ação "Fechar" com acionamento por ponteiro ou teclado.
+     *
+     * Atributos e motivos:
+     * - aria-label="Fechar": fornece o nome acessível "Fechar", esclarecendo a finalidade do
+     * controle, região ou campo, inclusive quando ele mostra apenas um símbolo.
+     * - class="modal-fechar": "modal-fechar" apresenta o controle de fechamento sem o estilo de
+     * botão principal.
+     * - type="submit": aciona o formulário method dialog para fechar a janela nativamente.
+     -->
     <button aria-label="Fechar" class="modal-fechar" type="submit">
-      <ion-icon aria-hidden="true" name="close"></ion-icon>
-    </button>
-  </form>
+      <!--
+       * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+       * interface.
+       *
+       * Atributos e motivos:
+       * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não repetir
+       * o nome já fornecido pelo controle ou texto.
+       * - name="close": escolhe, no Ionicons, o desenho "close" correspondente à ação ou informação
+       * representada.
+       -->
+      <ion-icon aria-hidden="true" name="close"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+    <!-- Fechamento </button>: encerra o elemento identificado por class="modal-fechar". Não recebe atributos; eles pertencem à abertura. --></button>
+  <!-- Fechamento </form>: encerra o elemento identificado por class="modal-cabecalho". Não recebe atributos; eles pertencem à abertura. --></form>
 
   <!--
-    Formulário interceptado por iniciarLocalizacao(): confirma a escolha, atualiza o rótulo e guarda
-    a preferência. Estado e cidade filtram os cartões da home por meio de paginas-eventos.js. Retirar ou renomear o
-    ID exige ajustar o listener.
-  -->
+   * Abertura <form>: agrupa os filtros que componente.js salva como preferência de localização.
+   *
+   * Atributos e motivos:
+   * - autocomplete="off": solicita não sugerir valores anteriores neste campo ou formulário; o
+   * navegador pode aplicar sua própria política.
+   * - class="modal-corpo location-form": "modal-corpo" define o espaço e a tipografia do conteúdo
+   * do diálogo; "location-form" organiza verticalmente os campos de localização.
+   * - id="location-form": permite interceptar o envio e salvar a localização escolhida.
+   -->
   <form autocomplete="off" class="modal-corpo location-form" id="location-form">
-    <p>Escolha um estado e, se quiser, selecione uma cidade.</p>
-
-    <label for="location-state">Estado</label>
     <!--
-      Começa bloqueado e recebe UFs do IBGE ao abrir a janela. Valor vazio significa todos os
-      estados; trocar UF reinicia a cidade. Remover disabled no HTML não substitui o carregamento
-      dos dados.
-    -->
+     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <p>Escolha um estado e, se quiser, selecione uma cidade.<!-- Fechamento </p>: encerra o trecho "Escolha um estado e, se quiser, selecione uma cidade.". Não recebe atributos; eles pertencem à abertura. --></p>
+
+    <!--
+     * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do rótulo.
+     *
+     * Atributos e motivos:
+     * - for="location-state": associa este label ao campo de id "location-state", fornecendo seu
+     * nome e permitindo focá-lo pelo rótulo.
+     -->
+    <label for="location-state">Estado<!-- Fechamento </label>: encerra o trecho "Estado". Não recebe atributos; eles pertencem à abertura. --></label>
+    <!--
+     * Abertura <select>: oferece escolha entre opções preenchidas pelo controlador de localidades.
+     *
+     * Atributos e motivos:
+     * - disabled: é um atributo booleano que impede interação e foco no controle; componente.js
+     * precisa carregar ou validar as localidades antes de permitir a escolha.
+     * - id="location-state": permite preencher os estados e consultar cidades após a escolha.
+     * - name="estado": nomeia a escolha no formulário; componente.js intercepta o envio e lê a
+     * seleção para salvar a preferência local.
+     -->
     <select disabled id="location-state" name="estado">
-      <option value="">Todos os estados</option>
-    </select>
+      <!--
+       * Abertura <option>: define uma opção ou orientação inicial dentro do seletor.
+       *
+       * Atributos e motivos:
+       * - value="": vazio representa a opção inicial sem um estado ou cidade específico;
+       * componente.js oferece as opções reais após consultar o IBGE.
+       -->
+      <option value="">Todos os estados<!-- Fechamento </option>: encerra o trecho "Todos os estados". Não recebe atributos; eles pertencem à abertura. --></option>
+    <!-- Fechamento </select>: encerra o elemento de id "location-state". Não recebe atributos; eles pertencem à abertura. --></select>
 
-    <label for="location-city">Cidade</label>
     <!--
-      Município opcional, liberado após carregar a UF. A opção vazia representa todas as cidades do
-      estado; se a consulta falhar, ainda é permitido confirmar somente a UF. O ID e
-      aria-describedby devem acompanhar os vínculos no script e na mensagem.
-    -->
+     * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do rótulo.
+     *
+     * Atributos e motivos:
+     * - for="location-city": associa este label ao campo de id "location-city", fornecendo seu nome
+     * e permitindo focá-lo pelo rótulo.
+     -->
+    <label for="location-city">Cidade<!-- Fechamento </label>: encerra o trecho "Cidade". Não recebe atributos; eles pertencem à abertura. --></label>
+    <!--
+     * Abertura <select>: oferece escolha entre opções preenchidas pelo controlador de localidades.
+     *
+     * Atributos e motivos:
+     * - aria-describedby="location-status": associa a informação complementar de "location-status"
+     * ao campo, formulário ou diálogo, além de seu nome acessível.
+     * - disabled: é um atributo booleano que impede interação e foco no controle; componente.js
+     * precisa carregar ou validar as localidades antes de permitir a escolha.
+     * - id="location-city": permite preencher os municípios e ler a cidade escolhida em
+     * componente.js.
+     * - name="cidade": nomeia a escolha no formulário; componente.js intercepta o envio e lê a
+     * seleção para salvar a preferência local.
+     -->
     <select
       aria-describedby="location-status"
       disabled
       id="location-city"
       name="cidade"
     >
-      <option value="">Selecione um estado primeiro</option>
-    </select>
+      <!--
+       * Abertura <option>: define uma opção ou orientação inicial dentro do seletor.
+       *
+       * Atributos e motivos:
+       * - value="": vazio representa a opção inicial sem um estado ou cidade específico;
+       * componente.js oferece as opções reais após consultar o IBGE.
+       -->
+      <option value="">Selecione um estado primeiro<!-- Fechamento </option>: encerra o trecho "Selecione um estado primeiro". Não recebe atributos; eles pertencem à abertura. --></option>
+    <!-- Fechamento </select>: encerra o elemento de id "location-city". Não recebe atributos; eles pertencem à abertura. --></select>
 
     <!--
-      Região de status com progresso, quantidade de cidades ou falha da consulta. role="status"
-      comunica as mudanças sem exigir foco; alterar o ID exige atualizar o script e aria-describedby
-      do select.
-    -->
-    <p id="location-status" role="status"></p>
+     * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe o estado da consulta
+     * e fornece uma descrição acessível dos municípios; começa vazio para receber uma mensagem ou
+     * informação do JavaScript.
+     *
+     * Atributos e motivos:
+     * - id="location-status": recebe o estado da consulta e fornece uma descrição acessível dos
+     * municípios.
+     * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o foco;
+     * não exibe nem oculta o elemento por si só.
+     -->
+    <p id="location-status" role="status"><!-- Fechamento </p>: encerra o elemento de id "location-status". Não recebe atributos; eles pertencem à abertura. --></p>
 
     <!--
-      Oculto até ocorrer falha; o JavaScript decide se repete estados ou municípios. type="button"
-      evita confirmar o formulário; mudar o ID impede o registro da nova tentativa.
-    -->
+     * Abertura <button>: oferece a ação "Tentar novamente" com acionamento por ponteiro ou teclado.
+     *
+     * Atributos e motivos:
+     * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
+     * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
+     * assistiva; o estado inicial não exige este elemento; o controlador pode revelá-lo conforme o
+     * resultado ou a navegação.
+     * - id="location-retry": permite repetir uma consulta de localidades que falhou.
+     * - type="button": faz o controle executar somente sua ação de clique, sem enviar um formulário
+     * por padrão.
+     -->
     <button class="link-destaque" hidden id="location-retry" type="button">
       Tentar novamente
-    </button>
+    <!-- Fechamento </button>: encerra o elemento de id "location-retry". Não recebe atributos; eles pertencem à abertura. --></button>
 
     <!--
-      Todos os lugares limpa imediatamente a preferência e fecha o diálogo. Selecionar local é
-      submit e fica bloqueado enquanto carrega; ao confirmar, persiste UF e cidade opcional. Alterar
-      os tipos dos botões pode misturar limpeza e envio.
-    -->
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
+     * organiza as ações de seleção e limpeza da localização.
+     *
+     * Atributos e motivos:
+     * - class="location-actions": "location-actions" organiza as ações de seleção e limpeza da
+     * localização.
+     -->
     <div class="location-actions">
+      <!--
+       * Abertura <button>: oferece a ação "Todos os lugares" com acionamento por ponteiro ou
+       * teclado.
+       *
+       * Atributos e motivos:
+       * - class="btn btn-segundario": "btn" aplica tamanho, alinhamento e formato comuns aos botões
+       * e links de ação; "btn-segundario" diferencia uma ação secundária com borda e fundo neutro.
+       * - id="location-clear": permite limpar a preferência e voltar a Todos os lugares.
+       * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+       * formulário por padrão.
+       -->
       <button class="btn btn-segundario" id="location-clear" type="button">
         Todos os lugares
-      </button>
+      <!-- Fechamento </button>: encerra o elemento de id "location-clear". Não recebe atributos; eles pertencem à abertura. --></button>
+      <!--
+       * Abertura <button>: oferece a ação "Selecionar local" com acionamento por ponteiro ou
+       * teclado.
+       *
+       * Atributos e motivos:
+       * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
+       * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
+       * - disabled: é um atributo booleano que impede interação e foco no controle; componente.js
+       * precisa carregar ou validar as localidades antes de permitir a escolha.
+       * - id="location-apply": permite controlar o envio enquanto as localidades são consultadas.
+       * - type="submit": aciona a submissão e a validação do formulário; o script da página pode
+       * interceptar esse envio.
+       -->
       <button
         class="btn btn-confirmacao"
         disabled
@@ -228,7 +582,7 @@
         type="submit"
       >
         Selecionar local
-      </button>
-    </div>
-  </form>
-</dialog>
+      <!-- Fechamento </button>: encerra o elemento de id "location-apply". Não recebe atributos; eles pertencem à abertura. --></button>
+    <!-- Fechamento </div>: encerra o elemento identificado por class="location-actions". Não recebe atributos; eles pertencem à abertura. --></div>
+  <!-- Fechamento </form>: encerra o elemento de id "location-form". Não recebe atributos; eles pertencem à abertura. --></form>
+<!-- Fechamento </dialog>: encerra o elemento de id "modal-localizacao". Não recebe atributos; eles pertencem à abertura. --></dialog>

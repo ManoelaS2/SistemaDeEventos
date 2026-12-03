@@ -1,82 +1,111 @@
 /*
- * EDIÇÃO LOCAL DE PERFIL — Usado somente em gerenciamento-conta.html, depois do formulário. Os
- * lápis focam campos e o envio apresenta uma mensagem; nenhum dado de perfil é enviado ou
- * persistido. Recarregar restaura os campos do HTML. O tema continua em tema.js.
+ * INTERAÇÕES LOCAIS DO FORMULÁRIO DE PERFIL
+ *
+ * Responsabilidades: focar o campo associado a cada botão de lápis e apresentar o
+ * resultado demonstrativo do envio do formulário em gerenciamento-conta.html.
+ *
+ * Carregado após o formulário, usa form-conta, mensagem e os IDs indicados em
+ * data-campo. Os campos já são editáveis; os botões apenas deslocam o foco, e os
+ * vínculos precisam acompanhar eventuais mudanças nesses identificadores.
+ *
+ * O envio é interceptado e verifica apenas se o campo usuario contém texto após remover
+ * espaços das extremidades. As demais restrições nativas do HTML, como o formato de
+ * e-mail preenchido, continuam sob controle do navegador.
+ *
+ * A mensagem Alterações salvas é local: o script não carrega o perfil autenticado,
+ * grava dados, altera senha ou atualiza assets/dados/usuarios.json. Recarregar a página
+ * descarta as edições; a verificação de acesso é feita por autenticacao.js.
  */
 
 /*
- * Referências obrigatórias ao formulário e à região #mensagem. Este script não testa se existem;
- * carregá-lo em outra página ou renomear os IDs sem adaptar as consultas causa falha ao registrar o
- * envio ou escrever o resultado.
+ * Define formulario. Inicializa com o elemento de id "form-conta"; esse ID permite que
+ * gerenciamento-conta.js intercepte a confirmação local de perfil.
+ * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+ * usado.
  */
 const formulario = document.getElementById("form-conta");
 
 /*
- * Referência à região de status do formulário. O mesmo elemento recebe erro de preenchimento ou
- * confirmação local; mudar seu ID exige acompanhar o HTML.
+ * Define mensagem. Inicializa com o elemento de id "mensagem"; esse ID recebe a confirmação ou a
+ * orientação local de gerenciamento-conta.js.
+ * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+ * usado.
  */
 const mensagem = document.getElementById("mensagem");
 
 /*
- * Registra um clique em cada lápis existente no carregamento. data-campo contém o ID do input de
- * destino, como usuario ou nome-tela. Atualize esse valor junto com o ID e label for; o campo já é
- * editável, e o lápis apenas desloca o foco.
+ * Operação: a execução de uma função para cada item da coleção, sem produzir uma nova lista.
+ *
+ * Função de retorno de forEach: Executa as instruções para o item atual; o retorno da função não é
+ * usado para formar outra lista.
+ *
+ * @param lapis - botão de edição cujo data-campo identifica a entrada que deve receber foco.
  */
 document.querySelectorAll(".conta-lapis").forEach(function (lapis) {
   /*
-   * Registra um clique para cada lápis encontrado. A função mantém a referência lapis daquele botão
-   * para ler seu data-campo correto.
+   * Operação: o registro do evento "click": uma ativação por ponteiro ou teclado executa a ação do
+   * controle.
+   *
+   * Função de tratamento de evento click: uma ativação por ponteiro ou teclado executa a ação do
+   * controle. A função é passada à API agora e executada quando o evento ocorre.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
    */
   lapis.addEventListener("click", function () {
     /*
-     * Localiza o campo e chama focus() diretamente. Um data-campo sem correspondência retorna null
-     * e interrompe o clique com erro; mudar o desenho ou a classe do lápis não altera o vínculo
-     * armazenado no atributo.
+     * Define campo. Inicializa com o elemento de id lapis.dataset.campo, necessário ao controle
+     * correspondente.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const campo = document.getElementById(lapis.dataset.campo);
 
     /*
-     * Move o foco ao input localizado. Não muda seu valor, seu tipo ou sua capacidade de edição; se
-     * data-campo não apontar a um elemento, esta chamada falha.
+     * Operação: o envio do foco ao campo para permitir edição ou correção imediata.
      */
     campo.focus();
   });
 });
 
 /*
- * Intercepta botão Salvar e Enter, impedindo o envio nativo. As restrições HTML continuam valendo
- * antes do evento: por exemplo, um e-mail opcional preenchido em formato inválido pode bloquear o
- * submit. Remover preventDefault permite a navegação padrão do formulário.
+ * Operação: o registro do evento "submit": a confirmação do formulário permite validar e tratar os
+ * dados antes da navegação nativa.
+ *
+ * Função de tratamento de evento submit: a confirmação do formulário permite validar e tratar os
+ * dados antes da navegação nativa. A função é passada à API agora e executada quando o evento
+ * ocorre.
+ *
+ * @param evento - objeto do evento submit, usado para consultar alvo, tecla, toque ou dados
+ * adicionais e controlar a ação padrão.
  */
 formulario.addEventListener("submit", function (evento) {
   /*
-   * Impede o envio e a navegação nativos do formulário. Retirar deixa o navegador seguir o método e
-   * o destino padrão em vez de manter o retorno local.
+   * Operação: o bloqueio da ação padrão deste evento, para o script tratar navegação, formulário ou
+   * teclado.
    */
   evento.preventDefault();
 
   /*
-   * Lê Usuário e remove espaços apenas nas extremidades da string usada na verificação, sem
-   * modificar o texto do input. Só esse campo é verificado pelo listener; adicionar regras para os
-   * demais exige lê-los e validá-los aqui.
+   * Define usuario. Inicializa com o texto sem espaços nas extremidades, preservando os espaços
+   * internos.
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
    */
   const usuario = document.getElementById("usuario").value.trim();
 
   /*
-   * Usuário vazio exibe orientação; qualquer valor não vazio exibe Alterações salvas como retorno
-   * demonstrativo. Essa mensagem não comprova gravação: nenhuma chamada de servidor ou
-   * armazenamento existe. Mudar só o texto não implementa a persistência.
+   * Confere se o campo Usuário ficou vazio após retirar espaços das extremidades; nesse caso
+   * apresenta a orientação em vez de confirmar a edição local.
    */
   if (usuario === "") {
     /*
-     * Orienta a preencher Usuário quando o texto aparado estiver vazio. Nenhum outro campo é salvo
-     * ou alterado neste ramo.
+     * Atualiza mensagem.textContent com o texto "Preencha pelo menos o campo Usuário."; substitui o
+     * conteúdo textual, sem interpretar os valores como HTML.
      */
     mensagem.textContent = "Preencha pelo menos o campo Usuário.";
   } else {
     /*
-     * Exibe a confirmação demonstrativa para Usuário não vazio. A mensagem não corresponde a
-     * gravação, pois não há requisição ou persistência neste script.
+     * Atualiza mensagem.textContent com o texto "Alterações salvas."; substitui o conteúdo textual,
+     * sem interpretar os valores como HTML.
      */
     mensagem.textContent = "Alterações salvas.";
   }

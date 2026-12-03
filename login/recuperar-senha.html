@@ -1,110 +1,313 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
-  RECUPERAÇÃO DEMONSTRATIVA — Valida o formato e o preenchimento do e-mail e navega para
-  verificar-codigo.html. O input não tem name, portanto seu valor não acompanha esse GET. Nenhum
-  e-mail é enviado; alterar o destino só muda a navegação.
--->
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
 
   <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recuperar senha | EAS</title>
+    <meta charset="UTF-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-    -->
+     * ETAPA VISUAL DE RECUPERAÇÃO DE SENHA
+     *
+     * Responsabilidades: solicitar um e-mail e apresentar o início do fluxo de recuperação,
+     * com a opção de retornar ao login.
+     *
+     * O navegador valida o campo obrigatório de e-mail. O envio usa GET e abre
+     * verificar-codigo.html; como o campo não tem name, o endereço digitado não é
+     * transportado na URL.
+     *
+     * A tela não consulta assets/dados/usuarios.json, verifica se o e-mail pertence a uma
+     * conta, envia mensagens ou gera um código. A indicação de envio faz parte da simulação
+     * de interface.
+     *
+     * recuperar-senha.css ajusta o cartão e os espaçamentos. componente.js carrega
+     * cabeçalho e rodapé, e os scripts de tema e autenticação apenas mantêm os
+     * comportamentos compartilhados da página pública.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>Recuperar senha | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões
+     * e as paletas clara e escura; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/base.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/componentes.css": aponta para a folha que fornece cartões, botões,
+     * campos, perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu,
+     * localização e rodapé responsivos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/layout.css" />
 
     <!--
-      Ajustes de recuperar-senha.css sobre os estilos compartilhados. Retirar esta inclusão faz a
-      tela perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige
-      conferir o seletor correspondente no CSS.
-    -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/paginas/recuperar-senha.css": aponta para a folha que ajusta o cartão
+     * da recuperação visual; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/paginas/recuperar-senha.css" />
 
     <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="../assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
+     * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      Esta tela permanece pública e estática: seu envio não redefine senhas no JSON.
-      O fluxo ilustrativo de recuperação é preservado e não cria uma sessão autenticada.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="../assets/js/autenticacao.js"></script>
-  </head>
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-    page-acesso preserva o contexto das telas de acesso; page-recuperar-senha aplica medidas e
-    espaçamentos próprios. A navegação do cabeçalho é ajustada pela sessão, e o formulário de
-    recuperação continua demonstrativo. Renomear as classes exige conferir os seletores do CSS.
-  -->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-acesso page-recuperar-senha": "page-acesso" marca o contexto desta tela; não
+   * possui regra exclusiva nos CSS atuais, que são importados explicitamente;
+   * "page-recuperar-senha" marca o contexto desta tela; não possui regra exclusiva nos CSS atuais,
+   * que são importados explicitamente.
+   -->
   <body class="page-acesso page-recuperar-senha">
 
     <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
+    <!--
+     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
+     * identifica a região da etapa visual de recuperação.
+     *
+     * Atributos e motivos:
+     * - class="area-acesso": "area-acesso" centraliza o cartão de acesso e reserva espaço para seu
+     * avatar.
+     * - id="section-recuperar-senha": identifica a região da etapa visual de recuperação.
+     -->
     <main class="area-acesso" id="section-recuperar-senha">
 
+      <!--
+       * Abertura <section>: delimita uma seção temática identificada por um título; neste contexto,
+       * aplica o fundo, os cantos e a estrutura visual de cartão.
+       *
+       * Atributos e motivos:
+       * - class="cartao cartao--acesso cartao--recuperacao": "cartao" aplica o fundo, os cantos e a
+       * estrutura visual de cartão; "cartao--acesso" configura largura, preenchimento e alinhamento
+       * do cartão de acesso; "cartao--recuperacao" ajusta dimensões do cartão de recuperação de
+       * senha.
+       * - aria-labelledby="titulo-recuperacao": usa o texto de "titulo-recuperacao" como nome
+       * acessível da região ("Recuperar senha"), ligando-a ao título existente.
+       -->
       <section
         class="cartao cartao--acesso cartao--recuperacao"
         aria-labelledby="titulo-recuperacao"
       >
+        <!--
+         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+         * contexto, cria a base visual do símbolo de perfil.
+         *
+         * Atributos e motivos:
+         * - class="avatar avatar--acesso": "avatar" cria a base visual do símbolo de perfil;
+         * "avatar--acesso" posiciona o avatar sobre a borda superior do cartão de acesso.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
         <div class="avatar avatar--acesso" aria-hidden="true">
-          <ion-icon name="lock-closed-outline"></ion-icon>
-        </div>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - name="lock-closed-outline": escolhe, no Ionicons, o desenho "lock-closed-outline"
+           * correspondente à ação ou informação representada.
+           -->
+          <ion-icon name="lock-closed-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </div>: encerra o elemento identificado por class="avatar avatar--acesso". Não recebe atributos; eles pertencem à abertura. --></div>
 
-        <h1 class="titulo-acesso" id="titulo-recuperacao">Recuperar senha</h1>
+        <!--
+         * Abertura <h1>: define o título principal do conteúdo da página: "Recuperar senha".
+         *
+         * Atributos e motivos:
+         * - class="titulo-acesso": "titulo-acesso" padroniza o título dos cartões de acesso e telas
+         * relacionadas.
+         * - id="titulo-recuperacao": identifica o título e permite referenciá-lo por
+         * aria-labelledby quando associado a uma região.
+         -->
+        <h1 class="titulo-acesso" id="titulo-recuperacao">Recuperar senha<!-- Fechamento </h1>: encerra o elemento de id "titulo-recuperacao". Não recebe atributos; eles pertencem à abertura. --></h1>
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto, limita
+         * a largura e diferencia a orientação de acesso.
+         *
+         * Atributos e motivos:
+         * - class="mensagem-acesso": "mensagem-acesso" limita a largura e diferencia a orientação
+         * de acesso.
+         -->
         <p class="mensagem-acesso">
           Esqueceu sua senha? Sem problemas. Digite o e-mail cadastrado na sua
           conta e enviaremos um link para redefinir sua senha.
-        </p>
+        <!-- Fechamento </p>: encerra o elemento identificado por class="mensagem-acesso". Não recebe atributos; eles pertencem à abertura. --></p>
 
         <!--
-          Navega para verificar-codigo.html por GET depois da validação do navegador. O campo sem
-          name não encaminha o e-mail à próxima página; o endereço mascarado da verificação é um
-          texto separado.
-        -->
+         * Abertura <form>: representa a solicitação visual que encaminha à tela de código, sem
+         * enviar e-mail.
+         *
+         * Atributos e motivos:
+         * - class="formulario-acesso formulario-acesso--centralizado": "formulario-acesso" define a
+         * apresentação comum dos formulários de acesso; "formulario-acesso--centralizado"
+         * centraliza os controles de recuperação e verificação.
+         * - action="verificar-codigo.html": define como destino do envio "verificar-codigo.html",
+         * que abre a etapa visual de código, sem verificação real; neste fluxo o avanço é
+         * demonstrativo, sem gravação de cadastro ou recuperação.
+         * - method="get": envia os campos com name como parâmetros da URL; campos sem name não são
+         * incluídos.
+         * - id="form-recuperar-senha": identifica a etapa visual que navega para a verificação de
+         * código.
+         -->
         <form
           class="formulario-acesso formulario-acesso--centralizado"
           action="verificar-codigo.html"
           method="get"
           id="form-recuperar-senha"
         >
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, alinha símbolo, entrada e eventual controle de senha.
+           *
+           * Atributos e motivos:
+           * - class="campo-linha": "campo-linha" alinha símbolo, entrada e eventual controle de
+           * senha.
+           -->
           <div class="campo-linha">
-            <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
-            <label for="campo-email" class="texto-oculto">E-mail</label>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - name="person-add-outline": escolhe, no Ionicons, o desenho "person-add-outline"
+             * correspondente à ação ou informação representada.
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             -->
+            <ion-icon name="person-add-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+             * rótulo.
+             *
+             * Atributos e motivos:
+             * - for="campo-email": associa este label ao campo de id "campo-email", fornecendo seu
+             * nome e permitindo focá-lo pelo rótulo.
+             * - class="texto-oculto": "texto-oculto" oculta visualmente o texto mantendo seu acesso
+             * por tecnologias assistivas.
+             -->
+            <label for="campo-email" class="texto-oculto">E-mail<!-- Fechamento </label>: encerra o elemento identificado por class="texto-oculto". Não recebe atributos; eles pertencem à abertura. --></label>
 
             <!--
-              type="email" valida o formato e required impede vazio; autocomplete auxilia o
-              preenchimento. Nenhum desses atributos verifica se a conta existe. Mudar o ID exige
-              atualizar seu label; adicionar name passa a incluir o valor no GET.
-            -->
+             * Abertura <input>: recebe um endereço de e-mail com verificação nativa de formato.
+             *
+             * Atributos e motivos:
+             * - class="entrada": "entrada" identifica o campo para o destaque de foco
+             * compartilhado.
+             * - id="campo-email": associa o label ao e-mail solicitado na recuperação visual.
+             * - type="email": ativa a validação nativa de formato de endereço de e-mail, sem
+             * comprovar que a conta existe.
+             * - placeholder="E-mail": mostra "E-mail" como dica quando o campo está vazio; não
+             * fornece um valor nem substitui seu rótulo acessível.
+             * - autocomplete="email": identifica um endereço de e-mail para o preenchimento
+             * automático.
+             * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+             * navegador; não confirma a existência ou a correção dos dados no JSON.
+             * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+             * opcional no HTML.
+             * Este campo não tem name: seu valor não entra na submissão nativa. Isso não impede a
+             * validação nativa nem a consulta pelo JavaScript.
+             -->
             <input class="entrada"
               id="campo-email"
               type="email"
@@ -112,55 +315,97 @@
               autocomplete="email"
               required
             />
-          </div>
-          <button type="submit" class="btn btn-confirmacao">Enviar link</button>
-        </form>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="campo-linha". Não recebe atributos; eles pertencem à abertura. --></div>
+          <!--
+           * Abertura <button>: oferece a ação "Enviar link" com acionamento por ponteiro ou
+           * teclado.
+           *
+           * Atributos e motivos:
+           * - type="submit": aciona a submissão e a validação do formulário; o script da página
+           * pode interceptar esse envio.
+           * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
+           * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
+           -->
+          <button type="submit" class="btn btn-confirmacao">Enviar link<!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
+        <!-- Fechamento </form>: encerra o elemento de id "form-recuperar-senha". Não recebe atributos; eles pertencem à abertura. --></form>
 
         <!--
-          Retorna a login.html sem enviar o formulário. Trocar href muda a navegação; o link não
-          depende do preenchimento obrigatório do e-mail.
-        -->
+         * Abertura <a>: oferece navegação por link quando possui um destino href.
+         *
+         * Atributos e motivos:
+         * - href="login.html": direciona para o formulário de login; o caminho é relativo à página
+         * atual.
+         * - class="link-retorno": "link-retorno" alinha a seta e o texto de retorno ao login.
+         -->
         <a href="login.html" class="link-retorno">
-          <span aria-hidden="true">&larr;</span> Voltar para o login
-        </a>
+          <!--
+           * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           -->
+          <span aria-hidden="true">&larr;<!-- Fechamento </span>: encerra o trecho "←". Não recebe atributos; eles pertencem à abertura. --></span> Voltar para o login
+        <!-- Fechamento </a>: encerra o elemento identificado por class="link-retorno". Não recebe atributos; eles pertencem à abertura. --></a>
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+         * diferencia o aviso sobre os limites da demonstração.
+         *
+         * Atributos e motivos:
+         * - class="texto-prototipo": "texto-prototipo" diferencia o aviso sobre os limites da
+         * demonstração.
+         -->
         <p class="texto-prototipo">
           Protótipo: o formulário apenas abre a tela de verificação; nenhum
           e-mail é enviado.
-        </p>
-      </section>
-    </main>
+        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-prototipo". Não recebe atributos; eles pertencem à abertura. --></p>
+      <!-- Fechamento </section>: encerra o elemento identificado por class="cartao cartao--acesso cartao--recuperacao". Não recebe atributos; eles pertencem à abertura. --></section>
+    <!-- Fechamento </main>: encerra o elemento de id "section-recuperar-senha". Não recebe atributos; eles pertencem à abertura. --></main>
 
     <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
-    <script src="../assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
+     * as interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-acesso page-recuperar-senha". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

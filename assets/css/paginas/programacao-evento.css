@@ -1,63 +1,403 @@
-/* Ajustes específicos da página; o restante é compartilhado. */
+/*
+ * ESTILOS DA AGENDA CRONOLÓGICA
+ *
+ * Responsabilidades: apresentar a lista de atividades com horário em destaque,
+ * descrição e separadores, usando duas colunas para alinhar horário e conteúdo.
+ *
+ * Atualmente é importado por evento.html para a agenda pública. A página
+ * ADM/programacao-evento.html apresenta fichas e usa admin.css e admin-consulta.css.
+ *
+ * Abaixo de 560 pixels, cada atividade ocupa uma coluna. A ordenação e a filtragem por
+ * dia pertencem aos scripts de eventos.
+ */
 
+/*
+ * Seletor .agenda-lista:
+ * Classe agenda-lista: remove marcadores e espaçamentos nativos da lista de atividades.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .agenda-lista {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   margin: 0;
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   padding: 0;
+  /*
+   * Declaração list-style: configura marcadores e sua apresentação nas listas.
+   * Valor atual: none.
+   * Se alterar esta declaração: trocar none por marcadores pode introduzir números ou símbolos e
+   * exigir espaço lateral, alterando menus e agendas.
+   */
   list-style: none;
 }
 
+/*
+ * Seletor .agenda-atividade:
+ * Classe agenda-atividade: organiza horário e descrição de uma atividade na agenda.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .agenda-atividade {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: grid.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * grid organiza os filhos em uma grade cujas faixas são definidas pelas regras de colunas.
+   */
   display: grid;
+  /*
+   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
+   * Valor atual: 130px minmax(0, 1fr).
+   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
+   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
+   * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
+   * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
+   */
   grid-template-columns: 130px minmax(0, 1fr);
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: start.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: start;
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 16px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 16px;
+  /*
+   * Declaração padding-block: define o espaço interno entre conteúdo e borda para os lados superior
+   * e inferior nesta página.
+   * Valor atual: 20px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * A propriedade usa os eixos lógicos: inline acompanha a direção da escrita e block acompanha a
+   * progressão das linhas; no português horizontal, correspondem aos lados e ao topo/base.
+   */
   padding-block: 20px;
+  /*
+   * Declaração border-bottom: configura a borda inferior como separador ou realce.
+   * Valor atual: 1px solid var(--borda-padrao).
+   * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
+   * também participa do tamanho da caixa.
+   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   border-bottom: 1px solid var(--borda-padrao);
 }
 
+/*
+ * Seletor .agenda-atividade:first-child:
+ * Classe agenda-atividade: organiza horário e descrição de uma atividade na agenda.
+ * A condição first-child limita o ajuste ao primeiro elemento entre os irmãos.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .agenda-atividade:first-child {
+  /*
+   * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-top: 0;
 }
 
+/*
+ * Seletor .agenda-atividade:last-child:
+ * Classe agenda-atividade: organiza horário e descrição de uma atividade na agenda.
+ * A condição last-child limita o ajuste ao último elemento entre os irmãos, salvo quando aparece
+ * dentro de not.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .agenda-atividade:last-child {
+  /*
+   * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado inferior.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-bottom: 0;
+  /*
+   * Declaração border-bottom: configura a borda inferior como separador ou realce.
+   * Valor atual: 0.
+   * Se alterar esta declaração: alterar modifica a divisão abaixo deste elemento; a espessura
+   * também participa do tamanho da caixa.
+   */
   border-bottom: 0;
 }
 
+/*
+ * Seletor .agenda-horario:
+ * Classe agenda-horario: diferencia o horário da atividade.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .agenda-horario {
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 8px 12px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
+   */
   padding: 8px 12px;
+  /*
+   * Declaração border-radius: arredonda os cantos da caixa.
+   * Valor atual: 6px.
+   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
+   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
+   */
   border-radius: 6px;
+  /*
+   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
+   * Valor atual: color-mix(in srgb, var(--marca-primaria) 12%, var(--fundo-elevado)).
+   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
+   * também redefine componentes de fundo não especificados.
+   * color-mix(...) combina as cores indicadas no espaço sRGB; mudar a proporção ou uma cor de
+   * entrada altera o tom resultante.
+   * Depende de --fundo-elevado, --marca-primaria: alterar essas variáveis no escopo que alcança
+   * este elemento também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica
+   * que o substitua.
+   */
   background: color-mix(in srgb, var(--marca-primaria) 12%, var(--fundo-elevado));
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--admin-destaque).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --admin-destaque: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   color: var(--admin-destaque);
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 13px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 13px;
+  /*
+   * Declaração font-weight: define o peso visual da fonte.
+   * Valor atual: 700.
+   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
+   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
+   */
   font-weight: 700;
+  /*
+   * Declaração line-height: define a altura de cada linha de texto.
+   * Valor atual: 1.5.
+   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
+   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
+   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
+   * altura de linha.
+   */
   line-height: 1.5;
+  /*
+   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
+   * por si só as colunas de grid ou os itens flexíveis.
+   */
   text-align: center;
+  /*
+   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
+   * Valor atual: nowrap.
+   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
+   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
+   */
   white-space: nowrap;
 }
 
+/*
+ * Seletor .agenda-descricao:
+ * Classe agenda-descricao: reúne os textos e a etiqueta de cada atividade.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .agenda-descricao {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
+   * demais declarações.
+   */
   display: flex;
+  /*
+   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
+   * Valor atual: column.
+   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
+   * vertical e altera os eixos usados por alinhamento e distribuição.
+   */
   flex-direction: column;
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: flex-start.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: flex-start;
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 8px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 8px;
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
 }
 
+/*
+ * Seletor .agenda-descricao h3:
+ * Classe agenda-descricao: reúne os textos e a etiqueta de cada atividade.
+ * Tipos de elemento envolvidos: <h3>.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .agenda-descricao h3 {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   margin: 0;
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--texto-principal).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   color: var(--texto-principal);
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 14px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 14px;
+  /*
+   * Declaração line-height: define a altura de cada linha de texto.
+   * Valor atual: 1.5.
+   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
+   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
+   * O número sem unidade multiplica o tamanho da fonte: 1.5 corresponde a 150% desse tamanho para a
+   * altura de linha.
+   */
   line-height: 1.5;
 }
 
+/*
+ * Condição @media (max-width: 560px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 560 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 560px) {
+  /*
+   * Seletor .agenda-atividade:
+   * Classe agenda-atividade: organiza horário e descrição de uma atividade na agenda.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 560px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .agenda-atividade {
+    /*
+     * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da
+     * grade.
+     * Valor atual: minmax(0, 1fr).
+     * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
+     * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
+     * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
+     * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
+     */
     grid-template-columns: minmax(0, 1fr);
+    /*
+     * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+     * Valor atual: 12px.
+     * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas;
+     * reduzir deixa o grupo mais compacto, sem criar margem externa.
+     */
     gap: 12px;
   }
 
+  /*
+   * Seletor .agenda-horario:
+   * Classe agenda-horario: diferencia o horário da atividade.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 560px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .agenda-horario {
+    /*
+     * Declaração justify-self: especializa o alinhamento deste item dentro da sua área de grade.
+     * Valor atual: start.
+     * Se alterar esta declaração: alterar reposiciona somente esse item, podendo mudar seu
+     * alongamento ou sua centralização na célula.
+     */
     justify-self: start;
   }
 }

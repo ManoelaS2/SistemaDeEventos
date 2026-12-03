@@ -1,187 +1,1119 @@
-/* Ajustes específicos da página; o restante é compartilhado. */
+/*
+ * ESTILOS DOS DETALHES E DO CARROSSEL DE PALESTRANTES
+ *
+ * Responsabilidades: distribuir descrição, capa e palestrantes no cartão de
+ * evento.html, organizar a programação e apresentar os controles do carrossel.
+ *
+ * Define a janela de slides e a transição aplicada ao deslocamento feito por
+ * paginas-eventos.js. A preferência por menos movimento remove a animação; em telas
+ * menores, o cartão passa a uma coluna.
+ *
+ * Complementa componentes.css, eventos.css e programacao-evento.css. Esta folha não
+ * seleciona o evento nem filtra a agenda.
+ */
 
+/*
+ * Seletor .palestrantes-carrossel:
+ * Classe palestrantes-carrossel: delimita a área do carrossel dos perfis.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-carrossel {
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
+  /*
+   * Declaração border-radius: arredonda os cantos da caixa.
+   * Valor atual: var(--radius-button).
+   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
+   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
+   * Depende de --radius-button: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   border-radius: var(--radius-button);
 }
 
+/*
+ * Seletor .palestrantes-carrossel h3:
+ * Classe palestrantes-carrossel: delimita a área do carrossel dos perfis.
+ * Tipos de elemento envolvidos: <h3>.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-carrossel h3 {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   margin: 0;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 18px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 18px;
 }
 
+/*
+ * Seletor .palestrantes-cabecalho:
+ * Classe palestrantes-cabecalho: alinha o título da seção e o controle de rotação.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-cabecalho {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
+   * demais declarações.
+   */
   display: flex;
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: center;
+  /*
+   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
+   * faixas da grade.
+   * Valor atual: space-between.
+   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
+   * espaço disponível; no flex a direção depende de flex-direction.
+   */
   justify-content: space-between;
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 12px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 12px;
 }
 
+/*
+ * Seletor .palestrantes-janela:
+ * Classe palestrantes-janela: oculta as partes dos slides que ficam fora da janela.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-janela {
+  /*
+   * Declaração overflow: define o tratamento do conteúdo que excede a caixa nos dois eixos.
+   * Valor atual: hidden.
+   * Se alterar esta declaração: alterar pode recortar conteúdo, permitir sua saída ou criar
+   * rolagem; no body com modal aberto controla a rolagem da página.
+   */
   overflow: hidden;
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
 }
 
+/*
+ * Seletor .palestrantes-slides:
+ * Classe palestrantes-slides: organiza os perfis em linha e permite o deslocamento por
+ * transformação.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-slides {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
+   * demais declarações.
+   */
   display: flex;
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: flex-start.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: flex-start;
+  /*
+   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
+   * Valor atual: 250px.
+   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
+   * até os limites impostos por conteúdo, padding e outras regras.
+   */
   min-height: 250px;
+  /*
+   * Declaração padding-block: define o espaço interno entre conteúdo e borda para os lados superior
+   * e inferior nesta página.
+   * Valor atual: 16px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * A propriedade usa os eixos lógicos: inline acompanha a direção da escrita e block acompanha a
+   * progressão das linhas; no português horizontal, correspondem aos lados e ao topo/base.
+   */
   padding-block: 16px;
+  /*
+   * Declaração touch-action: informa quais gestos nativos de toque podem ser tratados pelo
+   * navegador.
+   * Valor atual: pan-y.
+   * Se alterar esta declaração: alterar pan-y pode interferir na rolagem vertical ou na
+   * interpretação do gesto horizontal usado pelo carrossel; não substitui os eventos de toque do
+   * script.
+   */
   touch-action: pan-y;
+  /*
+   * Declaração transition: define quais mudanças visuais devem ser interpoladas, sua duração e
+   * ritmo.
+   * Valor atual: transform 450ms ease-in-out.
+   * Se alterar esta declaração: alterar propriedades ou duração muda a velocidade e o tipo de
+   * animação; none aplica o estado final sem transição e não remove os estilos desse estado.
+   */
   transition: transform 450ms ease-in-out;
 }
 
+/*
+ * Seletor .palestrantes-slides > .perfil:
+ * Classe palestrantes-slides: organiza os perfis em linha e permite o deslocamento por
+ * transformação.
+ * Classe perfil: organiza imagem, nome e cargo de um palestrante.
+ * O combinador > exige um filho direto; inserir outro agrupamento no HTML pode fazer esse alvo
+ * deixar de corresponder.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-slides > .perfil {
+  /*
+   * Declaração flex: define em conjunto crescimento, encolhimento e tamanho-base do item flexível.
+   * Valor atual: 0 0 100%.
+   * Se alterar esta declaração: alterar os fatores ou a base redistribui o espaço entre os itens e
+   * pode mudar suas dimensões ou a necessidade de quebra de linha.
+   * Os três valores impedem crescer, impedem encolher e reservam 100% da largura da faixa para cada
+   * slide. Mudar essa base pode desalinhar a troca que o JavaScript calcula em passos de 100%.
+   */
   flex: 0 0 100%;
 }
 
+/*
+ * Seletor .palestrantes-slides .perfil-foto:
+ * Classe palestrantes-slides: organiza os perfis em linha e permite o deslocamento por
+ * transformação.
+ * Classe perfil-foto: dimensiona e apresenta a imagem do palestrante.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-slides .perfil-foto {
+  /*
+   * Declaração width: define a largura da caixa.
+   * Valor atual: min(160px, 100%).
+   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
+   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
+   * min(...) escolhe o menor dos limites, impedindo que a dimensão desejada ultrapasse a restrição
+   * indicada.
+   */
   width: min(160px, 100%);
 }
 
+/*
+ * Seletor .palestrantes-controles:
+ * Classe palestrantes-controles: alinha os botões e o indicador da apresentação.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-controles {
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
+   * demais declarações.
+   */
   display: flex;
+  /*
+   * Declaração align-items: define o alinhamento dos itens no eixo transversal do flex ou dentro
+   * das áreas da grade.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar reposiciona os itens nesse eixo; sua direção depende de
+   * flex-direction ou da organização da grade.
+   */
   align-items: center;
+  /*
+   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
+   * faixas da grade.
+   * Valor atual: space-between.
+   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
+   * espaço disponível; no flex a direção depende de flex-direction.
+   */
   justify-content: space-between;
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 10px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 10px;
 }
 
+/*
+ * Seletor .palestrante-controle:
+ * Classe palestrante-controle: dimensiona os botões de navegação e pausa dos palestrantes.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrante-controle {
+  /*
+   * Declaração min-height: impõe uma altura mínima, permitindo que o conteúdo exija altura maior.
+   * Valor atual: 44px.
+   * Se alterar esta declaração: aumentar reserva mais espaço vertical; reduzir só permite encolher
+   * até os limites impostos por conteúdo, padding e outras regras.
+   */
   min-height: 44px;
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 88px.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 88px;
+  /*
+   * Declaração padding: define o espaço interno entre conteúdo e borda para todos os lados.
+   * Valor atual: 8px 12px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   * Nesta forma abreviada, o primeiro valor vale para topo/base e o segundo para esquerda/direita.
+   */
   padding: 8px 12px;
+  /*
+   * Declaração border: configura espessura, estilo e cor das quatro bordas.
+   * Valor atual: 1px solid var(--borda-padrao).
+   * Se alterar esta declaração: alterar muda o contorno e pode mudar o espaço útil da caixa; zero
+   * remove a borda, enquanto contornos mais grossos exigem mais espaço.
+   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   border: 1px solid var(--borda-padrao);
+  /*
+   * Declaração border-radius: arredonda os cantos da caixa.
+   * Valor atual: var(--radius-button).
+   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
+   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
+   * Depende de --radius-button: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   border-radius: var(--radius-button);
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--texto-principal).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   color: var(--texto-principal);
+  /*
+   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
+   * Valor atual: var(--fundo-elevado).
+   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
+   * também redefine componentes de fundo não especificados.
+   * Depende de --fundo-elevado: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   background: var(--fundo-elevado);
+  /*
+   * Declaração font: configura em conjunto os componentes tipográficos por meio de uma forma
+   * abreviada.
+   * Valor atual: inherit.
+   * Se alterar esta declaração: alterar pode mudar família, tamanho, peso e entrelinha dos
+   * controles; inherit mantém esses componentes coerentes com o elemento pai.
+   */
   font: inherit;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 14px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 14px;
+  /*
+   * Declaração font-weight: define o peso visual da fonte.
+   * Valor atual: 600.
+   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
+   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
+   */
   font-weight: 600;
+  /*
+   * Declaração cursor: escolhe o indicador visual do ponteiro sobre o elemento.
+   * Valor atual: pointer.
+   * Se alterar esta declaração: alterar muda a indicação de interação, mas não ativa nem desativa
+   * um botão ou link por si só.
+   */
   cursor: pointer;
 }
 
+/*
+ * Seletor .palestrante-controle:hover:
+ * Classe palestrante-controle: dimensiona os botões de navegação e pausa dos palestrantes.
+ * A condição hover vale durante a passagem do ponteiro e diferencia a interação sem mudar o destino
+ * do controle.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrante-controle:hover {
+  /*
+   * Declaração border-color: define a cor das bordas existentes.
+   * Valor atual: var(--marca-hover).
+   * Se alterar esta declaração: alterar muda o contorno de foco ou interação; sem uma borda com
+   * estilo e espessura visíveis, a cor sozinha não desenha o contorno.
+   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   border-color: var(--marca-hover);
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--marca-hover).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --marca-hover: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   color: var(--marca-hover);
 }
 
+/*
+ * Seletor .palestrantes-posicao:
+ * Classe palestrantes-posicao: diferencia o indicador da posição atual.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .palestrantes-posicao {
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--texto-secundario).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   color: var(--texto-secundario);
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 14px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 14px;
+  /*
+   * Declaração white-space: controla espaços e quebras de linha do conteúdo textual.
+   * Valor atual: nowrap.
+   * Se alterar esta declaração: trocar nowrap por normal permite que o texto quebre e pode aumentar
+   * a altura de menus ou tabelas; nowrap pode exigir recorte ou rolagem horizontal.
+   */
   white-space: nowrap;
 }
 
+/*
+ * Seletor .detalhe-evento-programacao:
+ * Classe detalhe-evento-programacao: faz a agenda ocupar a largura do cartão e separa-a da ficha.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-programacao {
+  /*
+   * Declaração grid-column: define a coluna ou o intervalo de linhas verticais ocupado pelo item na
+   * grade.
+   * Valor atual: 1 / -1.
+   * Se alterar esta declaração: alterar muda onde o item aparece e quantas colunas ocupa; isso pode
+   * tirar botões, programação ou um perfil da largura total prevista.
+   * O intervalo de 1 a -1 percorre da primeira à última linha da grade, ocupando todas as colunas.
+   */
   grid-column: 1 / -1;
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
+  /*
+   * Declaração padding-top: define o espaço interno entre conteúdo e borda para o lado superior.
+   * Valor atual: 24px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-top: 24px;
+  /*
+   * Declaração border-top: configura a borda superior como divisão entre áreas.
+   * Valor atual: 1px solid var(--borda-padrao).
+   * Se alterar esta declaração: alterar modifica a separação acima do conteúdo e pode mudar a
+   * altura ocupada pela caixa.
+   * Depende de --borda-padrao: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   border-top: 1px solid var(--borda-padrao);
 }
 
+/*
+ * Seletor .detalhe-evento-programacao h2:
+ * Classe detalhe-evento-programacao: faz a agenda ocupar a largura do cartão e separa-a da ficha.
+ * Tipos de elemento envolvidos: <h2>.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-programacao h2 {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0 0 16px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
+   */
   margin: 0 0 16px;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 24px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 24px;
 }
 
+/*
+ * Seletor .detalhe-evento-programacao .evento-dias:
+ * Classe detalhe-evento-programacao: faz a agenda ocupar a largura do cartão e separa-a da ficha.
+ * Classe evento-dias: organiza os botões de filtragem por dia.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-programacao .evento-dias {
+  /*
+   * Declaração justify-content: distribui o conteúdo no eixo principal do flex ou distribui as
+   * faixas da grade.
+   * Valor atual: flex-start.
+   * Se alterar esta declaração: alterar muda a concentração ou separação do conjunto quando existe
+   * espaço disponível; no flex a direção depende de flex-direction.
+   */
   justify-content: flex-start;
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0 0 24px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
+   */
   margin: 0 0 24px;
 }
 
+/*
+ * Seletor .detalhe-evento-programacao > h3:
+ * Classe detalhe-evento-programacao: faz a agenda ocupar a largura do cartão e separa-a da ficha.
+ * Tipos de elemento envolvidos: <h3>.
+ * O combinador > exige um filho direto; inserir outro agrupamento no HTML pode fazer esse alvo
+ * deixar de corresponder.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-programacao > h3 {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0 0 20px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
+   */
   margin: 0 0 20px;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 18px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 18px;
 }
 
+/*
+ * Seletor .detalhe-evento-programacao .agenda-descricao h3:
+ * Classe detalhe-evento-programacao: faz a agenda ocupar a largura do cartão e separa-a da ficha.
+ * Classe agenda-descricao: reúne os textos e a etiqueta de cada atividade.
+ * Tipos de elemento envolvidos: <h3>.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-programacao .agenda-descricao h3 {
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 16px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 16px;
 }
 
+/*
+ * Seletor .detalhe-evento-programacao .agenda-horario:
+ * Classe detalhe-evento-programacao: faz a agenda ocupar a largura do cartão e separa-a da ficha.
+ * Classe agenda-horario: diferencia o horário da atividade.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-programacao .agenda-horario {
+  /*
+   * Declaração color: define a cor de texto e de recursos que usam currentColor.
+   * Valor atual: var(--texto-principal).
+   * Se alterar esta declaração: alterar muda a leitura, os símbolos e contornos que herdam essa
+   * cor; confira o contraste com o fundo, sem alterar o texto armazenado.
+   * Depende de --texto-principal: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   color: var(--texto-principal);
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 14px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 14px;
 }
 
+/*
+ * Seletor .pagina-evento:
+ * Classe pagina-evento: dimensiona e espaça a ficha pública do evento.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .pagina-evento {
+  /*
+   * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado inferior.
+   * Valor atual: 50px.
+   * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+   * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+   */
   padding-bottom: 50px;
 }
 
+/*
+ * Seletor .cartao--detalhe-evento:
+ * Classe cartao--detalhe-evento: organiza a ficha, a mídia e a programação do evento.
+ * Este seletor também aparece em componentes.css, paginas/evento.css; a cascata, a ordem de
+ * importação e as condições ativas determinam quais declarações prevalecem.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .cartao--detalhe-evento {
+  /*
+   * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da grade.
+   * Valor atual: minmax(0, 1fr) minmax(0, 1fr).
+   * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
+   * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
+   * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
+   * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
+   */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
+/*
+ * Seletor .detalhe-evento-descricao:
+ * Classe detalhe-evento-descricao: delimita a coluna textual do evento.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-descricao {
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
 }
 
+/*
+ * Seletor .detalhe-evento-nome:
+ * Classe detalhe-evento-nome: destaca o nome dinâmico do evento.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-nome {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0 0 22px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, os valores representam topo, lados horizontais e base.
+   */
   margin: 0 0 22px;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 27px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 27px;
 }
 
+/*
+ * Seletor .detalhe-evento-texto:
+ * Classe detalhe-evento-texto: define tamanho e entrelinha da descrição do evento.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-texto {
+  /*
+   * Declaração margin: define o espaço externo para todos os lados.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   * Nesta forma abreviada, um valor vale para os quatro lados.
+   */
   margin: 0;
+  /*
+   * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+   * Valor atual: 18px.
+   * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+   * compacta a interface e deve preservar a legibilidade.
+   */
   font-size: 18px;
+  /*
+   * Declaração line-height: define a altura de cada linha de texto.
+   * Valor atual: 1.6.
+   * Se alterar esta declaração: aumentar abre espaço entre linhas e pode aumentar a altura do
+   * bloco; reduzir aproxima as linhas e pode fazer textos densos ou recortados em alturas fixas.
+   * O número sem unidade multiplica o tamanho da fonte: 1.6 corresponde a 160% desse tamanho para a
+   * altura de linha.
+   */
   line-height: 1.6;
+  /*
+   * Declaração font-weight: define o peso visual da fonte.
+   * Valor atual: 400.
+   * Se alterar esta declaração: aumentar tende a engrossar os traços e pode mudar a largura do
+   * texto; o resultado depende dos pesos disponíveis ou sintetizados pela fonte.
+   */
   font-weight: 400;
 }
 
+/*
+ * Seletor .detalhe-evento-midia:
+ * Classe detalhe-evento-midia: organiza capa e carrossel de palestrantes em coluna.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-midia {
+  /*
+   * Declaração min-width: define o limite inferior da largura.
+   * Valor atual: 0.
+   * Se alterar esta declaração: aumentar exige mais espaço; zero permite que itens flexíveis ou de
+   * grade encolham abaixo de sua largura intrínseca, evitando excesso horizontal.
+   */
   min-width: 0;
+  /*
+   * Declaração display: define a geração da caixa e o modelo de organização de seus filhos.
+   * Valor atual: flex.
+   * Se alterar esta declaração: alterar pode trocar o layout entre fluxo, flex e grade; none remove
+   * a caixa da apresentação e block ou flex podem voltar a exibi-la.
+   * flex organiza os filhos como itens flexíveis; direção, alinhamento e quebra são definidos nas
+   * demais declarações.
+   */
   display: flex;
+  /*
+   * Declaração flex-direction: define a direção do eixo principal do contêiner flexível.
+   * Valor atual: column.
+   * Se alterar esta declaração: trocar row por column muda a disposição de lado a lado para
+   * vertical e altera os eixos usados por alinhamento e distribuição.
+   */
   flex-direction: column;
+  /*
+   * Declaração gap: define a distância entre linhas e colunas ou entre itens flexíveis.
+   * Valor atual: 14px.
+   * Se alterar esta declaração: aumentar separa os itens e reduz o espaço útil das colunas; reduzir
+   * deixa o grupo mais compacto, sem criar margem externa.
+   */
   gap: 14px;
 }
 
+/*
+ * Seletor .detalhe-evento-capa:
+ * Classe detalhe-evento-capa: dimensiona e recorta a capa da ficha do evento.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .detalhe-evento-capa {
+  /*
+   * Declaração height: define a altura da caixa.
+   * Valor atual: var(--evento-capa-altura).
+   * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
+   * apertar conteúdo quando não houver altura automática ou mínima suficiente.
+   * Depende de --evento-capa-altura: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   height: var(--evento-capa-altura);
+  /*
+   * Declaração border-radius: arredonda os cantos da caixa.
+   * Valor atual: var(--radius-button).
+   * Se alterar esta declaração: aumentar deixa os cantos mais curvos; zero os torna retos. Um valor
+   * percentual pode formar círculo ou elipse conforme as dimensões da caixa.
+   * Depende de --radius-button: alterar essas variáveis no escopo que alcança este elemento também
+   * muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o substitua.
+   */
   border-radius: var(--radius-button);
+  /*
+   * Declaração background: configura o fundo, incluindo cor ou imagem como um degradê.
+   * Valor atual: var(--texto-secundario).
+   * Se alterar esta declaração: alterar muda a superfície atrás do conteúdo; esta forma abreviada
+   * também redefine componentes de fundo não especificados.
+   * Depende de --texto-secundario: alterar essas variáveis no escopo que alcança este elemento
+   * também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   background: var(--texto-secundario);
 }
 
+/*
+ * Seletor .grupo-acoes--evento:
+ * Classe grupo-acoes--evento: posiciona as ações ao final do cartão de detalhes.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .grupo-acoes--evento {
+  /*
+   * Declaração grid-column: define a coluna ou o intervalo de linhas verticais ocupado pelo item na
+   * grade.
+   * Valor atual: 1 / -1.
+   * Se alterar esta declaração: alterar muda onde o item aparece e quantas colunas ocupa; isso pode
+   * tirar botões, programação ou um perfil da largura total prevista.
+   * O intervalo de 1 a -1 percorre da primeira à última linha da grade, ocupando todas as colunas.
+   */
   grid-column: 1 / -1;
+  /*
+   * Declaração margin-top: define o espaço externo para o lado superior.
+   * Valor atual: 8px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-top: 8px;
 }
 
+/*
+ * Condição @media (prefers-reduced-motion: reduce): respeita a preferência por menos movimento
+ * informada pelo navegador ou sistema.
+ * Se alterar ou remover esta condição: as transições podem voltar a ocorrer para quem solicitou
+ * redução de movimento; as regras internas definem quais efeitos são removidos.
+ */
 @media (prefers-reduced-motion: reduce) {
+  /*
+   * Seletor .palestrantes-slides:
+   * Classe palestrantes-slides: organiza os perfis em linha e permite o deslocamento por
+   * transformação.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (prefers-reduced-motion: reduce). A especialização só participa
+   * da apresentação quando essas condições são aplicáveis.
+   */
   .palestrantes-slides {
+    /*
+     * Declaração transition: define quais mudanças visuais devem ser interpoladas, sua duração e
+     * ritmo.
+     * Valor atual: none.
+     * Se alterar esta declaração: alterar propriedades ou duração muda a velocidade e o tipo de
+     * animação; none aplica o estado final sem transição e não remove os estilos desse estado.
+     */
     transition: none;
   }
 }
 
+/*
+ * Condição @media (max-width: 850px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 850 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 850px) {
+  /*
+   * Seletor .pagina-evento:
+   * Classe pagina-evento: dimensiona e espaça a ficha pública do evento.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-evento {
+    /*
+     * Declaração padding-bottom: define o espaço interno entre conteúdo e borda para o lado
+     * inferior.
+     * Valor atual: 45px.
+     * Se alterar esta declaração: aumentar afasta o conteúdo das bordas e pode aumentar a caixa ou
+     * reduzir sua área útil; reduzir deixa o conteúdo mais próximo do contorno.
+     */
     padding-bottom: 45px;
   }
 
+  /*
+   * Seletor .pagina-evento-titulo:
+   * Classe pagina-evento-titulo: apresenta o título da consulta pública do evento.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-evento-titulo {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 25px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 25px;
   }
 
+  /*
+   * Seletor .cartao--detalhe-evento:
+   * Classe cartao--detalhe-evento: organiza a ficha, a mídia e a programação do evento.
+   * Este seletor também aparece em componentes.css, paginas/evento.css; a cascata, a ordem de
+   * importação e as condições ativas determinam quais declarações prevalecem.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .cartao--detalhe-evento {
+    /*
+     * Declaração grid-template-columns: define as faixas de colunas e a divisão da largura da
+     * grade.
+     * Valor atual: minmax(0, 1fr).
+     * Se alterar esta declaração: alterar a quantidade ou as medidas reorganiza os cartões ou a
+     * relação entre menu e conteúdo; colunas mais estreitas podem provocar novas quebras de texto.
+     * minmax(0, 1fr) permite que a faixa flexível encolha e divida o espaço restante, reduzindo
+     * excesso provocado pelo tamanho mínimo intrínseco do conteúdo.
+     */
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /*
+   * Seletor .detalhe-evento-nome:
+   * Classe detalhe-evento-nome: destaca o nome dinâmico do evento.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .detalhe-evento-nome {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 24px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 24px;
   }
 
+  /*
+   * Seletor .detalhe-evento-texto:
+   * Classe detalhe-evento-texto: define tamanho e entrelinha da descrição do evento.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .detalhe-evento-texto {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 16px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 16px;
   }
 
+  /*
+   * Seletor .grupo-acoes--evento:
+   * Classe grupo-acoes--evento: posiciona as ações ao final do cartão de detalhes.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .grupo-acoes--evento {
+    /*
+     * Declaração grid-column: define a coluna ou o intervalo de linhas verticais ocupado pelo item
+     * na grade.
+     * Valor atual: 1.
+     * Se alterar esta declaração: alterar muda onde o item aparece e quantas colunas ocupa; isso
+     * pode tirar botões, programação ou um perfil da largura total prevista.
+     * O item começa na primeira coluna, sem exigir aqui a extensão pela grade inteira.
+     */
     grid-column: 1;
   }
 }
 
+/*
+ * Condição @media (max-width: 480px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 480 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 480px) {
+  /*
+   * Seletor .pagina-evento-titulo:
+   * Classe pagina-evento-titulo: apresenta o título da consulta pública do evento.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .pagina-evento-titulo {
+    /*
+     * Declaração font-size: define o tamanho das letras ou do símbolo que usa a unidade da fonte.
+     * Valor atual: 23px.
+     * Se alterar esta declaração: aumentar amplia os caracteres e pode exigir mais espaço; reduzir
+     * compacta a interface e deve preservar a legibilidade.
+     */
     font-size: 23px;
   }
 
+  /*
+   * Seletor .detalhe-evento-capa:
+   * Classe detalhe-evento-capa: dimensiona e recorta a capa da ficha do evento.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+   * para montar e marcar a interface.
+   *
+   * Condições deste bloco: @media (max-width: 480px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   .detalhe-evento-capa {
+    /*
+     * Declaração height: define a altura da caixa.
+     * Valor atual: 220px.
+     * Se alterar esta declaração: aumentar deixa o elemento mais alto; reduzir pode recortar ou
+     * apertar conteúdo quando não houver altura automática ou mínima suficiente.
+     */
     height: 220px;
   }
 }

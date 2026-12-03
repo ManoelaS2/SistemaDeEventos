@@ -1,32 +1,194 @@
-/* Ajustes específicos da página; o restante é compartilhado. */
+/*
+ * ESTILOS DA ETAPA DE VERIFICAÇÃO DE CÓDIGO
+ *
+ * Responsabilidades: ajustar o cartão, os espaçamentos do grupo de verificação, as
+ * opções de atualização e reenvio e o link de suporte.
+ *
+ * Complementa os quatro campos de código e os componentes compartilhados usados em
+ * login/verificar-codigo.html.
+ *
+ * Esta folha não confere os dígitos nem altera a senha. Os campos usam a validação
+ * nativa definida no HTML e o envio apenas navega para a página inicial.
+ */
 
+/*
+ * Seletor .cartao--verificacao:
+ * Classe cartao--verificacao: ajusta dimensões do cartão de verificação do código.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .cartao--verificacao {
+  /*
+   * Variável --cartao-acesso-largura: define largura desejada do cartão de acesso no escopo atual.
+   * Valor atual: var(--cartao-verificacao-largura).
+   * Se alterar esta declaração: a mudança redimensiona o cartão até o limite de 100% de seu
+   * contêiner; cadastro, recuperação e verificação podem sobrescrever o valor do tema base.
+   * Escopo: .cartao--verificacao. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao--acesso (width).
+   * Depende de --cartao-verificacao-largura: alterar essas variáveis no escopo que alcança este
+   * elemento também muda o valor utilizado aqui, salvo uma regra posterior ou mais específica que o
+   * substitua.
+   */
   --cartao-acesso-largura: var(--cartao-verificacao-largura);
+  /*
+   * Variável --cartao-acesso-altura-minima: define altura mínima usada pelos cartões de recuperação
+   * e verificação.
+   * Valor atual: 520px.
+   * Se alterar esta declaração: aumentar reserva mais espaço vertical nesses cartões; reduzir
+   * permite que encolham conforme o conteúdo, sujeito aos ajustes responsivos.
+   * Escopo: .cartao--verificacao. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> :is(.cartao--recuperacao, .cartao--verificacao) (min-height).
+   */
   --cartao-acesso-altura-minima: 520px;
 }
 
+/*
+ * Seletor .formulario-acesso--centralizado:
+ * Classe formulario-acesso--centralizado: centraliza os controles de recuperação e verificação.
+ * Este seletor também aparece em componentes.css, paginas/recuperar-senha.css,
+ * paginas/verificar-codigo.css; a cascata, a ordem de importação e as condições ativas determinam
+ * quais declarações prevalecem.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .formulario-acesso--centralizado {
+  /*
+   * Declaração margin-top: define o espaço externo para o lado superior.
+   * Valor atual: 42px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-top: 42px;
 }
 
+/*
+ * Seletor .grupo-verificacao:
+ * Classe grupo-verificacao: organiza a legenda e os campos da verificação.
+ * Este seletor também aparece em componentes.css, paginas/verificar-codigo.css; a cascata, a ordem
+ * de importação e as condições ativas determinam quais declarações prevalecem.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .grupo-verificacao {
+  /*
+   * Declaração margin-bottom: define o espaço externo para o lado inferior.
+   * Valor atual: 26px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-bottom: 26px;
 }
 
+/*
+ * Seletor .opcoes-codigo:
+ * Classe opcoes-codigo: alinha os atalhos de atualização e reenvio do código.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .opcoes-codigo {
+  /*
+   * Declaração width: define a largura da caixa.
+   * Valor atual: 100%.
+   * Se alterar esta declaração: aumentar ocupa mais espaço horizontal e pode reduzir a área dos
+   * vizinhos; reduzir deixa o conteúdo mais estreito e pode aumentar as quebras de linha.
+   */
   width: 100%;
+  /*
+   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
+   * Valor atual: left.
+   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
+   * por si só as colunas de grid ou os itens flexíveis.
+   */
   text-align: left;
 }
 
+/*
+ * Seletor .opcoes-codigo .texto-auxiliar+.texto-auxiliar:
+ * Classe opcoes-codigo: alinha os atalhos de atualização e reenvio do código.
+ * Classe texto-auxiliar: diferencia informações complementares e seus links.
+ * O combinador + exige um irmão imediatamente posterior, evitando aplicar o mesmo espaço ao
+ * primeiro item do grupo.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .opcoes-codigo .texto-auxiliar+.texto-auxiliar {
+  /*
+   * Declaração margin-top: define o espaço externo para o lado superior.
+   * Valor atual: 8px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-top: 8px;
 }
 
+/*
+ * Seletor .formulario-acesso--centralizado .btn-confirmacao:
+ * Classe formulario-acesso--centralizado: centraliza os controles de recuperação e verificação.
+ * Classe btn-confirmacao: destaca visualmente a ação principal.
+ * Este seletor também aparece em paginas/recuperar-senha.css, paginas/verificar-codigo.css; a
+ * cascata, a ordem de importação e as condições ativas determinam quais declarações prevalecem.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .formulario-acesso--centralizado .btn-confirmacao {
+  /*
+   * Declaração margin-top: define o espaço externo para o lado superior.
+   * Valor atual: 26px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-top: 26px;
 }
 
+/*
+ * Seletor .suporte-acesso:
+ * Classe suporte-acesso: espaça a orientação de contato da verificação de código.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ * Ao renomear uma classe ou ID, mantenha coerência com o HTML e com os nomes usados pelos scripts
+ * para montar e marcar a interface.
+ *
+ */
 .suporte-acesso {
+  /*
+   * Declaração margin-top: define o espaço externo para o lado superior.
+   * Valor atual: 28px.
+   * Se alterar esta declaração: aumentar valores positivos afasta os elementos; reduzir aproxima.
+   * Valores negativos podem sobrepor regiões, e auto pode distribuir espaço livre conforme o
+   * layout.
+   */
   margin-top: 28px;
+  /*
+   * Declaração text-align: alinha o conteúdo textual e inline dentro da caixa.
+   * Valor atual: center.
+   * Se alterar esta declaração: alterar muda a posição visual de textos e rótulos, sem reorganizar
+   * por si só as colunas de grid ou os itens flexíveis.
+   */
   text-align: center;
 }

@@ -1,78 +1,1141 @@
-/* Fontes, cores e medidas compartilhadas pelos temas. */
+/*
+ * FONTES E VARIÁVEIS VISUAIS COMPARTILHADAS
+ *
+ * Responsabilidades: importar Sora, DM Sans e Poppins pelo Google Fonts e centralizar
+ * cores, fontes, larguras, alturas, raios, sombras e espaçamentos usados nas demais
+ * folhas de estilos.
+ *
+ * :root define a aparência clara, e data-theme dark substitui as variáveis da paleta
+ * escura. tema.js altera esse atributo e mantém a preferência no navegador.
+ *
+ * Carregado antes dos outros estilos, fornece também medidas dos cartões de acesso,
+ * campos de código, capas e perfis. A regra para telas menores ajusta as alturas
+ * globais do cabeçalho e do rodapé.
+ */
 
+/*
+ * Diretiva @import: disponibiliza Sora, DM Sans e Poppins pelo Google Fonts antes das regras que as
+ * utilizam.
+ * Se alterar esta diretiva: pode mudar famílias e pesos disponíveis ou impedir o carregamento da
+ * fonte; mantenha coerência com --fonte-titulo, --fonte-corpo e --fonte-marca. Os comentários não
+ * mudam a posição necessária da importação antes das regras comuns.
+ */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@400;600;700;900&family=Sora:wght@400;500;600;700;800&display=swap");
 
+/*
+ * Seletor :root:
+ * Seleciona a raiz do documento, o html deste protótipo. As propriedades customizadas definidas
+ * aqui fornecem padrões herdados pelos descendentes.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ *
+ */
 :root {
+  /*
+   * Variável --fonte-titulo: define família tipográfica dos títulos.
+   * Valor atual: "Sora", sans-serif.
+   * Se alterar esta declaração: trocar a família muda o desenho e as medidas dos títulos; nomes
+   * maiores podem quebrar linhas e alterar a altura dos cartões.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .admin-stats .cartao-dado (font-family).
+   * - base.css -> h1, h2, h3, h4, h5, h6 (font-family).
+   * - componentes.css -> .cartao-titulo (font-family).
+   * - componentes.css -> .titulo-acesso (font-family).
+   * - componentes.css -> :is(.pagina-evento-titulo, .pagina-atividades-titulo) (font-family).
+   * - paginas/home.css -> .cartao--evento .cartao-imagem (font-family).
+   * - paginas/informacoes.css -> .informacoes-bloco h1, .informacoes-bloco h2 (font-family).
+   * - paginas/inscricao-evento.css -> .grupo-selecao-atividades legend (font-family).
+   */
   --fonte-titulo: "Sora", sans-serif;
+  /*
+   * Variável --fonte-corpo: define família tipográfica do texto e de controles compartilhados.
+   * Valor atual: "DM Sans", sans-serif.
+   * Se alterar esta declaração: trocar a família afeta leitura, largura dos textos e alinhamento
+   * dos campos e menus que a utilizam.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - base.css -> body (font-family).
+   * - componentes.css -> .cartao-descricao (font-family).
+   * - componentes.css -> .etiqueta (font-family).
+   * - componentes.css -> .btn (font-family).
+   * - componentes.css -> .campo-linha > input (font-family).
+   * - componentes.css -> .texto-acesso (font-family).
+   * - componentes.css -> .mensagem-acesso (font-family).
+   * - componentes.css -> .link-retorno (font-family).
+   * - componentes.css -> .grupo-verificacao legend (font-family).
+   * - componentes.css -> .campo-codigo (font-family).
+   * - componentes.css -> .texto-auxiliar (font-family).
+   * - componentes.css -> .texto-prototipo (font-family).
+   * - componentes.css -> .campo-formulario (font-family).
+   * - componentes.css -> .campo-formulario > input (font-family).
+   * - componentes.css -> .perfil-nome (font-family).
+   * - componentes.css -> .opcao-info (font-family).
+   * - componentes.css -> .modal-corpo (font-family).
+   * - layout.css -> .main-nav (font-family).
+   * - paginas/certificados.css -> .search-input-wrapper input (font-family).
+   * - paginas/certificados.css -> .certificados-table (font-family).
+   * - paginas/informacoes.css -> .informacoes-bloco p (font-family).
+   * - paginas/inscricao-evento.css -> .pagina-atividades-instrucao (font-family).
+   * - paginas/login.css -> .link-recuperar (font-family).
+   */
   --fonte-corpo: "DM Sans", sans-serif;
+  /*
+   * Variável --fonte-marca: define família tipográfica da identificação EAS e dos links de marca.
+   * Valor atual: "Poppins", sans-serif.
+   * Se alterar esta declaração: trocar a família modifica a identidade visual e pode exigir espaço
+   * diferente no cabeçalho e rodapé.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - layout.css -> .brand (font-family).
+   * - layout.css -> .footer-nav a (font-family).
+   * - layout.css -> .footer-inner small (font-family).
+   */
   --fonte-marca: "Poppins", sans-serif;
+  /*
+   * Variável --container: define limite de largura dos agrupamentos de cabeçalho, rodapé e
+   * destaque.
+   * Valor atual: 1440px.
+   * Se alterar esta declaração: aumentar o limite permite que essas regiões se espalhem mais em
+   * telas largas; reduzir aproxima seu conteúdo do centro.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - layout.css -> .header-inner (max-width).
+   * - layout.css -> .footer-inner (max-width).
+   * - paginas/home.css -> .destaque-carrossel (max-width).
+   */
   --container: 1440px;
+  /*
+   * Variável --largura-secao: define limite de largura das seções e do conjunto do painel.
+   * Valor atual: 1290px.
+   * Se alterar esta declaração: aumentar permite mais largura de conteúdo; reduzir deixa seções e
+   * painel mais estreitos, podendo aumentar as quebras de texto.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .admin-layout (max-width).
+   * - componentes.css -> .secao (max-width).
+   */
   --largura-secao: 1290px;
+  /*
+   * Variável --header-height: define altura compartilhada do cabeçalho fixo e de sua reserva no
+   * documento.
+   * Valor atual: 75px.
+   * Se alterar esta declaração: a mudança muda a altura do cabeçalho, o espaço reservado por
+   * spam-header e os deslocamentos que a referenciam em menus, painel fixado e âncoras.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> #painel-adm (top).
+   * - layout.css -> .site-header (height).
+   * - layout.css -> .spam-header (height).
+   * - layout.css -> .main-nav (top).
+   * - paginas/informacoes.css -> .informacoes-bloco (scroll-margin-top).
+   */
   --header-height: 75px;
+  /*
+   * Variável --footer-height: define altura mínima compartilhada da região e do conteúdo do rodapé.
+   * Valor atual: 200px.
+   * Se alterar esta declaração: aumentar reserva mais altura ao rodapé; reduzir permite um rodapé
+   * mais compacto, respeitando a altura exigida por seu conteúdo.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - layout.css -> .site-footer (min-height).
+   * - layout.css -> .footer-inner (min-height).
+   */
   --footer-height: 200px;
+  /*
+   * Variável --radius-card: define arredondamento básico dos cartões.
+   * Valor atual: 5px.
+   * Se alterar esta declaração: aumentar deixa os cantos dos cartões consumidores mais
+   * arredondados; zero os torna retos, salvo regra específica que sobrescreva o raio.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao (border-radius).
+   */
   --radius-card: 5px;
+  /*
+   * Variável --radius-button: define arredondamento compartilhado de botões, campos, imagens e
+   * caixas que o referenciam.
+   * Valor atual: 10px.
+   * Se alterar esta declaração: a mudança modifica os cantos de todos os consumidores desta
+   * variável, não apenas os botões.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> #painel-adm (border-radius).
+   * - admin.css -> .cartao (border-radius).
+   * - componentes.css -> .btn (border-radius).
+   * - componentes.css -> .perfil-foto (border-radius).
+   * - eventos.css -> .eventos-estado (border-radius).
+   * - layout.css -> .location-form select (border-radius).
+   * - paginas/admin-consulta.css -> .admin-consulta-capa (border-radius).
+   * - paginas/evento.css -> .palestrantes-carrossel (border-radius).
+   * - paginas/evento.css -> .palestrante-controle (border-radius).
+   * - paginas/evento.css -> .detalhe-evento-capa (border-radius).
+   * - paginas/home.css -> .cartao--evento (border-radius).
+   */
   --radius-button: 10px;
+  /*
+   * Variável --sombra-card: define sombra dos cartões e do menu móvel.
+   * Valor atual: 4px 4px 4px rgba(0, 0, 0, 0.4).
+   * Se alterar esta declaração: alterar deslocamentos move a sombra, o desfoque muda sua suavidade
+   * e a cor ou transparência muda sua intensidade, sem reservar espaço no layout.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao (box-shadow).
+   * - layout.css -> .main-nav (box-shadow).
+   */
   --sombra-card: 4px 4px 4px rgba(0, 0, 0, 0.4);
+  /*
+   * Variável --sombra-button: define sombra dos botões compartilhados.
+   * Valor atual: 0 2px 4px rgba(0, 0, 0, 0.25).
+   * Se alterar esta declaração: a mudança muda a sensação de elevação dos botões; uma regra local
+   * com box-shadow none continua removendo essa sombra.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .btn (box-shadow).
+   */
   --sombra-button: 0 2px 4px rgba(0, 0, 0, 0.25);
+  /*
+   * Variável --sombra-categoria: define sombra dos cartões de categorias.
+   * Valor atual: 0 4px 4px rgba(0, 0, 0, 0.22).
+   * Se alterar esta declaração: a mudança muda a profundidade visual dessas categorias, sem mudar o
+   * tamanho usado na grade.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - paginas/home.css -> .cartao--categoria (box-shadow).
+   */
   --sombra-categoria: 0 4px 4px rgba(0, 0, 0, 0.22);
+  /*
+   * Variável --sombra-elevacao: define sombra de elevação usada nos modais e no realce de cartões.
+   * Valor atual: 0 5px 18px rgba(0, 0, 0, 0.12).
+   * Se alterar esta declaração: a mudança muda a separação visual dessas superfícies em relação ao
+   * fundo, sem reposicionar os elementos.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .modal (box-shadow).
+   * - paginas/home.css -> .cartao--evento:hover (box-shadow).
+   */
   --sombra-elevacao: 0 5px 18px rgba(0, 0, 0, 0.12);
+  /*
+   * Variável --botao-largura: define largura padrão dos controles com classe btn.
+   * Valor atual: 200px.
+   * Se alterar esta declaração: aumentar alarga os botões que ainda usam essa largura; versões com
+   * width auto ou outra largura própria mantêm sua especialização.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .btn (width).
+   */
   --botao-largura: 200px;
+  /*
+   * Variável --botao-altura: define altura mínima dos botões compartilhados.
+   * Valor atual: 50px.
+   * Se alterar esta declaração: aumentar amplia a área vertical do controle; reduzir permite botões
+   * mais baixos, sem impedir que o conteúdo exija mais altura.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .btn (min-height).
+   */
   --botao-altura: 50px;
+  /*
+   * Variável --botao-padding-horizontal: define espaço interno horizontal dos botões
+   * compartilhados.
+   * Valor atual: 20px.
+   * Se alterar esta declaração: aumentar afasta o texto das bordas e reduz a área útil quando a
+   * largura é fixa; botões com padding próprio não usam esse padrão.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .btn (padding).
+   */
   --botao-padding-horizontal: 20px;
+  /*
+   * Variável --botao-fonte-tamanho: define tamanho padrão do texto dos botões.
+   * Valor atual: 15px.
+   * Se alterar esta declaração: aumentar amplia letras e pode exigir mais espaço ou quebrar o
+   * texto; regras específicas de font-size continuam prevalecendo.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .btn (font-size).
+   */
   --botao-fonte-tamanho: 15px;
+  /*
+   * Variável --campo-altura: define altura mínima compartilhada das entradas e seletores.
+   * Valor atual: 45px.
+   * Se alterar esta declaração: aumentar deixa os campos consumidores mais altos; reduzir os
+   * compacta até o limite exigido por texto, bordas e padding.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .campo-linha > input (min-height).
+   * - componentes.css -> .campo-formulario > input (min-height).
+   * - layout.css -> .location-form select (min-height).
+   */
   --campo-altura: 45px;
+  /*
+   * Variável --campo-fonte-tamanho: define tamanho compartilhado do texto de campos e de alguns
+   * rótulos.
+   * Valor atual: 16px.
+   * Se alterar esta declaração: a mudança muda a leitura e a ocupação dos campos que usam essa
+   * variável, inclusive nos ajustes para telas menores.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .campo-formulario > label (font-size).
+   * - componentes.css -> .campo-formulario > input (font-size).
+   * - componentes.css -> .campo-linha > input (font-size).
+   */
   --campo-fonte-tamanho: 16px;
+  /*
+   * Variável --seletor-tamanho: define dimensão dos checkboxes e da coluna reservada a eles.
+   * Valor atual: 23px.
+   * Se alterar esta declaração: a mudança redimensiona o controle e sua coluna de seleção, afetando
+   * o alinhamento entre o checkbox e as informações da atividade.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .checkbox-input (width).
+   * - componentes.css -> .checkbox-input (height).
+   * - componentes.css -> .opcao-selecao (grid-template-columns).
+   */
   --seletor-tamanho: 23px;
+  /*
+   * Variável --espacamento-componentes: define distância compartilhada entre controles ou opções de
+   * um grupo.
+   * Valor atual: 10px.
+   * Se alterar esta declaração: aumentar separa mais os itens consumidores; reduzir deixa listas,
+   * opções e botões com ícone mais compactos.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .checkbox-label (gap).
+   * - componentes.css -> .btn-google (gap).
+   * - componentes.css -> .lista-opcoes (gap).
+   * - componentes.css -> .opcao-selecao (column-gap).
+   */
   --espacamento-componentes: 10px;
+  /*
+   * Variável --espacamento-grade: define espaço padrão entre linhas e colunas das grades.
+   * Valor atual: 24px.
+   * Se alterar esta declaração: a mudança muda a separação entre itens das grades que não definem
+   * um gap próprio; o tamanho disponível às colunas também pode mudar.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .grade (gap).
+   */
   --espacamento-grade: 24px;
+  /*
+   * Variável --evento-largura: define largura máxima das telas de detalhes e seleção de atividades.
+   * Valor atual: 940px.
+   * Se alterar esta declaração: aumentar amplia essas áreas até os limites do contêiner; reduzir
+   * estreita ficha e formulário e pode aumentar as quebras de texto.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> :is(.pagina-evento, .pagina-atividades-evento) (max-width).
+   */
   --evento-largura: 940px;
+  /*
+   * Variável --evento-capa-altura: define altura da capa na ficha pública do evento.
+   * Valor atual: 260px.
+   * Se alterar esta declaração: aumentar deixa a capa mais alta e muda seu recorte por object-fit
+   * cover; reduzir a achata, salvo a altura específica para celular.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - paginas/evento.css -> .detalhe-evento-capa (height).
+   */
   --evento-capa-altura: 260px;
+  /*
+   * Variável --perfil-foto-tamanho: define largura padrão das imagens de perfil.
+   * Valor atual: 140px.
+   * Se alterar esta declaração: a mudança muda as imagens que usam o padrão e sua altura
+   * proporcional; o carrossel possui uma regra própria que pode sobrescrever essa largura.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .perfil-foto (width).
+   */
   --perfil-foto-tamanho: 140px;
+  /*
+   * Variável --cartao-acesso-largura: define largura desejada do cartão de acesso no escopo atual.
+   * Valor atual: 561px.
+   * Se alterar esta declaração: a mudança redimensiona o cartão até o limite de 100% de seu
+   * contêiner; cadastro, recuperação e verificação podem sobrescrever o valor do tema base.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao--acesso (width).
+   */
   --cartao-acesso-largura: 561px;
+  /*
+   * Variável --cartao-acesso-altura-minima: define altura mínima usada pelos cartões de recuperação
+   * e verificação.
+   * Valor atual: 0px.
+   * Se alterar esta declaração: aumentar reserva mais espaço vertical nesses cartões; reduzir
+   * permite que encolham conforme o conteúdo, sujeito aos ajustes responsivos.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> :is(.cartao--recuperacao, .cartao--verificacao) (min-height).
+   */
   --cartao-acesso-altura-minima: 0px;
+  /*
+   * Variável --cartao-acesso-padding-horizontal: define espaço interno lateral do cartão de acesso.
+   * Valor atual: 64px.
+   * Se alterar esta declaração: aumentar aproxima os campos do centro e reduz sua largura útil;
+   * valores locais e regras responsivas podem especializar esse espaço.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao--acesso (padding).
+   * - componentes.css -> :is(.cartao--recuperacao, .cartao--verificacao) (padding-inline).
+   */
   --cartao-acesso-padding-horizontal: 64px;
+  /*
+   * Variável --cartao-acesso-padding-superior: define espaço interno acima do conteúdo do cartão de
+   * acesso.
+   * Valor atual: 66px.
+   * Se alterar esta declaração: aumentar afasta o título da borda superior e do avatar sobreposto;
+   * reduzir pode aproximar esses elementos.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao--acesso (padding).
+   */
   --cartao-acesso-padding-superior: 66px;
+  /*
+   * Variável --cartao-acesso-padding-inferior: define espaço interno abaixo do conteúdo do cartão
+   * de acesso.
+   * Valor atual: 36px.
+   * Se alterar esta declaração: a mudança muda a distância entre a última informação e a borda
+   * inferior, podendo alterar a altura total do cartão.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao--acesso (padding).
+   */
   --cartao-acesso-padding-inferior: 36px;
+  /*
+   * Variável --avatar-acesso-tamanho: define diâmetro do avatar sobreposto aos cartões de acesso.
+   * Valor atual: 104px.
+   * Se alterar esta declaração: a mudança muda largura, altura, deslocamento superior de meia
+   * altura e tamanho proporcional do ícone; um avatar maior pode exigir mais espaço ao redor do
+   * título.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .avatar--acesso (top).
+   * - componentes.css -> .avatar--acesso (width).
+   * - componentes.css -> .avatar--acesso (height).
+   * - componentes.css -> .avatar--acesso ion-icon (font-size).
+   */
   --avatar-acesso-tamanho: 104px;
+  /*
+   * Variável --campo-acesso-icone-tamanho: define tamanho dos ícones das linhas de acesso.
+   * Valor atual: 38px.
+   * Se alterar esta declaração: a mudança amplia ou reduz esses ícones e o espaço ocupado por eles;
+   * o ajuste específico para telas pequenas pode prevalecer.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .campo-linha > ion-icon (font-size).
+   */
   --campo-acesso-icone-tamanho: 38px;
+  /*
+   * Variável --campo-acesso-fonte-tamanho: define tamanho do texto nas entradas das linhas de
+   * acesso.
+   * Valor atual: 19px.
+   * Se alterar esta declaração: a mudança muda o tamanho das letras de login e etapas relacionadas;
+   * fontes maiores ocupam mais largura e podem exigir ajustes do campo.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .campo-linha > input (font-size).
+   */
   --campo-acesso-fonte-tamanho: 19px;
+  /*
+   * Variável --campo-acesso-gap: define distância entre ícone e entrada nas linhas de acesso.
+   * Valor atual: 14px.
+   * Se alterar esta declaração: aumentar separa esses elementos e reduz o espaço restante para
+   * digitar; reduzir os aproxima.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .campo-linha (gap).
+   */
   --campo-acesso-gap: 14px;
+  /*
+   * Variável --campo-acesso-espacamento: define margem inferior padrão das linhas de acesso.
+   * Valor atual: 27px.
+   * Se alterar esta declaração: a mudança muda a distância vertical entre os campos e as ações,
+   * influenciando a altura do conjunto do formulário.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .campo-linha (margin-bottom).
+   */
   --campo-acesso-espacamento: 27px;
+  /*
+   * Variável --cartao-recuperacao-largura: define largura de referência da recuperação de senha.
+   * Valor atual: 470px.
+   * Se alterar esta declaração: a mudança propaga a nova largura ao cartão de recuperação por meio
+   * de --cartao-acesso-largura, respeitando o limite do contêiner.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - paginas/recuperar-senha.css -> .cartao--recuperacao (--cartao-acesso-largura).
+   * - indiretamente por --cartao-acesso-largura: componentes.css -> .cartao--acesso (width).
+   */
   --cartao-recuperacao-largura: 470px;
+  /*
+   * Variável --cartao-verificacao-largura: define largura de referência da verificação de código.
+   * Valor atual: 440px.
+   * Se alterar esta declaração: a mudança propaga a nova largura ao cartão de verificação e muda o
+   * espaço disponível para os quatro campos e os textos.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - paginas/verificar-codigo.css -> .cartao--verificacao (--cartao-acesso-largura).
+   * - indiretamente por --cartao-acesso-largura: componentes.css -> .cartao--acesso (width).
+   */
   --cartao-verificacao-largura: 440px;
+  /*
+   * Variável --codigo-campo-largura: define largura de cada dígito e de sua coluna na grade do
+   * código.
+   * Valor atual: 44px.
+   * Se alterar esta declaração: a mudança redimensiona os quatro campos em conjunto; valores
+   * maiores exigem mais largura no cartão.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .grupo-codigo (grid-template-columns).
+   * - componentes.css -> .campo-codigo (width).
+   */
   --codigo-campo-largura: 44px;
+  /*
+   * Variável --codigo-campo-altura: define altura de cada entrada do código.
+   * Valor atual: 50px.
+   * Se alterar esta declaração: a mudança redimensiona verticalmente os campos, sem mudar a
+   * quantidade de dígitos validada pelo HTML.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .campo-codigo (height).
+   */
   --codigo-campo-altura: 50px;
+  /*
+   * Variável --codigo-gap: define espaçamento entre as quatro entradas do código.
+   * Valor atual: 14px.
+   * Se alterar esta declaração: aumentar separa os dígitos e amplia a largura total do grupo;
+   * reduzir os aproxima.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .grupo-codigo (gap).
+   */
   --codigo-gap: 14px;
+  /*
+   * Declaração color-scheme: informa a aparência clara ou escura esperada pelos controles nativos
+   * do navegador.
+   * Valor atual: light.
+   * Se alterar esta declaração: alterar pode mudar campos e barras de rolagem nativos; as cores
+   * próprias do projeto continuam dependendo de suas variáveis.
+   * O valor light orienta a aparência nativa; a paleta dos componentes continua definida pelas
+   * variáveis CSS.
+   */
   color-scheme: light;
+  /*
+   * Variável --marca-primaria: define cor principal de marca usada em ações, links, seleções e
+   * fundos.
+   * Valor atual: #05ad92.
+   * Se alterar esta declaração: a mudança muda todos os realces, misturas e degradês consumidores
+   * desta cor; confira o contraste com os textos que permanecem sobre ela.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .painel-selecionado (background).
+   * - componentes.css -> .link-destaque (color).
+   * - componentes.css -> .etiqueta (background).
+   * - componentes.css -> .btn-confirmacao (background).
+   * - componentes.css -> .checkbox-input (accent-color).
+   * - componentes.css -> .link-retorno (color).
+   * - componentes.css -> .texto-auxiliar a (color).
+   * - componentes.css -> .modal-cabecalho (background).
+   * - componentes.css -> .entrada:focus (border-bottom-color).
+   * - layout.css -> .site-header (background).
+   * - layout.css -> .site-footer (background).
+   * - paginas/certificados.css -> .search-certificados-box:focus-within (border-color).
+   * - paginas/certificados.css -> .btn-download:hover (color).
+   * - paginas/certificados.css -> .btn-download:hover ion-icon (color).
+   * - paginas/gerenciamento-conta.css -> .conta-linha-campo input:focus (border-bottom-color).
+   * - paginas/gerenciamento-conta.css -> .conta-mensagem (color).
+   * - paginas/gerenciamento-conta.css -> .conta-perigo-linha a (color).
+   * - paginas/home.css -> .botao-icone--proximo (background).
+   * - paginas/programacao-evento.css -> .agenda-horario (background).
+   */
   --marca-primaria: #05ad92;
+  /*
+   * Variável --marca-secundaria: define segunda cor da marca, usada nos degradês e no destaque
+   * administrativo escuro.
+   * Valor atual: #01e8a2.
+   * Se alterar esta declaração: a mudança modifica a combinação de cores do cabeçalho e rodapé e os
+   * realces que a referenciam, inclusive de forma indireta.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> [data-theme="dark"] .page-admin (--admin-destaque).
+   * - indiretamente por --admin-destaque: admin.css -> .painel-selecionado (border-left-color).
+   * - indiretamente por --admin-destaque: admin.css -> .painel-selecionado (color).
+   * - indiretamente por --admin-destaque: admin.css -> .admin-breadcrumb [aria-current="page"]
+   * (color).
+   * - indiretamente por --admin-destaque: admin.css -> .page-admin :is(a, button, input, select,
+   * textarea, [tabindex]):focus-visible (outline).
+   * - indiretamente por --admin-destaque: admin.css -> .admin-stats .cartao-dado (color).
+   * - indiretamente por --admin-destaque: admin.css -> .tabela-painel :is(a, button) (color).
+   * - indiretamente por --admin-destaque: admin.css -> .painel-selecionado (border-bottom-color).
+   * - indiretamente por --admin-destaque: paginas/programacao-evento.css -> .agenda-horario
+   * (color).
+   * - layout.css -> .site-header (background).
+   * - layout.css -> .site-footer (background).
+   */
   --marca-secundaria: #01e8a2;
+  /*
+   * Variável --marca-hover: define cor de interação e de superfícies de destaque.
+   * Valor atual: #078788.
+   * Se alterar esta declaração: a mudança afeta estados de passagem e foco, a faixa de destaque e
+   * as misturas usadas no painel; não se limita a hover.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .page-admin (--admin-destaque).
+   * - indiretamente por --admin-destaque: admin.css -> .painel-selecionado (border-left-color).
+   * - indiretamente por --admin-destaque: admin.css -> .painel-selecionado (color).
+   * - indiretamente por --admin-destaque: admin.css -> .admin-breadcrumb [aria-current="page"]
+   * (color).
+   * - indiretamente por --admin-destaque: admin.css -> .page-admin :is(a, button, input, select,
+   * textarea, [tabindex]):focus-visible (outline).
+   * - indiretamente por --admin-destaque: admin.css -> .admin-stats .cartao-dado (color).
+   * - indiretamente por --admin-destaque: admin.css -> .tabela-painel :is(a, button) (color).
+   * - indiretamente por --admin-destaque: admin.css -> .painel-selecionado (border-bottom-color).
+   * - indiretamente por --admin-destaque: paginas/programacao-evento.css -> .agenda-horario
+   * (color).
+   * - admin.css -> .btn-confirmacao (background).
+   * - admin.css -> .btn-confirmacao:hover (background).
+   * - base.css -> :focus-visible (outline).
+   * - componentes.css -> .btn-confirmacao:hover (background).
+   * - componentes.css -> .link-retorno:hover, .link-retorno:focus-visible, .link-destaque:hover,
+   * .link-destaque:focus-visible (color).
+   * - componentes.css -> .texto-auxiliar a:hover, .texto-auxiliar a:focus-visible (color).
+   * - componentes.css -> .opcao-selecao:focus-within (outline).
+   * - layout.css -> .main-nav (background).
+   * - paginas/central-ajuda.css -> .ajuda-pergunta:focus-visible (outline).
+   * - paginas/evento.css -> .palestrante-controle:hover (border-color).
+   * - paginas/evento.css -> .palestrante-controle:hover (color).
+   * - paginas/home.css -> .destaque (background).
+   * - paginas/login.css -> .link-recuperar:hover, .link-recuperar:focus-visible (color).
+   */
   --marca-hover: #078788;
+  /*
+   * Variável --texto-fundo-escuro: define cor clara de texto e símbolos sobre as superfícies de
+   * marca.
+   * Valor atual: #f1f1f1.
+   * Se alterar esta declaração: a mudança muda textos, símbolos e divisórias consumidores; confira
+   * sua legibilidade sobre os fundos coloridos.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .etiqueta (color).
+   * - componentes.css -> .botao-icone (color).
+   * - componentes.css -> .btn-confirmacao (color).
+   * - componentes.css -> .modal-cabecalho (color).
+   * - componentes.css -> .modal-fechar:focus-visible (outline).
+   * - layout.css -> .brand (color).
+   * - layout.css -> .site-header (color).
+   * - layout.css -> .main-nav a, .main-nav .nav-location (border-right).
+   * - layout.css -> .main-nav a, .main-nav .nav-location (color).
+   * - layout.css -> .theme-button (color).
+   * - layout.css -> .menu-toggle (color).
+   * - layout.css -> .site-footer (color).
+   * - layout.css -> .footer-nav a (color).
+   * - layout.css -> .footer-inner small (color).
+   * - paginas/home.css -> .destaque-titulo (color).
+   * - paginas/home.css -> .destaque-controles (color).
+   */
   --texto-fundo-escuro: #f1f1f1;
+  /*
+   * Variável --texto-principal: define cor principal de leitura do tema atual.
+   * Valor atual: #222222.
+   * Se alterar esta declaração: a mudança muda textos, ícones, bordas e outras propriedades que
+   * reutilizam essa cor; a declaração do tema escuro afeta somente esse tema.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .link-painel (color).
+   * - base.css -> .acesso-mensagem (color).
+   * - base.css -> body (color).
+   * - componentes.css -> .btn-segundario (color).
+   * - componentes.css -> .avatar (color).
+   * - componentes.css -> .campo-linha > ion-icon (color).
+   * - componentes.css -> .campo-linha > input (border-bottom).
+   * - componentes.css -> .campo-linha > input (color).
+   * - componentes.css -> .mensagem-acesso (color).
+   * - componentes.css -> .campo-codigo (color).
+   * - componentes.css -> .campo-formulario > label (color).
+   * - componentes.css -> .campo-formulario > input (border-bottom).
+   * - componentes.css -> .campo-formulario > input (color).
+   * - componentes.css -> .perfil-nome (color).
+   * - componentes.css -> .opcao-titulo (color).
+   * - componentes.css -> .modal (color).
+   * - layout.css -> .location-form select (color).
+   * - paginas/admin-consulta.css -> .admin-consulta-paineis .tabela-painel th[scope="row"] (color).
+   * - paginas/central-ajuda.css -> .ajuda-resposta (background).
+   * - paginas/central-ajuda.css -> .ajuda-paginacao button (color).
+   * - paginas/certificados.css -> .page-title (color).
+   * - paginas/certificados.css -> .search-input-wrapper input (color).
+   * - paginas/certificados.css -> .certificados-table th (color).
+   * - paginas/certificados.css -> .certificados-table td (color).
+   * - paginas/certificados.css -> .btn-download (color).
+   * - paginas/certificados.css -> .btn-download ion-icon (color).
+   * - paginas/evento.css -> .palestrante-controle (color).
+   * - paginas/evento.css -> .detalhe-evento-programacao .agenda-horario (color).
+   * - paginas/gerenciamento-conta.css -> .conta-linha-campo label (color).
+   * - paginas/gerenciamento-conta.css -> .conta-linha-campo input (color).
+   * - paginas/gerenciamento-conta.css -> .conta-lapis (color).
+   * - paginas/home.css -> .cartao--categoria (color).
+   * - paginas/informacoes.css -> .informacoes-bloco h1, .informacoes-bloco h2 (color).
+   * - paginas/informacoes.css -> .informacoes-bloco p (color).
+   * - paginas/login.css -> .cartao--login h1 (color).
+   * - paginas/login.css -> .link-recuperar (color).
+   * - paginas/programacao-evento.css -> .agenda-descricao h3 (color).
+   */
   --texto-principal: #222222;
+  /*
+   * Variável --texto-secundario: define cor dos textos auxiliares, legendas e elementos de menor
+   * destaque.
+   * Valor atual: #666666.
+   * Se alterar esta declaração: a mudança muda a hierarquia visual e a legibilidade das informações
+   * secundárias; confira também os placeholders consumidores.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .admin-menu-titulo (color).
+   * - admin.css -> .admin-breadcrumb (color).
+   * - admin.css -> .admin-breadcrumb li:not(:last-child)::after (color).
+   * - admin.css -> .admin-header p (color).
+   * - admin.css -> .texto-auxiliar (color).
+   * - admin.css -> .admin-stats .cartao-legenda (color).
+   * - admin.css -> .tabela-painel th (color).
+   * - base.css -> input::placeholder (color).
+   * - componentes.css -> .botao-icone (background).
+   * - componentes.css -> .password-toggle (color).
+   * - componentes.css -> .separador-texto (color).
+   * - componentes.css -> .formulario-mensagem (color).
+   * - componentes.css -> .campo-codigo (border-bottom).
+   * - componentes.css -> .texto-auxiliar (color).
+   * - componentes.css -> .texto-prototipo (color).
+   * - componentes.css -> .opcao-detalhe (color).
+   * - eventos.css -> .evento-resumo (color).
+   * - eventos.css -> .evento-ficha dt (color).
+   * - eventos.css -> .perfil-cargo (color).
+   * - eventos.css -> .evento-formulario-nota (color).
+   * - layout.css -> #location-status (color).
+   * - layout.css -> h5, p, ul (color).
+   * - paginas/certificados.css -> .search-icon (color).
+   * - paginas/evento.css -> .palestrantes-posicao (color).
+   * - paginas/evento.css -> .detalhe-evento-capa (background).
+   * - paginas/gerenciamento-conta.css -> .conta-perfil-link (color).
+   * - paginas/inscricao-evento.css -> .pagina-atividades-instrucao (color).
+   */
   --texto-secundario: #666666;
+  /*
+   * Variável --borda-padrao: define cor compartilhada das bordas e separadores.
+   * Valor atual: #c5cbc8.
+   * Se alterar esta declaração: a mudança muda a definição visual de campos, cartões, tabelas e
+   * divisões que usam essa cor, sem mudar a espessura das bordas.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> #painel-adm (border).
+   * - admin.css -> .cartao (border).
+   * - admin.css -> .tabela-painel th, .tabela-painel td (border-bottom).
+   * - componentes.css -> .btn-segundario (border).
+   * - componentes.css -> .separador-texto::before, .separador-texto::after (background).
+   * - componentes.css -> .opcao-selecao (border-bottom).
+   * - eventos.css -> .eventos-estado (border).
+   * - layout.css -> .location-form select (border).
+   * - paginas/certificados.css -> .certificados-table th (border).
+   * - paginas/certificados.css -> .certificados-table td (border).
+   * - paginas/evento.css -> .palestrante-controle (border).
+   * - paginas/evento.css -> .detalhe-evento-programacao (border-top).
+   * - paginas/gerenciamento-conta.css -> .conta-divisor (border-top).
+   * - paginas/gerenciamento-conta.css -> .conta-linha-campo input (border-bottom).
+   * - paginas/informacoes.css -> .informacoes-bloco (border-bottom).
+   * - paginas/login.css -> .login-demo-conta + .login-demo-conta (border-top).
+   * - paginas/programacao-evento.css -> .agenda-atividade (border-bottom).
+   */
   --borda-padrao: #c5cbc8;
+  /*
+   * Variável --aviso: define cor de fundo de destaque dos perfis de palestrantes.
+   * Valor atual: #fe9a00.
+   * Se alterar esta declaração: a mudança muda o fundo das imagens com perfil-foto--palestrante;
+   * não modifica os registros ou as fotografias dos palestrantes.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .perfil-foto--palestrante (background).
+   */
   --aviso: #fe9a00;
+  /*
+   * Variável --fundo-pagina: define cor de fundo geral e de superfícies que reutilizam o fundo da
+   * página.
+   * Valor atual: #f1f1f1.
+   * Se alterar esta declaração: a mudança muda a base visual do tema e os consumidores indicados
+   * abaixo; confira o contraste dos textos e cartões sobre essa base.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - base.css -> .acesso-mensagem (background).
+   * - base.css -> body (background).
+   * - paginas/home.css -> .destaque-imagem (background).
+   * - paginas/home.css -> .cartao--evento (background).
+   */
   --fundo-pagina: #f1f1f1;
+  /*
+   * Variável --fundo-cartao: define cor de fundo dos cartões e de algumas superfícies
+   * intermediárias.
+   * Valor atual: #e2e2e2.
+   * Se alterar esta declaração: a mudança muda a separação entre cartões e página, incluindo
+   * misturas e estados de interação que a usam.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao (background).
+   * - componentes.css -> .cartao-imagem (background).
+   * - componentes.css -> .btn-segundario:hover (background).
+   * - paginas/central-ajuda.css -> .ajuda-resposta (background).
+   * - paginas/certificados.css -> .certificados-table (background-color).
+   * - paginas/gerenciamento-conta.css -> .conta-avatar (background).
+   * - paginas/home.css -> .cartao--categoria (background).
+   * - paginas/home.css -> .cartao--evento .cartao-conteudo (background).
+   */
   --fundo-cartao: #e2e2e2;
+  /*
+   * Variável --fundo-campo: define cor de fundo de campos e áreas de apoio do tema.
+   * Valor atual: #f1f1f1.
+   * Se alterar esta declaração: a mudança muda os fundos dos seletores, cabeçalhos de tabela e
+   * estados de navegação que a referenciam.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .link-painel:hover (background).
+   * - admin.css -> .tabela-painel th (background).
+   * - layout.css -> .location-form select (background).
+   */
   --fundo-campo: #f1f1f1;
+  /*
+   * Variável --fundo-elevado: define cor das superfícies elevadas, como diálogos e caixas de apoio.
+   * Valor atual: #ffffff.
+   * Se alterar esta declaração: a mudança muda o contraste de modais, campos, cartões
+   * administrativos e botões que usam essa superfície.
+   * Escopo: :root. A propriedade é herdada pelos descendentes e pode ser sobrescrita em escopos
+   * mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> #painel-adm (background).
+   * - admin.css -> .painel-selecionado (background).
+   * - admin.css -> .cartao (background).
+   * - componentes.css -> .btn-segundario (background).
+   * - componentes.css -> .avatar (background).
+   * - componentes.css -> .perfil-foto (background).
+   * - componentes.css -> .modal (background).
+   * - eventos.css -> .eventos-estado (background).
+   * - paginas/certificados.css -> .search-certificados-box (background-color).
+   * - paginas/certificados.css -> .certificados-table thead (background-color).
+   * - paginas/certificados.css -> .certificados-table tbody tr:hover (background-color).
+   * - paginas/evento.css -> .palestrante-controle (background).
+   * - paginas/programacao-evento.css -> .agenda-horario (background).
+   */
   --fundo-elevado: #ffffff;
 }
 
+/*
+ * Seletor [data-theme="dark"]:
+ * Seleciona o elemento marcado com o tema escuro; tema.js aplica esse atributo ao html para trocar
+ * os padrões herdados da paleta.
+ * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem perder
+ * ou receber as declarações deste bloco.
+ *
+ */
 [data-theme="dark"] {
+  /*
+   * Declaração color-scheme: informa a aparência clara ou escura esperada pelos controles nativos
+   * do navegador.
+   * Valor atual: dark.
+   * Se alterar esta declaração: alterar pode mudar campos e barras de rolagem nativos; as cores
+   * próprias do projeto continuam dependendo de suas variáveis.
+   * O valor dark orienta a aparência nativa; a paleta dos componentes continua definida pelas
+   * variáveis CSS.
+   */
   color-scheme: dark;
+  /*
+   * Variável --texto-principal: define cor principal de leitura do tema atual.
+   * Valor atual: #f1f1f1.
+   * Se alterar esta declaração: a mudança muda textos, ícones, bordas e outras propriedades que
+   * reutilizam essa cor; a declaração do tema escuro afeta somente esse tema.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .link-painel (color).
+   * - base.css -> .acesso-mensagem (color).
+   * - base.css -> body (color).
+   * - componentes.css -> .btn-segundario (color).
+   * - componentes.css -> .avatar (color).
+   * - componentes.css -> .campo-linha > ion-icon (color).
+   * - componentes.css -> .campo-linha > input (border-bottom).
+   * - componentes.css -> .campo-linha > input (color).
+   * - componentes.css -> .mensagem-acesso (color).
+   * - componentes.css -> .campo-codigo (color).
+   * - componentes.css -> .campo-formulario > label (color).
+   * - componentes.css -> .campo-formulario > input (border-bottom).
+   * - componentes.css -> .campo-formulario > input (color).
+   * - componentes.css -> .perfil-nome (color).
+   * - componentes.css -> .opcao-titulo (color).
+   * - componentes.css -> .modal (color).
+   * - layout.css -> .location-form select (color).
+   * - paginas/admin-consulta.css -> .admin-consulta-paineis .tabela-painel th[scope="row"] (color).
+   * - paginas/central-ajuda.css -> .ajuda-resposta (background).
+   * - paginas/central-ajuda.css -> .ajuda-paginacao button (color).
+   * - paginas/certificados.css -> .page-title (color).
+   * - paginas/certificados.css -> .search-input-wrapper input (color).
+   * - paginas/certificados.css -> .certificados-table th (color).
+   * - paginas/certificados.css -> .certificados-table td (color).
+   * - paginas/certificados.css -> .btn-download (color).
+   * - paginas/certificados.css -> .btn-download ion-icon (color).
+   * - paginas/evento.css -> .palestrante-controle (color).
+   * - paginas/evento.css -> .detalhe-evento-programacao .agenda-horario (color).
+   * - paginas/gerenciamento-conta.css -> .conta-linha-campo label (color).
+   * - paginas/gerenciamento-conta.css -> .conta-linha-campo input (color).
+   * - paginas/gerenciamento-conta.css -> .conta-lapis (color).
+   * - paginas/home.css -> .cartao--categoria (color).
+   * - paginas/informacoes.css -> .informacoes-bloco h1, .informacoes-bloco h2 (color).
+   * - paginas/informacoes.css -> .informacoes-bloco p (color).
+   * - paginas/login.css -> .cartao--login h1 (color).
+   * - paginas/login.css -> .link-recuperar (color).
+   * - paginas/programacao-evento.css -> .agenda-descricao h3 (color).
+   */
   --texto-principal: #f1f1f1;
+  /*
+   * Variável --texto-secundario: define cor dos textos auxiliares, legendas e elementos de menor
+   * destaque.
+   * Valor atual: #b5bfbb.
+   * Se alterar esta declaração: a mudança muda a hierarquia visual e a legibilidade das informações
+   * secundárias; confira também os placeholders consumidores.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .admin-menu-titulo (color).
+   * - admin.css -> .admin-breadcrumb (color).
+   * - admin.css -> .admin-breadcrumb li:not(:last-child)::after (color).
+   * - admin.css -> .admin-header p (color).
+   * - admin.css -> .texto-auxiliar (color).
+   * - admin.css -> .admin-stats .cartao-legenda (color).
+   * - admin.css -> .tabela-painel th (color).
+   * - base.css -> input::placeholder (color).
+   * - componentes.css -> .botao-icone (background).
+   * - componentes.css -> .password-toggle (color).
+   * - componentes.css -> .separador-texto (color).
+   * - componentes.css -> .formulario-mensagem (color).
+   * - componentes.css -> .campo-codigo (border-bottom).
+   * - componentes.css -> .texto-auxiliar (color).
+   * - componentes.css -> .texto-prototipo (color).
+   * - componentes.css -> .opcao-detalhe (color).
+   * - eventos.css -> .evento-resumo (color).
+   * - eventos.css -> .evento-ficha dt (color).
+   * - eventos.css -> .perfil-cargo (color).
+   * - eventos.css -> .evento-formulario-nota (color).
+   * - layout.css -> #location-status (color).
+   * - layout.css -> h5, p, ul (color).
+   * - paginas/certificados.css -> .search-icon (color).
+   * - paginas/evento.css -> .palestrantes-posicao (color).
+   * - paginas/evento.css -> .detalhe-evento-capa (background).
+   * - paginas/gerenciamento-conta.css -> .conta-perfil-link (color).
+   * - paginas/inscricao-evento.css -> .pagina-atividades-instrucao (color).
+   */
   --texto-secundario: #b5bfbb;
+  /*
+   * Variável --borda-padrao: define cor compartilhada das bordas e separadores.
+   * Valor atual: #46514d.
+   * Se alterar esta declaração: a mudança muda a definição visual de campos, cartões, tabelas e
+   * divisões que usam essa cor, sem mudar a espessura das bordas.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> #painel-adm (border).
+   * - admin.css -> .cartao (border).
+   * - admin.css -> .tabela-painel th, .tabela-painel td (border-bottom).
+   * - componentes.css -> .btn-segundario (border).
+   * - componentes.css -> .separador-texto::before, .separador-texto::after (background).
+   * - componentes.css -> .opcao-selecao (border-bottom).
+   * - eventos.css -> .eventos-estado (border).
+   * - layout.css -> .location-form select (border).
+   * - paginas/certificados.css -> .certificados-table th (border).
+   * - paginas/certificados.css -> .certificados-table td (border).
+   * - paginas/evento.css -> .palestrante-controle (border).
+   * - paginas/evento.css -> .detalhe-evento-programacao (border-top).
+   * - paginas/gerenciamento-conta.css -> .conta-divisor (border-top).
+   * - paginas/gerenciamento-conta.css -> .conta-linha-campo input (border-bottom).
+   * - paginas/informacoes.css -> .informacoes-bloco (border-bottom).
+   * - paginas/login.css -> .login-demo-conta + .login-demo-conta (border-top).
+   * - paginas/programacao-evento.css -> .agenda-atividade (border-bottom).
+   */
   --borda-padrao: #46514d;
+  /*
+   * Variável --aviso: define cor de fundo de destaque dos perfis de palestrantes.
+   * Valor atual: #fead32.
+   * Se alterar esta declaração: a mudança muda o fundo das imagens com perfil-foto--palestrante;
+   * não modifica os registros ou as fotografias dos palestrantes.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .perfil-foto--palestrante (background).
+   */
   --aviso: #fead32;
+  /*
+   * Variável --fundo-pagina: define cor de fundo geral e de superfícies que reutilizam o fundo da
+   * página.
+   * Valor atual: #171c1b.
+   * Se alterar esta declaração: a mudança muda a base visual do tema e os consumidores indicados
+   * abaixo; confira o contraste dos textos e cartões sobre essa base.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - base.css -> .acesso-mensagem (background).
+   * - base.css -> body (background).
+   * - paginas/home.css -> .destaque-imagem (background).
+   * - paginas/home.css -> .cartao--evento (background).
+   */
   --fundo-pagina: #171c1b;
+  /*
+   * Variável --fundo-cartao: define cor de fundo dos cartões e de algumas superfícies
+   * intermediárias.
+   * Valor atual: #242b29.
+   * Se alterar esta declaração: a mudança muda a separação entre cartões e página, incluindo
+   * misturas e estados de interação que a usam.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - componentes.css -> .cartao (background).
+   * - componentes.css -> .cartao-imagem (background).
+   * - componentes.css -> .btn-segundario:hover (background).
+   * - paginas/central-ajuda.css -> .ajuda-resposta (background).
+   * - paginas/certificados.css -> .certificados-table (background-color).
+   * - paginas/gerenciamento-conta.css -> .conta-avatar (background).
+   * - paginas/home.css -> .cartao--categoria (background).
+   * - paginas/home.css -> .cartao--evento .cartao-conteudo (background).
+   */
   --fundo-cartao: #242b29;
+  /*
+   * Variável --fundo-campo: define cor de fundo de campos e áreas de apoio do tema.
+   * Valor atual: #202624.
+   * Se alterar esta declaração: a mudança muda os fundos dos seletores, cabeçalhos de tabela e
+   * estados de navegação que a referenciam.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> .link-painel:hover (background).
+   * - admin.css -> .tabela-painel th (background).
+   * - layout.css -> .location-form select (background).
+   */
   --fundo-campo: #202624;
+  /*
+   * Variável --fundo-elevado: define cor das superfícies elevadas, como diálogos e caixas de apoio.
+   * Valor atual: #2d3532.
+   * Se alterar esta declaração: a mudança muda o contraste de modais, campos, cartões
+   * administrativos e botões que usam essa superfície.
+   * Escopo: [data-theme="dark"]. A propriedade é herdada pelos descendentes e pode ser sobrescrita
+   * em escopos mais específicos; só produz efeito onde é consumida por var(...).
+   * Onde é utilizada no código:
+   * - admin.css -> #painel-adm (background).
+   * - admin.css -> .painel-selecionado (background).
+   * - admin.css -> .cartao (background).
+   * - componentes.css -> .btn-segundario (background).
+   * - componentes.css -> .avatar (background).
+   * - componentes.css -> .perfil-foto (background).
+   * - componentes.css -> .modal (background).
+   * - eventos.css -> .eventos-estado (background).
+   * - paginas/certificados.css -> .search-certificados-box (background-color).
+   * - paginas/certificados.css -> .certificados-table thead (background-color).
+   * - paginas/certificados.css -> .certificados-table tbody tr:hover (background-color).
+   * - paginas/evento.css -> .palestrante-controle (background).
+   * - paginas/programacao-evento.css -> .agenda-horario (background).
+   */
   --fundo-elevado: #2d3532;
 }
 
+/*
+ * Condição @media (max-width: 850px): aplica os ajustes internos quando a largura da área de
+ * visualização é de até 850 pixels, inclusive.
+ * Se alterar o limite: aumentar o número ativa esse arranjo também em telas mais largas; reduzir
+ * mantém as regras anteriores por mais tempo. Os seletores internos continuam definindo quais
+ * componentes mudam.
+ */
 @media (max-width: 850px) {
+  /*
+   * Seletor :root:
+   * Seleciona a raiz do documento, o html deste protótipo. As propriedades customizadas definidas
+   * aqui fornecem padrões herdados pelos descendentes.
+   * Se alterar o seletor: muda o conjunto de elementos ou estados atingidos; esses alvos podem
+   * perder ou receber as declarações deste bloco.
+   *
+   * Condições deste bloco: @media (max-width: 850px). A especialização só participa da apresentação
+   * quando essas condições são aplicáveis.
+   */
   :root {
+    /*
+     * Variável --header-height: define altura compartilhada do cabeçalho fixo e de sua reserva no
+     * documento.
+     * Valor atual: 76px.
+     * Se alterar esta declaração: a mudança muda a altura do cabeçalho, o espaço reservado por
+     * spam-header e os deslocamentos que a referenciam em menus, painel fixado e âncoras.
+     * Escopo: :root, sob @media (max-width: 850px). A propriedade é herdada pelos descendentes e
+     * pode ser sobrescrita em escopos mais específicos; só produz efeito onde é consumida por
+     * var(...).
+     * Onde é utilizada no código:
+     * - admin.css -> #painel-adm (top).
+     * - layout.css -> .site-header (height).
+     * - layout.css -> .spam-header (height).
+     * - layout.css -> .main-nav (top).
+     * - paginas/informacoes.css -> .informacoes-bloco (scroll-margin-top).
+     */
     --header-height: 76px;
+    /*
+     * Variável --footer-height: define altura mínima compartilhada da região e do conteúdo do
+     * rodapé.
+     * Valor atual: 130px.
+     * Se alterar esta declaração: aumentar reserva mais altura ao rodapé; reduzir permite um rodapé
+     * mais compacto, respeitando a altura exigida por seu conteúdo.
+     * Escopo: :root, sob @media (max-width: 850px). A propriedade é herdada pelos descendentes e
+     * pode ser sobrescrita em escopos mais específicos; só produz efeito onde é consumida por
+     * var(...).
+     * Onde é utilizada no código:
+     * - layout.css -> .site-footer (min-height).
+     * - layout.css -> .footer-inner (min-height).
+     */
     --footer-height: 130px;
   }
 }

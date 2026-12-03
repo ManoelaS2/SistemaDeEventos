@@ -1,1 +1,12 @@
-/* Esta página usa admin.css e paginas/admin-consulta.css; não há estilos exclusivos. */
+/*
+ * ARQUIVO RESERVADO PARA ESTILOS ESPECÍFICOS DA EQUIPE
+ *
+ * Responsabilidades: reservar um ponto para eventuais ajustes exclusivos de
+ * gerenciamento-equipe.html. Atualmente não há regras CSS específicas neste arquivo.
+ *
+ * A página ADM/gerenciamento-equipe.html importa admin.css, eventos.css e
+ * paginas/admin-consulta.css para apresentar os indicadores e a tabela.
+ *
+ * A consulta e a montagem dos integrantes permanecem em paginas-admin.js; este arquivo
+ * não é importado pela tela atual.
+ */

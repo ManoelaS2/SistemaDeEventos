@@ -1,0 +1,49 @@
+ESTRUTURA DA PASTA ASSETS/JS
+
+FUNÇÃO DESTA PASTA
+Concentrar o comportamento do protótipo no navegador: identificação da aba,
+permissões locais, leitura de dados, montagem das páginas e interações comuns.
+
+TIPOS DE ARQUIVO
+- JS: scripts JavaScript importados pelas páginas HTML.
+- TXT: documentação da pasta.
+
+ARQUIVOS E FUNÇÕES
+- autenticacao.js: consulta usuarios.json, valida o login com e-mail ou CPF
+  e hash SHA-256 da senha, restaura usuarioId da sessão, confere a permissão
+  da página, atualiza atalhos e trata a saída. Expõe window.EASAutenticacao.
+- eventos.js: consulta eventos.json, valida identificadores, seleciona o
+  contexto do parâmetro evento e oferece formatação de datas, preços e rótulos,
+  ordenação de atividades e resolução de palestrantes. Expõe window.EASEventos.
+- paginas-eventos.js: monta catálogo, detalhes, agenda, seleção de atividades
+  e Meus eventos. Aplica o filtro de localização e controla os carrosséis.
+- paginas-admin.js: monta fichas, tabelas e indicadores das consultas ADM.
+  Equipe, frequência e credenciamento também consultam administracao.json.
+- componente.js: carrega cabeçalho e rodapé, corrige caminhos, inicia o menu,
+  controla a visibilidade da senha, consulta estados e cidades no IBGE,
+  salva a localização e abre os modais institucionais.
+- paineladm.js: carrega o fragmento do menu do painel, integra os atalhos à
+  autenticação e destaca a página atual, ajustando a rolagem quando necessário.
+- tema.js: aplica tema claro ou escuro por data-theme, salva a preferência
+  e acompanha a montagem do cabeçalho para atualizar o botão.
+- gerenciamento-conta.js: foca os campos pelos botões de lápis e apresenta
+  uma confirmação local do formulário de perfil, sem persistir as alterações.
+- login-demonstracao.js: abre o diálogo informativo com as contas de teste;
+  não preenche os campos nem autentica uma conta.
+
+FLUXO DE INTEGRAÇÃO
+autenticacao.js inicia a identificação e expõe a promessa pronta. Os scripts
+de montagem aguardam essa promessa antes de apresentar conteúdo autorizado.
+eventos.js fornece os registros e as funções compartilhadas aos controladores.
+paginas-eventos.js e paginas-admin.js são carregados com defer e identificam
+o tipo da tela pelos atributos data-eventos-pagina e data-admin-pagina.
+
+componente.js e paineladm.js buscam os fragmentos em includes. A seleção de
+localização emite eas:localizacao, consumido pelo catálogo. Os links de telas
+relacionadas mantêm o parâmetro evento.
+
+ARMAZENAMENTO E LIMITES
+sessionStorage guarda o ID da conta da aba; localStorage guarda tema e
+localização. As seleções de atividades são enviadas por GET na URL, sem registro
+de inscrição. Os scripts não gravam os JSONs nem implementam pagamentos,
+cadastros reais, emissão de certificados ou alterações administrativas.

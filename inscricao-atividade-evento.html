@@ -1,160 +1,491 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
-<!-- Dados do evento: assets/dados/eventos.json, lidos pelos scripts compartilhados. -->
+<!--
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
   <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Inscrever-se no evento | EAS</title>
+    <meta charset="UTF-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-    -->
+     * SELEÇÃO DEMONSTRATIVA DE ATIVIDADES
+     *
+     * Responsabilidades: apresentar as atividades e os palestrantes do evento para que a
+     * pessoa autenticada escolha de quais atividades deseja participar. Todos os três
+     * perfis possuem a permissão usuario exigida nesta página.
+     *
+     * eventos.js consulta assets/dados/eventos.json e identifica o evento pela URL.
+     * paginas-eventos.js monta os checkboxes com horários, locais e palestrantes, preenche
+     * o campo oculto evento e restaura seleções recebidas nos parâmetros atividades.
+     *
+     * O formulário usa GET e navega para index.html levando o identificador do evento e os
+     * IDs das atividades selecionadas. A escolha não é vinculada à conta nem gravada em
+     * JSON, sessão ou banco de dados.
+     *
+     * A tela não efetua pagamento, reserva de vagas ou validação do prazo de inscrição. Sem
+     * atividades, o envio fica desabilitado; falhas de leitura exibem uma mensagem com
+     * opção de tentar novamente.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos; algumas telas
+     * de evento atualizam esse texto após a consulta.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>Inscrever-se no evento | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
+     * as paletas clara e escura; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/base.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
+     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
+     * e rodapé responsivos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
     <!--
-      Estilos compartilhados pelas telas de inscrição e edição de atividades. Alterar as colunas,
-      perfis ou ações neste arquivo muda as duas páginas; dados e seleção inicial continuam
-      definidos em cada HTML.
-    -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/paginas/inscricao-evento.css": aponta para a folha que organiza a seleção
+     * de atividades e os perfis de palestrantes; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/paginas/inscricao-evento.css" />
 
     <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
+     * botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      Esta tela exige usuario, permissão presente nos três perfis autenticados.
-      O acesso ao formulário é controlado, mas as inscrições continuam com seu comportamento estático original.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="assets/js/autenticacao.js"></script>
-    <!-- A fonte de dados fica disponível antes de montar os fragmentos compartilhados. -->
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/eventos.css": aponta para a folha que apresenta fichas, resumos e estados
+     * dos dados dinâmicos de eventos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/eventos.css" />
-    <script src="assets/js/eventos.js"></script>
-    <script src="assets/js/paginas-eventos.js" defer></script>
-  </head>
+    <!--
+     * Abertura <script>: disponibiliza window.EASEventos para consulta, contexto e formatação dos
+     * registros.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/eventos.js": carrega o arquivo que disponibiliza window.EASEventos para
+     * consulta, contexto e formatação dos registros; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/eventos.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/eventos.js". Não recebe atributos; eles pertencem à abertura. -->
+    <!--
+     * Abertura <script>: preenche o catálogo e as telas do participante conforme
+     * data-eventos-pagina.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/paginas-eventos.js": carrega o arquivo que preenche o catálogo e as telas do
+     * participante conforme data-eventos-pagina; o caminho é relativo a esta página.
+     * - defer: adia a execução deste script externo até o HTML terminar de ser analisado, para seus
+     * seletores encontrarem os elementos.
+     -->
+    <script src="assets/js/paginas-eventos.js" defer></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/paginas-eventos.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-    page-details preserva o contexto compartilhado; page-atividades-evento utiliza o mesmo visual
-    de editar-atividade-evento.html. As duas telas usam o CSS de atividades e exigem a permissão
-    comum usuario; a sessão e os atalhos do cabeçalho são tratados por autenticacao.js.
-  -->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-details page-atividades-evento": "page-details" marca o contexto desta tela; não
+   * possui regra exclusiva nos CSS atuais, que são importados explicitamente;
+   * "page-atividades-evento" marca o contexto desta tela; não possui regra exclusiva nos CSS
+   * atuais, que são importados explicitamente.
+   -->
   <body class="page-details page-atividades-evento">
     <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
+    <!--
+     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
+     * identifica de forma estável a região principal da página.
+     *
+     * Atributos e motivos:
+     * - class="secao pagina-atividades-evento": "secao" centraliza o conteúdo e aplica limite de
+     * largura e margens laterais; "pagina-atividades-evento" dimensiona e espaça as telas de
+     * seleção de atividades.
+     * - id="conteudo-principal": identifica de forma estável a região principal da página.
+     * - data-eventos-pagina="inscricao": é um atributo personalizado lido por paginas-eventos.js
+     * para montar a seleção demonstrativa de atividades.
+     * - aria-busy="true": informa às tecnologias assistivas que a região está sendo atualizada; o
+     * controlador muda o valor após a consulta.
+     -->
     <main
       class="secao pagina-atividades-evento"
       id="conteudo-principal"
       data-eventos-pagina="inscricao"
       aria-busy="true"
     >
+      <!--
+       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+       * contexto, diferencia a região de carregamento ou falha de consulta.
+       *
+       * Atributos e motivos:
+       * - class="eventos-estado": "eventos-estado" diferencia a região de carregamento ou falha de
+       * consulta.
+       * - data-eventos-estado: é um marcador personalizado, sem efeito nativo de HTML; marca a
+       * região de estado selecionada por paginas-eventos.js.
+       * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o foco;
+       * não exibe nem oculta o elemento por si só.
+       * - aria-live="polite": solicita anunciar as atualizações sem interromper uma leitura em
+       * andamento, útil para estados e resultados dinâmicos.
+       -->
       <div
         class="eventos-estado"
         data-eventos-estado
         role="status"
         aria-live="polite"
       >
-        <p>Carregando dados do evento…</p>
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+         -->
+        <p>Carregando dados do evento…<!-- Fechamento </p>: encerra o trecho "Carregando dados do evento…". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!--
+         * Abertura <button>: oferece a ação "Tentar novamente" com acionamento por ponteiro ou
+         * teclado.
+         *
+         * Atributos e motivos:
+         * - class="btn btn-segundario": "btn" aplica tamanho, alinhamento e formato comuns aos
+         * botões e links de ação; "btn-segundario" diferencia uma ação secundária com borda e fundo
+         * neutro.
+         * - data-eventos-tentar: é um marcador personalizado, sem efeito nativo de HTML; identifica
+         * a ação de nova tentativa; paginas-eventos.js registra o clique no botão da região de
+         * estado.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
+         * assistiva; o estado inicial não exige este elemento; o controlador pode revelá-lo
+         * conforme o resultado ou a navegação.
+         -->
         <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
           Tentar novamente
-        </button>
-      </div>
+        <!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-segundario". Não recebe atributos; eles pertencem à abertura. --></button>
+      <!-- Fechamento </div>: encerra o elemento identificado por class="eventos-estado". Não recebe atributos; eles pertencem à abertura. --></div>
+      <!--
+       * Abertura <noscript>: fornece uma orientação alternativa quando o JavaScript está
+       * desativado.
+       * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+       -->
       <noscript
-        ><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
-      >
+        ><!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+         * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+         --><p>Ative o JavaScript para carregar os dados do evento.<!-- Fechamento </p>: encerra o trecho "Ative o JavaScript para carregar os dados do evento.". Não recebe atributos; eles pertencem à abertura. --></p></noscript
+      ><!-- Fechamento </noscript>: encerra a alternativa apresentada quando não há JavaScript. Não recebe atributos; eles pertencem à abertura. -->
 
+      <!--
+       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
+       * <main> para manter seus elementos reunidos.
+       *
+       * Atributos e motivos:
+       * - data-eventos-conteudo: é um marcador personalizado, sem efeito nativo de HTML; marca o
+       * conteúdo que paginas-eventos.js oculta durante a consulta e mostra no sucesso.
+       * - hidden: é um atributo booleano que oculta o elemento da apresentação e da navegação
+       * assistiva; o controlador consulta e preenche os dados antes de revelar a região.
+       -->
       <div data-eventos-conteudo hidden>
-        <h1 class="pagina-atividades-titulo">Inscrever-se no evento</h1>
-        <p class="evento-resumo" data-evento-resumo></p>
-        <!-- O GET transporta os IDs selecionados; não grava uma inscrição no JSON. -->
+        <!--
+         * Abertura <h1>: define o título principal do conteúdo da página: "Inscrever-se no evento".
+         *
+         * Atributos e motivos:
+         * - class="pagina-atividades-titulo": "pagina-atividades-titulo" apresenta o título das
+         * telas de seleção.
+         -->
+        <h1 class="pagina-atividades-titulo">Inscrever-se no evento<!-- Fechamento </h1>: encerra o elemento identificado por class="pagina-atividades-titulo". Não recebe atributos; eles pertencem à abertura. --></h1>
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+         * padroniza o resumo e permite quebrar informações extensas; começa vazio para receber uma
+         * mensagem ou informação do JavaScript.
+         *
+         * Atributos e motivos:
+         * - class="evento-resumo": "evento-resumo" padroniza o resumo e permite quebrar informações
+         * extensas.
+         * - data-evento-resumo: é um marcador personalizado, sem efeito nativo de HTML; marca o
+         * parágrafo onde paginas-eventos.js escreve nome, período e local do evento selecionado.
+         -->
+        <p class="evento-resumo" data-evento-resumo><!-- Fechamento </p>: encerra o elemento identificado por class="evento-resumo". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!--
+         * Abertura <form>: agrupa a escolha demonstrativa de atividades enviada na URL.
+         *
+         * Atributos e motivos:
+         * - class="cartao grade formulario-atividades-evento": "cartao" aplica o fundo, os cantos e
+         * a estrutura visual de cartão; "grade" ativa uma grade com espaçamento compartilhado;
+         * "formulario-atividades-evento" distribui seleção e palestrantes no formulário.
+         * - id="form-inscricao": identifica a seleção demonstrativa enviada por GET à página
+         * inicial.
+         * - action="index.html": define como destino do envio "index.html", que abre o catálogo
+         * inicial de eventos; a navegação leva os IDs selecionados e não grava uma inscrição.
+         * - method="get": envia os campos com name como parâmetros da URL; campos sem name não são
+         * incluídos.
+         -->
         <form
           class="cartao grade formulario-atividades-evento"
           id="form-inscricao"
           action="index.html"
           method="get"
         >
+          <!--
+           * Abertura <input>: transporta o identificador do evento no formulário sem apresentar um
+           * campo editável.
+           *
+           * Atributos e motivos:
+           * - type="hidden": transporta um valor sem mostrar um controle; isso não impede que o
+           * valor seja inspecionado ou alterado no navegador.
+           * - name="evento": define a chave evento no envio GET; o script preenche seu valor com o
+           * ID do evento selecionado.
+           * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+           * opcional no HTML.
+           -->
           <input type="hidden" name="evento" />
+          <!--
+           * Abertura <fieldset>: agrupa campos relacionados e os associa à descrição de legend.
+           *
+           * Atributos e motivos:
+           * - class="grupo-selecao-atividades": "grupo-selecao-atividades" remove a borda nativa do
+           * fieldset e organiza sua legenda.
+           -->
           <fieldset class="grupo-selecao-atividades">
-            <legend>Programação e local do evento</legend>
+            <!--
+             * Abertura <legend>: fornece o nome do grupo de campos definido pelo fieldset.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
+            <legend>Programação e local do evento<!-- Fechamento </legend>: encerra o trecho "Programação e local do evento". Não recebe atributos; eles pertencem à abertura. --></legend>
+            <!--
+             * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+             * diferencia a orientação para selecionar atividades.
+             *
+             * Atributos e motivos:
+             * - class="pagina-atividades-instrucao": "pagina-atividades-instrucao" diferencia a
+             * orientação para selecionar atividades.
+             -->
             <p class="pagina-atividades-instrucao">
               Selecione as atividades de que deseja participar.
-            </p>
-            <div class="lista-opcoes" id="atividades-inscricao"></div>
-          </fieldset>
+            <!-- Fechamento </p>: encerra o elemento identificado por class="pagina-atividades-instrucao". Não recebe atributos; eles pertencem à abertura. --></p>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; recebe
+             * os checkboxes criados por paginas-eventos.js a partir do catálogo.
+             *
+             * Atributos e motivos:
+             * - class="lista-opcoes": "lista-opcoes" distribui verticalmente as perguntas ou opções
+             * de atividades.
+             * - id="atividades-inscricao": recebe os checkboxes criados por paginas-eventos.js a
+             * partir do catálogo.
+             -->
+            <div class="lista-opcoes" id="atividades-inscricao"><!-- Fechamento </div>: encerra o elemento de id "atividades-inscricao". Não recebe atributos; eles pertencem à abertura. --></div>
+          <!-- Fechamento </fieldset>: encerra o elemento identificado por class="grupo-selecao-atividades". Não recebe atributos; eles pertencem à abertura. --></fieldset>
+          <!--
+           * Abertura <aside>: separa informações complementares relacionadas ao conteúdo principal;
+           * recebe os perfis associados ao evento escolhido.
+           *
+           * Atributos e motivos:
+           * - class="grade painel-palestrantes": "grade" ativa uma grade com espaçamento
+           * compartilhado; "painel-palestrantes" distribui os perfis ao lado da seleção de
+           * atividades.
+           * - id="inscricao-palestrantes": recebe os perfis associados ao evento escolhido.
+           * - aria-label="Palestrantes do evento": fornece o nome acessível "Palestrantes do
+           * evento", esclarecendo a finalidade do controle, região ou campo, inclusive quando ele
+           * mostra apenas um símbolo.
+           -->
           <aside
             class="grade painel-palestrantes"
             id="inscricao-palestrantes"
             aria-label="Palestrantes do evento"
-          ></aside>
+          ><!-- Fechamento </aside>: encerra o elemento de id "inscricao-palestrantes". Não recebe atributos; eles pertencem à abertura. --></aside>
+          <!--
+           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto, faz o
+           * aviso de demonstração ocupar a largura do formulário.
+           *
+           * Atributos e motivos:
+           * - class="evento-formulario-nota": "evento-formulario-nota" faz o aviso de demonstração
+           * ocupar a largura do formulário.
+           -->
           <p class="evento-formulario-nota">
             Seleção demonstrativa de atividades.
-          </p>
+          <!-- Fechamento </p>: encerra o elemento identificado por class="evento-formulario-nota". Não recebe atributos; eles pertencem à abertura. --></p>
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, alinha e permite quebrar os controles de uma mesma tarefa.
+           *
+           * Atributos e motivos:
+           * - class="grupo-acoes grupo-acoes--atividades": "grupo-acoes" alinha e permite quebrar
+           * os controles de uma mesma tarefa; "grupo-acoes--atividades" posiciona as ações abaixo
+           * das duas áreas do formulário.
+           -->
           <div class="grupo-acoes grupo-acoes--atividades">
-            <a class="btn btn-segundario" href="evento.html">Voltar ao evento</a>
+            <!--
+             * Abertura <a>: oferece navegação por link quando possui um destino href.
+             *
+             * Atributos e motivos:
+             * - class="btn btn-segundario": "btn" aplica tamanho, alinhamento e formato comuns aos
+             * botões e links de ação; "btn-segundario" diferencia uma ação secundária com borda e
+             * fundo neutro.
+             * - href="evento.html": direciona para os detalhes públicos e a programação do evento;
+             * o caminho é relativo à página atual; eventos.js preserva o parâmetro evento quando
+             * existe contexto selecionado.
+             -->
+            <a class="btn btn-segundario" href="evento.html">Voltar ao evento<!-- Fechamento </a>: encerra o elemento identificado por class="btn btn-segundario". Não recebe atributos; eles pertencem à abertura. --></a>
+            <!--
+             * Abertura <button>: oferece a ação "Fazer inscrição" com acionamento por ponteiro ou
+             * teclado.
+             *
+             * Atributos e motivos:
+             * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
+             * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
+             * - type="submit": aciona a submissão e a validação do formulário; o script da página
+             * pode interceptar esse envio.
+             -->
             <button class="btn btn-confirmacao" type="submit">
               Fazer inscrição
-            </button>
-          </div>
-        </form>
-      </div>
-    </main>
+            <!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="grupo-acoes grupo-acoes--atividades". Não recebe atributos; eles pertencem à abertura. --></div>
+        <!-- Fechamento </form>: encerra o elemento de id "form-inscricao". Não recebe atributos; eles pertencem à abertura. --></form>
+      <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+    <!-- Fechamento </main>: encerra o elemento de id "conteudo-principal". Não recebe atributos; eles pertencem à abertura. --></main>
 
     <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
-    <script src="assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
+     * interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-details page-atividades-evento". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

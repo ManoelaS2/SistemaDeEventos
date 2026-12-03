@@ -1,513 +1,1342 @@
 /*
  * LOGIN E PERMISSÕES DO PROTÓTIPO
  *
- * Responsabilidades: consultar as três contas em assets/dados/usuarios.json, validar
- * o formulário de login, restaurar a identificação da aba, conferir a página aberta
- * e atualizar os atalhos dos fragmentos carregados por componente.js e paineladm.js.
- * A sequência é: ler usuarioId da sessão, localizar o registro no JSON, obter seu
- * perfil e comparar as permissões desse perfil com a exigência da página atual.
+ * Responsabilidades: consultar as três contas em assets/dados/usuarios.json, validar o
+ * formulário de login, restaurar a identificação da aba, conferir a página aberta e
+ * atualizar os atalhos dos fragmentos carregados por componente.js e paineladm.js. A
+ * sequência é: ler usuarioId da sessão, localizar o registro no JSON, obter seu perfil
+ * e comparar as permissões desse perfil com a exigência da página atual.
  *
  * Este arquivo é executado no head, antes da construção do body. Funções que leem
- * campos aguardam DOMContentLoaded; os componentes aguardam a promessa pronta.
- * A função imediata mantém constantes e estado privados, expondo somente a API
+ * campos aguardam DOMContentLoaded; os componentes aguardam a promessa pronta. A função
+ * imediata mantém constantes e estado privados, expondo somente a API
  * window.EASAutenticacao necessária à integração com os demais scripts.
  *
- * A sessão guarda somente o ID na aba atual. Cadastro, edição de conta, recuperação
- * de senha, inscrições e a lista informativa do popup não modificam os registros
- * deste arquivo JSON e não atribuem um perfil escolhido pelo visitante.
+ * A sessão guarda somente o ID na aba atual. Cadastro, edição de conta, recuperação de
+ * senha, inscrições e a lista informativa do popup não modificam os registros deste
+ * arquivo JSON e não atribuem um perfil escolhido pelo visitante.
  *
  * Esta implementação didática funciona no navegador. O JSON e o JavaScript são
- * públicos; para proteger dados reais, autenticação e autorização devem ocorrer
- * em um servidor. O hash SHA-256 evita guardar a senha legível no arquivo de exemplo,
- * mas não substitui armazenamento de senhas e validação adequados em um servidor.
+ * públicos; para proteger dados reais, autenticação e autorização devem ocorrer em um
+ * servidor. O hash SHA-256 evita guardar a senha legível no arquivo de exemplo, mas não
+ * substitui armazenamento de senhas e validação adequados em um servidor.
+ */
+
+/*
+ * Inicia este módulo pela função imediata descrita abaixo.
+ *
+ * Função imediata: cria um escopo privado e executa a inicialização uma vez ao carregar este
+ * arquivo. Constantes, funções e estado permanecem locais; somente as APIs atribuídas
+ * explicitamente a window ficam disponíveis aos demais scripts.
+ * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
  */
 (() => {
-  // O modo estrito transforma alguns usos incorretos, como atribuições sem declaração, em erros.
+  /*
+   * Ativa o modo estrito deste escopo para transformar usos incorretos, como atribuições a
+   * variáveis não declaradas, em erros detectáveis.
+   */
   "use strict";
 
   /*
-   * Mapa dos perfis reconhecidos. nome identifica a conta no título acessível do link;
-   * permissoes contém as chaves usadas em PAGINAS e nos atributos data-permissao.
-   * A herança é explícita: todos possuem usuario, o administrador possui os quatro
-   * acessos e o colaborador recebe somente frequencia e credenciamento como adicionais.
-   * Object.freeze impede substituir as entradas do mapa; não congela profundamente
-   * os arrays internos, que são mantidos privados e não são modificados pelo script.
+   * Define PERFIS: tabela dos três perfis e de suas permissões locais. Inicializa com um objeto com
+   * propriedades diretas congeladas; objetos e listas internos não são congelados automaticamente.
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
    */
   const PERFIS = Object.freeze({
+    /*
+     * Propriedade "usuario": define o perfil comum, que possui a capacidade usuario e não recebe
+     * poderes administrativos.
+     *
+     * Propriedade "nome": guarda o nome legível da conta ou do perfil, conforme o objeto, para a
+     * identificação apresentada na interface.
+     *
+     * Propriedade "permissoes": lista as capacidades desse perfil; a checagem usa a presença da
+     * chave exigida pela página.
+     */
     usuario: { nome: "Usuário comum", permissoes: ["usuario"] },
+    /*
+     * Propriedade "administrador": define o perfil com acesso às consultas de eventos, frequência e
+     * credenciamento, além das páginas do usuário.
+     */
     administrador: {
+      /*
+       * Propriedade "nome": guarda o nome legível da conta ou do perfil, conforme o objeto, para a
+       * identificação apresentada na interface.
+       */
       nome: "Administrador de evento",
+      /*
+       * Propriedade "permissoes": lista as capacidades desse perfil; a checagem usa a presença da
+       * chave exigida pela página.
+       */
       permissoes: ["usuario", "eventos", "frequencia", "credenciamento"],
     },
+    /*
+     * Propriedade "colaborador": define o perfil de apoio, com frequência e credenciamento, sem as
+     * consultas exclusivas de administrador.
+     */
     colaborador: {
+      /*
+       * Propriedade "nome": guarda o nome legível da conta ou do perfil, conforme o objeto, para a
+       * identificação apresentada na interface.
+       */
       nome: "Colaborador de evento",
+      /*
+       * Propriedade "permissoes": lista as capacidades desse perfil; a checagem usa a presença da
+       * chave exigida pela página.
+       */
       permissoes: ["usuario", "frequencia", "credenciamento"],
     },
   });
 
   /*
-   * Mapa de autorização das telas existentes, usado também no acesso direto pela URL.
-   * A chave é o caminho do HTML a partir da raiz do projeto e o valor é uma permissão do mapa PERFIS.
-   * Páginas ausentes deste mapa, como login, cadastro e informações, são públicas.
-   * editar-atividade-evento.html edita a inscrição do participante e por isso exige
-   * usuario; a administração do evento exige eventos. A programação é uma consulta
-   * disponível aos três perfis, mesmo usando o mesmo fragmento de menu do organizador.
+   * Define PAGINAS: tabela que relaciona cada página restrita à permissão exigida. Inicializa com
+   * um objeto com propriedades diretas congeladas; objetos e listas internos não são congelados
+   * automaticamente.
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
    */
   const PAGINAS = Object.freeze({
+    /*
+     * Propriedade "meus-eventos.html": relaciona esta página à permissão "usuario"; páginas
+     * ausentes da tabela não exigem identificação por essa configuração.
+     */
     "meus-eventos.html": "usuario",
+    /*
+     * Propriedade "inscricao-atividade-evento.html": relaciona esta página à permissão "usuario";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "inscricao-atividade-evento.html": "usuario",
+    /*
+     * Propriedade "editar-atividade-evento.html": relaciona esta página à permissão "usuario";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "editar-atividade-evento.html": "usuario",
+    /*
+     * Propriedade "gerenciamento-conta.html": relaciona esta página à permissão "usuario"; páginas
+     * ausentes da tabela não exigem identificação por essa configuração.
+     */
     "gerenciamento-conta.html": "usuario",
+    /*
+     * Propriedade "certificados.html": relaciona esta página à permissão "usuario"; páginas
+     * ausentes da tabela não exigem identificação por essa configuração.
+     */
     "certificados.html": "usuario",
+    /*
+     * Propriedade "ADM/programacao-evento.html": relaciona esta página à permissão "usuario";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/programacao-evento.html": "usuario",
+    /*
+     * Propriedade "ADM/criar-evento.html": relaciona esta página à permissão "eventos"; páginas
+     * ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/criar-evento.html": "eventos",
+    /*
+     * Propriedade "ADM/gerenciamento-evento.html": relaciona esta página à permissão "eventos";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/gerenciamento-evento.html": "eventos",
+    /*
+     * Propriedade "ADM/gerenciamento-equipe.html": relaciona esta página à permissão "eventos";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/gerenciamento-equipe.html": "eventos",
+    /*
+     * Propriedade "ADM/adicionar-atividade.html": relaciona esta página à permissão "eventos";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/adicionar-atividade.html": "eventos",
+    /*
+     * Propriedade "ADM/cadastrar-palestrante.html": relaciona esta página à permissão "eventos";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/cadastrar-palestrante.html": "eventos",
+    /*
+     * Propriedade "ADM/frequencia.html": relaciona esta página à permissão "frequencia"; páginas
+     * ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/frequencia.html": "frequencia",
+    /*
+     * Propriedade "ADM/credenciamento.html": relaciona esta página à permissão "credenciamento";
+     * páginas ausentes da tabela não exigem identificação por essa configuração.
+     */
     "ADM/credenciamento.html": "credenciamento",
   });
 
   /*
-   * Identifica a entrada da sessão sem compartilhar a chave com tema ou localização.
-   * Seu valor serializado tem apenas o formato {"usuarioId":"usuario-1"}; não há
-   * senha, CPF, perfil ou lista de permissões armazenados na sessão desta aplicação.
+   * Define CHAVE_SESSAO: nome da chave eas-sessao usada somente na sessão desta aba. Inicializa com
+   * o texto "eas-sessao".
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
    */
   const CHAVE_SESSAO = "eas-sessao";
-  // A localização deste script mantém a mesma raiz nas páginas públicas, em ADM e em login.
+  /*
+   * Define raiz. Inicializa com uma URL resolvida a partir de o texto "../../" e da base
+   * document.currentScript.src, evitando depender da subpasta da página.
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
+   */
   const raiz = new URL("../../", document.currentScript.src);
-  // Preserva a subpasta do HTML para conferir permissões e retornar à página após o login.
+  /*
+   * Define paginaAtual. Inicializa com window.location.pathname.slice(raiz.pathname.length) ||
+   * "index.html", usando a alternativa quando o primeiro valor é falso ou vazio.
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
+   */
   const paginaAtual = window.location.pathname.slice(raiz.pathname.length) || "index.html";
-  // undefined significa página pública; uma chave de permissão ativa a verificação de acesso.
+  /*
+   * Define permissaoAtual. Inicializa com PAGINAS[paginaAtual].
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
+   */
   const permissaoAtual = PAGINAS[paginaAtual];
-  // Depois da validação, contém somente id, nome e perfil; null representa um visitante.
+  /*
+   * Reserva o estado usuarioAtual: identificação validada da conta, inicialmente ausente.
+   * Inicializa com null.
+   * let permite atualizar esse valor conforme o usuário interage ou a consulta avança.
+   */
   let usuarioAtual = null;
-  // Compartilha a Promise de leitura do JSON entre restauração e envio do login nesta página.
+  /*
+   * Reserva o estado consultaUsuarios: promessa compartilhada da leitura das contas, inicialmente
+   * vazia. Inicializa com null.
+   * let permite atualizar esse valor conforme o usuário interage ou a consulta avança.
+   */
   let consultaUsuarios = null;
 
   /*
-   * O atributo é aplicado antes do body. base.css usa visibility: hidden enquanto
-   * a consulta está em andamento; restaurarSessao libera a tela ou inicia uma navegação.
-   * Isto controla a apresentação da interface e não impede baixar o HTML de um site estático.
+   * Decide este ramo pela expressão permissaoAtual. Quando a condição não é atendida, segue a
+   * alternativa ou as instruções seguintes.
    */
-  if (permissaoAtual) document.documentElement.dataset.acesso = "verificando";
+  if (permissaoAtual) /* Atualiza document.documentElement.dataset.acesso com o texto "verificando"; publica o estado de verificação que o CSS e os demais scripts consultam. */ document.documentElement.dataset.acesso = "verificando";
 
-  /**
-   * Verifica uma chave de acesso usando o perfil localizado no JSON.
-   * @param {string} permissao Chave como usuario, eventos, frequencia ou credenciamento.
-   * @returns {boolean} false para visitante ou permissão ausente; true quando o perfil a possui.
-   * Boolean normaliza o resultado do curto-circuito: sem usuário, a expressão não deve retornar null.
-   * O perfil em usuarioAtual já passou pela validação de carregarUsuarios antes desta consulta.
+  /*
+   * Função temPermissao: Consulta o perfil restaurado e confirma se sua lista contém a permissão
+   * pedida; sem conta, retorna falso.
+   *
+   * @param permissao - chave da capacidade exigida pela página ou pelo atalho, como usuario,
+   * eventos ou frequencia.
+   * @returns booleano que orienta a exibição dos atalhos e a decisão de acesso.
    */
   function temPermissao(permissao) {
+    /*
+     * Encerra esta execução devolvendo a conversão explícita do resultado para verdadeiro ou falso
+     * ao chamador de temPermissao.
+     */
     return Boolean(usuarioAtual && PERFIS[usuarioAtual.perfil].permissoes.includes(permissao));
   }
 
-  /**
-   * Escolhe o destino padrão após o login ou após uma tentativa de acesso sem permissão.
-   * @returns {string} Nome relativo de uma página existente: gerência, frequência ou home.
-   * O encadeamento opcional permite consultar a função também sem um usuário restaurado.
-   * Não navega por si só; o chamador constrói a URL e decide entre assign e replace.
+  /*
+   * Função paginaInicial: Escolhe o destino inicial de cada perfil: eventos para administrador,
+   * frequência para colaborador e catálogo para usuário comum.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * @returns caminho relativo à raiz que esse perfil pode acessar.
    */
   function paginaInicial() {
-    if (usuarioAtual?.perfil === "administrador") return "ADM/gerenciamento-evento.html";
-    if (usuarioAtual?.perfil === "colaborador") return "ADM/frequencia.html";
+    /*
+     * Decide este ramo pela expressão usuarioAtual?.perfil === "administrador". Quando a condição
+     * não é atendida, segue a alternativa ou as instruções seguintes.
+     */
+    if (usuarioAtual?.perfil === "administrador") /* Encerra esta execução devolvendo o texto "ADM/gerenciamento-evento.html" ao chamador de paginaInicial. */ return "ADM/gerenciamento-evento.html";
+    /*
+     * Decide este ramo pela expressão usuarioAtual?.perfil === "colaborador". Quando a condição não
+     * é atendida, segue a alternativa ou as instruções seguintes.
+     */
+    if (usuarioAtual?.perfil === "colaborador") /* Encerra esta execução devolvendo o texto "ADM/frequencia.html" ao chamador de paginaInicial. */ return "ADM/frequencia.html";
+    /*
+     * Encerra esta execução devolvendo o texto "index.html" ao chamador de paginaInicial.
+     */
     return "index.html";
   }
 
-  /**
-   * Lê e valida a lista de contas demonstrativas, sem escrever no arquivo JSON.
-   * @returns {Promise<Array<Object>>} Lista com os campos do JSON, incluindo senhaHash para comparar.
-   * A Promise é reutilizada nesta página, inclusive se dois fluxos pedirem os dados juntos.
-   * Em falha HTTP, JSON inválido, registro inválido ou cancelamento, a operação rejeita
-   * e a referência é limpa para permitir uma nova tentativa. A leitura limita-se a 8 segundos.
+  /*
+   * Função carregarUsuarios: Compartilha uma consulta a usuarios.json, com limite de oito segundos,
+   * validação dos registros e liberação do cache quando há falha.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * async faz a função devolver uma promessa; await suspende somente esta execução até a operação
+   * terminar, permitindo que o navegador continue atendendo a interface.
+   * @returns promessa da lista validada; erros são propagados ao fluxo de login ou restauração.
    */
   async function carregarUsuarios() {
+    /*
+     * Inicia a leitura apenas quando não existe uma promessa compartilhada; chamadas simultâneas e
+     * posteriores podem aguardar a mesma consulta.
+     */
     if (!consultaUsuarios) {
-      // A função assíncrona imediata reúne a consulta, a validação e a limpeza do temporizador.
+      /*
+       * Atualiza consultaUsuarios com o tratamento da rejeição da promessa, usando a função de
+       * retorno ou tratamento descrita junto de seus parâmetros para limpar o estado ou informar a
+       * falha; atualiza a promessa compartilhada; null após falha permite nova tentativa.
+       *
+       * Função imediata: cria um escopo privado e executa a inicialização uma vez ao carregar este
+       * arquivo. Constantes, funções e estado permanecem locais; somente as APIs atribuídas
+       * explicitamente a window ficam disponíveis aos demais scripts.
+       * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+       * async faz a função devolver uma promessa; await suspende somente esta execução até a
+       * operação terminar, permitindo que o navegador continue atendendo a interface.
+       *
+       * Função de retorno de catch: Recebe a falha da promessa anterior, libera o estado que
+       * impediria nova tentativa e propaga ou trata o erro conforme o fluxo.
+       *
+       * @param erro - falha capturada ou código de falha usado para informar o próximo fluxo.
+       * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+       * fluxo sem variáveis globais adicionais.
+       */
       consultaUsuarios = (async () => {
-        // O mesmo signal conecta o temporizador à requisição; abort cancela uma leitura demorada.
+        /*
+         * Define controle. Inicializa com um controlador com signal para cancelar operações e os
+         * ouvintes associados.
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const controle = new AbortController();
+        /*
+         * Define limite. Inicializa com o agendamento de a função de retorno ou tratamento descrita
+         * junto de seus parâmetros após 8000 milissegundos; guarda-se o identificador para cancelar
+         * depois.
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         *
+         * Função de retorno de setTimeout: Executa a ação depois do atraso informado, caso o
+         * temporizador não seja cancelado antes.
+         * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+         * A seta sem bloco devolve implicitamente o cancelamento das operações ligadas ao
+         * controlador anterior, incluindo ouvintes e a limpeza do temporizador.
+         */
         const limite = window.setTimeout(() => controle.abort(), 8000);
+        /*
+         * Agrupa as operações que podem falhar, como consultas, interpretação de dados ou
+         * construção de URL, para encaminhar a exceção ao tratamento deste fluxo.
+         */
         try {
-          // no-store pede uma leitura atualizada do arquivo; ao navegar, mudanças de perfil são relidas.
+          /*
+           * Define resposta. Inicializa com o resultado aguardado de a resposta HTTP da leitura de
+           * "new URL(\"assets/dados/usuarios.json\", raiz)", com as opções de cache ou cancelamento
+           * recebidas.
+           * const impede reatribuir esse vínculo; o congelamento do objeto depende de
+           * Object.freeze, quando usado.
+           */
           const resposta = await fetch(new URL("assets/dados/usuarios.json", raiz), {
+            /*
+             * Propriedade "cache": no-store solicita uma leitura atualizada, sem reutilizar uma
+             * cópia do cache HTTP.
+             */
             cache: "no-store",
+            /*
+             * Propriedade "signal": vincula a requisição ou o ouvinte ao sinal de cancelamento;
+             * abort interrompe o trabalho ou remove os ouvintes associados.
+             */
             signal: controle.signal,
           });
-          // fetch resolve respostas 404/500; ok é conferido antes de tentar interpretar o corpo.
-          if (!resposta.ok) throw new Error("Falha ao carregar os usuários.");
-          // json converte o texto em objetos; um arquivo com comentários ou sintaxe inválida rejeita.
+          /*
+           * Recusa respostas HTTP de erro antes de interpretar o conteúdo; fetch pode resolver
+           * mesmo para uma resposta 404 ou 500.
+           */
+          if (!resposta.ok) /* Interrompe o fluxo normal com um erro com a mensagem o texto "Falha ao carregar os usuários.", destinada ao tratamento do fluxo; o catch ou a rejeição da promessa leva a falha ao tratamento da interface. */ throw new Error("Falha ao carregar os usuários.");
+          /*
+           * Define dados. Inicializa com o resultado aguardado de os dados convertidos de JSON;
+           * formato inválido rejeita a promessa.
+           * const impede reatribuir esse vínculo; o congelamento do objeto depende de
+           * Object.freeze, quando usado.
+           */
           const dados = await resposta.json();
-          // Set registra IDs já vistos e permite recusar duas contas com a mesma identificação.
+          /*
+           * Define ids. Inicializa com um conjunto vazio usado para reconhecer itens já
+           * encontrados.
+           * const impede reatribuir esse vínculo; o congelamento do objeto depende de
+           * Object.freeze, quando usado.
+           */
           const ids = new Set();
 
-          // O contrato exige um objeto com usuarios como array não vazio, não um array solto na raiz.
+          /*
+           * Confere se o JSON ou a resposta do IBGE possui a lista esperada antes da iteração,
+           * tratando dados incompletos como falha de leitura.
+           */
           if (!Array.isArray(dados.usuarios) || !dados.usuarios.length) {
+            /*
+             * Interrompe o fluxo normal com um erro com a mensagem o texto "Arquivo de usuários
+             * inválido.", destinada ao tratamento do fluxo; o catch ou a rejeição da promessa leva
+             * a falha ao tratamento da interface.
+             */
             throw new Error("Arquivo de usuários inválido.");
           }
           /*
-           * Confere cada conta antes de usar PERFIS[perfil]: id textual não vazio, nome/e-mail
-           * textuais, CPF com 11 dígitos, perfil próprio do mapa e hash hexadecimal de 64 posições.
-           * hasOwnProperty evita aceitar nomes herdados, como constructor, como se fossem perfis.
-           * Esta checagem verifica o formato do CPF, não seus dígitos verificadores.
+           * Percorre os valores de dados.usuarios, um por vez; o vínculo const usuario representa o
+           * item atual. O laço monta ou valida cada registro mantendo sua ordem.
            */
-          for (const usuario of dados.usuarios) {
+          for (/* Define usuario. Recebe o item ou os campos desta iteração. const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando usado. */ const usuario of dados.usuarios) {
+            /*
+             * Decide este ramo pela expressão !usuario || typeof usuario.id !== "string" ||
+             * !usuario.id || typeof usuario.nome !== "string" || typeof usuario.email !== "string"
+             * || typeof usuario.cpf !== "string" || !/^\d{11}$/.test(usuario.cpf) ||
+             * !Object.prototype.hasOwnProperty.call(PERFIS, u…. A combinação usa curto-circuito: a
+             * segunda parte só é avaliada quando necessária.
+             */
             if (!usuario || typeof usuario.id !== "string" || !usuario.id ||
                 typeof usuario.nome !== "string" || typeof usuario.email !== "string" ||
                 typeof usuario.cpf !== "string" || !/^\d{11}$/.test(usuario.cpf) ||
                 !Object.prototype.hasOwnProperty.call(PERFIS, usuario.perfil) ||
                 !/^[a-f0-9]{64}$/.test(usuario.senhaHash) || ids.has(usuario.id)) {
+              /*
+               * Interrompe o fluxo normal com um erro com a mensagem o texto "Registro de usuário
+               * inválido.", destinada ao tratamento do fluxo; o catch ou a rejeição da promessa
+               * leva a falha ao tratamento da interface.
+               */
               throw new Error("Registro de usuário inválido.");
             }
-            // Somente o registro válido reserva o ID para a próxima passagem do laço.
+            /*
+             * Operação: o registro de usuario.id no conjunto, permitindo reconhecer duplicatas.
+             */
             ids.add(usuario.id);
           }
+          /*
+           * Encerra esta execução devolvendo dados.usuarios ao chamador de função imediata.
+           */
           return dados.usuarios;
-        } finally {
-          // O limite deixa de ser necessário após sucesso ou erro; evita um abort tardio sem uso.
+        } finally /* Bloco finally: Libera o temporizador da consulta tanto em sucesso quanto em erro, evitando um cancelamento tardio depois do fim da leitura. */ {
+          /*
+           * Operação: o cancelamento do temporizador limite, evitando uma execução tardia.
+           */
           window.clearTimeout(limite);
         }
       })().catch((erro) => {
-        // Não mantém uma Promise rejeitada em cache, pois isso impediria repetir o login após falha.
+        /*
+         * Atualiza consultaUsuarios com null; atualiza a promessa compartilhada; null após falha
+         * permite nova tentativa.
+         */
         consultaUsuarios = null;
+        /*
+         * Interrompe o fluxo normal com erro; o catch ou a rejeição da promessa leva a falha ao
+         * tratamento da interface.
+         */
         throw erro;
       });
     }
-    // Tanto chamadas simultâneas quanto chamadas posteriores aguardam a mesma consulta validada.
+    /*
+     * Encerra esta execução devolvendo consultaUsuarios ao chamador de carregarUsuarios.
+     */
     return consultaUsuarios;
   }
 
-  /**
-   * Extrai somente a identificação salva nesta aba.
-   * @returns {string|null} usuarioId textual, ou null quando ausente, ilegível ou indisponível.
-   * JSON.parse(null) resulta em null; ?. evita acessar usuarioId nesse caso.
-   * Um ID lido ainda precisa existir no arquivo de contas, verificado por restaurarSessao.
-   * Campos extras de perfil ou permissões na sessão não são usados. O ID não é uma
-   * assinatura confiável: neste protótipo, alguém com controle do navegador pode adulterá-lo.
+  /*
+   * Função lerSessao: Lê somente usuarioId da sessão da aba; armazenamento bloqueado, JSON inválido
+   * ou formato inesperado resultam em ausência de identificação.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * @returns ID da conta em texto ou null.
    */
   function lerSessao() {
+    /*
+     * Tenta ler ou atualizar o armazenamento do navegador dentro de uma região tratada, pois acesso
+     * bloqueado ou JSON salvo inválido podem lançar uma exceção. O catch abaixo define a resposta
+     * adequada sem assumir que a gravação ou leitura ocorreu.
+     */
     try {
+      /*
+       * Define sessao. Inicializa com o valor convertido do texto JSON o texto salvo na chave
+       * "CHAVE_SESSAO" do armazenamento, ou null quando a chave não existe; conteúdo inválido gera
+       * exceção.
+       * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+       * quando usado.
+       */
       const sessao = JSON.parse(sessionStorage.getItem(CHAVE_SESSAO));
+      /*
+       * Encerra esta execução devolvendo sessao.usuarioId quando typeof sessao?.usuarioId ===
+       * "string", ou null no outro caso ao chamador de lerSessao.
+       * ?. evita executar a leitura ou chamada quando a referência opcional está ausente.
+       */
       return typeof sessao?.usuarioId === "string" ? sessao.usuarioId : null;
-    } catch {
-      // Abrange tanto JSON malformado quanto bloqueio de acesso ao sessionStorage pelo navegador.
+    } /* Trata a exceção sem precisar guardar seu objeto. O tratamento abaixo decide entre informar a falha, permitir nova tentativa ou solicitar identificação, sem considerar a operação anterior como concluída. */ catch {
+      /*
+       * Encerra esta execução devolvendo null ao chamador de lerSessao.
+       */
       return null;
     }
   }
 
-  /**
-   * Encaminha uma visita sem acesso ao formulário de entrada, preservando seu destino.
-   * @param {string} [erro] Código opcional; usuarios indica falha na leitura das contas.
-   * searchParams codifica o retorno, incluindo consulta e fragmento, sem concatenar uma URL à mão.
-   * replace substitui a entrada atual no histórico para evitar voltar imediatamente ao bloqueio.
-   * O parâmetro retorno é apenas uma intenção; destinoAposLogin ainda confere se pode utilizá-lo.
+  /*
+   * Função solicitarLogin: Monta o endereço do login preservando página, consulta e âncora no
+   * parâmetro retorno e acrescenta uma indicação de erro quando recebida.
+   *
+   * @param erro - falha capturada ou código de falha usado para informar o próximo fluxo.
+   * @returns nenhum valor; inicia uma navegação por replace.
    */
   function solicitarLogin(erro) {
+    /*
+     * Define destino. Inicializa com uma URL resolvida a partir de o texto "login/login.html" e da
+     * base raiz, evitando depender da subpasta da página.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const destino = new URL("login/login.html", raiz);
+    /*
+     * Operação: a definição da chave o texto "retorno" com combinação ou soma de "paginaAtual +
+     * location.search" e "location.hash", atualizando o contexto ou o cache.
+     */
     destino.searchParams.set("retorno", paginaAtual + location.search + location.hash);
-    if (erro) destino.searchParams.set("erro", erro);
+    /*
+     * Decide este ramo pela expressão erro. Quando a condição não é atendida, segue a alternativa
+     * ou as instruções seguintes.
+     */
+    if (erro) /* Operação: a definição da chave o texto "erro" com erro, atualizando o contexto ou o cache. */ destino.searchParams.set("erro", erro);
+    /*
+     * Operação: a navegação para destino.href substituindo a entrada atual do histórico.
+     */
     window.location.replace(destino.href);
   }
 
-  /**
-   * Reconstrói a identificação da interface e decide se a página atual pode ser apresentada.
-   * @returns {Promise<void>} Resolve depois da decisão; um redirecionamento pode já estar iniciado.
-   * Sua Promise será publicada como pronta. Usuário sem sessão vai ao login em uma tela restrita;
-   * conta autenticada sem a permissão volta à área de seu perfil com acesso=negado.
-   * Nas páginas públicas, uma falha na leitura das contas mantém a interface como visitante.
+  /*
+   * Função restaurarSessao: Confere o ID salvo contra o JSON atual, recupera nome e perfil e decide
+   * entre liberar a página, solicitar login ou negar acesso.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * async faz a função devolver uma promessa; await suspende somente esta execução até a operação
+   * terminar, permitindo que o navegador continue atendendo a interface.
+   * @returns promessa da conclusão da verificação; a interface aguarda esse resultado em pronta.
    */
   async function restaurarSessao() {
+    /*
+     * Define usuarioId. Inicializa com a chamada de lerSessao; essa função lê somente usuarioId da
+     * sessão da aba; armazenamento bloqueado, JSON inválido ou formato inesperado resultam em
+     * ausência de identificação..
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const usuarioId = lerSessao();
+    /*
+     * Decide este ramo pela expressão usuarioId. Quando a condição não é atendida, segue a
+     * alternativa ou as instruções seguintes.
+     */
     if (usuarioId) {
+      /*
+       * Tenta ler ou atualizar o armazenamento do navegador dentro de uma região tratada, pois
+       * acesso bloqueado ou JSON salvo inválido podem lançar uma exceção. O catch abaixo define a
+       * resposta adequada sem assumir que a gravação ou leitura ocorreu.
+       */
       try {
+        /*
+         * Define usuarios. Inicializa com o resultado aguardado de a chamada de carregarUsuarios;
+         * essa função compartilha uma consulta a usuarios.json, com limite de oito segundos,
+         * validação dos registros e liberação do cache quando há falha..
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const usuarios = await carregarUsuarios();
-        // find aceita apenas um ID que esteja na lista atual; não lê o perfil salvo por terceiros na aba.
+        /*
+         * Define registro. Inicializa com o primeiro registro aprovado pela condição da função
+         * recebida, ou undefined se não houver correspondência.
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         *
+         * Função de retorno de find: Avalia a correspondência de um registro e permite interromper
+         * a procura no primeiro resultado.
+         *
+         * @param usuario - conta atual usada na validação ou procura do identificador.
+         * A seta sem bloco devolve implicitamente igualdade de valor e tipo entre usuario.id e
+         * usuarioId.
+         */
         const registro = usuarios.find((usuario) => usuario.id === usuarioId);
+        /*
+         * Decide este ramo pela expressão registro. Quando a condição não é atendida, segue a
+         * alternativa ou as instruções seguintes.
+         */
         if (registro) {
-          // Copia somente os dados de apresentação/autorização; não coloca senhaHash no estado público.
+          /*
+           * Atualiza usuarioAtual com um objeto com os campos id, nome, perfil; atualiza a
+           * identificação validada em memória sem copiar a senha ou confiar em um perfil enviado
+           * pelo visitante.
+           *
+           * Propriedade "id": mantém o identificador da conta validada no estado público de
+           * identificação, sem copiar o registro completo.
+           *
+           * Propriedade "nome": guarda o nome legível da conta ou do perfil, conforme o objeto,
+           * para a identificação apresentada na interface.
+           *
+           * Propriedade "perfil": mantém o perfil obtido do JSON validado, usado para decidir os
+           * atalhos e as permissões locais.
+           */
           usuarioAtual = { id: registro.id, nome: registro.nome, perfil: registro.perfil };
         } else {
-          // A conta removida ou com ID trocado no arquivo não pode continuar identificada nesta aba.
+          /*
+           * Operação: a remoção da chave CHAVE_SESSAO, descartando essa preferência ou
+           * identificação.
+           */
           sessionStorage.removeItem(CHAVE_SESSAO);
         }
-      } catch {
-        // Sem validar o registro, uma área restrita não é liberada; o login exibirá a falha de leitura.
+      } /* Trata a exceção sem precisar guardar seu objeto. O tratamento abaixo decide entre informar a falha, permitir nova tentativa ou solicitar identificação, sem considerar a operação anterior como concluída. */ catch {
+        /*
+         * Decide este ramo pela expressão permissaoAtual. Quando a condição não é atendida, segue a
+         * alternativa ou as instruções seguintes.
+         */
         if (permissaoAtual) {
+          /*
+           * Operação: a chamada de solicitarLogin; essa função monta o endereço do login
+           * preservando página, consulta e âncora no parâmetro retorno e acrescenta uma indicação
+           * de erro quando recebida..
+           */
           solicitarLogin("usuarios");
+          /*
+           * Encerra antecipadamente esta execução, sem executar o restante do bloco da função.
+           */
           return;
         }
       }
     }
 
-    // A primeira condição trata ausência de autenticação; a segunda trata falta de autorização.
+    /*
+     * Uma página restrita sem conta validada precisa encaminhar ao login preservando o destino
+     * solicitado.
+     */
     if (permissaoAtual && !usuarioAtual) {
+      /*
+       * Operação: a chamada de solicitarLogin; essa função monta o endereço do login preservando
+       * página, consulta e âncora no parâmetro retorno e acrescenta uma indicação de erro quando
+       * recebida..
+       */
       solicitarLogin();
+      /*
+       * Encerra antecipadamente esta execução, sem executar o restante do bloco da função.
+       */
       return;
     }
+    /*
+     * Uma conta identificada ainda pode não possuir a capacidade exigida; nesse caso o fluxo
+     * informa a negativa no destino permitido ao perfil.
+     */
     if (permissaoAtual && !temPermissao(permissaoAtual)) {
+      /*
+       * Define destino. Inicializa com uma URL resolvida a partir de a chamada de paginaInicial;
+       * essa função escolhe o destino inicial de cada perfil: eventos para administrador,
+       * frequência para colaborador e catálogo para usuário comum. e da base raiz, evitando
+       * depender da subpasta da página.
+       * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+       * quando usado.
+       */
       const destino = new URL(paginaInicial(), raiz);
+      /*
+       * Operação: a definição da chave o texto "acesso" com o texto "negado", atualizando o
+       * contexto ou o cache.
+       */
       destino.searchParams.set("acesso", "negado");
-      // O aviso será apresentado pelo cabeçalho compartilhado da página de destino.
+      /*
+       * Operação: a navegação para destino.href substituindo a entrada atual do histórico.
+       */
       window.location.replace(destino.href);
+      /*
+       * Encerra antecipadamente esta execução, sem executar o restante do bloco da função.
+       */
       return;
     }
-    // Retira a ocultação aplicada por base.css apenas após concluir a decisão de acesso.
+    /*
+     * Atualiza document.documentElement.dataset.acesso com o texto "liberado"; publica o estado de
+     * verificação que o CSS e os demais scripts consultam.
+     */
     document.documentElement.dataset.acesso = "liberado";
   }
 
-  /**
-   * Resolve o endereço usado depois de autenticar a conta.
-   * @returns {string} URL absoluta autorizada ou URL da página inicial do perfil.
-   * O retorno precisa ter a mesma origem, estar na pasta do projeto, corresponder exatamente
-   * a uma chave de PAGINAS e exigir uma permissão do usuário. A lista limita os destinos;
-   * um nome com subpastas ou prefixo parecido não basta para passar pela checagem.
-   * Consulta e fragmento do retorno aceito são preservados para retomar o contexto da visita.
+  /*
+   * Função destinoAposLogin: Aceita o retorno somente dentro da mesma origem e raiz, para uma
+   * página conhecida e autorizada; nos demais casos usa o destino inicial do perfil.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * @returns URL absoluta de um destino permitido.
    */
   function destinoAposLogin() {
+    /*
+     * Define retorno. Inicializa com o valor associado à chave o texto "retorno", ou uma ausência
+     * quando ela não foi informada.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const retorno = new URLSearchParams(location.search).get("retorno");
+    /*
+     * Decide este ramo pela expressão retorno. Quando a condição não é atendida, segue a
+     * alternativa ou as instruções seguintes.
+     */
     if (retorno) {
+      /*
+       * Agrupa as operações que podem falhar, como consultas, interpretação de dados ou construção
+       * de URL, para encaminhar a exceção ao tratamento deste fluxo.
+       */
       try {
+        /*
+         * Define destino. Inicializa com uma URL resolvida a partir de retorno e da base raiz,
+         * evitando depender da subpasta da página.
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const destino = new URL(retorno, raiz);
-        // A parte relativa é comparada ao nome completo do HTML conhecido, não apenas ao último segmento.
+        /*
+         * Define pagina. Inicializa com o trecho a partir de raiz.pathname.length, retirando a
+         * parte inicial já conhecida.
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const pagina = destino.pathname.slice(raiz.pathname.length);
+        /*
+         * Limita o retorno à mesma origem e raiz, a uma página restrita conhecida e a uma permissão
+         * do perfil, antes de aceitar a URL.
+         */
         if (destino.origin === raiz.origin && destino.pathname.startsWith(raiz.pathname) &&
             Object.prototype.hasOwnProperty.call(PAGINAS, pagina) &&
             temPermissao(PAGINAS[pagina])) {
+          /*
+           * Encerra esta execução devolvendo destino.href ao chamador de destinoAposLogin.
+           */
           return destino.href;
         }
-      } catch {
-        // Um endereço que o construtor URL não consiga interpretar segue para o destino padrão abaixo.
+      } /* Tolera a falha sem criar outra exceção: o fluxo mantém o padrão em memória ou segue para a alternativa definida após este bloco. A ausência de parâmetro indica que o detalhe do erro não é necessário aqui. */ catch {
       }
     }
+    /*
+     * Encerra esta execução devolvendo new URL(paginaInicial(), raiz).href ao chamador de
+     * destinoAposLogin.
+     */
     return new URL(paginaInicial(), raiz).href;
   }
 
-  /**
-   * Calcula o resumo da senha com o mesmo formato salvo em senhaHash nas contas de exemplo.
-   * @param {string} senha Valor exato do campo; espaços e diferenças de caixa são significativos.
-   * @returns {Promise<string>} SHA-256 com 64 caracteres hexadecimais em letras minúsculas.
-   * TextEncoder gera bytes UTF-8; digest retorna ArrayBuffer; cada byte vira dois caracteres hex.
-   * Não criptografa a senha de forma reversível e não altera o JSON. Este hash simples é didático
-   * e não substitui uma função de armazenamento de senhas apropriada em um servidor.
+  /*
+   * Função calcularHash: Converte a senha exata em bytes UTF-8, calcula SHA-256 com Web Crypto e
+   * transforma cada byte em dois dígitos hexadecimais.
+   *
+   * @param senha - senha digitada sem remover espaços nem alterar maiúsculas, preservando a
+   * comparação exata.
+   * async faz a função devolver uma promessa; await suspende somente esta execução até a operação
+   * terminar, permitindo que o navegador continue atendendo a interface.
+   * @returns promessa do resumo hexadecimal comparado a senhaHash do JSON.
    */
   async function calcularHash(senha) {
+    /*
+     * Verifica a disponibilidade de Web Crypto antes de calcular o resumo; a ausência interrompe o
+     * login com uma orientação de execução em localhost ou HTTPS.
+     */
     if (!window.crypto?.subtle) {
-      // Web Crypto depende de um contexto seguro; localhost é aceito para a demonstração local.
+      /*
+       * Interrompe o fluxo normal com um erro com a mensagem o texto "Abra o projeto em
+       * http://localhost ou em HTTPS para utilizar o login.", destinada ao tratamento do fluxo; o
+       * catch ou a rejeição da promessa leva a falha ao tratamento da interface.
+       */
       throw new Error("Abra o projeto em http://localhost ou em HTTPS para utilizar o login.");
     }
+    /*
+     * Define resumo. Inicializa com o resultado aguardado de a promessa do resumo "\"SHA-256\"" dos
+     * bytes "new TextEncoder().encode(senha)", sem armazenar a senha digitada.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const resumo = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(senha));
+    /*
+     * Encerra esta execução devolvendo os itens reunidos em texto com o separador o texto "" ao
+     * chamador de calcularHash.
+     *
+     * Função de retorno de from: Converte cada byte ou item da coleção no formato desejado pelo
+     * resultado.
+     *
+     * @param byte - valor de um byte do resumo SHA-256 convertido para hexadecimal com dois
+     * caracteres.
+     * A seta sem bloco devolve implicitamente o texto completado à esquerda até 2 caracteres com o
+     * texto "0", preservando dois dígitos por byte.
+     */
     return Array.from(new Uint8Array(resumo), (byte) => byte.toString(16).padStart(2, "0")).join("");
   }
 
-  /**
-   * Conecta os campos da tela de entrada e registra um único fluxo de submit.
-   * É chamada em DOMContentLoaded. Se #login-form não existir, retorna sem buscar contas
-   * ou registrar um listener nos formulários de cadastro, recuperação ou gerenciamento de conta.
-   * Efeitos do envio: mensagem acessível, bloqueio temporário do botão, comparação das credenciais,
-   * gravação do ID em sessionStorage e navegação apenas quando os dados forem aceitos.
+  /*
+   * Função iniciarLogin: Localiza o formulário apenas na tela de login, informa o contexto do
+   * acesso e registra um envio assíncrono sem tentativas concorrentes.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * @returns nenhum valor; os eventos registrados executam as tentativas posteriores.
    */
   function iniciarLogin() {
+    /*
+     * Define formulario. Inicializa com o elemento de id "login-form"; esse ID permite que
+     * autenticacao.js intercepte e valide a tentativa de login.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const formulario = document.getElementById("login-form");
-    // Todas as páginas importam este script, mas somente login.html fornece os campos usados abaixo.
-    if (!formulario) return;
-    // IDs correspondem aos labels do HTML; preservá-los mantém o vínculo com o controle de mostrar senha.
+    /*
+     * Decide este ramo pela expressão !formulario. Quando a condição não é atendida, segue a
+     * alternativa ou as instruções seguintes.
+     */
+    if (!formulario) /* Encerra antecipadamente esta execução, sem executar o restante do bloco da função. */ return;
+    /*
+     * Define campoUsuario. Inicializa com o elemento de id "usuario"; esse ID associa o label ao
+     * campo; o script da página lê seu valor por este ID.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const campoUsuario = document.getElementById("usuario");
+    /*
+     * Define campoSenha. Inicializa com o elemento de id "senha"; esse ID associa o label à senha e
+     * permite sua leitura ou foco pelos scripts da página.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const campoSenha = document.getElementById("senha");
-    // role=status e aria-live no HTML anunciam o texto sem obrigar o usuário a mover o foco.
+    /*
+     * Define mensagem. Inicializa com o elemento de id "login-estado"; esse ID recebe mensagens do
+     * login e descreve o resultado do formulário.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const mensagem = document.getElementById("login-estado");
+    /*
+     * Define botao. Inicializa com o primeiro elemento que corresponde a o texto
+     * "[type=\"submit\"]", dentro da região consultada.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const botao = formulario.querySelector('[type="submit"]');
-    // Protege contra dois submits enquanto o fetch, o hash ou a gravação ainda estão em andamento.
+    /*
+     * Reserva o estado enviando: trava que evita dois envios de login enquanto a tentativa anterior
+     * está pendente. Inicializa com false.
+     * let permite atualizar esse valor conforme o usuário interage ou a consulta avança.
+     */
     let enviando = false;
 
     /*
-     * Mensagem inicial para quem chegou após um bloqueio. O código de falha tem prioridade
-     * sobre retorno: falhar ao ler o JSON exige explicar a consulta, não apenas pedir credenciais.
+     * Define parametros. Inicializa com um leitor dos parâmetros da consulta location.search.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const parametros = new URLSearchParams(location.search);
+    /*
+     * Decide este ramo pela expressão parametros.get("erro") === "usuarios". Quando a condição não
+     * é atendida, segue a alternativa ou as instruções seguintes.
+     */
     if (parametros.get("erro") === "usuarios") {
+      /*
+       * Atualiza mensagem.textContent com o texto "Não foi possível carregar os usuários. Verifique
+       * o servidor e tente novamente."; substitui o conteúdo textual, sem interpretar os valores
+       * como HTML.
+       */
       mensagem.textContent = "Não foi possível carregar os usuários. Verifique o servidor e tente novamente.";
-    } else if (parametros.has("retorno")) {
+    } else /* Decide este ramo pela expressão parametros.has("retorno"). Quando a condição não é atendida, segue a alternativa ou as instruções seguintes. */ if (parametros.has("retorno")) {
+      /*
+       * Atualiza mensagem.textContent com o texto "Entre para acessar a página solicitada.";
+       * substitui o conteúdo textual, sem interpretar os valores como HTML.
+       */
       mensagem.textContent = "Entre para acessar a página solicitada.";
     }
 
+    /*
+     * Operação: o registro do evento "submit": a confirmação do formulário permite validar e tratar
+     * os dados antes da navegação nativa.
+     *
+     * Função de tratamento de evento submit: a confirmação do formulário permite validar e tratar
+     * os dados antes da navegação nativa. A função é passada à API agora e executada quando o
+     * evento ocorre.
+     *
+     * @param evento - objeto do evento submit, usado para consultar alvo, tecla, toque ou dados
+     * adicionais e controlar a ação padrão.
+     * async faz a função devolver uma promessa; await suspende somente esta execução até a operação
+     * terminar, permitindo que o navegador continue atendendo a interface.
+     * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+     * fluxo sem variáveis globais adicionais.
+     */
     formulario.addEventListener("submit", async (evento) => {
-      // Intercepta antes de qualquer espera, para nunca incluir credenciais na URL.
+      /*
+       * Operação: o bloqueio da ação padrão deste evento, para o script tratar navegação,
+       * formulário ou teclado.
+       */
       evento.preventDefault();
-      // Mantém as restrições required do HTML e não inicia uma segunda tentativa concorrente.
-      if (enviando || !formulario.reportValidity()) return;
+      /*
+       * Interrompe tentativas concorrentes ou formulários inválidos antes de marcar o envio e
+       * consultar os usuários.
+       */
+      if (enviando || !formulario.reportValidity()) /* Encerra antecipadamente esta execução, sem executar o restante do bloco da função. */ return;
+      /*
+       * Atualiza enviando com true; controla a trava de concorrência da tentativa de login.
+       */
       enviando = true;
+      /*
+       * Atualiza botao.disabled com true; sincroniza a possibilidade de interação com a
+       * disponibilidade da operação.
+       */
       botao.disabled = true;
-      // aria-busy informa o processamento; os indicadores de erro anteriores deixam de valer na tentativa.
+      /*
+       * Operação: a atualização do atributo o texto "aria-busy" para o texto "true", conforme o
+       * estado da interface.
+       */
       formulario.setAttribute("aria-busy", "true");
+      /*
+       * Atualiza mensagem.textContent com o texto "Verificando acesso..."; substitui o conteúdo
+       * textual, sem interpretar os valores como HTML.
+       */
       mensagem.textContent = "Verificando acesso...";
+      /*
+       * Operação: a remoção do atributo o texto "aria-invalid", desfazendo o estado anterior.
+       */
       campoUsuario.removeAttribute("aria-invalid");
+      /*
+       * Operação: a remoção do atributo o texto "aria-invalid", desfazendo o estado anterior.
+       */
       campoSenha.removeAttribute("aria-invalid");
 
+      /*
+       * Tenta ler ou atualizar o armazenamento do navegador dentro de uma região tratada, pois
+       * acesso bloqueado ou JSON salvo inválido podem lançar uma exceção. O catch abaixo define a
+       * resposta adequada sem assumir que a gravação ou leitura ocorreu.
+       */
       try {
-        // Evita disputar usuarioAtual com uma restauração ainda pendente ao trocar de conta no login.
+        /*
+         * Operação: o resultado aguardado de pronta.
+         */
         await pronta;
+        /*
+         * Define usuarios. Inicializa com o resultado aguardado de a chamada de carregarUsuarios;
+         * essa função compartilha uma consulta a usuarios.json, com limite de oito segundos,
+         * validação dos registros e liberação do cache quando há falha..
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const usuarios = await carregarUsuarios();
-        // E-mail ignora caixa e espaços nas pontas. A variável cpf também remove ponto, hífen e espaços.
+        /*
+         * Define identificador: e-mail ou CPF sem espaços nas extremidades e sem distinção de
+         * maiúsculas. Inicializa com o texto em minúsculas para comparar sem distinguir maiúsculas.
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const identificador = campoUsuario.value.trim().toLowerCase();
+        /*
+         * Define cpf: variante do identificador sem pontos, hífen e espaços para comparar onze
+         * dígitos. Inicializa com o texto com as ocorrências de a expressão regular /[.\-\s]/g
+         * substituídas por o texto "".
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const cpf = identificador.replace(/[.\-\s]/g, "");
-        // A senha permanece exata: não aplica trim ou conversão de maiúsculas ao valor informado.
+        /*
+         * Define senhaHash: resumo SHA-256 da senha digitada, comparado ao registro da conta.
+         * Inicializa com o resultado aguardado de a chamada de calcularHash; essa função converte a
+         * senha exata em bytes UTF-8, calcula SHA-256 com Web Crypto e transforma cada byte em dois
+         * dígitos hexadecimais..
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         */
         const senhaHash = await calcularHash(campoSenha.value);
-        // A mesma conta precisa satisfazer um identificador (e-mail ou CPF) e o hash da senha.
+        /*
+         * Define registro. Inicializa com o primeiro registro aprovado pela condição da função
+         * recebida, ou undefined se não houver correspondência.
+         * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+         * quando usado.
+         *
+         * Função de retorno de find: Avalia a correspondência de um registro e permite interromper
+         * a procura no primeiro resultado.
+         *
+         * @param usuario - conta atual usada na validação ou procura do identificador.
+         * A seta sem bloco devolve implicitamente (usuario.email.toLowerCase() === identificador ||
+         * (/^\d{11}$/.test(cpf) && usuario.cpf === cpf)) && usuario.senhaHash === senhaHash,
+         * avaliando a segunda parte somente se a primeira permitir.
+         */
         const registro = usuarios.find((usuario) =>
           (usuario.email.toLowerCase() === identificador ||
             (/^\d{11}$/.test(cpf) && usuario.cpf === cpf)) && usuario.senhaHash === senhaHash,
         );
 
         /*
-         * Usa uma mensagem única para e-mail/CPF desconhecido ou senha diferente. aria-invalid
-         * marca o conjunto de credenciais como incorreto; focar a senha facilita tentar novamente.
-         * O return ainda executa finally e, por isso, não deixa o botão permanentemente bloqueado.
+         * Trata a ausência de conta correspondente sem criar uma sessão ou conceder um perfil ao
+         * visitante.
          */
         if (!registro) {
+          /*
+           * Atualiza mensagem.textContent com o texto "E-mail/CPF ou senha incorretos."; substitui
+           * o conteúdo textual, sem interpretar os valores como HTML.
+           */
           mensagem.textContent = "E-mail/CPF ou senha incorretos.";
+          /*
+           * Operação: a atualização do atributo o texto "aria-invalid" para o texto "true",
+           * conforme o estado da interface.
+           */
           campoUsuario.setAttribute("aria-invalid", "true");
+          /*
+           * Operação: a atualização do atributo o texto "aria-invalid" para o texto "true",
+           * conforme o estado da interface.
+           */
           campoSenha.setAttribute("aria-invalid", "true");
+          /*
+           * Operação: o envio do foco ao campo para permitir edição ou correção imediata.
+           */
           campoSenha.focus();
+          /*
+           * Encerra antecipadamente esta execução, sem executar o restante do bloco da função.
+           */
           return;
         }
 
         /*
-         * sessionStorage armazena strings; JSON.stringify serializa apenas a identificação.
-         * A gravação precisa funcionar antes de navegar, pois a próxima página restaura esse ID.
-         * Uma política do navegador pode recusar armazenamento e deve produzir uma mensagem visível.
+         * Tenta ler ou atualizar o armazenamento do navegador dentro de uma região tratada, pois
+         * acesso bloqueado ou JSON salvo inválido podem lançar uma exceção. O catch abaixo define a
+         * resposta adequada sem assumir que a gravação ou leitura ocorreu.
          */
         try {
+          /*
+           * Operação: a gravação de a serialização JSON de "{ usuarioId: registro.id }", necessária
+           * porque o armazenamento recebe texto na chave CHAVE_SESSAO do armazenamento do
+           * navegador.
+           *
+           * Propriedade "usuarioId": guarda somente o identificador na sessão; nome e perfil são
+           * recuperados do JSON na próxima página.
+           */
           sessionStorage.setItem(CHAVE_SESSAO, JSON.stringify({ usuarioId: registro.id }));
-        } catch {
+        } /* Trata a exceção sem precisar guardar seu objeto. O tratamento abaixo decide entre informar a falha, permitir nova tentativa ou solicitar identificação, sem considerar a operação anterior como concluída. */ catch {
+          /*
+           * Atualiza mensagem.textContent com o texto "Permita o armazenamento nesta aba para
+           * manter o login."; substitui o conteúdo textual, sem interpretar os valores como HTML.
+           */
           mensagem.textContent = "Permita o armazenamento nesta aba para manter o login.";
+          /*
+           * Encerra antecipadamente esta execução, sem executar o restante do bloco da função.
+           */
           return;
         }
-        // O estado em memória passa a usar o perfil validado; a senha é limpa antes da navegação.
+        /*
+         * Atualiza usuarioAtual com um objeto com os campos id, nome, perfil; atualiza a
+         * identificação validada em memória sem copiar a senha ou confiar em um perfil enviado pelo
+         * visitante.
+         *
+         * Propriedade "id": mantém o identificador da conta validada no estado público de
+         * identificação, sem copiar o registro completo.
+         *
+         * Propriedade "nome": guarda o nome legível da conta ou do perfil, conforme o objeto, para
+         * a identificação apresentada na interface.
+         *
+         * Propriedade "perfil": mantém o perfil obtido do JSON validado, usado para decidir os
+         * atalhos e as permissões locais.
+         */
         usuarioAtual = { id: registro.id, nome: registro.nome, perfil: registro.perfil };
+        /*
+         * Atualiza campoSenha.value com o texto ""; sincroniza o valor do campo ou seletor com o
+         * registro ou a preferência considerada.
+         */
         campoSenha.value = "";
-        // assign permite voltar à tela de entrada; o destino já foi limitado pela checagem do retorno.
+        /*
+         * Operação: a navegação para a chamada de destinoAposLogin; essa função aceita o retorno
+         * somente dentro da mesma origem e raiz, para uma página conhecida e autorizada; nos demais
+         * casos usa o destino inicial do perfil., mantendo a página anterior no histórico.
+         */
         window.location.assign(destinoAposLogin());
-      } catch (erro) {
-        // Diferencia indisponibilidade de Web Crypto de falhas na consulta ou no formato do JSON.
+      } /* Trata a exceção recebida em erro, que permite consultar sua mensagem ou categoria. O tratamento abaixo decide entre informar a falha, permitir nova tentativa ou solicitar identificação, sem considerar a operação anterior como concluída. */ catch (erro) {
+        /*
+         * Atualiza mensagem.textContent com erro.message quando !window.crypto?.subtle, ou o texto
+         * "Não foi possível carregar os usuários. Verifique o servidor e tente novamente." no outro
+         * caso; substitui o conteúdo textual, sem interpretar os valores como HTML.
+         * ?. evita executar a leitura ou chamada quando a referência opcional está ausente.
+         */
         mensagem.textContent = !window.crypto?.subtle
           ? erro.message
           : "Não foi possível carregar os usuários. Verifique o servidor e tente novamente.";
-      } finally {
-        // Executa em sucesso, exceção ou return: restaura o botão e remove o estado acessível de espera.
+      } finally /* Bloco finally: Restaura a possibilidade de tentar o login e remove o estado de processamento mesmo quando houve erro ou retorno antecipado. */ {
+        /*
+         * Atualiza enviando com false; controla a trava de concorrência da tentativa de login.
+         */
         enviando = false;
+        /*
+         * Atualiza botao.disabled com false; sincroniza a possibilidade de interação com a
+         * disponibilidade da operação.
+         */
         botao.disabled = false;
+        /*
+         * Operação: a remoção do atributo o texto "aria-busy", desfazendo o estado anterior.
+         */
         formulario.removeAttribute("aria-busy");
       }
     });
   }
 
-  /**
-   * Ajusta a apresentação de um documento ou de um fragmento após restaurar a sessão.
-   * @param {Document|Element} [conteiner=document] Raiz em que serão procurados os controles.
-   * data-permissao exige uma chave do mapa; data-visitante e data-autenticado separam
-   * navegação sem/com sessão; hidden retira os controles não liberados do layout e do teclado.
-   * Também atualiza o atalho do painel, a identificação da conta, o aviso e o título lateral.
-   * Não remove elementos do DOM, não altera registros e não substitui a checagem da página.
+  /*
+   * Função atualizarInterface: Aplica os marcadores de visitante, conta e permissão aos elementos
+   * já presentes, adapta o painel ao perfil e mantém o contexto do evento.
+   *
+   * @param conteiner - documento ou fragmento já montado onde os seletores devem atuar. Padrão
+   * document: atuar no documento inteiro quando nenhum fragmento é indicado.
+   * @returns nenhum valor; modifica a interface dentro do contêiner recebido.
    */
   function atualizarInterface(conteiner = document) {
-    // O valor do atributo é a mesma chave usada em PERFIS, inclusive quando o marcador está em um ul.
+    /*
+     * Operação: a execução de uma função para cada item da coleção, sem produzir uma nova lista.
+     *
+     * Função de retorno de forEach: Executa as instruções para o item atual; o retorno da função
+     * não é usado para formar outra lista.
+     *
+     * @param elemento - elemento atual da coleção de nós selecionados.
+     * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+     * fluxo sem variáveis globais adicionais.
+     */
     conteiner.querySelectorAll("[data-permissao]").forEach((elemento) => {
+      /*
+       * Atualiza elemento.hidden com a negação de a chamada de temPermissao; essa função consulta o
+       * perfil restaurado e confirma se sua lista contém a permissão pedida; sem conta, retorna
+       * falso.; sincroniza a visibilidade com o estado de acesso, carregamento ou quantidade de
+       * resultados.
+       */
       elemento.hidden = !temPermissao(elemento.dataset.permissao);
     });
-    // Links de entrada/cadastro aparecem apenas quando não há uma conta restaurada nesta página.
+    /*
+     * Operação: a execução de uma função para cada item da coleção, sem produzir uma nova lista.
+     *
+     * Função de retorno de forEach: Executa as instruções para o item atual; o retorno da função
+     * não é usado para formar outra lista.
+     *
+     * @param elemento - elemento atual da coleção de nós selecionados.
+     * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+     * fluxo sem variáveis globais adicionais.
+     */
     conteiner.querySelectorAll("[data-visitante]").forEach((elemento) => {
+      /*
+       * Atualiza elemento.hidden com a conversão explícita do resultado para verdadeiro ou falso;
+       * sincroniza a visibilidade com o estado de acesso, carregamento ou quantidade de resultados.
+       */
       elemento.hidden = Boolean(usuarioAtual);
     });
-    // Minha conta e Sair dependem de sessão, mas não de uma permissão administrativa específica.
+    /*
+     * Operação: a execução de uma função para cada item da coleção, sem produzir uma nova lista.
+     *
+     * Função de retorno de forEach: Executa as instruções para o item atual; o retorno da função
+     * não é usado para formar outra lista.
+     *
+     * @param elemento - elemento atual da coleção de nós selecionados.
+     * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+     * fluxo sem variáveis globais adicionais.
+     */
     conteiner.querySelectorAll("[data-autenticado]").forEach((elemento) => {
+      /*
+       * Atualiza elemento.hidden com a negação de usuarioAtual; sincroniza a visibilidade com o
+       * estado de acesso, carregamento ou quantidade de resultados.
+       */
       elemento.hidden = !usuarioAtual;
     });
 
     /*
-     * Os dois perfis de operação têm frequencia; por isso essa chave decide a presença do atalho.
-     * O href é substituído pelo destino de cada perfil: gerência para administrador e frequência
-     * para colaborador. O usuário comum recebe o elemento oculto, sem um novo painel criado.
+     * Operação: a execução de uma função para cada item da coleção, sem produzir uma nova lista.
+     *
+     * Função de retorno de forEach: Executa as instruções para o item atual; o retorno da função
+     * não é usado para formar outra lista.
+     *
+     * @param painel - atalho do painel cuja visibilidade e destino são ajustados conforme o perfil.
+     * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+     * fluxo sem variáveis globais adicionais.
      */
-    // Cabeçalho e trilha administrativa podem conter o mesmo atalho por perfil.
     conteiner.querySelectorAll("[data-painel-evento]").forEach((painel) => {
+      /*
+       * Atualiza painel.hidden com a negação de a chamada de temPermissao; essa função consulta o
+       * perfil restaurado e confirma se sua lista contém a permissão pedida; sem conta, retorna
+       * falso.; sincroniza a visibilidade com o estado de acesso, carregamento ou quantidade de
+       * resultados.
+       */
       painel.hidden = !temPermissao("frequencia");
+      /*
+       * Atualiza painel.href com new URL(paginaInicial(), raiz).href; atualiza o destino do link
+       * com um endereço resolvido e o contexto selecionado.
+       */
       painel.href = new URL(paginaInicial(), raiz).href;
     });
-    // title complementa Minha conta com nome e perfil; atribuição textual não interpreta HTML do JSON.
+    /*
+     * Define conta. Inicializa com o primeiro elemento que corresponde a o texto
+     * "[data-conta-usuario]", dentro da região consultada.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const conta = conteiner.querySelector("[data-conta-usuario]");
+    /*
+     * Decide este ramo pela expressão conta && usuarioAtual. A combinação usa curto-circuito: a
+     * segunda parte só é avaliada quando necessária.
+     */
     if (conta && usuarioAtual) {
+      /*
+       * Atualiza conta.title com texto interpolado que combina partes fixas com usuarioAtual.nome,
+       * PERFIS[usuarioAtual.perfil].nome; atualiza a dica complementar da interface sem interpretar
+       * marcação.
+       * A interpolação ${...} combina texto fixo com os valores atuais, sem executar o resultado
+       * como HTML.
+       */
       conta.title = `${usuarioAtual.nome} — ${PERFIS[usuarioAtual.perfil].nome}`;
     }
 
     /*
-     * A página de destino recebe acesso=negado após uma recusa de autorização. Só então
-     * a região inicialmente vazia/oculta do cabeçalho ganha texto e aparece como status acessível.
+     * Define aviso. Inicializa com o primeiro elemento que corresponde a o texto "#acesso-estado",
+     * dentro da região consultada.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const aviso = conteiner.querySelector("#acesso-estado");
+    /*
+     * Decide este ramo pela expressão aviso && new URLSearchParams(location.search).get("acesso")
+     * === "negado". A combinação usa curto-circuito: a segunda parte só é avaliada quando
+     * necessária.
+     */
     if (aviso && new URLSearchParams(location.search).get("acesso") === "negado") {
+      /*
+       * Atualiza aviso.textContent com o texto "Seu perfil não tem permissão para acessar a página
+       * solicitada."; substitui o conteúdo textual, sem interpretar os valores como HTML.
+       */
       aviso.textContent = "Seu perfil não tem permissão para acessar a página solicitada.";
+      /*
+       * Atualiza aviso.hidden com false; sincroniza a visibilidade com o estado de acesso,
+       * carregamento ou quantidade de resultados.
+       */
       aviso.hidden = false;
     }
 
-    // O marcador data-titulo-painel mantém um único fragmento com um título adequado a cada contexto.
+    /*
+     * Define titulo. Inicializa com o primeiro elemento que corresponde a o texto
+     * "[data-titulo-painel]", dentro da região consultada.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     */
     const titulo = conteiner.querySelector("[data-titulo-painel]");
+    /*
+     * Decide este ramo pela expressão titulo. Quando a condição não é atendida, segue a alternativa
+     * ou as instruções seguintes.
+     */
     if (titulo) {
+      /*
+       * Atualiza titulo.textContent com o texto "PAINEL DO COLABORADOR" quando usuarioAtual?.perfil
+       * === "colaborador", ou o texto "PROGRAMAÇÃO DO EVENTO" quando usuarioAtual?.perfil ===
+       * "usuario", ou o texto "PAINEL DO ORGANIZADOR" no outro caso no outro caso; substitui o
+       * conteúdo textual, sem interpretar os valores como HTML.
+       * ?. evita executar a leitura ou chamada quando a referência opcional está ausente.
+       */
       titulo.textContent = usuarioAtual?.perfil === "colaborador"
         ? "PAINEL DO COLABORADOR" : usuarioAtual?.perfil === "usuario"
           ? "PROGRAMAÇÃO DO EVENTO" : "PAINEL DO ORGANIZADOR";
     }
-    // Mantém o evento selecionado nos links dos fragmentos, inclusive após ajustar o painel por perfil.
+    /*
+     * Operação: o resultado de window.EASEventos?.preservarContexto("conteiner").
+     * ?. evita executar a leitura ou chamada quando a referência opcional está ausente.
+     */
     window.EASEventos?.preservarContexto(conteiner);
   }
 
   /*
-   * Inicia a restauração uma vez e publica somente a integração usada pelos componentes.
-   * pronta é Promise<void>, não um indicador booleano de autorização: aguardar sua conclusão
-   * garante que a decisão foi tomada, e atualizarInterface consulta o estado privado resultante.
-   * Object.freeze impede trocar os membros desta API; dados completos das contas não são expostos nela.
+   * Define pronta: promessa da verificação inicial de sessão que os componentes devem aguardar.
+   * Inicializa com a chamada de restaurarSessao; essa função confere o ID salvo contra o JSON
+   * atual, recupera nome e perfil e decide entre liberar a página, solicitar login ou negar
+   * acesso..
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
    */
   const pronta = restaurarSessao();
+  /*
+   * Atualiza window.EASAutenticacao com um objeto com propriedades diretas congeladas; objetos e
+   * listas internos não são congelados automaticamente; mantém esse estado ou resultado disponível
+   * às próximas instruções do mesmo fluxo.
+   *
+   * Propriedade "pronta": associa a chave à referência de mesmo nome, permitindo escolher o
+   * controlador ou compartilhar a operação sem executá-la agora.
+   *
+   * Propriedade temPermissao: publica a referência da função na API compartilhada, sem executá-la
+   * neste ponto. Consulta o perfil restaurado e confirma se sua lista contém a permissão pedida;
+   * sem conta, retorna falso.
+   *
+   * Propriedade atualizarInterface: publica a referência da função na API compartilhada, sem
+   * executá-la neste ponto. Aplica os marcadores de visitante, conta e permissão aos elementos já
+   * presentes, adapta o painel ao perfil e mantém o contexto do evento.
+   */
   window.EASAutenticacao = Object.freeze({ pronta, temPermissao, atualizarInterface });
 
   /*
-   * O evento garante a presença dos campos estáticos. O cabeçalho/painel podem chegar depois
-   * por fetch; seus carregadores também chamam atualizarInterface para tratar os novos elementos.
-   * O .then permite atualizar o documento somente após a restauração em andamento terminar.
+   * Operação: o registro do evento "DOMContentLoaded": o HTML já foi construído e os elementos
+   * podem ser consultados.
+   *
+   * Função de tratamento de evento DOMContentLoaded: o HTML já foi construído e os elementos podem
+   * ser consultados. A função é passada à API agora e executada quando o evento ocorre.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+   * fluxo sem variáveis globais adicionais.
    */
   document.addEventListener("DOMContentLoaded", () => {
+    /*
+     * Operação: a chamada de iniciarLogin; essa função localiza o formulário apenas na tela de
+     * login, informa o contexto do acesso e registra um envio assíncrono sem tentativas
+     * concorrentes..
+     */
     iniciarLogin();
+    /*
+     * Operação: a continuação executada quando a promessa anterior resolve, usando a função de
+     * retorno ou tratamento descrita junto de seus parâmetros.
+     *
+     * Função de retorno de then: Executa a continuação apenas depois que a promessa anterior
+     * estiver resolvida.
+     * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+     * A seta sem bloco devolve implicitamente a chamada de atualizarInterface; essa função aplica
+     * os marcadores de visitante, conta e permissão aos elementos já presentes, adapta o painel ao
+     * perfil e mantém o contexto do evento..
+     */
     pronta.then(() => atualizarInterface());
   });
 
   /*
-   * Delegação: um listener no documento encontra data-sair mesmo se o link veio de um fetch.
-   * closest também reconhece cliques no ícone ou texto interno; o encadeamento opcional ignora
-   * alvos sem esse método. A sessão de tema/localização e o arquivo JSON permanecem intactos.
+   * Operação: o registro do evento "click": uma ativação por ponteiro ou teclado executa a ação do
+   * controle.
+   *
+   * Função de tratamento de evento click: uma ativação por ponteiro ou teclado executa a ação do
+   * controle. A função é passada à API agora e executada quando o evento ocorre.
+   *
+   * @param evento - objeto do evento click, usado para consultar alvo, tecla, toque ou dados
+   * adicionais e controlar a ação padrão.
+   * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+   * fluxo sem variáveis globais adicionais.
    */
   document.addEventListener("click", (evento) => {
-    if (!evento.target.closest?.("[data-sair]")) return;
-    // O logout usa replace em vez da navegação padrão do href, após tentar remover a sessão da aba.
+    /*
+     * Decide este ramo pela expressão !evento.target.closest?.("[data-sair]"). Quando a condição
+     * não é atendida, segue a alternativa ou as instruções seguintes.
+     */
+    if (!evento.target.closest?.("[data-sair]")) /* Encerra antecipadamente esta execução, sem executar o restante do bloco da função. */ return;
+    /*
+     * Operação: o bloqueio da ação padrão deste evento, para o script tratar navegação, formulário
+     * ou teclado.
+     */
     evento.preventDefault();
+    /*
+     * Tenta ler ou atualizar o armazenamento do navegador dentro de uma região tratada, pois acesso
+     * bloqueado ou JSON salvo inválido podem lançar uma exceção. O catch abaixo define a resposta
+     * adequada sem assumir que a gravação ou leitura ocorreu.
+     */
     try {
+      /*
+       * Operação: a remoção da chave CHAVE_SESSAO, descartando essa preferência ou identificação.
+       */
       sessionStorage.removeItem(CHAVE_SESSAO);
-    } catch {
-      // Sem armazenamento disponível, a próxima página também não restaura a sessão.
+    } /* Tolera a falha sem criar outra exceção: o fluxo mantém o padrão em memória ou segue para a alternativa definida após este bloco. A ausência de parâmetro indica que o detalhe do erro não é necessário aqui. */ catch {
     }
+    /*
+     * Atualiza usuarioAtual com null; atualiza a identificação validada em memória sem copiar a
+     * senha ou confiar em um perfil enviado pelo visitante.
+     */
     usuarioAtual = null;
+    /*
+     * Operação: a navegação para new URL("login/login.html", raiz).href substituindo a entrada
+     * atual do histórico.
+     */
     window.location.replace(new URL("login/login.html", raiz).href);
   });
 
   /*
-   * persisted identifica uma página restaurada pelo cache de navegação do navegador (bfcache).
-   * Essa cópia poderia mostrar o usuário de antes de Sair. Recarregar executa novamente a leitura
-   * da sessão e a autorização; em tela restrita, a ocultação visual volta antes do recarregamento.
-   * Uma abertura normal não satisfaz a condição e não provoca ciclos de reload.
+   * Operação: o registro do evento "pageshow": a página volta a ser apresentada, inclusive ao
+   * retornar pelo histórico.
+   *
+   * Função de tratamento de evento pageshow: a página volta a ser apresentada, inclusive ao
+   * retornar pelo histórico. A função é passada à API agora e executada quando o evento ocorre.
+   *
+   * @param evento - objeto do evento pageshow, usado para consultar alvo, tecla, toque ou dados
+   * adicionais e controlar a ação padrão.
+   * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+   * fluxo sem variáveis globais adicionais.
    */
   window.addEventListener("pageshow", (evento) => {
+    /*
+     * Detecta restauração da página pelo cache de navegação; a verificação é repetida para não
+     * reutilizar uma identificação desatualizada.
+     */
     if (evento.persisted) {
-      if (permissaoAtual) document.documentElement.dataset.acesso = "verificando";
+      /*
+       * Decide este ramo pela expressão permissaoAtual. Quando a condição não é atendida, segue a
+       * alternativa ou as instruções seguintes.
+       */
+      if (permissaoAtual) /* Atualiza document.documentElement.dataset.acesso com o texto "verificando"; publica o estado de verificação que o CSS e os demais scripts consultam. */ document.documentElement.dataset.acesso = "verificando";
+      /*
+       * Operação: o recarregamento da página para repetir a validação de acesso após restauração
+       * pelo histórico.
+       */
       window.location.reload();
     }
   });

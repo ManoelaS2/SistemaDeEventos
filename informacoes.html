@@ -1,175 +1,388 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
-  INFORMAÇÕES — Reúne Sobre, Contato, Termos e Ajuda com IDs para navegação por âncoras. Os textos
-  são independentes dos diálogos em includes/footer.html; editar esta página não atualiza o conteúdo
-  dos modais.
--->
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
   <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Informações | EAS</title>
+    <meta charset="UTF-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-    -->
+     * INFORMAÇÕES INSTITUCIONAIS DO EAS
+     *
+     * Responsabilidades: apresentar a descrição do projeto, o espaço de contato, os termos
+     * e as orientações básicas de navegação. As seções sobre, contato, termos e ajuda podem
+     * ser acessadas por âncoras na URL.
+     *
+     * O conteúdo é estático e público. componente.js carrega os fragmentos de navegação e
+     * tema.js aplica a preferência visual; a página não consulta os JSONs para preencher
+     * seus textos.
+     *
+     * Os textos apresentam uma demonstração acadêmica. O login existente é uma verificação
+     * local no navegador; inscrições, pagamentos e atendimento por formulário não são
+     * serviços implementados nesta página.
+     *
+     * informacoes.css organiza a leitura e compensa a altura do cabeçalho ao navegar pelas
+     * âncoras. Os links de ajuda levam ao catálogo e ao login; os modais institucionais do
+     * rodapé ficam em includes/footer.html.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>Informações | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões e
+     * as paletas clara e escura; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/variaveis.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/base.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/componentes.css": aponta para a folha que fornece cartões, botões, campos,
+     * perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/componentes.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu, localização
+     * e rodapé responsivos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/layout.css" />
 
     <!--
-      Ajustes de informacoes.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela
-      perder suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o
-      seletor correspondente no CSS.
-    -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="assets/css/paginas/informacoes.css": aponta para a folha que organiza textos
+     * institucionais e suas âncoras; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="assets/css/paginas/informacoes.css" />
 
     <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
+     * botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      As informações institucionais, de contato e de termos permanecem públicas.
-      A autenticação somente reconhece uma sessão existente e adapta os links compartilhados desta tela.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="assets/js/autenticacao.js"></script>
-  </head>
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-    page-info identifica o contexto visual desta página pública. Os atalhos do cabeçalho são
-    ajustados por autenticacao.js conforme a sessão. O posicionamento das seções ao navegar por
-    hash é compensado em informacoes.css para considerar a altura do cabeçalho fixo.
-  -->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-info": "page-info" marca o contexto desta tela; não possui regra exclusiva nos
+   * CSS atuais, que são importados explicitamente.
+   -->
   <body class="page-info">
     <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
+    <!--
+     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
+     * identifica de forma estável a região principal da página.
+     *
+     * Atributos e motivos:
+     * - class="secao pagina-informacoes": "secao" centraliza o conteúdo e aplica limite de largura
+     * e margens laterais; "pagina-informacoes" define o espaçamento dos textos institucionais.
+     * - id="conteudo-principal": identifica de forma estável a região principal da página.
+     -->
     <main class="secao pagina-informacoes" id="conteudo-principal">
+      <!--
+       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+       * contexto, limita a largura dos textos institucionais.
+       *
+       * Atributos e motivos:
+       * - class="informacoes-conteudo": "informacoes-conteudo" limita a largura dos textos
+       * institucionais.
+       -->
       <div class="informacoes-conteudo">
         <!--
-          Âncora #sobre e título ligado por aria-labelledby. Alterar o ID exige atualizar links que
-          apontam para informacoes.html#sobre; mudar só o texto não altera o conteúdo do modal
-          Sobre.
-        -->
+         * Abertura <section>: delimita uma seção temática identificada por um título; neste
+         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
+         *
+         * Atributos e motivos:
+         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
+         * na navegação por âncoras.
+         * - id="sobre": permite navegar diretamente à seção pelo fragmento #sobre da URL.
+         * - aria-labelledby="titulo-sobre": usa o texto de "titulo-sobre" como nome acessível da
+         * região ("Sobre o EAS"), ligando-a ao título existente.
+         -->
         <section
           class="informacoes-bloco"
           id="sobre"
           aria-labelledby="titulo-sobre"
         >
-          <h1 id="titulo-sobre">Sobre o EAS</h1>
+          <!--
+           * Abertura <h1>: define o título principal do conteúdo da página: "Sobre o EAS".
+           *
+           * Atributos e motivos:
+           * - id="titulo-sobre": identifica o título e permite referenciá-lo por aria-labelledby
+           * quando associado a uma região.
+           -->
+          <h1 id="titulo-sobre">Sobre o EAS<!-- Fechamento </h1>: encerra o elemento de id "titulo-sobre". Não recebe atributos; eles pertencem à abertura. --></h1>
+          <!--
+           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           -->
           <p>
             O EAS é um protótipo acadêmico de sistema para organização,
             divulgação e participação em eventos.
-          </p>
-        </section>
+          <!-- Fechamento </p>: encerra o trecho "O EAS é um protótipo acadêmico de sistema para organização, divu…". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!-- Fechamento </section>: encerra o elemento de id "sobre". Não recebe atributos; eles pertencem à abertura. --></section>
 
         <!--
-          Destino de #contato fora do rodapé. O diálogo Contato possui seu próprio texto e endereço
-          em includes/footer.html; alterar esta seção não sincroniza aquele canal.
-        -->
+         * Abertura <section>: delimita uma seção temática identificada por um título; neste
+         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
+         *
+         * Atributos e motivos:
+         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
+         * na navegação por âncoras.
+         * - id="contato": permite navegar diretamente à seção pelo fragmento #contato da URL.
+         * - aria-labelledby="titulo-contato": usa o texto de "titulo-contato" como nome acessível
+         * da região ("Contato"), ligando-a ao título existente.
+         -->
         <section
           class="informacoes-bloco"
           id="contato"
           aria-labelledby="titulo-contato"
         >
-          <h2 id="titulo-contato">Contato</h2>
+          <!--
+           * Abertura <h2>: define um título de seção subordinado ao título principal: "Contato".
+           *
+           * Atributos e motivos:
+           * - id="titulo-contato": identifica o título e permite referenciá-lo por aria-labelledby
+           * quando associado a uma região.
+           -->
+          <h2 id="titulo-contato">Contato<!-- Fechamento </h2>: encerra o elemento de id "titulo-contato". Não recebe atributos; eles pertencem à abertura. --></h2>
+          <!--
+           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           -->
           <p>
             Informações de contato serão disponibilizadas pela equipe
             responsável pelo projeto.
-          </p>
-        </section>
+          <!-- Fechamento </p>: encerra o trecho "Informações de contato serão disponibilizadas pela equipe respon…". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!-- Fechamento </section>: encerra o elemento de id "contato". Não recebe atributos; eles pertencem à abertura. --></section>
 
         <!--
-          Termos de demonstração referenciados pelo cadastro. Se renomear #termos, atualize o link
-          em cadastro.html e os demais href; os termos no modal continuam em um fragmento separado.
-        -->
+         * Abertura <section>: delimita uma seção temática identificada por um título; neste
+         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
+         *
+         * Atributos e motivos:
+         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
+         * na navegação por âncoras.
+         * - id="termos": permite navegar diretamente à seção pelo fragmento #termos da URL.
+         * - aria-labelledby="titulo-termos": usa o texto de "titulo-termos" como nome acessível da
+         * região ("Termos"), ligando-a ao título existente.
+         -->
         <section
           class="informacoes-bloco"
           id="termos"
           aria-labelledby="titulo-termos"
         >
-          <h2 id="titulo-termos">Termos</h2>
+          <!--
+           * Abertura <h2>: define um título de seção subordinado ao título principal: "Termos".
+           *
+           * Atributos e motivos:
+           * - id="titulo-termos": identifica o título e permite referenciá-lo por aria-labelledby
+           * quando associado a uma região.
+           -->
+          <h2 id="titulo-termos">Termos<!-- Fechamento </h2>: encerra o elemento de id "titulo-termos". Não recebe atributos; eles pertencem à abertura. --></h2>
+          <!--
+           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           -->
           <p>
             Esta versão é uma demonstração acadêmica. Não há autenticação,
             pagamentos ou inscrições reais.
-          </p>
-        </section>
+          <!-- Fechamento </p>: encerra o trecho "Esta versão é uma demonstração acadêmica. Não há autenticação, p…". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!-- Fechamento </section>: encerra o elemento de id "termos". Não recebe atributos; eles pertencem à abertura. --></section>
 
         <!--
-          Oferece links diretos para a grade de eventos e o login. Alterar #eventos na home exige
-          atualizar o destino correspondente; esses links não carregam usuário ou inscrição.
-        -->
+         * Abertura <section>: delimita uma seção temática identificada por um título; neste
+         * contexto, separa as seções e compensa o cabeçalho na navegação por âncoras.
+         *
+         * Atributos e motivos:
+         * - class="informacoes-bloco": "informacoes-bloco" separa as seções e compensa o cabeçalho
+         * na navegação por âncoras.
+         * - id="ajuda": permite navegar diretamente à seção pelo fragmento #ajuda da URL.
+         * - aria-labelledby="titulo-ajuda": usa o texto de "titulo-ajuda" como nome acessível da
+         * região ("Ajuda"), ligando-a ao título existente.
+         -->
         <section
           class="informacoes-bloco"
           id="ajuda"
           aria-labelledby="titulo-ajuda"
         >
-          <h2 id="titulo-ajuda">Ajuda</h2>
+          <!--
+           * Abertura <h2>: define um título de seção subordinado ao título principal: "Ajuda".
+           *
+           * Atributos e motivos:
+           * - id="titulo-ajuda": identifica o título e permite referenciá-lo por aria-labelledby
+           * quando associado a uma região.
+           -->
+          <h2 id="titulo-ajuda">Ajuda<!-- Fechamento </h2>: encerra o elemento de id "titulo-ajuda". Não recebe atributos; eles pertencem à abertura. --></h2>
+          <!--
+           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           -->
           <p>
             Para conhecer eventos, consulte a
+            <!--
+             * Abertura <a>: oferece navegação por link quando possui um destino href.
+             *
+             * Atributos e motivos:
+             * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
+             * - href="index.html#eventos": direciona para o catálogo inicial de eventos,
+             * diretamente à seção #eventos; o caminho é relativo à página atual.
+             -->
             <a class="link-destaque" href="index.html#eventos"
-              >lista de eventos</a
+              >lista de eventos<!-- Fechamento </a>: encerra o elemento identificado por class="link-destaque". Não recebe atributos; eles pertencem à abertura. --></a
             >. Para acessar sua conta, abra a
-            <a class="link-destaque" href="login/login.html">tela de login</a>.
-          </p>
-        </section>
-      </div>
-    </main>
+            <!--
+             * Abertura <a>: oferece navegação por link quando possui um destino href.
+             *
+             * Atributos e motivos:
+             * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
+             * - href="login/login.html": direciona para o formulário de login; o caminho é relativo
+             * à página atual.
+             -->
+            <a class="link-destaque" href="login/login.html">tela de login<!-- Fechamento </a>: encerra o elemento identificado por class="link-destaque". Não recebe atributos; eles pertencem à abertura. --></a>.
+          <!-- Fechamento </p>: encerra o trecho "Para conhecer eventos, consulte a lista de eventos. Para acessar…". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!-- Fechamento </section>: encerra o elemento de id "ajuda". Não recebe atributos; eles pertencem à abertura. --></section>
+      <!-- Fechamento </div>: encerra o elemento identificado por class="informacoes-conteudo". Não recebe atributos; eles pertencem à abertura. --></div>
+    <!-- Fechamento </main>: encerra o elemento de id "conteudo-principal". Não recebe atributos; eles pertencem à abertura. --></main>
 
     <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
-    <script src="assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
+     * interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-info". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

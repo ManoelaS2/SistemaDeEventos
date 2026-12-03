@@ -1,107 +1,291 @@
-<!doctype html>
+<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
 
 <!--
-  LOGIN DO PROTÓTIPO — autenticacao.js consulta as três contas em JSON e identifica suas permissões.
-  O envio é interceptado no navegador e a sessão guarda somente o ID do usuário na aba atual.
-  O olho da senha continua funcionando por componente.js; cadastro e recuperação permanecem estáticos.
--->
+ * Abertura <html>: envolve o documento e define seu idioma geral.
+ *
+ * Atributos e motivos:
+ * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
+ * revisão de texto.
+ -->
 <html lang="pt-BR">
   <!--
-    Metadados: UTF-8 preserva acentos, viewport usa a largura do dispositivo e title identifica a
-    aba. Alterar viewport pode mudar a escala no celular; mudar title não modifica o título visível
-    do conteúdo.
-  -->
+   * Abertura <head>: reúne metadados, título e dependências que configuram a página.
+   * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+   -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Entrar | EAS</title>
+    <meta charset="UTF-8" /><!--
+     * Abertura <meta>: declara a codificação do documento.
+     *
+     * Atributos e motivos:
+     * - charset="UTF-8": declara UTF-8 para o navegador interpretar corretamente acentos, símbolos
+     * e caracteres do documento.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
 
     <!--
-      Folhas compartilhadas: variáveis de tema, base dos elementos, componentes e estrutura. Alterar
-      um desses arquivos pode atingir todas as páginas que o importam. A ordem influencia regras de
-      mesma prioridade; o CSS específico é carregado por último para fazer os ajustes locais.
-    -->
+     * FORMULÁRIO DE LOGIN E CONTAS DE DEMONSTRAÇÃO
+     *
+     * Responsabilidades: receber e-mail ou CPF e senha, apresentar o resultado da tentativa
+     * de acesso e oferecer atalhos para cadastro, recuperação de senha e consulta das três
+     * contas de demonstração.
+     *
+     * autenticacao.js intercepta o formulário, lê assets/dados/usuarios.json e compara o
+     * identificador e o hash SHA-256 da senha. Após validar a conta, guarda apenas
+     * usuarioId em sessionStorage e escolhe um destino permitido ao perfil.
+     *
+     * O parâmetro retorno preserva a página restrita solicitada, quando ela é autorizada.
+     * Sem retorno válido, o usuário comum vai à página inicial, o administrador aos eventos
+     * cadastrados e o colaborador à frequência.
+     *
+     * login-demonstracao.js abre o diálogo informativo, e componente.js controla a exibição
+     * da senha e os fragmentos. O botão Google está desabilitado; o login é didático e
+     * depende de HTTP local ou HTTPS com Web Crypto disponível.
+     -->
+
+    <!--
+     * Abertura <meta>: configura a área de visualização para a adaptação a diferentes telas.
+     *
+     * Atributos e motivos:
+     * - name="viewport": identifica a configuração de viewport, responsável pela área de
+     * visualização da página.
+     * - content="width=device-width, initial-scale=1.0": usa a largura do dispositivo como viewport
+     * e escala inicial 1, permitindo que as regras responsivas adaptem a interface.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+     * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
+     * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
+     -->
+    <title>Entrar | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/variaveis.css": aponta para a folha que define fontes, cores, dimensões
+     * e as paletas clara e escura; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/variaveis.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/base.css": aponta para a folha que normaliza o documento e define foco,
+     * rótulos ocultos e estados de acesso; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/base.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/componentes.css": aponta para a folha que fornece cartões, botões,
+     * campos, perfis e diálogos reutilizáveis; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/componentes.css" />
+    <!--
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/layout.css": aponta para a folha que organiza cabeçalho, menu,
+     * localização e rodapé responsivos; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/layout.css" />
 
     <!--
-      Ajustes de login.css sobre os estilos compartilhados. Retirar esta inclusão faz a tela perder
-      suas medidas e sua distribuição específicas; alterar uma classe aqui exige conferir o seletor
-      correspondente no CSS.
-    -->
+     * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
+     *
+     * Atributos e motivos:
+     * - rel="stylesheet": informa que o recurso de href é uma folha de estilos que deve ser
+     * aplicada ao documento.
+     * - href="../assets/css/paginas/login.css": aponta para a folha que ajusta o cartão de entrada
+     * e o diálogo de contas de demonstração; o caminho é relativo ao HTML.
+     * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é opcional
+     * no HTML.
+     -->
     <link rel="stylesheet" href="../assets/css/paginas/login.css" />
 
     <!--
-      Aplica o tema salvo durante a leitura do head, antes do body, para antecipar a paleta. tema.js
-      sincroniza o botão quando o cabeçalho chega por fetch. Acrescentar defer adia essa aplicação;
-      repetir a inclusão cria listeners adicionais para o mesmo clique.
-    -->
-    <script src="../assets/js/tema.js"></script>
+     * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
+     * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
     <!--
-      AUTENTICAÇÃO DESTA PÁGINA: autenticacao.js é carregado no head, sem defer, para iniciar
-      a conferência de acesso antes de os controles da tela serem apresentados.
-      A sessão contém apenas usuarioId em sessionStorage; perfil e permissões são consultados
-      novamente nos registros de assets/dados/usuarios.json ao navegar.
-      Esta tela é pública e conecta somente o formulário login-form às três contas predefinidas.
-      O perfil vem do JSON; cadastro, recuperação de senha e a lista do popup não concedem permissões.
-      Nas telas restritas, data-acesso="verificando" oculta o body por base.css durante a consulta;
-      um visitante vai ao login, e uma conta sem permissão volta à própria área inicial.
-      Os fragmentos aguardam EASAutenticacao.pronta antes de ajustar seus links. Estes controles
-      pertencem ao protótipo no navegador e não substituem autorização em um servidor.
-    -->
-    <script src="../assets/js/autenticacao.js"></script>
-  </head>
+     * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
+     * login.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
+     * permissões e valida o formulário de login; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
 
   <!--
-    page-login limita os ajustes de login.css a esta tela: cartão, campos, botão de demonstração
-    e popup. A sessão e a presença dos atalhos do cabeçalho são decididas por autenticacao.js
-    a partir dos atributos data-permissao, data-autenticado e data-visitante do fragmento.
-    Remover a classe muda a apresentação; não cria, troca ou encerra uma sessão.
-  -->
+   * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
+   *
+   * Atributos e motivos:
+   * - class="page-login": "page-login" marca o contexto desta tela; não possui regra exclusiva nos
+   * CSS atuais, que são importados explicitamente.
+   -->
   <body class="page-login">
     <!--
-      Ponto de montagem do cabeçalho: componente.js busca includes/header.html e insere o fragmento
-      aqui. Renomear o ID exige atualizar carregarComponente e a observação de tema.js. Os caminhos
-      são relativos à página, e fetch de arquivos locais deve ser executado por um servidor HTTP.
-    -->
-    <div id="header-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     *
+     * Atributos e motivos:
+     * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
+     -->
+    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
+    <!--
+     * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
+     * neste contexto, centraliza o cartão de acesso e reserva espaço para seu avatar.
+     *
+     * Atributos e motivos:
+     * - class="area-acesso": "area-acesso" centraliza o cartão de acesso e reserva espaço para seu
+     * avatar.
+     -->
     <main class="area-acesso">
+      <!--
+       * Abertura <section>: delimita uma seção temática identificada por um título; neste contexto,
+       * aplica o fundo, os cantos e a estrutura visual de cartão.
+       *
+       * Atributos e motivos:
+       * - class="cartao cartao--acesso cartao--login": "cartao" aplica o fundo, os cantos e a
+       * estrutura visual de cartão; "cartao--acesso" configura largura, preenchimento e alinhamento
+       * do cartão de acesso; "cartao--login" ajusta altura e título do cartão de login.
+       * - aria-labelledby="login-title": usa o texto de "login-title" como nome acessível da região
+       * ("Entrar"), ligando-a ao título existente.
+       -->
       <section
         class="cartao cartao--acesso cartao--login"
         aria-labelledby="login-title"
       >
+        <!--
+         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+         * contexto, cria a base visual do símbolo de perfil.
+         *
+         * Atributos e motivos:
+         * - class="avatar avatar--acesso": "avatar" cria a base visual do símbolo de perfil;
+         * "avatar--acesso" posiciona o avatar sobre a borda superior do cartão de acesso.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
         <div class="avatar avatar--acesso" aria-hidden="true">
-          <ion-icon name="person-add-outline"></ion-icon>
-        </div>
-
-        <h1 id="login-title">Entrar</h1>
+          <!--
+           * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+           * interface.
+           *
+           * Atributos e motivos:
+           * - name="person-add-outline": escolhe, no Ionicons, o desenho "person-add-outline"
+           * correspondente à ação ou informação representada.
+           -->
+          <ion-icon name="person-add-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+        <!-- Fechamento </div>: encerra o elemento identificado por class="avatar avatar--acesso". Não recebe atributos; eles pertencem à abertura. --></div>
 
         <!--
-          autenticacao.js cancela o envio, valida e-mail/CPF e senha no JSON e abre a área do perfil.
-          method="post" também evita colocar a senha na URL caso o JavaScript não esteja disponível.
-          O perfil vem da conta, sem seletor que permita escolher permissões no formulário.
-          aria-describedby associa o formulário à região login-estado, usada para instruções e erros.
-          Este projeto não fornece um endpoint POST para autenticação: o funcionamento demonstrativo
-          depende do listener JavaScript, que chama preventDefault antes de qualquer consulta assíncrona.
-        -->
+         * Abertura <h1>: define o título principal do conteúdo da página: "Entrar".
+         *
+         * Atributos e motivos:
+         * - id="login-title": identifica o título e permite referenciá-lo por aria-labelledby
+         * quando associado a uma região.
+         -->
+        <h1 id="login-title">Entrar<!-- Fechamento </h1>: encerra o elemento de id "login-title". Não recebe atributos; eles pertencem à abertura. --></h1>
+
+        <!--
+         * Abertura <form>: agrupa a tentativa de acesso interceptada e validada por
+         * autenticacao.js.
+         *
+         * Atributos e motivos:
+         * - class="formulario-acesso": "formulario-acesso" define a apresentação comum dos
+         * formulários de acesso.
+         * - id="login-form": permite que autenticacao.js intercepte e valide a tentativa de login.
+         * - method="post": define POST para um eventual envio nativo; autenticacao.js intercepta o
+         * formulário e valida a tentativa localmente, sem colocar a senha na URL.
+         * - aria-describedby="login-estado": associa a informação complementar de "login-estado" ao
+         * campo, formulário ou diálogo, além de seu nome acessível.
+         -->
         <form
           class="formulario-acesso"
           id="login-form"
           method="post"
           aria-describedby="login-estado"
         >
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, alinha símbolo, entrada e eventual controle de senha.
+           *
+           * Atributos e motivos:
+           * - class="campo-linha": "campo-linha" alinha símbolo, entrada e eventual controle de
+           * senha.
+           -->
           <div class="campo-linha">
-            <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
-            <label class="texto-oculto" for="usuario">E-mail ou CPF</label>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - name="person-add-outline": escolhe, no Ionicons, o desenho "person-add-outline"
+             * correspondente à ação ou informação representada.
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             -->
+            <ion-icon name="person-add-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+             * rótulo.
+             *
+             * Atributos e motivos:
+             * - class="texto-oculto": "texto-oculto" oculta visualmente o texto mantendo seu acesso
+             * por tecnologias assistivas.
+             * - for="usuario": associa este label ao campo de id "usuario", fornecendo seu nome e
+             * permitindo focá-lo pelo rótulo.
+             -->
+            <label class="texto-oculto" for="usuario">E-mail ou CPF<!-- Fechamento </label>: encerra o elemento identificado por class="texto-oculto". Não recebe atributos; eles pertencem à abertura. --></label>
 
             <!--
-              Entrada textual obrigatória para E-mail ou CPF. required exige preenchimento, enquanto
-              type="text" não verifica formato de e-mail ou CPF; alterar para email passaria a
-              recusar valores que não fossem endereços de e-mail.
-            -->
+             * Abertura <input>: recebe texto para "E-mail ou CPF".
+             *
+             * Atributos e motivos:
+             * - class="entrada": "entrada" identifica o campo para o destaque de foco
+             * compartilhado.
+             * - id="usuario": associa o rótulo e permite que autenticacao.js leia o e-mail ou CPF
+             * informado.
+             * - name="usuario": nomeia o campo no formulário; autenticacao.js lê o valor pelo ID e
+             * intercepta o envio nativo.
+             * - type="text": permite texto e preserva caracteres como zeros iniciais, sem conversão
+             * numérica automática.
+             * - placeholder="E-mail ou CPF": mostra "E-mail ou CPF" como dica quando o campo está
+             * vazio; não fornece um valor nem substitui seu rótulo acessível.
+             * - autocomplete="username": informa ao navegador que o campo identifica a conta,
+             * facilitando o preenchimento por gerenciadores de senhas.
+             * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+             * navegador; não confirma a existência ou a correção dos dados no JSON.
+             * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+             * opcional no HTML.
+             -->
             <input class="entrada"
               id="usuario"
               name="usuario"
@@ -110,17 +294,61 @@
               autocomplete="username"
               required
             />
-          </div>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="campo-linha". Não recebe atributos; eles pertencem à abertura. --></div>
 
+          <!--
+           * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+           * contexto, alinha símbolo, entrada e eventual controle de senha.
+           *
+           * Atributos e motivos:
+           * - class="campo-linha": "campo-linha" alinha símbolo, entrada e eventual controle de
+           * senha.
+           -->
           <div class="campo-linha">
-            <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
-            <label class="texto-oculto" for="senha">Senha</label>
+            <!--
+             * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo da
+             * interface.
+             *
+             * Atributos e motivos:
+             * - name="lock-closed-outline": escolhe, no Ionicons, o desenho "lock-closed-outline"
+             * correspondente à ação ou informação representada.
+             * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+             * repetir o nome já fornecido pelo controle ou texto.
+             -->
+            <ion-icon name="lock-closed-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!--
+             * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
+             * rótulo.
+             *
+             * Atributos e motivos:
+             * - class="texto-oculto": "texto-oculto" oculta visualmente o texto mantendo seu acesso
+             * por tecnologias assistivas.
+             * - for="senha": associa este label ao campo de id "senha", fornecendo seu nome e
+             * permitindo focá-lo pelo rótulo.
+             -->
+            <label class="texto-oculto" for="senha">Senha<!-- Fechamento </label>: encerra o elemento identificado por class="texto-oculto". Não recebe atributos; eles pertencem à abertura. --></label>
 
             <!--
-              Oculta caracteres por type="password" e fornece o valor ao envio por name="senha". O
-              ID é consultado pelo controle do olho; renomeá-lo exige atualizar label for e
-              componente.js. autenticacao.js compara o hash da senha ao registro da conta no JSON.
-            -->
+             * Abertura <input>: recebe a senha ocultando visualmente os caracteres digitados.
+             *
+             * Atributos e motivos:
+             * - class="entrada": "entrada" identifica o campo para o destaque de foco
+             * compartilhado.
+             * - id="senha": associa o rótulo e permite a leitura no login e a alternância de
+             * visibilidade em componente.js.
+             * - name="senha": nomeia o campo no formulário; autenticacao.js lê o valor pelo ID e
+             * intercepta o envio nativo.
+             * - type="password": oculta visualmente os caracteres da senha, sem criptografar ou
+             * persistir o valor por esse atributo.
+             * - placeholder="Senha": mostra "Senha" como dica quando o campo está vazio; não
+             * fornece um valor nem substitui seu rótulo acessível.
+             * - autocomplete="current-password": identifica a senha de uma conta existente para o
+             * preenchimento por gerenciadores de senhas.
+             * - required: é um atributo booleano que exige um valor antes do envio validado pelo
+             * navegador; não confirma a existência ou a correção dos dados no JSON.
+             * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+             * opcional no HTML.
+             -->
             <input class="entrada"
               id="senha"
               name="senha"
@@ -131,47 +359,103 @@
             />
 
             <!--
-              type="button" impede envio do formulário ao mostrar a senha. componente.js alterna o
-              input #senha e atualiza ícone e aria-label; mudar a classe exige atualizar seu seletor
-              no script.
-            -->
+             * Abertura <button>: oferece a ação "Mostrar senha" com acionamento por ponteiro ou
+             * teclado.
+             *
+             * Atributos e motivos:
+             * - class="password-toggle": "password-toggle" posiciona o controle de senha e permite
+             * selecioná-lo em componente.js.
+             * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+             * formulário por padrão.
+             * - aria-label="Mostrar senha": fornece o nome acessível "Mostrar senha", esclarecendo
+             * a finalidade do controle, região ou campo, inclusive quando ele mostra apenas um
+             * símbolo.
+             -->
             <button
               class="password-toggle"
               type="button"
               aria-label="Mostrar senha"
             >
-              <ion-icon name="eye-off-outline" aria-hidden="true"></ion-icon>
-            </button>
-          </div>
-
-          <a class="link-recuperar" href="recuperar-senha.html"
-            >Esqueci minha senha</a
-          >
-          <button class="btn btn-confirmacao botao-entrar" type="submit">
-            Entrar
-          </button>
+              <!--
+               * Abertura <ion-icon>: é o elemento personalizado do Ionicons que desenha um símbolo
+               * da interface.
+               *
+               * Atributos e motivos:
+               * - name="eye-off-outline": escolhe, no Ionicons, o desenho "eye-off-outline"
+               * correspondente à ação ou informação representada.
+               * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+               * repetir o nome já fornecido pelo controle ou texto.
+               -->
+              <ion-icon name="eye-off-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <!-- Fechamento </button>: encerra o elemento identificado por class="password-toggle". Não recebe atributos; eles pertencem à abertura. --></button>
+          <!-- Fechamento </div>: encerra o elemento identificado por class="campo-linha". Não recebe atributos; eles pertencem à abertura. --></div>
 
           <!--
-            Região de status inicialmente vazia, ocultada por :empty em componentes.css. O script
-            escreve aqui o andamento, credenciais incorretas ou falhas na leitura dos usuários.
-            role="status" e aria-live="polite" permitem anunciar a mensagem sem interromper a
-            digitação ou mover o foco. Renomear login-estado exige atualizar o seletor do JavaScript
-            e a associação aria-describedby do formulário para manter essa comunicação.
-          -->
+           * Abertura <a>: oferece navegação por link quando possui um destino href.
+           *
+           * Atributos e motivos:
+           * - class="link-recuperar": "link-recuperar" posiciona e diferencia a recuperação de
+           * senha.
+           * - href="recuperar-senha.html": direciona para a recuperação visual, que não envia
+           * e-mail; o caminho é relativo à página atual.
+           -->
+          <a class="link-recuperar" href="recuperar-senha.html"
+            >Esqueci minha senha<!-- Fechamento </a>: encerra o elemento identificado por class="link-recuperar". Não recebe atributos; eles pertencem à abertura. --></a
+          >
+          <!--
+           * Abertura <button>: oferece a ação "Entrar" com acionamento por ponteiro ou teclado.
+           *
+           * Atributos e motivos:
+           * - class="btn btn-confirmacao botao-entrar": "btn" aplica tamanho, alinhamento e formato
+           * comuns aos botões e links de ação; "btn-confirmacao" destaca visualmente a ação
+           * principal; "botao-entrar" centraliza a ação de envio do login.
+           * - type="submit": aciona a submissão e a validação do formulário; o script da página
+           * pode interceptar esse envio.
+           -->
+          <button class="btn btn-confirmacao botao-entrar" type="submit">
+            Entrar
+          <!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao botao-entrar". Não recebe atributos; eles pertencem à abertura. --></button>
+
+          <!--
+           * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe mensagens do
+           * login e descreve o resultado do formulário; começa vazio para receber uma mensagem ou
+           * informação do JavaScript.
+           *
+           * Atributos e motivos:
+           * - class="formulario-mensagem": "formulario-mensagem" formata o retorno do login e
+           * oculta a região quando está vazia.
+           * - id="login-estado": recebe mensagens do login e descreve o resultado do formulário.
+           * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o
+           * foco; não exibe nem oculta o elemento por si só.
+           * - aria-live="polite": solicita anunciar as atualizações sem interromper uma leitura em
+           * andamento, útil para estados e resultados dinâmicos.
+           -->
           <p
             class="formulario-mensagem"
             id="login-estado"
             role="status"
             aria-live="polite"
-          ></p>
-        </form>
+          ><!-- Fechamento </p>: encerra o elemento de id "login-estado". Não recebe atributos; eles pertencem à abertura. --></p>
+        <!-- Fechamento </form>: encerra o elemento de id "login-form". Não recebe atributos; eles pertencem à abertura. --></form>
 
         <!--
-          Atalho informativo fora de login-form. type="button" impede qualquer tentativa de envio;
-          login-demonstracao.js encontra abrir-logins-demo e chama showModal no diálogo abaixo.
-          aria-haspopup anuncia a abertura de uma janela e aria-controls associa seu ID ao botão.
-          Esses atributos descrevem a ação para tecnologias assistivas; não abrem o popup sozinhos.
-        -->
+         * Abertura <button>: oferece a ação "Logins de demonstração" com acionamento por ponteiro
+         * ou teclado.
+         *
+         * Atributos e motivos:
+         * - class="btn btn-segundario botao-logins-demo": "btn" aplica tamanho, alinhamento e
+         * formato comuns aos botões e links de ação; "btn-segundario" diferencia uma ação
+         * secundária com borda e fundo neutro; "botao-logins-demo" faz o atalho das contas de teste
+         * ocupar a largura do cartão.
+         * - id="abrir-logins-demo": permite que login-demonstracao.js registre a abertura da lista
+         * de contas.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         * - aria-haspopup="dialog": avisa que o acionamento abre um diálogo, preparando a navegação
+         * por tecnologia assistiva.
+         * - aria-controls="modal-logins-demo": relaciona o controle ao elemento "modal-logins-demo"
+         * que ele opera; a abertura ou alternância continua sendo executada pelo JavaScript.
+         -->
         <button
           class="btn btn-segundario botao-logins-demo"
           id="abrir-logins-demo"
@@ -180,43 +464,98 @@
           aria-controls="modal-logins-demo"
         >
           Logins de demonstração
-        </button>
-
-        <div class="separador-texto" aria-hidden="true"><span>ou</span></div>
+        <!-- Fechamento </button>: encerra o elemento de id "abrir-logins-demo". Não recebe atributos; eles pertencem à abertura. --></button>
 
         <!--
-          Alternativa Google desabilitada por não haver integração. Retirar disabled torna o botão
-          clicável, mas ainda será type="button" sem rotina de autenticação.
-        -->
+         * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+         * contexto, apresenta a alternativa entre formulários e acesso com Google.
+         *
+         * Atributos e motivos:
+         * - class="separador-texto": "separador-texto" apresenta a alternativa entre formulários e
+         * acesso com Google.
+         * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+         * repetir o nome já fornecido pelo controle ou texto.
+         -->
+        <div class="separador-texto" aria-hidden="true"><!--
+           * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><span>ou<!-- Fechamento </span>: encerra o trecho "ou". Não recebe atributos; eles pertencem à abertura. --></span><!-- Fechamento </div>: encerra o elemento identificado por class="separador-texto". Não recebe atributos; eles pertencem à abertura. --></div>
+
+        <!--
+         * Abertura <button>: representa a opção visual de acesso com Google, desabilitada por não
+         * haver integração.
+         *
+         * Atributos e motivos:
+         * - class="btn btn-segundario btn-google": "btn" aplica tamanho, alinhamento e formato
+         * comuns aos botões e links de ação; "btn-segundario" diferencia uma ação secundária com
+         * borda e fundo neutro; "btn-google" alinha a marca Google e o texto da opção de acesso.
+         * - type="button": faz o controle executar somente sua ação de clique, sem enviar um
+         * formulário por padrão.
+         * - disabled: é um atributo booleano que impede interação e foco no controle; a integração
+         * com Google não existe nesta versão.
+         * - title="Login com Google depende de integração com o servidor": oferece a dica
+         * complementar "Login com Google depende de integração com o servidor" sobre a demonstração
+         * ou a indisponibilidade; não é o único rótulo do controle.
+         -->
         <button
           class="btn btn-segundario btn-google"
           type="button"
           disabled
           title="Login com Google depende de integração com o servidor"
         >
+          <!--
+           * Abertura <img>: apresenta a marca Google ao lado do texto do botão demonstrativo.
+           *
+           * Atributos e motivos:
+           * - src="../assets/img/google.png": aponta para o símbolo local do Google usado como
+           * imagem do botão.
+           * - alt="": vazio evita repetir uma imagem decorativa; a marca ou a ação já possui texto
+           * ou nome acessível no elemento que a contém.
+           * É um elemento vazio e não usa tag de fechamento; a barra final, quando presente, é
+           * opcional no HTML.
+           -->
           <img src="../assets/img/google.png" alt="" />
           Entrar com Google
-        </button>
+        <!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-segundario btn-google". Não recebe atributos; eles pertencem à abertura. --></button>
 
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
+         * apresenta a orientação de alternância entre cadastro e login.
+         *
+         * Atributos e motivos:
+         * - class="texto-acesso": "texto-acesso" apresenta a orientação de alternância entre
+         * cadastro e login.
+         -->
         <p class="texto-acesso">
           Não tem conta?
-          <a class="link-destaque" href="cadastro.html">Cadastre-se</a>
-        </p>
-      </section>
-    </main>
+          <!--
+           * Abertura <a>: oferece navegação por link quando possui um destino href.
+           *
+           * Atributos e motivos:
+           * - class="link-destaque": "link-destaque" destaca links com a cor e o foco da marca.
+           * - href="cadastro.html": direciona para o cadastro visual, que não cria contas; o
+           * caminho é relativo à página atual.
+           -->
+          <a class="link-destaque" href="cadastro.html">Cadastre-se<!-- Fechamento </a>: encerra o elemento identificado por class="link-destaque". Não recebe atributos; eles pertencem à abertura. --></a>
+        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-acesso". Não recebe atributos; eles pertencem à abertura. --></p>
+      <!-- Fechamento </section>: encerra o elemento identificado por class="cartao cartao--acesso cartao--login". Não recebe atributos; eles pertencem à abertura. --></section>
+    <!-- Fechamento </main>: encerra o elemento identificado por class="area-acesso". Não recebe atributos; eles pertencem à abertura. --></main>
 
     <!--
-      POPUP DE CONTAS: usa dialog nativo com a aparência de .modal em componentes.css e os ajustes
-      de largura/rolagem de .modal-logins-demo em login.css. Permanece fechado até showModal ser
-      chamado; quando aberto, o navegador limita o foco à janela e permite fechar com Escape.
-      aria-labelledby fornece o título acessível e aria-describedby associa a instrução de uso.
-
-      Os e-mails e senhas abaixo são exemplos fixos, iguais aos do README. usuarios.json mantém
-      senhaHash, não a senha legível: este conteúdo não é extraído ou descriptografado do hash.
-      Ao trocar manualmente uma conta de exemplo, mantenha o HTML, o README e o registro JSON
-      correspondentes. A lista é somente informativa; copiar um valor não autentica, cadastra
-      ou altera permissões. O envio pelo formulário de entrada ainda faz a validação da conta.
-    -->
+     * Abertura <dialog>: fornece a estrutura nativa de uma janela que pode ser aberta como modal;
+     * permite abrir e controlar o diálogo das contas de teste.
+     *
+     * Atributos e motivos:
+     * - class="modal modal-logins-demo": "modal" aplica apresentação, fundo e transição do diálogo
+     * e identifica seu fundo clicável; "modal-logins-demo" adapta largura e rolagem da lista de
+     * contas de teste.
+     * - id="modal-logins-demo": permite abrir e controlar o diálogo das contas de teste.
+     * - aria-labelledby="logins-demo-titulo": usa o texto de "logins-demo-titulo" como nome
+     * acessível da região ("Logins de demonstração"), ligando-a ao título existente.
+     * - aria-describedby="logins-demo-descricao": associa a informação complementar de
+     * "logins-demo-descricao" ao campo, formulário ou diálogo, além de seu nome acessível.
+     -->
     <dialog
       class="modal modal-logins-demo"
       id="modal-logins-demo"
@@ -224,132 +563,365 @@
       aria-describedby="logins-demo-descricao"
     >
       <!--
-        O formulário próprio do cabeçalho não é aninhado em login-form. method="dialog" faz o
-        submit do X fechar somente esta janela, sem uma requisição HTTP. autofocus direciona
-        o foco inicial ao controle de fechamento; aria-label nomeia sua ação, e o símbolo visual
-        de multiplicação fica com aria-hidden para não ser anunciado como conteúdo adicional.
-      -->
+       * Abertura <form>: usa o envio nativo para fechar o diálogo, sem transmitir dados.
+       *
+       * Atributos e motivos:
+       * - method="dialog": faz a submissão fechar o dialog que contém o formulário, em vez de
+       * enviar dados pela rede.
+       * - class="modal-cabecalho": "modal-cabecalho" organiza o título e o botão de fechar do
+       * diálogo.
+       -->
       <form method="dialog" class="modal-cabecalho">
+        <!--
+         * Abertura <h2>: define um título de seção subordinado ao título principal: "Logins de
+         * demonstração".
+         *
+         * Atributos e motivos:
+         * - class="modal-titulo": "modal-titulo" padroniza a hierarquia do título de diálogo.
+         * - id="logins-demo-titulo": identifica o título e permite referenciá-lo por
+         * aria-labelledby quando associado a uma região.
+         -->
         <h2 class="modal-titulo" id="logins-demo-titulo">
           Logins de demonstração
-        </h2>
+        <!-- Fechamento </h2>: encerra o elemento de id "logins-demo-titulo". Não recebe atributos; eles pertencem à abertura. --></h2>
+        <!--
+         * Abertura <button>: oferece a ação "Fechar logins de demonstração" com acionamento por
+         * ponteiro ou teclado.
+         *
+         * Atributos e motivos:
+         * - class="modal-fechar": "modal-fechar" apresenta o controle de fechamento sem o estilo de
+         * botão principal.
+         * - type="submit": aciona o formulário method dialog para fechar a janela nativamente.
+         * - aria-label="Fechar logins de demonstração": fornece o nome acessível "Fechar logins de
+         * demonstração", esclarecendo a finalidade do controle, região ou campo, inclusive quando
+         * ele mostra apenas um símbolo.
+         * - autofocus: é um atributo booleano que prioriza este botão no foco inicial quando o
+         * diálogo é aberto, oferecendo acesso imediato ao fechamento.
+         -->
         <button
           class="modal-fechar"
           type="submit"
           aria-label="Fechar logins de demonstração"
           autofocus
         >
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </form>
+          <!--
+           * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
+           *
+           * Atributos e motivos:
+           * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
+           * repetir o nome já fornecido pelo controle ou texto.
+           -->
+          <span aria-hidden="true">&times;<!-- Fechamento </span>: encerra o trecho "×". Não recebe atributos; eles pertencem à abertura. --></span>
+        <!-- Fechamento </button>: encerra o elemento identificado por class="modal-fechar". Não recebe atributos; eles pertencem à abertura. --></button>
+      <!-- Fechamento </form>: encerra o elemento identificado por class="modal-cabecalho". Não recebe atributos; eles pertencem à abertura. --></form>
+      <!--
+       * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
+       * contexto, define o espaço e a tipografia do conteúdo do diálogo.
+       *
+       * Atributos e motivos:
+       * - class="modal-corpo": "modal-corpo" define o espaço e a tipografia do conteúdo do diálogo.
+       -->
       <div class="modal-corpo">
+        <!--
+         * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
+         *
+         * Atributos e motivos:
+         * - id="logins-demo-descricao": fornece a descrição referenciada pelo diálogo das contas de
+         * teste.
+         -->
         <p id="logins-demo-descricao">
           Use uma das contas abaixo para testar cada nível de permissão.
-        </p>
+        <!-- Fechamento </p>: encerra o elemento de id "logins-demo-descricao". Não recebe atributos; eles pertencem à abertura. --></p>
 
         <!--
-          Conta comum: pode consultar as telas do participante, incluindo inscrição, conta e
-          certificados. section e seu h3 identificam o perfil; dl contém os pares de definição,
-          com dt como rótulo e dd como valor. code preserva a leitura exata das credenciais,
-          sem executar o texto nem preencher automaticamente os campos do formulário.
-        -->
+         * Abertura <section>: delimita uma seção temática identificada por um título; neste
+         * contexto, separa visualmente as credenciais de cada perfil de teste.
+         *
+         * Atributos e motivos:
+         * - class="login-demo-conta": "login-demo-conta" separa visualmente as credenciais de cada
+         * perfil de teste.
+         * - aria-labelledby="demo-usuario-titulo": usa o texto de "demo-usuario-titulo" como nome
+         * acessível da região ("Usuário comum"), ligando-a ao título existente.
+         -->
         <section class="login-demo-conta" aria-labelledby="demo-usuario-titulo">
-          <h3 id="demo-usuario-titulo">Usuário comum</h3>
+          <!--
+           * Abertura <h3>: define o título de uma subseção ou grupo dentro de uma seção: "Usuário
+           * comum".
+           *
+           * Atributos e motivos:
+           * - id="demo-usuario-titulo": identifica o título e permite referenciá-lo por
+           * aria-labelledby quando associado a uma região.
+           -->
+          <h3 id="demo-usuario-titulo">Usuário comum<!-- Fechamento </h3>: encerra o elemento de id "demo-usuario-titulo". Não recebe atributos; eles pertencem à abertura. --></h3>
+          <!--
+           * Abertura <dl>: agrupa termos e seus valores ou descrições.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           -->
           <dl>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
+             * <dl> para manter seus elementos reunidos.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <div>
-              <dt>Login</dt>
-              <dd><code>usuario@eas.com</code></dd>
-            </div>
+              <!--
+               * Abertura <dt>: define o termo ou rótulo de um par de informações.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dt>Login<!-- Fechamento </dt>: encerra o trecho "Login". Não recebe atributos; eles pertencem à abertura. --></dt>
+              <!--
+               * Abertura <dd>: fornece o valor ou a descrição do dt correspondente.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dd><!--
+           * Abertura <code>: distingue o valor literal de uma credencial de demonstração.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><code>usuario@eas.com<!-- Fechamento </code>: encerra o trecho "usuario@eas.com". Não recebe atributos; eles pertencem à abertura. --></code><!-- Fechamento </dd>: encerra o trecho "usuario@eas.com". Não recebe atributos; eles pertencem à abertura. --></dd>
+            <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
+             * <dl> para manter seus elementos reunidos.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <div>
-              <dt>Senha</dt>
-              <dd><code>Usuario123</code></dd>
-            </div>
-          </dl>
-        </section>
+              <!--
+               * Abertura <dt>: define o termo ou rótulo de um par de informações.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dt>Senha<!-- Fechamento </dt>: encerra o trecho "Senha". Não recebe atributos; eles pertencem à abertura. --></dt>
+              <!--
+               * Abertura <dd>: fornece o valor ou a descrição do dt correspondente.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dd><!--
+           * Abertura <code>: distingue o valor literal de uma credencial de demonstração.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><code>Usuario123<!-- Fechamento </code>: encerra o trecho "Usuario123". Não recebe atributos; eles pertencem à abertura. --></code><!-- Fechamento </dd>: encerra o trecho "Usuario123". Não recebe atributos; eles pertencem à abertura. --></dd>
+            <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+          <!-- Fechamento </dl>: encerra o conjunto de termos e valores. Não recebe atributos; eles pertencem à abertura. --></dl>
+        <!-- Fechamento </section>: encerra o elemento identificado por class="login-demo-conta". Não recebe atributos; eles pertencem à abertura. --></section>
 
         <!--
-          Conta administrativa: herda usuario e recebe eventos, frequencia e credenciamento.
-          O nome mostrado aqui não atribui essas permissões; elas são obtidas do perfil
-          administrador encontrado no JSON quando o login e a senha forem validados.
-          O mesmo padrão de lista permite comparar ou copiar os dados dos três perfis.
-        -->
+         * Abertura <section>: delimita uma seção temática identificada por um título; neste
+         * contexto, separa visualmente as credenciais de cada perfil de teste.
+         *
+         * Atributos e motivos:
+         * - class="login-demo-conta": "login-demo-conta" separa visualmente as credenciais de cada
+         * perfil de teste.
+         * - aria-labelledby="demo-admin-titulo": usa o texto de "demo-admin-titulo" como nome
+         * acessível da região ("Administrador de evento"), ligando-a ao título existente.
+         -->
         <section class="login-demo-conta" aria-labelledby="demo-admin-titulo">
-          <h3 id="demo-admin-titulo">Administrador de evento</h3>
+          <!--
+           * Abertura <h3>: define o título de uma subseção ou grupo dentro de uma seção:
+           * "Administrador de evento".
+           *
+           * Atributos e motivos:
+           * - id="demo-admin-titulo": identifica o título e permite referenciá-lo por
+           * aria-labelledby quando associado a uma região.
+           -->
+          <h3 id="demo-admin-titulo">Administrador de evento<!-- Fechamento </h3>: encerra o elemento de id "demo-admin-titulo". Não recebe atributos; eles pertencem à abertura. --></h3>
+          <!--
+           * Abertura <dl>: agrupa termos e seus valores ou descrições.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           -->
           <dl>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
+             * <dl> para manter seus elementos reunidos.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <div>
-              <dt>Login</dt>
-              <dd><code>admin@eas.com</code></dd>
-            </div>
+              <!--
+               * Abertura <dt>: define o termo ou rótulo de um par de informações.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dt>Login<!-- Fechamento </dt>: encerra o trecho "Login". Não recebe atributos; eles pertencem à abertura. --></dt>
+              <!--
+               * Abertura <dd>: fornece o valor ou a descrição do dt correspondente.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dd><!--
+           * Abertura <code>: distingue o valor literal de uma credencial de demonstração.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><code>admin@eas.com<!-- Fechamento </code>: encerra o trecho "admin@eas.com". Não recebe atributos; eles pertencem à abertura. --></code><!-- Fechamento </dd>: encerra o trecho "admin@eas.com". Não recebe atributos; eles pertencem à abertura. --></dd>
+            <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
+             * <dl> para manter seus elementos reunidos.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <div>
-              <dt>Senha</dt>
-              <dd><code>Admin123</code></dd>
-            </div>
-          </dl>
-        </section>
+              <!--
+               * Abertura <dt>: define o termo ou rótulo de um par de informações.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dt>Senha<!-- Fechamento </dt>: encerra o trecho "Senha". Não recebe atributos; eles pertencem à abertura. --></dt>
+              <!--
+               * Abertura <dd>: fornece o valor ou a descrição do dt correspondente.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dd><!--
+           * Abertura <code>: distingue o valor literal de uma credencial de demonstração.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><code>Admin123<!-- Fechamento </code>: encerra o trecho "Admin123". Não recebe atributos; eles pertencem à abertura. --></code><!-- Fechamento </dd>: encerra o trecho "Admin123". Não recebe atributos; eles pertencem à abertura. --></dd>
+            <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+          <!-- Fechamento </dl>: encerra o conjunto de termos e valores. Não recebe atributos; eles pertencem à abertura. --></dl>
+        <!-- Fechamento </section>: encerra o elemento identificado por class="login-demo-conta". Não recebe atributos; eles pertencem à abertura. --></section>
 
         <!--
-          Conta colaboradora: herda usuario e recebe frequencia e credenciamento, sem eventos.
-          Após autenticar, pode usar essas duas telas e os acessos comuns; o controle do menu
-          e das URLs continua centralizado em autenticacao.js. Esta seção não altera o perfil
-          nem cria um fluxo de cadastro ou de escolha manual do nível de acesso.
-        -->
+         * Abertura <section>: delimita uma seção temática identificada por um título; neste
+         * contexto, separa visualmente as credenciais de cada perfil de teste.
+         *
+         * Atributos e motivos:
+         * - class="login-demo-conta": "login-demo-conta" separa visualmente as credenciais de cada
+         * perfil de teste.
+         * - aria-labelledby="demo-colaborador-titulo": usa o texto de "demo-colaborador-titulo"
+         * como nome acessível da região ("Colaborador de evento"), ligando-a ao título existente.
+         -->
         <section
           class="login-demo-conta"
           aria-labelledby="demo-colaborador-titulo"
         >
-          <h3 id="demo-colaborador-titulo">Colaborador de evento</h3>
+          <!--
+           * Abertura <h3>: define o título de uma subseção ou grupo dentro de uma seção:
+           * "Colaborador de evento".
+           *
+           * Atributos e motivos:
+           * - id="demo-colaborador-titulo": identifica o título e permite referenciá-lo por
+           * aria-labelledby quando associado a uma região.
+           -->
+          <h3 id="demo-colaborador-titulo">Colaborador de evento<!-- Fechamento </h3>: encerra o elemento de id "demo-colaborador-titulo". Não recebe atributos; eles pertencem à abertura. --></h3>
+          <!--
+           * Abertura <dl>: agrupa termos e seus valores ou descrições.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           -->
           <dl>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
+             * <dl> para manter seus elementos reunidos.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <div>
-              <dt>Login</dt>
-              <dd><code>colaborador@eas.com</code></dd>
-            </div>
+              <!--
+               * Abertura <dt>: define o termo ou rótulo de um par de informações.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dt>Login<!-- Fechamento </dt>: encerra o trecho "Login". Não recebe atributos; eles pertencem à abertura. --></dt>
+              <!--
+               * Abertura <dd>: fornece o valor ou a descrição do dt correspondente.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dd><!--
+           * Abertura <code>: distingue o valor literal de uma credencial de demonstração.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><code>colaborador@eas.com<!-- Fechamento </code>: encerra o trecho "colaborador@eas.com". Não recebe atributos; eles pertencem à abertura. --></code><!-- Fechamento </dd>: encerra o trecho "colaborador@eas.com". Não recebe atributos; eles pertencem à abertura. --></dd>
+            <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+            <!--
+             * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
+             * <dl> para manter seus elementos reunidos.
+             * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+             * contexto.
+             -->
             <div>
-              <dt>Senha</dt>
-              <dd><code>Colaborador123</code></dd>
-            </div>
-          </dl>
-        </section>
-      </div>
-    </dialog>
+              <!--
+               * Abertura <dt>: define o termo ou rótulo de um par de informações.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dt>Senha<!-- Fechamento </dt>: encerra o trecho "Senha". Não recebe atributos; eles pertencem à abertura. --></dt>
+              <!--
+               * Abertura <dd>: fornece o valor ou a descrição do dt correspondente.
+               * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+               * contexto.
+               -->
+              <dd><!--
+           * Abertura <code>: distingue o valor literal de uma credencial de demonstração.
+           * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
+           * contexto.
+           --><code>Colaborador123<!-- Fechamento </code>: encerra o trecho "Colaborador123". Não recebe atributos; eles pertencem à abertura. --></code><!-- Fechamento </dd>: encerra o trecho "Colaborador123". Não recebe atributos; eles pertencem à abertura. --></dd>
+            <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+          <!-- Fechamento </dl>: encerra o conjunto de termos e valores. Não recebe atributos; eles pertencem à abertura. --></dl>
+        <!-- Fechamento </section>: encerra o elemento identificado por class="login-demo-conta". Não recebe atributos; eles pertencem à abertura. --></section>
+      <!-- Fechamento </div>: encerra o elemento identificado por class="modal-corpo". Não recebe atributos; eles pertencem à abertura. --></div>
+    <!-- Fechamento </dialog>: encerra o elemento de id "modal-logins-demo". Não recebe atributos; eles pertencem à abertura. --></dialog>
 
     <!--
-      Recebe includes/footer.html e seus três diálogos por componente.js. Renomear o ID impede a
-      montagem se a chamada no script não for atualizada. Alterar o fragmento compartilhado muda o
-      rodapé de todas as telas que o carregam.
-    -->
-    <div id="footer-container"></div>
+     * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
+     * montagem de includes/footer.html em componente.js.
+     *
+     * Atributos e motivos:
+     * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
+     -->
+    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
 
     <!--
-      Monta cabeçalho e rodapé e conecta os controles compartilhados após os fetch. A inclusão no
-      fim do body garante os alvos iniciais no DOM. Mover sem defer para o head pode fazer o script
-      procurar contêineres ainda ausentes; retirar a inclusão deixa os fragmentos vazios.
-    -->
-    <script src="../assets/js/componente.js"></script>
+     * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
+     * as interações compartilhadas; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Conecta apenas a abertura do popup após o botão e o dialog já existirem no body.
-      O fechamento por X/Escape é nativo e o clique no fundo usa o listener de componente.js.
-      Este script é exclusivo desta tela e não interfere nos formulários das demais páginas.
-    -->
-    <script src="../assets/js/login-demonstracao.js"></script>
+     * Abertura <script>: abre o diálogo com as contas de teste sem autenticar uma conta.
+     *
+     * Atributos e motivos:
+     * - src="../assets/js/login-demonstracao.js": carrega o arquivo que abre o diálogo com as
+     * contas de teste sem autenticar uma conta; o caminho é relativo a esta página.
+     -->
+    <script src="../assets/js/login-demonstracao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/login-demonstracao.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Registra os elementos ion-icon pela CDN em navegadores com módulos. Remover o carregamento sem
-      outra fonte da biblioteca deixa os símbolos sem renderização; os nomes dos ícones e seus
-      rótulos acessíveis continuam definidos no HTML.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - type="module": executa a distribuição como módulo JavaScript, com o carregamento e
+     * adiamento próprios desse formato.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js": busca a distribuição
+     * do Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
 
     <!--
-      Alternativa Ionicons para navegadores sem módulos. nomodule evita executá-la junto com a
-      versão module em navegadores modernos; retirar esse atributo permite carregar ambas.
-    -->
+     * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
+     *
+     * Atributos e motivos:
+     * - nomodule: reserva a distribuição alternativa para navegadores sem suporte a módulos,
+     * evitando executá-la como alternativa nos que já suportam module.
+     * - src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js": busca a distribuição do
+     * Ionicons 8.0.13 no CDN unpkg para disponibilizar os símbolos.
+     -->
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script>
-  </body>
-</html>
+    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
+  <!-- Fechamento </body>: encerra o elemento identificado por class="page-login". Não recebe atributos; eles pertencem à abertura. --></body>
+<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>

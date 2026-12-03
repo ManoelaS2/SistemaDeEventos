@@ -1,74 +1,103 @@
 /*
- * TEMA COMPARTILHADO — A função imediata isola variáveis e aplica light ou dark em
- * document.documentElement. variaveis.css interpreta data-theme; localStorage lembra somente a
- * preferência visual. Pode executar no head antes do cabeçalho, pois o botão será sincronizado após
- * sua inserção. Mudar valores, chave ou classe do controle exige manter CSS e HTML coerentes.
+ * PREFERÊNCIA DE TEMA CLARO E ESCURO
+ *
+ * Responsabilidades: aplicar a aparência do protótipo pelo atributo data-theme do
+ * elemento html e manter o rótulo e o símbolo do botão de tema coerentes com a seleção
+ * atual.
+ *
+ * Lê a chave eas-tema em localStorage e usa o tema claro quando não há uma preferência
+ * válida ou o armazenamento não pode ser consultado. A troca é aplicada imediatamente e
+ * tenta salvar a escolha para as próximas navegações.
+ *
+ * O clique é tratado por delegação, permitindo que o botão funcione depois da montagem
+ * assíncrona do cabeçalho. Um MutationObserver acompanha header-container para
+ * atualizar o controle quando o fragmento chega.
+ *
+ * Os estilos de variaveis.css definem as paletas. A função imediata mantém o estado
+ * privado e aguarda DOMContentLoaded somente para observar o cabeçalho, caso o
+ * documento ainda esteja em construção.
  */
 
+/*
+ * Inicia este módulo pela função imediata descrita abaixo.
+ *
+ * Função imediata: cria um escopo privado e executa a inicialização uma vez ao carregar este
+ * arquivo. Constantes, funções e estado permanecem locais; somente as APIs atribuídas
+ * explicitamente a window ficam disponíveis aos demais scripts.
+ * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+ */
 (() => {
   /*
-   * Nome da preferência salva no navegador e referência à tag html. Trocar a chave deixa de
-   * recuperar escolhas antigas; trocar o elemento que recebe data-theme limita o tema aos seus
-   * descendentes e pode deixar parte da página com outra paleta.
+   * Define chave. Inicializa com o texto "eas-tema".
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
    */
   const chave = "eas-tema";
   /*
-   * Guarda a tag html, ancestral de toda a interface. Aplicar data-theme aqui permite que as
-   * variáveis de tema sejam herdadas pelas páginas e pelos fragmentos.
+   * Define html. Inicializa com document.documentElement.
+   * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze, quando
+   * usado.
    */
   const html = document.documentElement;
 
   /*
-   * Retorna dark somente quando o atributo contém exatamente esse valor; ausência ou qualquer outro
-   * conteúdo vira light. Adicionar um terceiro tema exige atualizar esta normalização, a
-   * alternância e os seletores CSS.
+   * Função temaAtual: Interpreta somente data-theme dark como escuro e usa claro para qualquer
+   * outro valor.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * @returns dark ou light, mantendo a aparência em um dos dois temas previstos.
    */
   function temaAtual() {
     /*
-     * Normaliza o atributo atual: apenas o texto exato dark retorna escuro; qualquer outro valor
-     * retorna light. Alterar as opções exige acompanhar CSS, alternância e persistência.
+     * Encerra esta execução devolvendo o texto "dark" quando html.getAttribute("data-theme") ===
+     * "dark", ou o texto "light" no outro caso ao chamador de temaAtual.
      */
     return html.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   /*
-   * Sincroniza símbolo e nome acessível de .theme-button, caso o fragmento já exista. O símbolo
-   * indica a alternativa disponível: sol no escuro e lua no claro. textContent só é reatribuído
-   * quando muda; remover essa comparação faz o MutationObserver reagir às próprias alterações
-   * continuamente.
+   * Função atualizarBotao: Encontra o controle já montado e sincroniza símbolo e nome acessível com
+   * a aparência atual; não escreve o mesmo símbolo novamente.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * @returns nenhum valor; evita alterações desnecessárias observadas no cabeçalho.
    */
   function atualizarBotao() {
     /*
-     * Procura o primeiro botão de tema disponível. Como o cabeçalho chega depois por fetch, ele
-     * pode ainda não existir nesta chamada.
+     * Define botao. Inicializa com o primeiro elemento que corresponde a o texto ".theme-button",
+     * dentro da região consultada.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const botao = document.querySelector(".theme-button");
     /*
-     * Sem botão, encerra só a sincronização do controle. A aplicação das cores na tag html continua
-     * possível antes da chegada do cabeçalho.
+     * Encerra a preparação se o ponto de montagem ou controle não existe; o mesmo script pode ser
+     * importado em páginas que não oferecem esse recurso.
      */
-    if (!botao) return;
+    if (!botao) /* Encerra antecipadamente esta execução, sem executar o restante do bloco da função. */ return;
 
     /*
-     * Transforma o tema atual em uma decisão booleana usada pelo símbolo e pelo nome acessível.
-     * Manter uma leitura comum evita os dois mostrarem estados diferentes.
+     * Define escuro. Inicializa com igualdade de valor e tipo entre a chamada de temaAtual; essa
+     * função interpreta somente data-theme dark como escuro e usa claro para qualquer outro valor.
+     * e o texto "dark".
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const escuro = temaAtual() === "dark";
 
     /*
-     * Mostra sol quando o tema atual é escuro e lua quando é claro, indicando a alternativa do
-     * próximo clique. Trocar apenas os símbolos não troca a paleta.
+     * Define simbolo. Inicializa com o texto "☀" quando escuro, ou o texto "☾" no outro caso.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const simbolo = escuro ? "☀" : "☾";
     /*
-     * Só escreve quando o símbolo mudou. textContent gera mutações observadas no cabeçalho; retirar
-     * a comparação pode criar um ciclo de observações sem fim.
+     * Só altera o texto quando ele difere do símbolo desejado, evitando notificações desnecessárias
+     * ao observador do cabeçalho.
      */
-    if (botao.textContent !== simbolo) botao.textContent = simbolo;
+    if (botao.textContent !== simbolo) /* Atualiza botao.textContent com simbolo; substitui o conteúdo textual, sem interpretar os valores como HTML. */ botao.textContent = simbolo;
 
     /*
-     * Descreve a ação seguinte para leitores de tela. O rótulo precisa acompanhar o estado
-     * aplicado, mesmo quando o símbolo é apenas um caractere.
+     * Operação: a atualização do atributo o texto "aria-label" para "\"Ativar tema claro\"" quando
+     * escuro, ou "\"Ativar tema escuro\"" no outro caso, conforme o estado da interface.
      */
     botao.setAttribute(
       "aria-label",
@@ -77,160 +106,175 @@
   }
 
   /*
-   * Aplica o atributo lido pelo CSS e atualiza o botão, sem salvar a preferência nesta função.
-   * Alterar o atributo usado aqui exige atualizar temaAtual() e os seletores de tema; mudar apenas
-   * a cor do botão não troca a paleta do documento.
+   * Função aplicarTema: Atualiza data-theme no html para ativar a paleta CSS e sincroniza o
+   * controle quando ele já existe.
+   *
+   * @param tema - aparência clara ou escura aplicada no atributo data-theme.
+   * @returns nenhum valor; a persistência é tratada pelo fluxo de clique.
    */
   function aplicarTema(tema) {
     /*
-     * Define o atributo consumido pelos seletores CSS de tema. Mudar o nome data-theme ou os
-     * valores exige ajustar todas as regras correspondentes.
+     * Operação: a atualização do atributo o texto "data-theme" para tema, conforme o estado da
+     * interface.
      */
     html.setAttribute("data-theme", tema);
     /*
-     * Sincroniza o botão disponível depois de trocar o atributo. Sem a chamada, a paleta pode mudar
-     * deixando símbolo e descrição anteriores.
+     * Operação: a chamada de atualizarBotao; essa função encontra o controle já montado e
+     * sincroniza símbolo e nome acessível com a aparência atual; não escreve o mesmo símbolo
+     * novamente..
      */
     atualizarBotao();
   }
 
   /*
-   * Começa no tema claro e tenta ler a preferência salva. Não consulta a preferência de cor do
-   * sistema. O catch preserva o funcionamento quando o armazenamento é bloqueado; sem ele, um erro
-   * de leitura impediria a configuração restante.
+   * Reserva o estado salvo. Inicializa com o texto "light".
+   * let permite atualizar esse valor conforme o usuário interage ou a consulta avança.
    */
   let salvo = "light";
 
   /*
-   * Protege a leitura da preferência, que pode falhar por restrição do navegador. O valor inicial
-   * claro permanece se houver exceção.
+   * Tenta ler ou atualizar o armazenamento do navegador dentro de uma região tratada, pois acesso
+   * bloqueado ou JSON salvo inválido podem lançar uma exceção. O catch abaixo define a resposta
+   * adequada sem assumir que a gravação ou leitura ocorreu.
    */
   try {
     /*
-     * Recupera o texto salvo ou usa light quando a entrada não existir ou estiver vazia. Um valor
-     * diferente de dark ainda será normalizado na aplicação seguinte.
+     * Atualiza salvo com localStorage.getItem(chave) || "light", usando a alternativa quando o
+     * primeiro valor é falso ou vazio; mantém esse estado ou resultado disponível às próximas
+     * instruções do mesmo fluxo.
      */
     salvo = localStorage.getItem(chave) || "light";
-  } catch {
-    // Mantém o padrão claro se o navegador não permitir ler a preferência anterior.
+  } /* Tolera a falha sem criar outra exceção: o fluxo mantém o padrão em memória ou segue para a alternativa definida após este bloco. A ausência de parâmetro indica que o detalhe do erro não é necessário aqui. */ catch {
   }
 
   /*
-   * Aplica imediatamente o valor normalizado. Quando o script está no head sem defer, isso acontece
-   * antes de analisar o body; com defer ou no fim da página, a aplicação ocorre mais tarde e pode
-   * haver exibição inicial do tema padrão.
+   * Operação: a chamada de aplicarTema; essa função atualiza data-theme no html para ativar a
+   * paleta CSS e sincroniza o controle quando ele já existe..
    */
   aplicarTema(salvo === "dark" ? "dark" : "light");
 
   /*
-   * O listener delegado encontra .theme-button mesmo após o carregamento assíncrono do header.
-   * closest aceita cliques em um filho do botão. Mudar a classe exige atualizar o fragmento e este
-   * seletor; registrar diretamente no botão antes de sua inserção não o encontra.
+   * Operação: o registro do evento "click": uma ativação por ponteiro ou teclado executa a ação do
+   * controle.
+   *
+   * Função de tratamento de evento click: uma ativação por ponteiro ou teclado executa a ação do
+   * controle. A função é passada à API agora e executada quando o evento ocorre.
+   *
+   * @param evento - objeto do evento click, usado para consultar alvo, tecla, toque ou dados
+   * adicionais e controlar a ação padrão.
+   * A função de seta captura o escopo externo, permitindo acessar os controles e o estado deste
+   * fluxo sem variáveis globais adicionais.
    */
   document.addEventListener("click", (evento) => {
     /*
-     * Procura o botão a partir do alvo ou de um ancestral; o método é chamado somente se existir.
-     * Assim, um ícone interno também pode acionar a alternância.
+     * Define botao. Inicializa com o ancestral mais próximo que corresponde a o texto
+     * ".theme-button", permitindo reconhecer cliques nos símbolos internos de um controle.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
+     * ?. evita executar a leitura ou chamada quando a referência opcional está ausente.
      */
     const botao = evento.target.closest?.(".theme-button");
 
     /*
-     * Ignora cliques fora do controle de tema. Sem a proteção, qualquer clique no documento poderia
-     * trocar a paleta.
+     * Encerra a preparação se o ponto de montagem ou controle não existe; o mesmo script pode ser
+     * importado em páginas que não oferecem esse recurso.
      */
-    if (!botao) return;
+    if (!botao) /* Encerra antecipadamente esta execução, sem executar o restante do bloco da função. */ return;
 
     /*
-     * Escolhe o outro tema, aplica-o imediatamente e depois tenta persistir. Se a gravação falhar,
-     * a troca continua nesta página e pode ser perdida ao navegar. Remover aplicarTema deixa a
-     * preferência salva sem retorno visual imediato.
+     * Define novoTema: tema oposto ao atual, escolhido para a ação de alternância. Inicializa com o
+     * texto "light" quando temaAtual() === "dark", ou o texto "dark" no outro caso.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const novoTema = temaAtual() === "dark" ? "light" : "dark";
 
     /*
-     * Aplica a nova paleta antes de tentar gravar a preferência. Uma falha posterior no
-     * armazenamento não desfaz o retorno visual.
+     * Operação: a chamada de aplicarTema; essa função atualiza data-theme no html para ativar a
+     * paleta CSS e sincroniza o controle quando ele já existe..
      */
     aplicarTema(novoTema);
 
     /*
-     * Isola a gravação da preferência para manter a alternância funcionando mesmo com localStorage
-     * indisponível.
+     * Tenta ler ou atualizar o armazenamento do navegador dentro de uma região tratada, pois acesso
+     * bloqueado ou JSON salvo inválido podem lançar uma exceção. O catch abaixo define a resposta
+     * adequada sem assumir que a gravação ou leitura ocorreu.
      */
     try {
       /*
-       * Salva apenas light ou dark na chave de tema. Mudar a chave deixa de recuperar as escolhas
-       * antigas, sem alterar os dados de localização.
+       * Operação: a gravação de novoTema na chave chave do armazenamento do navegador.
        */
       localStorage.setItem(chave, novoTema);
-    } catch {
-      // A paleta já mudou nesta tela; somente a persistência para outra navegação deixa de ocorrer.
+    } /* Tolera a falha sem criar outra exceção: o fluxo mantém o padrão em memória ou segue para a alternativa definida após este bloco. A ausência de parâmetro indica que o detalhe do erro não é necessário aqui. */ catch {
     }
   });
 
   /*
-   * Observa inserções e remoções de filhos dentro de #header-container e sincroniza o botão quando
-   * header.html chega. childList e subtree incluem os descendentes, mas não mudanças de atributos.
-   * Remover subtree pode deixar alterações internas sem acompanhamento; retirar a atualização
-   * direta deixa de cobrir um cabeçalho já pronto.
+   * Função observarHeader: Observa a inserção ou substituição de filhos do cabeçalho para atualizar
+   * o botão que chega por fetch.
+   * Não recebe argumentos; usa as referências capturadas do escopo em que foi definida.
+   * @returns nenhum valor; registra um MutationObserver e sincroniza o estado inicial.
    */
   function observarHeader() {
     /*
-     * Localiza o ponto de montagem do cabeçalho, que existe antes do fragmento. O observador
-     * acompanha a inserção dos filhos nessa região.
+     * Define header. Inicializa com o elemento de id "header-container"; esse ID é o ponto de
+     * montagem do cabeçalho e o alvo observado por tema.js.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const header = document.getElementById("header-container");
     /*
-     * Sem contêiner, encerra a observação. Retirar a verificação causaria erro ao chamar observe
-     * com um alvo ausente.
+     * Decide este ramo pela expressão !header. Quando a condição não é atendida, segue a
+     * alternativa ou as instruções seguintes.
      */
-    if (!header) return;
+    if (!header) /* Encerra antecipadamente esta execução, sem executar o restante do bloco da função. */ return;
 
     /*
-     * Cria um observador que chama atualizarBotao quando surgirem mutações compatíveis. Não observa
-     * nada até a chamada observe abaixo.
+     * Define observador. Inicializa com um observador que executa atualizarBotao quando a árvore
+     * monitorada muda.
+     * const impede reatribuir esse vínculo; o congelamento do objeto depende de Object.freeze,
+     * quando usado.
      */
     const observador = new MutationObserver(atualizarBotao);
 
     /*
-     * Começa a observar o cabeçalho usando as opções a seguir. Trocar o alvo muda quais inserções
-     * provocam a sincronização do botão.
+     * Operação: o início da observação de header, conforme as opções de filhos e descendentes.
      */
     observador.observe(header, {
       /*
-       * Acompanha adição e remoção de filhos. Alterações só em atributos não são observadas com
-       * esta configuração.
+       * Propriedade "childList": observa adições e remoções de filhos para detectar a montagem
+       * assíncrona do botão de tema.
        */
       childList: true,
       /*
-       * Estende a observação aos descendentes internos. Retirar subtree deixa mudanças abaixo do
-       * primeiro nível sem acompanhamento.
+       * Propriedade "subtree": estende a observação aos descendentes do cabeçalho; observar apenas
+       * seus filhos diretos não cobriria todo o botão.
        */
       subtree: true,
     });
 
     /*
-     * Atualiza também o caso em que o fragmento já estava montado antes do observador. Sem isso,
-     * seria preciso esperar outra mutação para sincronizar.
+     * Operação: a chamada de atualizarBotao; essa função encontra o controle já montado e
+     * sincroniza símbolo e nome acessível com a aparência atual; não escreve o mesmo símbolo
+     * novamente..
      */
     atualizarBotao();
   }
 
   /*
-   * Aguarda DOMContentLoaded se o HTML inicial ainda estiver sendo analisado; caso contrário,
-   * começa a observação agora. Esse evento não espera os fetch dos fragmentos, por isso o
-   * observador continua necessário.
+   * Se o HTML ainda está sendo construído, aguarda DOMContentLoaded para observar o cabeçalho; caso
+   * contrário inicia a observação imediatamente.
    */
   if (document.readyState === "loading") {
     /*
-     * Espera a análise do HTML inicial antes de procurar o contêiner. DOMContentLoaded não aguarda
-     * o fetch do cabeçalho, por isso a observação continua necessária.
+     * Operação: o registro do evento "DOMContentLoaded": o HTML já foi construído e os elementos
+     * podem ser consultados.
      */
     document.addEventListener("DOMContentLoaded", observarHeader);
   } else {
     /*
-     * Se o DOM já foi analisado, configura a observação imediatamente. Esperar um evento já
-     * ocorrido deixaria o botão sem acompanhamento.
+     * Operação: a chamada de observarHeader; essa função observa a inserção ou substituição de
+     * filhos do cabeçalho para atualizar o botão que chega por fetch..
      */
     observarHeader();
   }

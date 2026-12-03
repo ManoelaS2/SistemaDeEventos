@@ -1,0 +1,41 @@
+ESTRUTURA DA PASTA ASSETS/DADOS
+
+FUNÇÃO DESTA PASTA
+Centralizar os registros de demonstração lidos pelos scripts do protótipo.
+Os arquivos representam as fontes de consulta das interfaces, sem banco de
+dados ou rotina de gravação pelo navegador.
+
+TIPOS DE ARQUIVO
+- JSON: objetos e listas de dados estruturados para leitura por JavaScript.
+- TXT: documentação da pasta.
+- As imagens relacionadas aos registros ficam nas subpastas de img/.
+
+ARQUIVOS E FUNÇÕES
+- usuarios.json: três contas de demonstração, com identificação, nome,
+  e-mail, CPF, perfil e hash da senha. autenticacao.js lê esses registros
+  para validar o acesso e restaurar a conta pelo ID salvo na aba.
+- eventos.json: catálogo com sete eventos de teste. Contém identificação,
+  descrição, modalidade, local, datas, período de inscrição, capacidade,
+  preço, situação, visibilidade, palestrantes, atividades e caminhos de imagens.
+  eventos.js compartilha a consulta com os controladores das páginas.
+- administracao.json: equipes, listas de frequência por atividade e registros
+  de credenciamento. paginas-admin.js consulta o arquivo nas telas correspondentes.
+  Atualmente há registros administrativos para evento-teste-1; outros eventos
+  podem apresentar listas vazias.
+
+SUBPASTA IMG
+- img/img-evento/: capas referenciadas por imagem_capa no catálogo.
+- img/img-palestrante/: fotos ou ilustrações referenciadas por foto nos perfis.
+As descrições alternativas das imagens ficam nos campos de texto do JSON.
+
+RELACIONAMENTOS
+O campo evento_id dos registros administrativos corresponde ao id de um evento.
+atividade_id relaciona a frequência ao id de uma atividade. Dentro do evento,
+a lista de IDs de palestrantes de uma atividade aponta para os perfis do próprio
+registro. Os caminhos de imagens são relativos à raiz do projeto.
+
+USO ATUAL
+Os JSONs são carregados por fetch em um servidor HTTP. A edição destes arquivos
+altera os dados demonstrados nas próximas leituras; as interfaces não os modificam.
+Os perfis efetivos e suas permissões são definidos por autenticacao.js, não pelas
+descrições de funções ou permissões da equipe em administracao.json.
