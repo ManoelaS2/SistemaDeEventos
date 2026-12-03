@@ -1,20 +1,12 @@
 <!--
  * FRAGMENTO COMPARTILHADO DO CABEÇALHO
  *
- * Responsabilidades: fornecer a marca, a navegação principal, os atalhos de conta e
- * painel, a saída da sessão, a troca de tema e o diálogo de seleção de estado e cidade.
- *
- * Este fragmento não é uma página completa. componente.js o carrega em
- * header-container, resolve os caminhos relativos e aguarda EASAutenticacao.pronta para
- * mostrar os itens permitidos ao perfil.
- *
- * Os atributos data-permissao, data-autenticado e data-visitante controlam os atalhos.
- * data-painel-evento recebe o destino adequado ao administrador ou colaborador;
- * acesso-estado apresenta o aviso de permissão negada.
- *
- * O diálogo usa os IDs esperados por componente.js para consultar o IBGE e salvar a
- * localização em localStorage. A seleção filtra o catálogo inicial; tema.js acompanha a
- * montagem do cabeçalho para atualizar seu botão.
+ * Responsabilidades: Fornecer marca, navegação, atalhos da conta, saída, troca de tema e
+ * seleção de localização.
+ * Dados: componente.js insere o fragmento em header-container, corrige caminhos e aplica
+ * as permissões. O diálogo consulta o IBGE e salva a localização para filtrar o catálogo.
+ * Limites: É um fragmento compartilhado, não uma página independente. A verificação de
+ * acesso pertence a autenticacao.js.
  -->
 
 <!-- Define o cabeçalho fixo e suas cores. -->

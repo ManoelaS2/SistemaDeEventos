@@ -1,39 +1,19 @@
 <!--
  * CONSULTA DA EQUIPE ORGANIZADORA
  *
- * Responsabilidades: mostrar o organizador, os integrantes da equipe, suas funções,
- * descrições de permissões e situações de certificado, com indicadores de integrantes,
- * funções, aptos e pendências.
- *
- * autenticacao.js verifica o acesso antes da exibição. eventos.js lê
- * assets/dados/eventos.json e paginas-admin.js monta o conteúdo conforme
- * data-admin-pagina; o parâmetro evento seleciona um registro, usando o primeiro quando
- * está ausente.
- *
- * O modo equipe consulta também assets/dados/administracao.json e associa evento_id ao
- * evento selecionado. A página exige a permissão eventos e não usa os integrantes da
- * equipe como contas de autenticação.
- *
- * As permissões exibidas são descrições dos registros e não alteram os perfis do login.
- * Sem registros administrativos correspondentes, a equipe aparece vazia; não há
- * inclusão, edição de funções ou emissão de certificado. componente.js carrega
- * cabeçalho e rodapé, paineladm.js monta o menu e tema.js aplica a aparência. A tela
- * apresenta estados de carregamento, ausência de registros e falha de consulta.
+ * Responsabilidades: Exibir a organização, os integrantes, as funções e os indicadores de
+ * certificado da equipe.
+ * Dados: Exige a permissão eventos do administrador. paginas-admin.js relaciona
+ * eventos.json e administracao.json pelo evento_id escolhido na URL.
+ * Limites: As permissões mostradas são descrições. A tela não altera perfis, integrantes
+ * ou funções e não emite certificados.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Equipe do evento | EAS</title>
@@ -61,6 +41,7 @@
     <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
     <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
+
   <body class="page-details page-admin page-gerenciamento-equipe">
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
@@ -82,7 +63,8 @@
         </div>
         <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
         <noscript
-          ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para consultar as informações.</p></noscript
+          ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>Ative o JavaScript para consultar as informações.</p></noscript
         >
         <!-- Agrupa os elementos de <main>. -->
         <div data-admin-conteudo hidden>
@@ -91,7 +73,12 @@
             <!-- Organiza itens como lista ordenada. -->
             <ol>
               <!-- Representa um item da lista que o contém. -->
-              <li><!-- Oferece navegação por link quando possui um destino href. --><a href="../index.html">Eventos</a></li>
+              <li>
+                <!-- Oferece navegação por link quando possui um destino href. --><a
+                  href="../index.html"
+                  >Eventos</a
+                >
+              </li>
               <!-- Representa um item da lista que o contém. -->
               <li aria-current="page">Equipe do evento</li>
             </ol>

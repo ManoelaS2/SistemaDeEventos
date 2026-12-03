@@ -1,36 +1,19 @@
 <!--
  * CONSULTA VISUAL E EDIÇÃO LOCAL DE PERFIL
  *
- * Responsabilidades: apresentar os campos de usuário, nome de tela, e-mail e senha, o
- * atalho para certificados e os exemplos de ações de desativação e exclusão da conta.
- *
- * autenticacao.js exige a permissão usuario para abrir a página. gerenciamento-conta.js
- * registra os cliques nos lápis para focar o campo correspondente e intercepta o envio
- * do formulário.
- *
- * O envio verifica se Usuário está preenchido e apresenta uma mensagem local. Os campos
- * e o nome exibido no perfil não são carregados do registro autenticado; a mensagem
- * Alterações salvas não representa persistência.
- *
- * As alterações não atualizam assets/dados/usuarios.json nem a sessão. Ver perfil,
- * Desabilitar conta e Apagar conta são links ilustrativos; componente.js monta os
- * fragmentos compartilhados e tema.js controla a aparência.
+ * Responsabilidades: Exibir o perfil, os campos de edição, o atalho para certificados e as
+ * ações visuais da conta.
+ * Dados: Exige autenticação. gerenciamento-conta.js direciona o foco pelos botões de lápis
+ * e apresenta uma confirmação local ao enviar o formulário.
+ * Limites: Os dados exibidos não são carregados da conta autenticada. As edições, a
+ * desativação e a exclusão não alteram usuários, sessão ou JSON.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gerenciamento de Conta | EAS</title>
@@ -61,7 +44,10 @@
         <!-- Define o título principal do conteúdo da página: "Minha Conta". -->
         <h1>Minha Conta</h1>
         <!-- Oferece navegação por link quando possui um destino href. -->
-        <a href="certificados.html" class="btn btn-segundario conta-certificados">
+        <a
+          href="certificados.html"
+          class="btn btn-segundario conta-certificados"
+        >
           <!-- Exibe um ícone da biblioteca Ionicons. -->
           <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
           Meus certificados
@@ -102,7 +88,12 @@
           <label for="usuario">Usuário:</label>
 
           <!-- Recebe texto para "Nome completo". -->
-          <input class="entrada" id="usuario" type="text" placeholder="Nome completo" />
+          <input
+            class="entrada"
+            id="usuario"
+            type="text"
+            placeholder="Nome completo"
+          />
           <!-- Oferece a ação "Editar usuário". -->
           <button
             type="button"
@@ -121,7 +112,8 @@
           <label for="nome-tela">Nome de tela:</label>
 
           <!-- Recebe texto para "Nome social / Apelido". -->
-          <input class="entrada"
+          <input
+            class="entrada"
             id="nome-tela"
             type="text"
             placeholder="Nome social / Apelido"
@@ -144,7 +136,12 @@
           <label for="email">E-mail:</label>
 
           <!-- Recebe um endereço de e-mail com verificação nativa de formato. -->
-          <input class="entrada" id="email" type="email" placeholder="seuemail@gmail.com" />
+          <input
+            class="entrada"
+            id="email"
+            type="email"
+            placeholder="seuemail@gmail.com"
+          />
           <!-- Oferece a ação "Editar e-mail". -->
           <button
             type="button"
@@ -163,7 +160,12 @@
           <label for="senha">Senha:</label>
 
           <!-- Recebe a senha ocultando visualmente os caracteres digitados. -->
-          <input class="entrada" id="senha" type="password" placeholder="********" />
+          <input
+            class="entrada"
+            id="senha"
+            type="password"
+            placeholder="********"
+          />
           <!-- Oferece a ação "Editar senha". -->
           <button
             type="button"
@@ -177,7 +179,9 @@
         </div>
 
         <!-- Oferece a ação "Salvar alterações". -->
-        <button type="submit" class="btn btn-confirmacao">Salvar alterações</button>
+        <button type="submit" class="btn btn-confirmacao">
+          Salvar alterações
+        </button>
 
         <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a confirmação ou a orientação local de
              gerenciamento-conta.js; recebe conteúdo do JavaScript. -->

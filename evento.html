@@ -1,36 +1,20 @@
 <!--
  * DETALHES PÚBLICOS E PROGRAMAÇÃO DO EVENTO
  *
- * Responsabilidades: mostrar descrição, capa, datas, local, modalidade, preço,
- * capacidade, período de inscrição, palestrantes e agenda do evento selecionado. O
- * botão Inscrever-se leva à seleção de atividades.
- *
- * eventos.js lê assets/dados/eventos.json e resolve o parâmetro evento; sem esse
- * parâmetro, seleciona o primeiro registro disponível. paginas-eventos.js preenche os
- * campos, ordena as atividades e permite filtrar a agenda por dia.
- *
- * A consulta de visitantes e participantes usa eventos publicados e públicos; o
- * administrador pode consultar os demais registros. O carrossel de palestrantes aceita
- * botões, teclado e toque, além de pausa e redução de movimento.
- *
- * A página é pública e preserva o identificador do evento nos links relacionados. Os
- * dados são de demonstração: o acesso à seleção exige login, e o botão não cria uma
- * inscrição nem realiza pagamento.
+ * Responsabilidades: Apresentar a capa, a ficha, os palestrantes e a agenda do evento
+ * escolhido na URL.
+ * Dados: eventos.js e paginas-eventos.js consultam eventos.json, montam o carrossel e
+ * filtram a agenda por dia. Visitantes e participantes consultam apenas eventos públicos
+ * publicados.
+ * Limites: A página é pública; a seleção de atividades exige login. O botão de inscrição
+ * apenas navega para essa seleção.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sobre o evento | EAS</title>
@@ -82,13 +66,19 @@
         <!-- Organiza uma mensagem ou explicação como parágrafo. -->
         <p>Carregando dados do evento…</p>
         <!-- Oferece a ação "Tentar novamente". -->
-        <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
           Tentar novamente
         </button>
       </div>
       <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
       <noscript
-        ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar os dados do evento.</p></noscript
       >
 
       <!-- Agrupa os elementos de <main>. -->
@@ -231,7 +221,9 @@
               >Voltar aos eventos</a
             >
             <!-- Oferece navegação por link quando possui um destino href. -->
-            <a class="btn btn-confirmacao" href="inscricao-atividade-evento.html"
+            <a
+              class="btn btn-confirmacao"
+              href="inscricao-atividade-evento.html"
               >Inscrever-se</a
             >
           </div>

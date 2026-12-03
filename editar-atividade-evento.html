@@ -1,36 +1,20 @@
 <!--
  * ATUALIZAÇÃO DEMONSTRATIVA DA SELEÇÃO DE ATIVIDADES
  *
- * Responsabilidades: oferecer a tela de alteração das atividades de um evento, acessada
- * pelo atalho Minha inscrição em meus-eventos.html. A verificação local exige a
- * permissão usuario, presente nos três perfis autenticados.
- *
- * eventos.js resolve o parâmetro evento e paginas-eventos.js reutiliza a montagem da
- * tela de inscrição. Os parâmetros atividades recebidos na URL determinam quais
- * checkboxes começam marcados.
- *
- * O formulário envia os IDs selecionados por GET para index.html. Não existe leitura de
- * uma inscrição salva para a conta: sem parâmetros atividades, nenhuma opção começa
+ * Responsabilidades: Apresentar a alteração demonstrativa da seleção de atividades para
+ * pessoas autenticadas.
+ * Dados: eventos.js e paginas-eventos.js usam o evento da URL e marcam as atividades
+ * recebidas nos parâmetros atividades. Sem esses parâmetros, nenhuma opção começa
  * selecionada.
- *
- * O botão Atualizar inscrição demonstra a navegação e não grava alterações, cancela
- * inscrições, controla vagas ou verifica prazos. Cabeçalho, rodapé e links relacionados
- * mantêm o contexto do evento pelos scripts compartilhados.
+ * Limites: O formulário GET envia os IDs para index.html. Não consulta nem altera uma
+ * inscrição salva e não controla vagas ou prazos.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Atualizar inscrição no evento | EAS</title>
@@ -80,13 +64,19 @@
         <!-- Organiza uma mensagem ou explicação como parágrafo. -->
         <p>Carregando dados do evento…</p>
         <!-- Oferece a ação "Tentar novamente". -->
-        <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
           Tentar novamente
         </button>
       </div>
       <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
       <noscript
-        ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar os dados do evento.</p></noscript
       >
 
       <!-- Agrupa os elementos de <main>. -->
@@ -128,7 +118,9 @@
           <!-- Alinha e permite quebrar os controles de uma mesma tarefa. -->
           <div class="grupo-acoes grupo-acoes--atividades">
             <!-- Oferece navegação por link quando possui um destino href. -->
-            <a class="btn btn-segundario" href="evento.html">Voltar ao evento</a>
+            <a class="btn btn-segundario" href="evento.html"
+              >Voltar ao evento</a
+            >
             <!-- Oferece a ação "Atualizar inscrição". -->
             <button class="btn btn-confirmacao" type="submit">
               Atualizar inscrição

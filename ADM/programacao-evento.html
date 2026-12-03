@@ -1,38 +1,19 @@
 <!--
  * CONSULTA DA PROGRAMAÇÃO DO EVENTO
  *
- * Responsabilidades: apresentar cada atividade em uma ficha com tipo, descrição, data,
- * horário, local, palestrantes, capacidade e indicação de inscrição obrigatória.
- *
- * autenticacao.js verifica o acesso antes da exibição. eventos.js lê
- * assets/dados/eventos.json e paginas-admin.js monta o conteúdo conforme
- * data-admin-pagina; o parâmetro evento seleciona um registro, usando o primeiro quando
- * está ausente.
- *
- * O modo programacao ordena as atividades por data e horário. A permissão exigida é
- * usuario, presente nos três perfis autenticados, mesmo que o arquivo esteja dentro da
- * pasta ADM.
- *
- * A tela é de consulta e não edita a agenda, reserva vagas ou registra inscrições. O
- * menu carregado mostra os atalhos permitidos ao perfil e mantém o evento escolhido.
- * componente.js carrega cabeçalho e rodapé, paineladm.js monta o menu e tema.js aplica
- * a aparência. A tela apresenta estados de carregamento, ausência de registros e falha
- * de consulta.
+ * Responsabilidades: Mostrar fichas das atividades com descrição, horários, locais,
+ * palestrantes e vagas.
+ * Dados: Exige a permissão usuario, presente nos três perfis. eventos.js e
+ * paginas-admin.js consultam eventos.json e ordenam a programação do evento da URL.
+ * Limites: A tela é de consulta e não edita a agenda, reserva vagas ou registra
+ * inscrições.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Programação do evento | EAS</title>
@@ -60,6 +41,7 @@
     <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
     <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
+
   <body class="page-details page-admin page-programacao-evento">
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
@@ -80,7 +62,10 @@
           <p>Carregando informações…</p>
         </div>
         <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
-        <noscript><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <noscript
+          ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>Ative o JavaScript para consultar as informações.</p></noscript
+        >
         <!-- Agrupa os elementos de <main>. -->
         <div data-admin-conteudo hidden>
           <!-- Organiza a trilha de navegação e diferencia a página atual. -->
@@ -88,7 +73,12 @@
             <!-- Organiza itens como lista ordenada. -->
             <ol>
               <!-- Representa um item da lista que o contém. -->
-              <li><!-- Oferece navegação por link quando possui um destino href. --><a href="../index.html">Eventos</a></li>
+              <li>
+                <!-- Oferece navegação por link quando possui um destino href. --><a
+                  href="../index.html"
+                  >Eventos</a
+                >
+              </li>
               <!-- Representa um item da lista que o contém. -->
               <li aria-current="page">Programação do evento</li>
             </ol>

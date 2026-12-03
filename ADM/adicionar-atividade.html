@@ -1,21 +1,12 @@
 <!--
  * CONSULTA DAS ATIVIDADES DO EVENTO
  *
- * Responsabilidades: listar as atividades em tabela com tipo, data, horário, local,
- * capacidade e nomes dos palestrantes, em ordem cronológica.
- *
- * autenticacao.js verifica o acesso antes da exibição. eventos.js lê
- * assets/dados/eventos.json e paginas-admin.js monta o conteúdo conforme
- * data-admin-pagina; o parâmetro evento seleciona um registro, usando o primeiro quando
- * está ausente.
- *
- * A permissão eventos restringe a página ao administrador. O modo atividades relaciona
- * os IDs de palestrantes de cada atividade aos perfis definidos no próprio evento.
- *
- * O nome adicionar-atividade.html é histórico: não há formulário de inclusão, edição,
- * remoção ou reserva de vagas. componente.js carrega cabeçalho e rodapé, paineladm.js
- * monta o menu e tema.js aplica a aparência. A tela apresenta estados de carregamento,
- * ausência de registros e falha de consulta.
+ * Responsabilidades: Listar as atividades do evento com tipo, data, horário, local, vagas
+ * e palestrantes.
+ * Dados: Exige a permissão eventos do administrador. eventos.js e paginas-admin.js
+ * consultam eventos.json e ordenam as atividades do evento da URL.
+ * Limites: Apesar do nome do arquivo, a tela é de consulta e não adiciona, edita ou remove
+ * atividades nem reserva vagas.
  -->
 
 <!doctype html>
@@ -50,6 +41,7 @@
     <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
     <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
+
   <body class="page-details page-admin page-adicionar-atividade">
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>

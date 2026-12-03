@@ -1,39 +1,19 @@
 <!--
  * CONSULTA DE PARTICIPANTES E REGISTROS DE ENTRADA
  *
- * Responsabilidades: mostrar inscritos, credenciados, aguardando e percentual de
- * entrada, além da lista de participantes e do histórico com horário e método de
- * credenciamento.
- *
- * autenticacao.js verifica o acesso antes da exibição. eventos.js lê
- * assets/dados/eventos.json e paginas-admin.js monta o conteúdo conforme
- * data-admin-pagina; o parâmetro evento seleciona um registro, usando o primeiro quando
- * está ausente.
- *
- * A permissão credenciamento permite o acesso do administrador e do colaborador. O modo
- * credenciamento consulta assets/dados/administracao.json e usa os registros cujo
- * evento_id corresponde ao evento selecionado.
- *
- * Os métodos Manual e QR Code são valores do arquivo de exemplo. A página não aciona
- * câmera, lê códigos, registra entradas ou altera participantes; quando não há
- * registros, os indicadores e tabelas refletem essa ausência. componente.js carrega
- * cabeçalho e rodapé, paineladm.js monta o menu e tema.js aplica a aparência. A tela
- * apresenta estados de carregamento, ausência de registros e falha de consulta.
+ * Responsabilidades: Exibir inscritos, credenciados, pendências, percentual de entrada e
+ * histórico de credenciamento.
+ * Dados: Exige a permissão credenciamento, do administrador ou colaborador.
+ * paginas-admin.js relaciona eventos.json e administracao.json pelo evento_id.
+ * Limites: Os métodos Manual e QR Code são exemplos do JSON. A tela não usa a câmera, lê
+ * códigos ou registra entradas.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Credenciamento | EAS</title>
@@ -61,6 +41,7 @@
     <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
     <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
+
   <body class="page-details page-admin page-credenciamento">
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
@@ -81,7 +62,10 @@
           <p>Carregando informações…</p>
         </div>
         <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
-        <noscript><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <noscript
+          ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>Ative o JavaScript para consultar as informações.</p></noscript
+        >
         <!-- Agrupa os elementos de <main>. -->
         <div data-admin-conteudo hidden>
           <!-- Organiza a trilha de navegação e diferencia a página atual. -->
@@ -89,7 +73,12 @@
             <!-- Organiza itens como lista ordenada. -->
             <ol>
               <!-- Representa um item da lista que o contém. -->
-              <li><!-- Oferece navegação por link quando possui um destino href. --><a href="../index.html">Eventos</a></li>
+              <li>
+                <!-- Oferece navegação por link quando possui um destino href. --><a
+                  href="../index.html"
+                  >Eventos</a
+                >
+              </li>
               <!-- Representa um item da lista que o contém. -->
               <li aria-current="page">Credenciamento</li>
             </ol>
@@ -101,7 +90,9 @@
               <!-- Define o título principal do conteúdo da página: "Credenciamento". -->
               <h1>Credenciamento</h1>
               <!-- Organiza uma mensagem ou explicação como parágrafo. -->
-              <p>Consulte os participantes e os registros de entrada no evento.</p>
+              <p>
+                Consulte os participantes e os registros de entrada no evento.
+              </p>
             </div>
           </header>
           <!-- Padroniza o resumo e permite quebrar informações extensas; recebe conteúdo do JavaScript. -->

@@ -1,36 +1,19 @@
 <!--
  * ETAPA VISUAL DE RECUPERAÇÃO DE SENHA
  *
- * Responsabilidades: solicitar um e-mail e apresentar o início do fluxo de recuperação,
- * com a opção de retornar ao login.
- *
- * O navegador valida o campo obrigatório de e-mail. O envio usa GET e abre
- * verificar-codigo.html; como o campo não tem name, o endereço digitado não é
- * transportado na URL.
- *
- * A tela não consulta assets/dados/usuarios.json, verifica se o e-mail pertence a uma
- * conta, envia mensagens ou gera um código. A indicação de envio faz parte da simulação
- * de interface.
- *
- * recuperar-senha.css ajusta o cartão e os espaçamentos. componente.js carrega
- * cabeçalho e rodapé, e os scripts de tema e autenticação apenas mantêm os
- * comportamentos compartilhados da página pública.
+ * Responsabilidades: Apresentar a primeira etapa visual de recuperação de senha e o
+ * retorno ao login.
+ * Dados: O navegador valida o e-mail obrigatório. O envio GET abre verificar-codigo.html;
+ * o campo sem name não transporta o endereço na URL.
+ * Limites: A página não consulta contas, envia mensagens ou gera códigos. O fluxo é uma
+ * demonstração de interface.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
-
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recuperar senha | EAS</title>
@@ -54,13 +37,11 @@
   </head>
 
   <body class="page-acesso page-recuperar-senha">
-
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
     <!-- Identifica a região da etapa visual de recuperação. -->
     <main class="area-acesso" id="section-recuperar-senha">
-
       <!-- Aplica o fundo, os cantos e a estrutura visual de cartão. -->
       <section
         class="cartao cartao--acesso cartao--recuperacao"
@@ -95,7 +76,8 @@
             <label for="campo-email" class="texto-oculto">E-mail</label>
 
             <!-- Recebe um endereço de e-mail com verificação nativa de formato. -->
-            <input class="entrada"
+            <input
+              class="entrada"
               id="campo-email"
               type="email"
               placeholder="E-mail"

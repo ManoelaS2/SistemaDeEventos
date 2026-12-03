@@ -1,35 +1,19 @@
 <!--
  * LISTAGEM VISUAL DE CERTIFICADOS
  *
- * Responsabilidades: representar a área de consulta de certificados com um campo de
- * pesquisa e uma tabela contendo certificado, tipo de evento, data e exemplo de
- * download.
- *
- * autenticacao.js exige a permissão usuario, disponível para os três perfis
- * autenticados. A tabela é fixa no HTML e não consulta eventos.json, administracao.json
- * ou registros de participação da conta.
- *
- * O campo Consultar Certificados não possui lógica de filtragem nesta versão. O exemplo
- * de PDF não tem endereço de download e está marcado como indisponível; a página não
- * gera nem baixa certificados.
- *
- * componente.js carrega cabeçalho e rodapé e tema.js aplica o tema. certificados.css
- * controla a tabela, a aparência do campo e a rolagem horizontal em telas menores.
+ * Responsabilidades: Apresentar uma consulta visual de certificados com campo de pesquisa
+ * e tabela de exemplos.
+ * Dados: Exige autenticação. O conteúdo é fixo no HTML; certificados.css organiza o campo,
+ * a tabela e sua rolagem em telas menores.
+ * Limites: A pesquisa não filtra registros, o exemplo de download está indisponível e a
+ * página não gera nem baixa certificados.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Certificados | EAS</title>

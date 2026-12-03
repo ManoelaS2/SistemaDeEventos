@@ -1,36 +1,19 @@
 <!--
  * ESTRUTURA BASE PARA PÁGINAS DO PROTÓTIPO
  *
- * Responsabilidades: servir de esqueleto HTML com idioma, metadados, estilos comuns,
- * preferência de tema, autenticação compartilhada e pontos de montagem do cabeçalho e
- * do rodapé.
- *
- * componente.js busca includes/header.html e includes/footer.html por HTTP e corrige os
- * caminhos relativos para a raiz do projeto. Os scripts de ícones fornecem os símbolos
- * usados nos fragmentos.
- *
- * O arquivo não possui conteúdo principal, formulário ou consulta de eventos. Embora
- * carregue home.css e use a classe page-home, não executa a montagem do catálogo de
- * index.html.
- *
- * Para utilizá-lo como referência de uma nova tela, o conteúdo e as dependências
- * específicos devem ser definidos, assim como a exigência de acesso em autenticacao.js
- * quando a página for restrita.
+ * Responsabilidades: Servir de referência para novas páginas com metadados, estilos e
+ * pontos de montagem compartilhados.
+ * Dados: Carrega tema, autenticação, ícones e componente.js, que busca o cabeçalho e o
+ * rodapé por HTTP.
+ * Limites: O arquivo não possui conteúdo principal nem monta o catálogo. Novas telas
+ * precisam definir conteúdo, dependências e exigência de acesso.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EAS</title>

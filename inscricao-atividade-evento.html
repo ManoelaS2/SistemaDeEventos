@@ -1,36 +1,19 @@
 <!--
  * SELEÇÃO DEMONSTRATIVA DE ATIVIDADES
  *
- * Responsabilidades: apresentar as atividades e os palestrantes do evento para que a
- * pessoa autenticada escolha de quais atividades deseja participar. Todos os três
- * perfis possuem a permissão usuario exigida nesta página.
- *
- * eventos.js consulta assets/dados/eventos.json e identifica o evento pela URL.
- * paginas-eventos.js monta os checkboxes com horários, locais e palestrantes, preenche
- * o campo oculto evento e restaura seleções recebidas nos parâmetros atividades.
- *
- * O formulário usa GET e navega para index.html levando o identificador do evento e os
- * IDs das atividades selecionadas. A escolha não é vinculada à conta nem gravada em
- * JSON, sessão ou banco de dados.
- *
- * A tela não efetua pagamento, reserva de vagas ou validação do prazo de inscrição. Sem
- * atividades, o envio fica desabilitado; falhas de leitura exibem uma mensagem com
- * opção de tentar novamente.
+ * Responsabilidades: Permitir que a pessoa autenticada selecione atividades do evento
+ * indicado na URL.
+ * Dados: eventos.js e paginas-eventos.js consultam eventos.json, exibem horários e
+ * palestrantes e restauram seleções recebidas nos parâmetros atividades.
+ * Limites: O formulário GET envia os IDs para index.html. A seleção é demonstrativa e não
+ * grava inscrições, reserva vagas ou realiza pagamentos.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Inscrever-se no evento | EAS</title>
@@ -80,13 +63,19 @@
         <!-- Organiza uma mensagem ou explicação como parágrafo. -->
         <p>Carregando dados do evento…</p>
         <!-- Oferece a ação "Tentar novamente". -->
-        <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
           Tentar novamente
         </button>
       </div>
       <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
       <noscript
-        ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar os dados do evento.</p></noscript
       >
 
       <!-- Agrupa os elementos de <main>. -->
@@ -128,7 +117,9 @@
           <!-- Alinha e permite quebrar os controles de uma mesma tarefa. -->
           <div class="grupo-acoes grupo-acoes--atividades">
             <!-- Oferece navegação por link quando possui um destino href. -->
-            <a class="btn btn-segundario" href="evento.html">Voltar ao evento</a>
+            <a class="btn btn-segundario" href="evento.html"
+              >Voltar ao evento</a
+            >
             <!-- Oferece a ação "Fazer inscrição". -->
             <button class="btn btn-confirmacao" type="submit">
               Fazer inscrição

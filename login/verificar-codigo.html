@@ -1,36 +1,19 @@
 <!--
  * ETAPA VISUAL DE VERIFICAÇÃO DE CÓDIGO
  *
- * Responsabilidades: apresentar quatro campos para um código numérico, os atalhos para
- * atualizar o e-mail ou reenviar o código e um link de ajuda para contato.
- *
- * Cada campo aceita um dígito e usa a validação nativa de preenchimento e padrão do
- * HTML. Ao enviar, o formulário abre index.html; os campos não têm name e não enviam um
- * código para verificação.
- *
- * O endereço mascarado exibido no título é fixo, sem ligação com a etapa anterior.
- * Nenhum código é comparado, reenviado ou associado a uma conta, e nenhuma senha é
- * redefinida.
- *
- * verificar-codigo.css complementa os estilos compartilhados do formulário. Os links de
- * atualização e reenvio retornam à recuperação de senha; componente.js e tema.js
- * fornecem navegação comum e aparência.
+ * Responsabilidades: Mostrar os quatro campos do código e os atalhos de atualização de
+ * e-mail, reenvio e ajuda.
+ * Dados: O HTML exige um dígito por campo. O envio abre index.html; os campos sem name não
+ * enviam o código e o endereço mascarado é fixo.
+ * Limites: A página não compara ou reenvia códigos e não redefine senhas. Atualização e
+ * reenvio retornam à recuperação de senha.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
-
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Verificar código | EAS</title>
@@ -54,13 +37,11 @@
   </head>
 
   <body class="page-acesso page-verificar-codigo">
-
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
 
     <!-- Identifica a região da etapa visual de verificação. -->
     <main class="area-acesso" id="section-verificar-codigo">
-
       <!-- Aplica o fundo, os cantos e a estrutura visual de cartão. -->
       <section
         class="cartao cartao--acesso cartao--verificacao"
@@ -85,14 +66,12 @@
           id="form-verificar-codigo"
           action="../index.html"
         >
-
           <!-- Agrupa campos relacionados e os associa à descrição de legend. -->
           <fieldset class="grupo-verificacao">
             <!-- Fornece o nome do grupo de campos definido pelo fieldset. -->
             <legend>Digite o código para redefinir sua senha.</legend>
             <!-- Organiza os quatro dígitos em uma grade centralizada. -->
             <div class="grupo-codigo">
-
               <!-- Recebe texto para "0". -->
               <input
                 class="entrada campo-codigo"

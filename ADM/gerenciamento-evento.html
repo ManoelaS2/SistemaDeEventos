@@ -1,36 +1,18 @@
 <!--
  * CONSULTA GERAL DOS EVENTOS CADASTRADOS
  *
- * Responsabilidades: apresentar indicadores de quantidade de eventos, vagas ofertadas,
- * atividades e palestrantes distintos, além de uma tabela com período, local,
- * capacidade, preço e situação.
- *
- * A página exige a permissão eventos, atribuída ao administrador. paginas-admin.js usa
- * o modo gerenciamento e consulta todos os registros de assets/dados/eventos.json, sem
- * filtrar por publicação ou por organizador autenticado.
- *
- * Esta tela representa uma visão geral: não seleciona um evento pelo parâmetro da URL e
- * não oferece criação, edição ou exclusão de registros. Os totais são calculados a
- * partir dos dados de exemplo.
- *
- * componente.js carrega cabeçalho e rodapé, paineladm.js monta o menu e tema.js aplica
- * a aparência. A tela apresenta estados de carregamento, ausência de registros e falha
- * de consulta.
+ * Responsabilidades: Mostrar indicadores e uma tabela geral dos eventos cadastrados.
+ * Dados: Exige a permissão eventos do administrador. paginas-admin.js consulta todos os
+ * registros de eventos.json e calcula vagas, atividades e palestrantes distintos.
+ * Limites: Não filtra por organizador ou publicação, não seleciona um evento pela URL e
+ * não cria, edita ou exclui registros.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eventos cadastrados | EAS</title>
@@ -78,7 +60,10 @@
           <p>Carregando informações…</p>
         </div>
         <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
-        <noscript><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para consultar as informações.</p></noscript>
+        <noscript
+          ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>Ative o JavaScript para consultar as informações.</p></noscript
+        >
         <!-- Agrupa os elementos de <main>. -->
         <div data-admin-conteudo hidden>
           <!-- Organiza a trilha de navegação e diferencia a página atual. -->
@@ -86,7 +71,12 @@
             <!-- Organiza itens como lista ordenada. -->
             <ol>
               <!-- Representa um item da lista que o contém. -->
-              <li><!-- Oferece navegação por link quando possui um destino href. --><a href="../index.html">Eventos</a></li>
+              <li>
+                <!-- Oferece navegação por link quando possui um destino href. --><a
+                  href="../index.html"
+                  >Eventos</a
+                >
+              </li>
               <!-- Representa um item da lista que o contém. -->
               <li aria-current="page">Eventos cadastrados</li>
             </ol>

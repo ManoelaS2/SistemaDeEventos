@@ -1,38 +1,18 @@
 <!--
  * CONSULTA DOS DADOS DO EVENTO
  *
- * Responsabilidades: apresentar a capa e a ficha completa do evento, com descrição,
- * organização, modalidade, datas, local, período de inscrição, capacidade, preço,
- * visibilidade, situação e política de certificados.
- *
- * autenticacao.js verifica o acesso antes da exibição. eventos.js lê
- * assets/dados/eventos.json e paginas-admin.js monta o conteúdo conforme
- * data-admin-pagina; o parâmetro evento seleciona um registro, usando o primeiro quando
- * está ausente.
- *
- * O acesso exige a permissão eventos, disponível ao administrador, e o modo da página é
- * informacoes. O nome histórico criar-evento.html permanece, mas a interface atual
- * apenas consulta o evento existente.
- *
- * A página não contém formulário de criação, publicação ou edição e não grava os JSONs.
- * componente.js carrega cabeçalho e rodapé, paineladm.js monta o menu e tema.js aplica
- * a aparência. A tela apresenta estados de carregamento, ausência de registros e falha
- * de consulta.
+ * Responsabilidades: Apresentar a capa e a ficha completa do evento selecionado na URL.
+ * Dados: Exige a permissão eventos do administrador. eventos.js lê eventos.json e
+ * paginas-admin.js monta o modo informacoes; sem ID, usa o primeiro evento.
+ * Limites: Apesar do nome do arquivo, a tela apenas consulta dados existentes e não cria,
+ * publica ou edita eventos.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dados do evento | EAS</title>
@@ -60,6 +40,7 @@
     <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
     <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
+
   <body class="page-details page-admin page-criar-evento">
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>
@@ -81,7 +62,8 @@
         </div>
         <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
         <noscript
-          ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para consultar as informações.</p></noscript
+          ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+          <p>Ative o JavaScript para consultar as informações.</p></noscript
         >
         <!-- Agrupa os elementos de <main>. -->
         <div data-admin-conteudo hidden>
@@ -90,7 +72,12 @@
             <!-- Organiza itens como lista ordenada. -->
             <ol>
               <!-- Representa um item da lista que o contém. -->
-              <li><!-- Oferece navegação por link quando possui um destino href. --><a href="../index.html">Eventos</a></li>
+              <li>
+                <!-- Oferece navegação por link quando possui um destino href. --><a
+                  href="../index.html"
+                  >Eventos</a
+                >
+              </li>
               <!-- Representa um item da lista que o contém. -->
               <li aria-current="page">Dados do evento</li>
             </ol>

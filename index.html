@@ -1,36 +1,18 @@
 <!--
  * PÁGINA INICIAL E CATÁLOGO DE EVENTOS
  *
- * Responsabilidades: apresentar os eventos em destaque, os atalhos de categorias e o
- * catálogo público do EAS. Os cartões levam a evento.html com o identificador do evento
- * na URL.
- *
- * eventos.js consulta assets/dados/eventos.json e paginas-eventos.js monta a interface
- * após a verificação de acesso. O catálogo inclui eventos publicados e públicos com
- * inscrições abertas ou futuras, conforme a data no fuso de cada evento.
- *
- * O seletor do cabeçalho consulta estados e cidades pelo componente.js. A localização
- * fica em localStorage e filtra o catálogo e o destaque; as categorias apenas levam à
- * seção de eventos, sem aplicar um filtro por categoria.
- *
- * O destaque alterna a cada cinco segundos, permite navegação manual e pausa, e
- * considera a preferência por menos movimento. A página é pública; tema.js aplica a
- * aparência e componente.js carrega cabeçalho e rodapé por HTTP.
+ * Responsabilidades: Exibir o destaque, as categorias e o catálogo público de eventos.
+ * Dados: eventos.js e paginas-eventos.js consultam eventos.json e filtram a lista por
+ * localização e inscrições abertas ou futuras. O carrossel tem troca automática e pausa.
+ * Limites: As categorias levam ao catálogo; os cartões abrem os detalhes do evento. A
+ * página é pública.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EAS</title>
@@ -80,13 +62,19 @@
         <!-- Organiza uma mensagem ou explicação como parágrafo. -->
         <p>Carregando dados do evento…</p>
         <!-- Oferece a ação "Tentar novamente". -->
-        <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
           Tentar novamente
         </button>
       </div>
       <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
       <noscript
-        ><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar os dados do evento.</p></noscript
       >
 
       <!-- Agrupa os elementos de <main>. -->

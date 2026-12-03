@@ -1,24 +1,12 @@
 <!--
  * CONSULTA DE FREQUÊNCIA NAS ATIVIDADES
  *
- * Responsabilidades: apresentar indicadores de participação, presenças, pendências e
- * quantidade de atividades, seguidos de tabelas de participantes por atividade com
- * nome, e-mail e situação.
- *
- * autenticacao.js verifica o acesso antes da exibição. eventos.js lê
- * assets/dados/eventos.json e paginas-admin.js monta o conteúdo conforme
- * data-admin-pagina; o parâmetro evento seleciona um registro, usando o primeiro quando
- * está ausente.
- *
- * O acesso exige frequencia, disponível ao administrador e ao colaborador. O modo
- * frequencia lê assets/dados/administracao.json, encontra o evento por evento_id e
- * relaciona as listas de participantes pelo atividade_id.
- *
- * A tela consulta os registros existentes e apresenta tabelas vazias para atividades
- * sem informação. Não registra presença, modifica situação, gera certificado ou salva
- * alterações. componente.js carrega cabeçalho e rodapé, paineladm.js monta o menu e
- * tema.js aplica a aparência. A tela apresenta estados de carregamento, ausência de
- * registros e falha de consulta.
+ * Responsabilidades: Apresentar indicadores de participação e tabelas de presença por
+ * atividade.
+ * Dados: Exige a permissão frequencia, do administrador ou colaborador. paginas-admin.js
+ * relaciona eventos.json e administracao.json por evento_id e atividade_id.
+ * Limites: A tela consulta os registros existentes; não registra presenças, altera
+ * situações, emite certificados ou salva mudanças.
  -->
 
 <!doctype html>
@@ -53,6 +41,7 @@
     <!-- paginas-admin.js: monta os dados e as consultas do painel administrativo. -->
     <script src="../assets/js/paginas-admin.js" defer></script>
   </head>
+
   <body class="page-details page-admin page-frequencia">
     <!-- É o ponto de montagem do cabeçalho e o alvo observado por tema.js. -->
     <div id="header-container"></div>

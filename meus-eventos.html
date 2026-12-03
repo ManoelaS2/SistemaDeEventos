@@ -1,36 +1,19 @@
 <!--
  * LISTA DEMONSTRATIVA DE EVENTOS DO PARTICIPANTE
  *
- * Responsabilidades: apresentar cartões com capa, nome, local e período, informar o
- * total de eventos e oferecer os atalhos Ver detalhes e Minha inscrição para cada
- * registro.
- *
- * autenticacao.js exige a permissão usuario antes da exibição. eventos.js consulta
- * assets/dados/eventos.json e paginas-eventos.js monta a lista depois de aguardar a
- * identificação da aba.
- *
- * Nesta versão, a lista contém todos os eventos do JSON, sem filtrar por inscrições da
- * conta, publicação ou prazo. O vínculo entre usuário e evento ainda não existe; a
- * mensagem de lista vazia depende apenas da ausência de registros.
- *
- * Ver detalhes abre evento.html e Minha inscrição abre editar-atividade-evento.html,
- * ambos com o identificador do cartão. A página oferece mensagens de carregamento,
- * falha e nova tentativa, além do acesso ao catálogo.
+ * Responsabilidades: Exibir cartões de eventos com capa, local, período, detalhes e acesso
+ * à seleção de atividades.
+ * Dados: Após a autenticação, eventos.js e paginas-eventos.js carregam todos os eventos de
+ * eventos.json e mantêm o ID nos links relacionados.
+ * Limites: A lista é demonstrativa: não representa inscrições da conta e não filtra os
+ * registros por publicação ou prazo.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meus eventos | EAS</title>
@@ -78,12 +61,20 @@
         <!-- Organiza uma mensagem ou explicação como parágrafo. -->
         <p>Carregando seus eventos…</p>
         <!-- Oferece a ação "Tentar novamente". -->
-        <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
+        <button
+          class="btn btn-segundario"
+          data-eventos-tentar
+          type="button"
+          hidden
+        >
           Tentar novamente
         </button>
       </div>
       <!-- Fornece uma orientação alternativa quando o JavaScript está desativado. -->
-      <noscript><!-- Organiza uma mensagem ou explicação como parágrafo. --><p>Ative o JavaScript para carregar seus eventos.</p></noscript>
+      <noscript
+        ><!-- Organiza uma mensagem ou explicação como parágrafo. -->
+        <p>Ative o JavaScript para carregar seus eventos.</p></noscript
+      >
 
       <!-- Agrupa os elementos de <main>. -->
       <div data-eventos-conteudo hidden>
@@ -99,7 +90,9 @@
             </p>
           </div>
           <!-- Oferece navegação por link quando possui um destino href. -->
-          <a class="link-destaque" href="index.html#eventos">Explorar eventos</a>
+          <a class="link-destaque" href="index.html#eventos"
+            >Explorar eventos</a
+          >
         </div>
         <!-- Organiza uma mensagem ou explicação como parágrafo; recebe a quantidade de eventos apresentada na
              lista; recebe conteúdo do JavaScript. -->

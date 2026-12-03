@@ -1,36 +1,19 @@
 <!--
  * CENTRAL DE AJUDA E PERGUNTAS FREQUENTES
  *
- * Responsabilidades: reunir dúvidas sobre acesso, recuperação de senha, inscrições,
- * comprovantes e organização de eventos. Cada resposta é aberta ou fechada pelos
- * elementos nativos details e summary.
- *
- * A página é pública e seu conteúdo está no próprio HTML. Os scripts compartilhados
- * carregam cabeçalho e rodapé, ajustam os atalhos conforme o perfil e permitem trocar o
- * tema.
- *
- * As respostas descrevem fluxos previstos para o sistema completo. No protótipo,
- * recuperação não envia e-mail, seleção de atividades não gera inscrição ou comprovante
- * e o painel administrativo apenas consulta os registros.
- *
- * Os botões de paginação representam a navegação visual, sem rotina para trocar
- * perguntas. central-ajuda.css controla os cartões, os indicadores de expansão e os
- * ajustes para telas menores.
+ * Responsabilidades: Reunir perguntas sobre acesso, recuperação de senha, inscrições,
+ * comprovantes e organização.
+ * Dados: A página é pública e estática. Os elementos details e summary expandem as
+ * respostas; central-ajuda.css controla a apresentação.
+ * Limites: Os botões de paginação são visuais. As respostas descrevem também recursos
+ * previstos que ainda não estão implementados no protótipo.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-
 
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Ajuda | EAS</title>

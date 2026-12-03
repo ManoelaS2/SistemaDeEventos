@@ -1,36 +1,19 @@
 <!--
  * FORMULÁRIO DE LOGIN E CONTAS DE DEMONSTRAÇÃO
  *
- * Responsabilidades: receber e-mail ou CPF e senha, apresentar o resultado da tentativa
- * de acesso e oferecer atalhos para cadastro, recuperação de senha e consulta das três
- * contas de demonstração.
- *
- * autenticacao.js intercepta o formulário, lê assets/dados/usuarios.json e compara o
- * identificador e o hash SHA-256 da senha. Após validar a conta, guarda apenas
- * usuarioId em sessionStorage e escolhe um destino permitido ao perfil.
- *
- * O parâmetro retorno preserva a página restrita solicitada, quando ela é autorizada.
- * Sem retorno válido, o usuário comum vai à página inicial, o administrador aos eventos
- * cadastrados e o colaborador à frequência.
- *
- * login-demonstracao.js abre o diálogo informativo, e componente.js controla a exibição
- * da senha e os fragmentos. O botão Google está desabilitado; o login é didático e
- * depende de HTTP local ou HTTPS com Web Crypto disponível.
+ * Responsabilidades: Receber e-mail ou CPF e senha, informar o resultado do login e
+ * oferecer os atalhos de acesso.
+ * Dados: autenticacao.js consulta usuarios.json, compara o hash SHA-256 e guarda o ID em
+ * sessionStorage. O destino depende do perfil e do retorno permitido.
+ * Limites: O diálogo mostra contas de demonstração e o botão Google está desabilitado. O
+ * login didático exige localhost ou HTTPS com Web Crypto.
  -->
 
-<!doctype html><!-- Declaração <!doctype html>: identifica HTML5 e solicita o modo de padrões do navegador. Não é um elemento e não recebe atributos. -->
+<!doctype html>
 
-<!--
- * Abertura <html>: envolve o documento e define seu idioma geral.
- *
- * Atributos e motivos:
- * - lang="pt-BR": declara português do Brasil para a identificação do idioma, pronúncia assistiva e
- * revisão de texto.
- -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Entrar | EAS</title>
@@ -88,7 +71,8 @@
             <label class="texto-oculto" for="usuario">E-mail ou CPF</label>
 
             <!-- Recebe texto para "E-mail ou CPF". -->
-            <input class="entrada"
+            <input
+              class="entrada"
               id="usuario"
               name="usuario"
               type="text"
@@ -106,7 +90,8 @@
             <label class="texto-oculto" for="senha">Senha</label>
 
             <!-- Recebe a senha ocultando visualmente os caracteres digitados. -->
-            <input class="entrada"
+            <input
+              class="entrada"
               id="senha"
               name="senha"
               type="password"
@@ -157,7 +142,9 @@
         </button>
 
         <!-- Apresenta a alternativa entre formulários e acesso com Google. -->
-        <div class="separador-texto" aria-hidden="true"><!-- Agrupa um trecho de texto ou símbolo. --><span>ou</span></div>
+        <div class="separador-texto" aria-hidden="true">
+          <!-- Agrupa um trecho de texto ou símbolo. --><span>ou</span>
+        </div>
 
         <!-- Representa a opção visual de acesso com Google, desabilitada por não haver integração. -->
         <button
@@ -223,14 +210,22 @@
               <!-- Define o termo ou rótulo de um par de informações. -->
               <dt>Login</dt>
               <!-- Fornece o valor ou a descrição do dt correspondente. -->
-              <dd><!-- Distingue o valor literal de uma credencial de demonstração. --><code>usuario@eas.com</code></dd>
+              <dd>
+                <!-- Distingue o valor literal de uma credencial de demonstração. --><code
+                  >usuario@eas.com</code
+                >
+              </dd>
             </div>
             <!-- Agrupa os elementos de <dl>. -->
             <div>
               <!-- Define o termo ou rótulo de um par de informações. -->
               <dt>Senha</dt>
               <!-- Fornece o valor ou a descrição do dt correspondente. -->
-              <dd><!-- Distingue o valor literal de uma credencial de demonstração. --><code>Usuario123</code></dd>
+              <dd>
+                <!-- Distingue o valor literal de uma credencial de demonstração. --><code
+                  >Usuario123</code
+                >
+              </dd>
             </div>
           </dl>
         </section>
@@ -246,14 +241,22 @@
               <!-- Define o termo ou rótulo de um par de informações. -->
               <dt>Login</dt>
               <!-- Fornece o valor ou a descrição do dt correspondente. -->
-              <dd><!-- Distingue o valor literal de uma credencial de demonstração. --><code>admin@eas.com</code></dd>
+              <dd>
+                <!-- Distingue o valor literal de uma credencial de demonstração. --><code
+                  >admin@eas.com</code
+                >
+              </dd>
             </div>
             <!-- Agrupa os elementos de <dl>. -->
             <div>
               <!-- Define o termo ou rótulo de um par de informações. -->
               <dt>Senha</dt>
               <!-- Fornece o valor ou a descrição do dt correspondente. -->
-              <dd><!-- Distingue o valor literal de uma credencial de demonstração. --><code>Admin123</code></dd>
+              <dd>
+                <!-- Distingue o valor literal de uma credencial de demonstração. --><code
+                  >Admin123</code
+                >
+              </dd>
             </div>
           </dl>
         </section>
@@ -272,14 +275,22 @@
               <!-- Define o termo ou rótulo de um par de informações. -->
               <dt>Login</dt>
               <!-- Fornece o valor ou a descrição do dt correspondente. -->
-              <dd><!-- Distingue o valor literal de uma credencial de demonstração. --><code>colaborador@eas.com</code></dd>
+              <dd>
+                <!-- Distingue o valor literal de uma credencial de demonstração. --><code
+                  >colaborador@eas.com</code
+                >
+              </dd>
             </div>
             <!-- Agrupa os elementos de <dl>. -->
             <div>
               <!-- Define o termo ou rótulo de um par de informações. -->
               <dt>Senha</dt>
               <!-- Fornece o valor ou a descrição do dt correspondente. -->
-              <dd><!-- Distingue o valor literal de uma credencial de demonstração. --><code>Colaborador123</code></dd>
+              <dd>
+                <!-- Distingue o valor literal de uma credencial de demonstração. --><code
+                  >Colaborador123</code
+                >
+              </dd>
             </div>
           </dl>
         </section>

@@ -1,20 +1,12 @@
 <!--
  * FRAGMENTO DE NAVEGAÇÃO DO PAINEL DO EVENTO
  *
- * Responsabilidades: reunir os atalhos para eventos cadastrados, dados, atividades,
- * equipe, frequência, programação, credenciamento e palestrantes.
- *
- * paineladm.js busca este fragmento para o elemento painel-adm, resolve os caminhos
- * relativos e aguarda EASAutenticacao.pronta. autenticacao.js ajusta o título e revela
- * somente os itens autorizados.
- *
- * O administrador possui eventos, frequencia, credenciamento e usuario; o colaborador
- * possui frequencia, credenciamento e usuario; o usuário comum possui usuario e pode
- * consultar a programação.
- *
- * Os links não concedem permissões e o controle local das páginas continua em
- * autenticacao.js. O script do painel destaca o destino atual, e eventos.js preserva o
- * parâmetro evento nos atalhos relacionados.
+ * Responsabilidades: Reunir os atalhos de eventos, atividades, equipe, frequência,
+ * programação e credenciamento.
+ * Dados: paineladm.js insere o fragmento em painel-adm, corrige links e destaca a página
+ * atual. autenticacao.js aplica título e permissões; eventos.js mantém o evento nos links.
+ * Limites: O menu apenas oferece navegação. As permissões de acesso são verificadas em
+ * autenticacao.js.
  -->
 
 <!-- Identifica uma região de links de navegação. -->
