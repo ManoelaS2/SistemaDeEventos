@@ -58,7 +58,7 @@
      * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
      * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
      -->
-    <title>Criar conta | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+    <title>Criar conta | EAS</title>
 
     <!--
      * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
@@ -129,7 +129,7 @@
      * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
      * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/tema.js"></script>
     <!--
      * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
      * login.
@@ -138,8 +138,8 @@
      * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
      * permissões e valida o formulário de login; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
+    <script src="../assets/js/autenticacao.js"></script>
+  </head>
 
   <!--
    * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
@@ -158,7 +158,7 @@
      * Atributos e motivos:
      * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
      -->
-    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="header-container"></div>
 
     <!--
      * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
@@ -203,8 +203,8 @@
            * - name="person-add-outline": escolhe, no Ionicons, o desenho "person-add-outline"
            * correspondente à ação ou informação representada.
            -->
-          <ion-icon name="person-add-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="avatar avatar--acesso". Não recebe atributos; eles pertencem à abertura. --></div>
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
 
         <!--
          * Abertura <h1>: define o título principal do conteúdo da página: "Cadastre-se".
@@ -215,7 +215,7 @@
          * - id="titulo-cadastro": identifica o título e permite referenciá-lo por aria-labelledby
          * quando associado a uma região.
          -->
-        <h1 class="titulo-acesso" id="titulo-cadastro">Cadastre-se<!-- Fechamento </h1>: encerra o elemento de id "titulo-cadastro". Não recebe atributos; eles pertencem à abertura. --></h1>
+        <h1 class="titulo-acesso" id="titulo-cadastro">Cadastre-se</h1>
 
         <!--
          * Abertura <form>: representa o cadastro visual que apenas encaminha ao login.
@@ -263,7 +263,7 @@
                * - for="cadastro-nome": associa este label ao campo de id "cadastro-nome",
                * fornecendo seu nome e permitindo focá-lo pelo rótulo.
                -->
-              <label for="cadastro-nome">Nome completo<!-- Fechamento </label>: encerra o trecho "Nome completo". Não recebe atributos; eles pertencem à abertura. --></label>
+              <label for="cadastro-nome">Nome completo</label>
 
               <!--
                * Abertura <input>: recebe texto para "Nome completo".
@@ -292,7 +292,7 @@
                 placeholder="Nome completo"
                 required
               />
-            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
+            </div>
 
             <!--
              * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -311,7 +311,7 @@
                * - for="cadastro-email": associa este label ao campo de id "cadastro-email",
                * fornecendo seu nome e permitindo focá-lo pelo rótulo.
                -->
-              <label for="cadastro-email">E-mail<!-- Fechamento </label>: encerra o trecho "E-mail". Não recebe atributos; eles pertencem à abertura. --></label>
+              <label for="cadastro-email">E-mail</label>
 
               <!--
                * Abertura <input>: recebe um endereço de e-mail com verificação nativa de formato.
@@ -340,7 +340,7 @@
                 placeholder="seuemail@exemplo.com"
                 required
               />
-            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
+            </div>
 
             <!--
              * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -359,7 +359,7 @@
                * - for="cadastro-cpf": associa este label ao campo de id "cadastro-cpf", fornecendo
                * seu nome e permitindo focá-lo pelo rótulo.
                -->
-              <label for="cadastro-cpf">CPF<!-- Fechamento </label>: encerra o trecho "CPF". Não recebe atributos; eles pertencem à abertura. --></label>
+              <label for="cadastro-cpf">CPF</label>
 
               <!--
                * Abertura <input>: recebe texto para "000.000.000-00".
@@ -392,7 +392,7 @@
                 placeholder="000.000.000-00"
                 required
               />
-            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
+            </div>
 
             <!--
              * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -411,7 +411,7 @@
                * - for="cadastro-senha": associa este label ao campo de id "cadastro-senha",
                * fornecendo seu nome e permitindo focá-lo pelo rótulo.
                -->
-              <label for="cadastro-senha">Crie uma senha<!-- Fechamento </label>: encerra o trecho "Crie uma senha". Não recebe atributos; eles pertencem à abertura. --></label>
+              <label for="cadastro-senha">Crie uma senha</label>
 
               <!--
                * Abertura <input>: recebe a senha ocultando visualmente os caracteres digitados.
@@ -440,7 +440,7 @@
                 placeholder="Crie uma senha"
                 required
               />
-            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
+            </div>
 
             <!--
              * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -459,7 +459,7 @@
                * - for="cadastro-confirmar-senha": associa este label ao campo de id
                * "cadastro-confirmar-senha", fornecendo seu nome e permitindo focá-lo pelo rótulo.
                -->
-              <label for="cadastro-confirmar-senha">Confirmar senha<!-- Fechamento </label>: encerra o trecho "Confirmar senha". Não recebe atributos; eles pertencem à abertura. --></label>
+              <label for="cadastro-confirmar-senha">Confirmar senha</label>
 
               <!--
                * Abertura <input>: recebe a senha ocultando visualmente os caracteres digitados.
@@ -489,8 +489,8 @@
                 placeholder="Confirmar senha"
                 required
               />
-            <!-- Fechamento </div>: encerra o elemento identificado por class="campo-formulario". Não recebe atributos; eles pertencem à abertura. --></div>
-          <!-- Fechamento </div>: encerra o elemento identificado por class="formulario-campos". Não recebe atributos; eles pertencem à abertura. --></div>
+            </div>
+          </div>
 
           <!--
            * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
@@ -510,8 +510,8 @@
              * - href="../informacoes.html#termos": direciona para as informações institucionais,
              * diretamente à seção #termos; o caminho é relativo à página atual.
              -->
-            <a href="../informacoes.html#termos">Termos de Uso<!-- Fechamento </a>: encerra o trecho "Termos de Uso". Não recebe atributos; eles pertencem à abertura. --></a>.
-          <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar termos-cadastro". Não recebe atributos; eles pertencem à abertura. --></p>
+            <a href="../informacoes.html#termos">Termos de Uso</a>.
+          </p>
 
           <!--
            * Abertura <button>: oferece a ação "Criar conta" com acionamento por ponteiro ou
@@ -523,8 +523,8 @@
            * - type="submit": aciona a submissão e a validação do formulário; o script da página
            * pode interceptar esse envio.
            -->
-          <button class="btn btn-confirmacao" type="submit">Criar conta<!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
-        <!-- Fechamento </form>: encerra o elemento de id "form-cadastro". Não recebe atributos; eles pertencem à abertura. --></form>
+          <button class="btn btn-confirmacao" type="submit">Criar conta</button>
+        </form>
 
         <!--
          * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -540,7 +540,7 @@
            * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
            * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
            * contexto.
-           --><span>ou<!-- Fechamento </span>: encerra o trecho "ou". Não recebe atributos; eles pertencem à abertura. --></span><!-- Fechamento </div>: encerra o elemento identificado por class="separador-texto". Não recebe atributos; eles pertencem à abertura. --></div>
+           --><span>ou</span></div>
 
         <!--
          * Abertura <button>: representa a opção visual de acesso com Google, desabilitada por não
@@ -577,7 +577,7 @@
            -->
           <img src="../assets/img/google.png" alt="" />
           Cadastrar com Google
-        <!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-segundario btn-google". Não recebe atributos; eles pertencem à abertura. --></button>
+        </button>
 
         <!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
@@ -597,8 +597,8 @@
            * - href="login.html": direciona para o formulário de login; o caminho é relativo à
            * página atual.
            -->
-          <a class="link-destaque" href="login.html">Entrar<!-- Fechamento </a>: encerra o elemento identificado por class="link-destaque". Não recebe atributos; eles pertencem à abertura. --></a>
-        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-acesso". Não recebe atributos; eles pertencem à abertura. --></p>
+          <a class="link-destaque" href="login.html">Entrar</a>
+        </p>
         <!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
          * diferencia o aviso sobre os limites da demonstração.
@@ -610,9 +610,9 @@
         <p class="texto-prototipo">
           Protótipo: o botão Criar conta abre o Login sem cadastrar usuários. A
           comparação entre as senhas dependerá do backend.
-        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-prototipo". Não recebe atributos; eles pertencem à abertura. --></p>
-      <!-- Fechamento </section>: encerra o elemento identificado por class="cartao cartao--acesso cartao--cadastro". Não recebe atributos; eles pertencem à abertura. --></section>
-    <!-- Fechamento </main>: encerra o elemento identificado por class="area-acesso". Não recebe atributos; eles pertencem à abertura. --></main>
+        </p>
+      </section>
+    </main>
 
     <!--
      * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
@@ -621,7 +621,7 @@
      * Atributos e motivos:
      * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
      -->
-    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="footer-container"></div>
 
     <!--
      * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
@@ -630,7 +630,7 @@
      * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
      * as interações compartilhadas; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/componente.js"></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -644,7 +644,7 @@
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
+    ></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -658,6 +658,6 @@
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </body>: encerra o elemento identificado por class="page-acesso page-cadastro". Não recebe atributos; eles pertencem à abertura. --></body>
-<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>
+    ></script>
+  </body>
+</html>

@@ -59,7 +59,7 @@
      * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
      * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
      -->
-    <title>Gerenciamento de Conta | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+    <title>Gerenciamento de Conta | EAS</title>
 
     <!--
      * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
@@ -130,8 +130,8 @@
      * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
      * permissões e valida o formulário de login; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
+    <script src="assets/js/autenticacao.js"></script>
+  </head>
 
   <!--
    * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
@@ -148,7 +148,7 @@
      * Atributos e motivos:
      * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
      -->
-    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="header-container"></div>
 
     <!--
      * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
@@ -171,7 +171,7 @@
          * Abertura <h1>: define o título principal do conteúdo da página: "Minha Conta".
          * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
          -->
-        <h1>Minha Conta<!-- Fechamento </h1>: encerra o trecho "Minha Conta". Não recebe atributos; eles pertencem à abertura. --></h1>
+        <h1>Minha Conta</h1>
         <!--
          * Abertura <a>: oferece navegação por link quando possui um destino href.
          *
@@ -194,10 +194,10 @@
            * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
            * repetir o nome já fornecido pelo controle ou texto.
            -->
-          <ion-icon name="ribbon-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+          <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
           Meus certificados
-        <!-- Fechamento </a>: encerra o elemento identificado por class="btn btn-segundario conta-certificados". Não recebe atributos; eles pertencem à abertura. --></a>
-      <!-- Fechamento </div>: encerra o elemento identificado por class="conta-cabecalho". Não recebe atributos; eles pertencem à abertura. --></div>
+        </a>
+      </div>
 
       <!--
        * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -223,8 +223,8 @@
            * - name="person-outline": escolhe, no Ionicons, o desenho "person-outline"
            * correspondente à ação ou informação representada.
            -->
-          <ion-icon name="person-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="conta-avatar". Não recebe atributos; eles pertencem à abertura. --></div>
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
         <!--
          * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
          * <div> para manter seus elementos reunidos.
@@ -237,7 +237,7 @@
            * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
            * contexto.
            -->
-          <div>Nome do Usuário<!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
+          <div>Nome do Usuário</div>
           <!--
            * Abertura <a>: oferece navegação por link quando possui um destino href.
            *
@@ -247,9 +247,9 @@
            * - class="conta-perfil-link": "conta-perfil-link" diferencia o atalho ilustrativo de
            * perfil.
            -->
-          <a href="#" class="conta-perfil-link">Ver perfil<!-- Fechamento </a>: encerra o elemento identificado por class="conta-perfil-link". Não recebe atributos; eles pertencem à abertura. --></a>
-        <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
-      <!-- Fechamento </div>: encerra o elemento identificado por class="conta-perfil". Não recebe atributos; eles pertencem à abertura. --></div>
+          <a href="#" class="conta-perfil-link">Ver perfil</a>
+        </div>
+      </div>
 
       <!--
        * Abertura <hr>: marca uma mudança temática entre as áreas da conta.
@@ -267,7 +267,7 @@
        * perfil".
        * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
        -->
-      <h2>Configurações de perfil<!-- Fechamento </h2>: encerra o trecho "Configurações de perfil". Não recebe atributos; eles pertencem à abertura. --></h2>
+      <h2>Configurações de perfil</h2>
       <!--
        * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
        * diferencia a orientação de cada área da conta.
@@ -277,7 +277,7 @@
        -->
       <p class="conta-descricao">
         Alterar detalhes de identificação da sua conta
-      <!-- Fechamento </p>: encerra o elemento identificado por class="conta-descricao". Não recebe atributos; eles pertencem à abertura. --></p>
+      </p>
 
       <!--
        * Abertura <form>: agrupa a edição de perfil com retorno local, sem gravação dos valores.
@@ -305,7 +305,7 @@
            * - for="usuario": associa este label ao campo de id "usuario", fornecendo seu nome e
            * permitindo focá-lo pelo rótulo.
            -->
-          <label for="usuario">Usuário:<!-- Fechamento </label>: encerra o trecho "Usuário:". Não recebe atributos; eles pertencem à abertura. --></label>
+          <label for="usuario">Usuário:</label>
 
           <!--
            * Abertura <input>: recebe texto para "Nome completo".
@@ -353,9 +353,9 @@
              * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
              * correspondente à ação ou informação representada.
              -->
-            <ion-icon name="pencil-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-          <!-- Fechamento </button>: encerra o elemento identificado por class="conta-lapis". Não recebe atributos; eles pertencem à abertura. --></button>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="conta-linha-campo". Não recebe atributos; eles pertencem à abertura. --></div>
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
 
         <!--
          * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -373,7 +373,7 @@
            * - for="nome-tela": associa este label ao campo de id "nome-tela", fornecendo seu nome e
            * permitindo focá-lo pelo rótulo.
            -->
-          <label for="nome-tela">Nome de tela:<!-- Fechamento </label>: encerra o trecho "Nome de tela:". Não recebe atributos; eles pertencem à abertura. --></label>
+          <label for="nome-tela">Nome de tela:</label>
 
           <!--
            * Abertura <input>: recebe texto para "Nome social / Apelido".
@@ -424,9 +424,9 @@
              * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
              * correspondente à ação ou informação representada.
              -->
-            <ion-icon name="pencil-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-          <!-- Fechamento </button>: encerra o elemento identificado por class="conta-lapis". Não recebe atributos; eles pertencem à abertura. --></button>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="conta-linha-campo". Não recebe atributos; eles pertencem à abertura. --></div>
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
 
         <!--
          * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -444,7 +444,7 @@
            * - for="email": associa este label ao campo de id "email", fornecendo seu nome e
            * permitindo focá-lo pelo rótulo.
            -->
-          <label for="email">E-mail:<!-- Fechamento </label>: encerra o trecho "E-mail:". Não recebe atributos; eles pertencem à abertura. --></label>
+          <label for="email">E-mail:</label>
 
           <!--
            * Abertura <input>: recebe um endereço de e-mail com verificação nativa de formato.
@@ -490,9 +490,9 @@
              * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
              * correspondente à ação ou informação representada.
              -->
-            <ion-icon name="pencil-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-          <!-- Fechamento </button>: encerra o elemento identificado por class="conta-lapis". Não recebe atributos; eles pertencem à abertura. --></button>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="conta-linha-campo". Não recebe atributos; eles pertencem à abertura. --></div>
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
 
         <!--
          * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -510,7 +510,7 @@
            * - for="senha": associa este label ao campo de id "senha", fornecendo seu nome e
            * permitindo focá-lo pelo rótulo.
            -->
-          <label for="senha">Senha:<!-- Fechamento </label>: encerra o trecho "Senha:". Não recebe atributos; eles pertencem à abertura. --></label>
+          <label for="senha">Senha:</label>
 
           <!--
            * Abertura <input>: recebe a senha ocultando visualmente os caracteres digitados.
@@ -557,9 +557,9 @@
              * - name="pencil-outline": escolhe, no Ionicons, o desenho "pencil-outline"
              * correspondente à ação ou informação representada.
              -->
-            <ion-icon name="pencil-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-          <!-- Fechamento </button>: encerra o elemento identificado por class="conta-lapis". Não recebe atributos; eles pertencem à abertura. --></button>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="conta-linha-campo". Não recebe atributos; eles pertencem à abertura. --></div>
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+        </div>
 
         <!--
          * Abertura <button>: oferece a ação "Salvar alterações" com acionamento por ponteiro ou
@@ -571,7 +571,7 @@
          * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
          * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
          -->
-        <button type="submit" class="btn btn-confirmacao">Salvar alterações<!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
+        <button type="submit" class="btn btn-confirmacao">Salvar alterações</button>
 
         <!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe a confirmação ou
@@ -585,8 +585,8 @@
          * - role="status": identifica uma mensagem de estado que pode ser anunciada sem mover o
          * foco; não exibe nem oculta o elemento por si só.
          -->
-        <p class="conta-mensagem" id="mensagem" role="status"><!-- Fechamento </p>: encerra o elemento de id "mensagem". Não recebe atributos; eles pertencem à abertura. --></p>
-      <!-- Fechamento </form>: encerra o elemento de id "form-conta". Não recebe atributos; eles pertencem à abertura. --></form>
+        <p class="conta-mensagem" id="mensagem" role="status"></p>
+      </form>
 
       <!--
        * Abertura <hr>: marca uma mudança temática entre as áreas da conta.
@@ -603,7 +603,7 @@
        * Abertura <h2>: define um título de seção subordinado ao título principal: "Zona de Perigo".
        * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
        -->
-      <h2>Zona de Perigo<!-- Fechamento </h2>: encerra o trecho "Zona de Perigo". Não recebe atributos; eles pertencem à abertura. --></h2>
+      <h2>Zona de Perigo</h2>
       <!--
        * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
        * diferencia a orientação de cada área da conta.
@@ -611,7 +611,7 @@
        * Atributos e motivos:
        * - class="conta-descricao": "conta-descricao" diferencia a orientação de cada área da conta.
        -->
-      <p class="conta-descricao">Desativar completamente a sua conta<!-- Fechamento </p>: encerra o elemento identificado por class="conta-descricao". Não recebe atributos; eles pertencem à abertura. --></p>
+      <p class="conta-descricao">Desativar completamente a sua conta</p>
 
       <!--
        * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -626,7 +626,7 @@
          * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em negrito.
          * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
          -->
-        <strong>Desabilitar a sua conta EAS:<!-- Fechamento </strong>: encerra o trecho "Desabilitar a sua conta EAS:". Não recebe atributos; eles pertencem à abertura. --></strong>
+        <strong>Desabilitar a sua conta EAS:</strong>
         <!--
          * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
          * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
@@ -640,9 +640,9 @@
            * - href="#": é um destino provisório no próprio documento; não implementa visualização,
            * desativação ou exclusão de conta.
            -->
-          <a href="#">Desabilitar conta.<!-- Fechamento </a>: encerra o trecho "Desabilitar conta.". Não recebe atributos; eles pertencem à abertura. --></a><!-- Fechamento </span>: encerra o trecho "Caso deseje desabilitar sua conta EAS, acesse a página Desabilit…". Não recebe atributos; eles pertencem à abertura. --></span
+          <a href="#">Desabilitar conta.</a></span
         >
-      <!-- Fechamento </div>: encerra o elemento identificado por class="conta-perigo-linha". Não recebe atributos; eles pertencem à abertura. --></div>
+      </div>
       <!--
        * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
        * contexto, organiza os exemplos de desativação e exclusão.
@@ -656,7 +656,7 @@
          * Abertura <strong>: atribui importância ao trecho, além da apresentação usual em negrito.
          * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
          -->
-        <strong>Excluir sua conta EAS:<!-- Fechamento </strong>: encerra o trecho "Excluir sua conta EAS:". Não recebe atributos; eles pertencem à abertura. --></strong>
+        <strong>Excluir sua conta EAS:</strong>
         <!--
          * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco semântico.
          * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
@@ -670,10 +670,10 @@
            * - href="#": é um destino provisório no próprio documento; não implementa visualização,
            * desativação ou exclusão de conta.
            -->
-          <a href="#">Apagar conta.<!-- Fechamento </a>: encerra o trecho "Apagar conta.". Não recebe atributos; eles pertencem à abertura. --></a><!-- Fechamento </span>: encerra o trecho "Se quiser excluir sua conta EAS, você pode fazer isso na página…". Não recebe atributos; eles pertencem à abertura. --></span
+          <a href="#">Apagar conta.</a></span
         >
-      <!-- Fechamento </div>: encerra o elemento identificado por class="conta-perigo-linha". Não recebe atributos; eles pertencem à abertura. --></div>
-    <!-- Fechamento </main>: encerra o elemento identificado por class="conta". Não recebe atributos; eles pertencem à abertura. --></main>
+      </div>
+    </main>
 
     <!--
      * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
@@ -682,7 +682,7 @@
      * Atributos e motivos:
      * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
      -->
-    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="footer-container"></div>
 
     <!--
      * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
@@ -691,7 +691,7 @@
      * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
      * interações compartilhadas; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="assets/js/componente.js"></script>
 
     <!--
      * Abertura <script>: aplica a preferência de aparência e mantém o botão de tema sincronizado.
@@ -700,7 +700,7 @@
      * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
      * botão de tema sincronizado; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="assets/js/tema.js"></script>
 
     <!--
      * Abertura <script>: foca os campos pelos lápis e apresenta a confirmação local do perfil.
@@ -709,7 +709,7 @@
      * - src="assets/js/gerenciamento-conta.js": carrega o arquivo que foca os campos pelos lápis e
      * apresenta a confirmação local do perfil; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/gerenciamento-conta.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/gerenciamento-conta.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="assets/js/gerenciamento-conta.js"></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -723,7 +723,7 @@
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
+    ></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -737,6 +737,6 @@
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </body>: encerra o elemento identificado por class="page-details". Não recebe atributos; eles pertencem à abertura. --></body>
-<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>
+    ></script>
+  </body>
+</html>

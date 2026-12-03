@@ -62,7 +62,7 @@
      * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
      * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
      -->
-    <title>Equipe do evento | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+    <title>Equipe do evento | EAS</title>
     <!--
      * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
      *
@@ -155,7 +155,7 @@
      * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
      * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/tema.js"></script>
     <!--
      * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
      * login.
@@ -164,7 +164,7 @@
      * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
      * permissões e valida o formulário de login; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/autenticacao.js"></script>
     <!--
      * Abertura <script>: disponibiliza window.EASEventos para consulta, contexto e formatação dos
      * registros.
@@ -173,7 +173,7 @@
      * - src="../assets/js/eventos.js": carrega o arquivo que disponibiliza window.EASEventos para
      * consulta, contexto e formatação dos registros; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/eventos.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/eventos.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/eventos.js"></script>
     <!--
      * Abertura <script>: monta as consultas do painel conforme data-admin-pagina.
      *
@@ -183,8 +183,8 @@
      * - defer: adia a execução deste script externo até o HTML terminar de ser analisado, para seus
      * seletores encontrarem os elementos.
      -->
-    <script src="../assets/js/paginas-admin.js" defer></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/paginas-admin.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
+    <script src="../assets/js/paginas-admin.js" defer></script>
+  </head>
   <!--
    * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
    *
@@ -203,7 +203,7 @@
      * Atributos e motivos:
      * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
      -->
-    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="header-container"></div>
     <!--
      * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste contexto,
      * distribui menu e conteúdo em duas colunas, adaptadas no celular.
@@ -220,7 +220,7 @@
        * Atributos e motivos:
        * - id="painel-adm": é o ponto de montagem do menu compartilhado por paineladm.js.
        -->
-      <div id="painel-adm"><!-- Fechamento </div>: encerra o elemento de id "painel-adm". Não recebe atributos; eles pertencem à abertura. --></div>
+      <div id="painel-adm"></div>
       <!--
        * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação
        * compartilhada; identifica de forma estável a região principal da página.
@@ -258,8 +258,8 @@
            * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
            * contexto.
            -->
-          <p>Carregando informações…<!-- Fechamento </p>: encerra o trecho "Carregando informações…". Não recebe atributos; eles pertencem à abertura. --></p>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="eventos-estado". Não recebe atributos; eles pertencem à abertura. --></div>
+          <p>Carregando informações…</p>
+        </div>
         <!--
          * Abertura <noscript>: fornece uma orientação alternativa quando o JavaScript está
          * desativado.
@@ -270,8 +270,8 @@
            * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
            * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
            * contexto.
-           --><p>Ative o JavaScript para consultar as informações.<!-- Fechamento </p>: encerra o trecho "Ative o JavaScript para consultar as informações.". Não recebe atributos; eles pertencem à abertura. --></p></noscript
-        ><!-- Fechamento </noscript>: encerra a alternativa apresentada quando não há JavaScript. Não recebe atributos; eles pertencem à abertura. -->
+           --><p>Ative o JavaScript para consultar as informações.</p></noscript
+        >
         <!--
          * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
          * <main> para manter seus elementos reunidos.
@@ -312,7 +312,7 @@
            * Atributos e motivos:
            * - href="../index.html": direciona para o catálogo inicial de eventos; o caminho é
            * relativo à página atual.
-           --><a href="../index.html">Eventos<!-- Fechamento </a>: encerra o trecho "Eventos". Não recebe atributos; eles pertencem à abertura. --></a><!-- Fechamento </li>: encerra o trecho "Eventos". Não recebe atributos; eles pertencem à abertura. --></li>
+           --><a href="../index.html">Eventos</a></li>
               <!--
                * Abertura <li>: representa um item da lista que o contém.
                *
@@ -320,9 +320,9 @@
                * - aria-current="page": indica qual item representa a página atual, em vez de
                * tratá-lo como mais um destino equivalente.
                -->
-              <li aria-current="page">Equipe do evento<!-- Fechamento </li>: encerra o trecho "Equipe do evento". Não recebe atributos; eles pertencem à abertura. --></li>
-            <!-- Fechamento </ol>: encerra a lista ordenada de itens. Não recebe atributos; eles pertencem à abertura. --></ol>
-          <!-- Fechamento </nav>: encerra o elemento identificado por class="admin-breadcrumb". Não recebe atributos; eles pertencem à abertura. --></nav>
+              <li aria-current="page">Equipe do evento</li>
+            </ol>
+          </nav>
           <!--
            * Abertura <header>: introduz a página ou a região com título e informações iniciais;
            * neste contexto, alinha o título e a descrição da consulta administrativa.
@@ -344,7 +344,7 @@
                * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
                * contexto.
                -->
-              <h1>Equipe do evento<!-- Fechamento </h1>: encerra o trecho "Equipe do evento". Não recebe atributos; eles pertencem à abertura. --></h1>
+              <h1>Equipe do evento</h1>
               <!--
                * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
                * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
@@ -352,9 +352,9 @@
                -->
               <p>
                 Consulte os integrantes, as funções e os certificados da equipe.
-              <!-- Fechamento </p>: encerra o trecho "Consulte os integrantes, as funções e os certificados da equipe.". Não recebe atributos; eles pertencem à abertura. --></p>
-            <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
-          <!-- Fechamento </header>: encerra o elemento identificado por class="admin-header". Não recebe atributos; eles pertencem à abertura. --></header>
+              </p>
+            </div>
+          </header>
           <!--
            * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
            * padroniza o resumo e permite quebrar informações extensas; começa vazio para receber
@@ -366,7 +366,7 @@
            * - data-admin-resumo: é um marcador personalizado, sem efeito nativo de HTML; marca o
            * parágrafo onde paginas-admin.js escreve nome, período e local do evento.
            -->
-          <p class="evento-resumo" data-admin-resumo><!-- Fechamento </p>: encerra o elemento identificado por class="evento-resumo". Não recebe atributos; eles pertencem à abertura. --></p>
+          <p class="evento-resumo" data-admin-resumo></p>
           <!--
            * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o
            * destino das fichas, tabelas e indicadores criados por paginas-admin.js.
@@ -377,10 +377,10 @@
            * - id="admin-informacoes": é o destino das fichas, tabelas e indicadores criados por
            * paginas-admin.js.
            -->
-          <div class="admin-consulta-paineis" id="admin-informacoes"><!-- Fechamento </div>: encerra o elemento de id "admin-informacoes". Não recebe atributos; eles pertencem à abertura. --></div>
-        <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
-      <!-- Fechamento </main>: encerra o elemento de id "conteudo-principal". Não recebe atributos; eles pertencem à abertura. --></main>
-    <!-- Fechamento </div>: encerra o elemento identificado por class="admin-layout". Não recebe atributos; eles pertencem à abertura. --></div>
+          <div class="admin-consulta-paineis" id="admin-informacoes"></div>
+        </div>
+      </main>
+    </div>
 
     <!--
      * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
@@ -389,7 +389,7 @@
      * Atributos e motivos:
      * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
      -->
-    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="footer-container"></div>
     <!--
      * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
      *
@@ -397,7 +397,7 @@
      * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
      * as interações compartilhadas; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/componente.js"></script>
     <!--
      * Abertura <script>: monta o menu do painel, aplica permissões e destaca a página atual.
      *
@@ -405,7 +405,7 @@
      * - src="../assets/js/paineladm.js": carrega o arquivo que monta o menu do painel, aplica
      * permissões e destaca a página atual; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/paineladm.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/paineladm.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/paineladm.js"></script>
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
      *
@@ -418,7 +418,7 @@
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
+    ></script>
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
      *
@@ -431,6 +431,6 @@
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </body>: encerra o elemento identificado por class="page-details page-admin page-gerenciamento-equipe". Não recebe atributos; eles pertencem à abertura. --></body>
-<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>
+    ></script>
+  </body>
+</html>

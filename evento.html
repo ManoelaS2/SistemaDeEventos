@@ -60,7 +60,7 @@
      * de evento atualizam esse texto após a consulta.
      * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
      -->
-    <title>Sobre o evento | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+    <title>Sobre o evento | EAS</title>
 
     <!--
      * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
@@ -143,7 +143,7 @@
      * - src="assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e mantém o
      * botão de tema sincronizado; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="assets/js/tema.js"></script>
     <!--
      * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
      * login.
@@ -152,7 +152,7 @@
      * - src="assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
      * permissões e valida o formulário de login; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="assets/js/autenticacao.js"></script>
     <!--
      * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
      *
@@ -173,7 +173,7 @@
      * - src="assets/js/eventos.js": carrega o arquivo que disponibiliza window.EASEventos para
      * consulta, contexto e formatação dos registros; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/eventos.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/eventos.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="assets/js/eventos.js"></script>
     <!--
      * Abertura <script>: preenche o catálogo e as telas do participante conforme
      * data-eventos-pagina.
@@ -184,8 +184,8 @@
      * - defer: adia a execução deste script externo até o HTML terminar de ser analisado, para seus
      * seletores encontrarem os elementos.
      -->
-    <script src="assets/js/paginas-eventos.js" defer></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/paginas-eventos.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
+    <script src="assets/js/paginas-eventos.js" defer></script>
+  </head>
 
   <!--
    * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
@@ -204,7 +204,7 @@
      * Atributos e motivos:
      * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
      -->
-    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="header-container"></div>
 
     <!--
      * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
@@ -249,7 +249,7 @@
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
          * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
          -->
-        <p>Carregando dados do evento…<!-- Fechamento </p>: encerra o trecho "Carregando dados do evento…". Não recebe atributos; eles pertencem à abertura. --></p>
+        <p>Carregando dados do evento…</p>
         <!--
          * Abertura <button>: oferece a ação "Tentar novamente" com acionamento por ponteiro ou
          * teclado.
@@ -269,8 +269,8 @@
          -->
         <button class="btn btn-segundario" data-eventos-tentar type="button" hidden>
           Tentar novamente
-        <!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-segundario". Não recebe atributos; eles pertencem à abertura. --></button>
-      <!-- Fechamento </div>: encerra o elemento identificado por class="eventos-estado". Não recebe atributos; eles pertencem à abertura. --></div>
+        </button>
+      </div>
       <!--
        * Abertura <noscript>: fornece uma orientação alternativa quando o JavaScript está
        * desativado.
@@ -280,8 +280,8 @@
         ><!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo.
          * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
-         --><p>Ative o JavaScript para carregar os dados do evento.<!-- Fechamento </p>: encerra o trecho "Ative o JavaScript para carregar os dados do evento.". Não recebe atributos; eles pertencem à abertura. --></p></noscript
-      ><!-- Fechamento </noscript>: encerra a alternativa apresentada quando não há JavaScript. Não recebe atributos; eles pertencem à abertura. -->
+         --><p>Ative o JavaScript para carregar os dados do evento.</p></noscript
+      >
 
       <!--
        * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional dentro de
@@ -301,7 +301,7 @@
          * - class="pagina-evento-titulo": "pagina-evento-titulo" apresenta o título da consulta
          * pública do evento.
          -->
-        <h1 class="pagina-evento-titulo">Sobre o evento<!-- Fechamento </h1>: encerra o elemento identificado por class="pagina-evento-titulo". Não recebe atributos; eles pertencem à abertura. --></h1>
+        <h1 class="pagina-evento-titulo">Sobre o evento</h1>
         <!--
          * Abertura <article>: delimita uma unidade de conteúdo que pode ser compreendida por si
          * mesma; neste contexto, aplica o fundo, os cantos e a estrutura visual de cartão.
@@ -341,7 +341,7 @@
             <h2
               class="cartao-titulo detalhe-evento-nome evento-titulo-dinamico"
               id="event-detail-name"
-            ><!-- Fechamento </h2>: encerra o elemento de id "event-detail-name". Não recebe atributos; eles pertencem à abertura. --></h2>
+            ></h2>
             <!--
              * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; recebe a descrição
              * do evento consultado; começa vazio para receber uma mensagem ou informação do
@@ -356,7 +356,7 @@
             <p
               class="cartao-descricao detalhe-evento-texto"
               id="evento-descricao"
-            ><!-- Fechamento </p>: encerra o elemento de id "evento-descricao". Não recebe atributos; eles pertencem à abertura. --></p>
+            ></p>
             <!--
              * Abertura <dl>: agrupa termos e seus valores ou descrições.
              *
@@ -365,8 +365,8 @@
              * adaptáveis.
              * - id="evento-ficha": recebe os pares de rótulos e valores da ficha do evento.
              -->
-            <dl class="evento-ficha" id="evento-ficha"><!-- Fechamento </dl>: encerra o elemento de id "evento-ficha". Não recebe atributos; eles pertencem à abertura. --></dl>
-          <!-- Fechamento </div>: encerra o elemento identificado por class="detalhe-evento-descricao". Não recebe atributos; eles pertencem à abertura. --></div>
+            <dl class="evento-ficha" id="evento-ficha"></dl>
+          </div>
           <!--
            * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
            * contexto, organiza capa e carrossel de palestrantes em coluna.
@@ -433,7 +433,7 @@
                  * - id="titulo-palestrantes": identifica o título e permite referenciá-lo por
                  * aria-labelledby quando associado a uma região.
                  -->
-                <h3 id="titulo-palestrantes">Palestrantes<!-- Fechamento </h3>: encerra o elemento de id "titulo-palestrantes". Não recebe atributos; eles pertencem à abertura. --></h3>
+                <h3 id="titulo-palestrantes">Palestrantes</h3>
                 <!--
                  * Abertura <button>: oferece a ação "Pausar troca automática de palestrantes" com
                  * acionamento por ponteiro ou teclado.
@@ -464,8 +464,8 @@
                   hidden
                 >
                   Pausar
-                <!-- Fechamento </button>: encerra o elemento de id "palestrantes-rotacao". Não recebe atributos; eles pertencem à abertura. --></button>
-              <!-- Fechamento </div>: encerra o elemento identificado por class="palestrantes-cabecalho". Não recebe atributos; eles pertencem à abertura. --></div>
+                </button>
+              </div>
               <!--
                * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; fornece a
                * orientação de teclado associada ao carrossel pelo script.
@@ -482,7 +482,7 @@
               <p class="texto-oculto" id="palestrantes-instrucoes" hidden>
                 Use as teclas esquerda e direita para alternar entre os
                 palestrantes.
-              <!-- Fechamento </p>: encerra o elemento de id "palestrantes-instrucoes". Não recebe atributos; eles pertencem à abertura. --></p>
+              </p>
               <!--
                * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
                * contexto, oculta as partes dos slides que ficam fora da janela.
@@ -511,8 +511,8 @@
                   id="evento-palestrantes"
                   aria-live="off"
                   aria-atomic="true"
-                ><!-- Fechamento </div>: encerra o elemento de id "evento-palestrantes". Não recebe atributos; eles pertencem à abertura. --></div>
-              <!-- Fechamento </div>: encerra o elemento identificado por class="palestrantes-janela". Não recebe atributos; eles pertencem à abertura. --></div>
+                ></div>
+              </div>
               <!--
                * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional;
                * permite ocultar a navegação quando não há vários perfis.
@@ -557,7 +557,7 @@
                   aria-controls="evento-palestrantes"
                 >
                   Anterior
-                <!-- Fechamento </button>: encerra o elemento de id "palestrante-anterior". Não recebe atributos; eles pertencem à abertura. --></button>
+                </button>
                 <!--
                  * Abertura <span>: agrupa uma parte do texto ou um símbolo sem criar um bloco
                  * semântico; recebe o número do perfil atual e o total de palestrantes.
@@ -571,7 +571,7 @@
                 <span
                   class="palestrantes-posicao"
                   id="palestrantes-posicao"
-                ><!-- Fechamento </span>: encerra o elemento de id "palestrantes-posicao". Não recebe atributos; eles pertencem à abertura. --></span>
+                ></span>
                 <!--
                  * Abertura <button>: oferece a ação "Próximo palestrante" com acionamento por
                  * ponteiro ou teclado.
@@ -598,10 +598,10 @@
                   aria-controls="evento-palestrantes"
                 >
                   Próximo
-                <!-- Fechamento </button>: encerra o elemento de id "palestrante-proximo". Não recebe atributos; eles pertencem à abertura. --></button>
-              <!-- Fechamento </div>: encerra o elemento de id "palestrantes-controles". Não recebe atributos; eles pertencem à abertura. --></div>
-            <!-- Fechamento </section>: encerra o elemento de id "palestrantes-carrossel". Não recebe atributos; eles pertencem à abertura. --></section>
-          <!-- Fechamento </div>: encerra o elemento identificado por class="detalhe-evento-midia". Não recebe atributos; eles pertencem à abertura. --></div>
+                </button>
+              </div>
+            </section>
+          </div>
           <!--
            * Abertura <section>: delimita uma seção temática identificada por um título; neste
            * contexto, faz a agenda ocupar a largura do cartão e separa-a da ficha.
@@ -625,7 +625,7 @@
              * - id="titulo-programacao-evento": identifica o título e permite referenciá-lo por
              * aria-labelledby quando associado a uma região.
              -->
-            <h2 id="titulo-programacao-evento">Programação do evento<!-- Fechamento </h2>: encerra o elemento de id "titulo-programacao-evento". Não recebe atributos; eles pertencem à abertura. --></h2>
+            <h2 id="titulo-programacao-evento">Programação do evento</h2>
             <!--
              * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; recebe
              * os botões de todos os dias e de cada data da agenda.
@@ -645,7 +645,7 @@
               id="programacao-dias"
               role="group"
               aria-label="Filtrar programação por dia"
-            ><!-- Fechamento </div>: encerra o elemento de id "programacao-dias". Não recebe atributos; eles pertencem à abertura. --></div>
+            ></div>
             <!--
              * Abertura <h3>: define o título de uma subseção ou grupo dentro de uma seção: "Agenda
              * completa".
@@ -653,7 +653,7 @@
              * Atributos e motivos:
              * - id="titulo-agenda": recebe Agenda completa ou a data escolhida pelo filtro.
              -->
-            <h3 id="titulo-agenda">Agenda completa<!-- Fechamento </h3>: encerra o elemento de id "titulo-agenda". Não recebe atributos; eles pertencem à abertura. --></h3>
+            <h3 id="titulo-agenda">Agenda completa</h3>
             <!--
              * Abertura <ol>: organiza itens como lista ordenada.
              *
@@ -672,8 +672,8 @@
               id="programacao-agenda"
               aria-label="Atividades do evento"
               aria-live="polite"
-            ><!-- Fechamento </ol>: encerra o elemento de id "programacao-agenda". Não recebe atributos; eles pertencem à abertura. --></ol>
-          <!-- Fechamento </section>: encerra o elemento identificado por class="detalhe-evento-programacao". Não recebe atributos; eles pertencem à abertura. --></section>
+            ></ol>
+          </section>
           <!--
            * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
            * contexto, alinha e permite quebrar os controles de uma mesma tarefa.
@@ -695,7 +695,7 @@
              * diretamente à seção #eventos; o caminho é relativo à página atual.
              -->
             <a class="btn btn-segundario" href="index.html#eventos"
-              >Voltar aos eventos<!-- Fechamento </a>: encerra o elemento identificado por class="btn btn-segundario". Não recebe atributos; eles pertencem à abertura. --></a
+              >Voltar aos eventos</a
             >
             <!--
              * Abertura <a>: oferece navegação por link quando possui um destino href.
@@ -708,12 +708,12 @@
              * preserva o parâmetro evento quando existe contexto selecionado.
              -->
             <a class="btn btn-confirmacao" href="inscricao-atividade-evento.html"
-              >Inscrever-se<!-- Fechamento </a>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></a
+              >Inscrever-se</a
             >
-          <!-- Fechamento </div>: encerra o elemento identificado por class="grupo-acoes grupo-acoes--evento". Não recebe atributos; eles pertencem à abertura. --></div>
-        <!-- Fechamento </article>: encerra o elemento identificado por class="cartao grade cartao--detalhe-evento". Não recebe atributos; eles pertencem à abertura. --></article>
-      <!-- Fechamento </div>: encerra o agrupamento iniciado pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></div>
-    <!-- Fechamento </main>: encerra o elemento de id "conteudo-principal". Não recebe atributos; eles pertencem à abertura. --></main>
+          </div>
+        </article>
+      </div>
+    </main>
 
     <!--
      * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
@@ -722,7 +722,7 @@
      * Atributos e motivos:
      * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
      -->
-    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="footer-container"></div>
 
     <!--
      * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
@@ -731,7 +731,7 @@
      * - src="assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra as
      * interações compartilhadas; o caminho é relativo a esta página.
      -->
-    <script src="assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="assets/js/componente.js"></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -745,7 +745,7 @@
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
+    ></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -759,6 +759,6 @@
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </body>: encerra o elemento identificado por class="page-details page-evento". Não recebe atributos; eles pertencem à abertura. --></body>
-<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>
+    ></script>
+  </body>
+</html>

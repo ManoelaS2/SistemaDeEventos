@@ -59,7 +59,7 @@
      * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
      * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
      -->
-    <title>Verificar código | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+    <title>Verificar código | EAS</title>
 
     <!--
      * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
@@ -130,7 +130,7 @@
      * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
      * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/tema.js"></script>
     <!--
      * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
      * login.
@@ -139,8 +139,8 @@
      * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
      * permissões e valida o formulário de login; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
+    <script src="../assets/js/autenticacao.js"></script>
+  </head>
 
   <!--
    * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
@@ -160,7 +160,7 @@
      * Atributos e motivos:
      * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
      -->
-    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="header-container"></div>
 
     <!--
      * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
@@ -209,8 +209,8 @@
            * - name="mail-unread-outline": escolhe, no Ionicons, o desenho "mail-unread-outline"
            * correspondente à ação ou informação representada.
            -->
-          <ion-icon name="mail-unread-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="avatar avatar--acesso". Não recebe atributos; eles pertencem à abertura. --></div>
+          <ion-icon name="mail-unread-outline"></ion-icon>
+        </div>
 
         <!--
          * Abertura <h1>: define o título principal do conteúdo da página: "Enviamos um código para
@@ -232,8 +232,8 @@
            * - class="email-enviado": "email-enviado" mostra o endereço mascarado em linha própria e
            * permite quebra de texto.
            -->
-          <span class="email-enviado">xx*@gmail.com<!-- Fechamento </span>: encerra o elemento identificado por class="email-enviado". Não recebe atributos; eles pertencem à abertura. --></span>
-        <!-- Fechamento </h1>: encerra o elemento de id "titulo-verificacao". Não recebe atributos; eles pertencem à abertura. --></h1>
+          <span class="email-enviado">xx*@gmail.com</span>
+        </h1>
 
         <!--
          * Abertura <form>: agrupa os quatro dígitos e apenas encaminha à página inicial.
@@ -267,7 +267,7 @@
              * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu
              * contexto.
              -->
-            <legend>Digite o código para redefinir sua senha.<!-- Fechamento </legend>: encerra o trecho "Digite o código para redefinir sua senha.". Não recebe atributos; eles pertencem à abertura. --></legend>
+            <legend>Digite o código para redefinir sua senha.</legend>
             <!--
              * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
              * contexto, organiza os quatro dígitos em uma grade centralizada.
@@ -429,8 +429,8 @@
                 aria-label="Quarto dígito"
                 required
               />
-            <!-- Fechamento </div>: encerra o elemento identificado por class="grupo-codigo". Não recebe atributos; eles pertencem à abertura. --></div>
-          <!-- Fechamento </fieldset>: encerra o elemento identificado por class="grupo-verificacao". Não recebe atributos; eles pertencem à abertura. --></fieldset>
+            </div>
+          </fieldset>
 
           <!--
            * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; neste
@@ -458,8 +458,8 @@
                * - href="recuperar-senha.html": direciona para a recuperação visual, que não envia
                * e-mail; o caminho é relativo à página atual.
                -->
-              <a href="recuperar-senha.html">Atualizar e-mail<!-- Fechamento </a>: encerra o trecho "Atualizar e-mail". Não recebe atributos; eles pertencem à abertura. --></a>
-            <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar". Não recebe atributos; eles pertencem à abertura. --></p>
+              <a href="recuperar-senha.html">Atualizar e-mail</a>
+            </p>
             <!--
              * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
              * diferencia informações complementares e seus links.
@@ -477,9 +477,9 @@
                * - href="recuperar-senha.html": direciona para a recuperação visual, que não envia
                * e-mail; o caminho é relativo à página atual.
                -->
-              <a href="recuperar-senha.html">Reenviar código<!-- Fechamento </a>: encerra o trecho "Reenviar código". Não recebe atributos; eles pertencem à abertura. --></a>
-            <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar". Não recebe atributos; eles pertencem à abertura. --></p>
-          <!-- Fechamento </div>: encerra o elemento identificado por class="opcoes-codigo". Não recebe atributos; eles pertencem à abertura. --></div>
+              <a href="recuperar-senha.html">Reenviar código</a>
+            </p>
+          </div>
 
           <!--
            * Abertura <button>: oferece a ação "Verificar" com acionamento por ponteiro ou teclado.
@@ -490,8 +490,8 @@
            * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
            * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
            -->
-          <button type="submit" class="btn btn-confirmacao">Verificar<!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
-        <!-- Fechamento </form>: encerra o elemento de id "form-verificar-codigo". Não recebe atributos; eles pertencem à abertura. --></form>
+          <button type="submit" class="btn btn-confirmacao">Verificar</button>
+        </form>
 
         <!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
@@ -511,8 +511,8 @@
            * - href="../informacoes.html#contato": direciona para as informações institucionais,
            * diretamente à seção #contato; o caminho é relativo à página atual.
            -->
-          <a href="../informacoes.html#contato">Fale conosco<!-- Fechamento </a>: encerra o trecho "Fale conosco". Não recebe atributos; eles pertencem à abertura. --></a>
-        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-auxiliar suporte-acesso". Não recebe atributos; eles pertencem à abertura. --></p>
+          <a href="../informacoes.html#contato">Fale conosco</a>
+        </p>
         <!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
          * diferencia o aviso sobre os limites da demonstração.
@@ -523,9 +523,9 @@
          -->
         <p class="texto-prototipo">
           Protótipo: o código não é validado nesta versão.
-        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-prototipo". Não recebe atributos; eles pertencem à abertura. --></p>
-      <!-- Fechamento </section>: encerra o elemento identificado por class="cartao cartao--acesso cartao--verificacao". Não recebe atributos; eles pertencem à abertura. --></section>
-    <!-- Fechamento </main>: encerra o elemento de id "section-verificar-codigo". Não recebe atributos; eles pertencem à abertura. --></main>
+        </p>
+      </section>
+    </main>
 
     <!--
      * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
@@ -534,7 +534,7 @@
      * Atributos e motivos:
      * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
      -->
-    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="footer-container"></div>
 
     <!--
      * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
@@ -543,7 +543,7 @@
      * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
      * as interações compartilhadas; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/componente.js"></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -557,7 +557,7 @@
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
+    ></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -571,6 +571,6 @@
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </body>: encerra o elemento identificado por class="page-acesso page-verificar-codigo". Não recebe atributos; eles pertencem à abertura. --></body>
-<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>
+    ></script>
+  </body>
+</html>

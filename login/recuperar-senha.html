@@ -59,7 +59,7 @@
      * Abertura <title>: define o nome da página na aba, no histórico e nos favoritos.
      * Sem atributos: a função semântica ou o agrupamento vem da própria tag e de seu contexto.
      -->
-    <title>Recuperar senha | EAS</title><!-- Fechamento </title>: encerra o texto do título da aba, sem incluir este comentário no título. Não recebe atributos; eles pertencem à abertura. -->
+    <title>Recuperar senha | EAS</title>
 
     <!--
      * Abertura <link>: associa uma folha de estilos à página para compor sua apresentação.
@@ -130,7 +130,7 @@
      * - src="../assets/js/tema.js": carrega o arquivo que aplica a preferência de aparência e
      * mantém o botão de tema sincronizado; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/tema.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/tema.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/tema.js"></script>
     <!--
      * Abertura <script>: restaura a conta da aba, confere permissões e valida o formulário de
      * login.
@@ -139,8 +139,8 @@
      * - src="../assets/js/autenticacao.js": carrega o arquivo que restaura a conta da aba, confere
      * permissões e valida o formulário de login; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/autenticacao.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/autenticacao.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </head>: encerra a região de metadados e dependências da página. Não recebe atributos; eles pertencem à abertura. --></head>
+    <script src="../assets/js/autenticacao.js"></script>
+  </head>
 
   <!--
    * Abertura <body>: contém a interface apresentada e seus pontos de montagem.
@@ -160,7 +160,7 @@
      * Atributos e motivos:
      * - id="header-container": é o ponto de montagem do cabeçalho e o alvo observado por tema.js.
      -->
-    <div id="header-container"><!-- Fechamento </div>: encerra o elemento de id "header-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="header-container"></div>
 
     <!--
      * Abertura <main>: identifica o conteúdo principal, distinguindo-o da navegação compartilhada;
@@ -208,8 +208,8 @@
            * - name="lock-closed-outline": escolhe, no Ionicons, o desenho "lock-closed-outline"
            * correspondente à ação ou informação representada.
            -->
-          <ion-icon name="lock-closed-outline"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
-        <!-- Fechamento </div>: encerra o elemento identificado por class="avatar avatar--acesso". Não recebe atributos; eles pertencem à abertura. --></div>
+          <ion-icon name="lock-closed-outline"></ion-icon>
+        </div>
 
         <!--
          * Abertura <h1>: define o título principal do conteúdo da página: "Recuperar senha".
@@ -220,7 +220,7 @@
          * - id="titulo-recuperacao": identifica o título e permite referenciá-lo por
          * aria-labelledby quando associado a uma região.
          -->
-        <h1 class="titulo-acesso" id="titulo-recuperacao">Recuperar senha<!-- Fechamento </h1>: encerra o elemento de id "titulo-recuperacao". Não recebe atributos; eles pertencem à abertura. --></h1>
+        <h1 class="titulo-acesso" id="titulo-recuperacao">Recuperar senha</h1>
         <!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto, limita
          * a largura e diferencia a orientação de acesso.
@@ -232,7 +232,7 @@
         <p class="mensagem-acesso">
           Esqueceu sua senha? Sem problemas. Digite o e-mail cadastrado na sua
           conta e enviaremos um link para redefinir sua senha.
-        <!-- Fechamento </p>: encerra o elemento identificado por class="mensagem-acesso". Não recebe atributos; eles pertencem à abertura. --></p>
+        </p>
 
         <!--
          * Abertura <form>: representa a solicitação visual que encaminha à tela de código, sem
@@ -275,7 +275,7 @@
              * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
              * repetir o nome já fornecido pelo controle ou texto.
              -->
-            <ion-icon name="person-add-outline" aria-hidden="true"><!-- Fechamento </ion-icon>: encerra a região iniciada pela abertura correspondente. Não recebe atributos; eles pertencem à abertura. --></ion-icon>
+            <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
             <!--
              * Abertura <label>: fornece o nome de um campo e facilita seu foco pelo texto do
              * rótulo.
@@ -286,7 +286,7 @@
              * - class="texto-oculto": "texto-oculto" oculta visualmente o texto mantendo seu acesso
              * por tecnologias assistivas.
              -->
-            <label for="campo-email" class="texto-oculto">E-mail<!-- Fechamento </label>: encerra o elemento identificado por class="texto-oculto". Não recebe atributos; eles pertencem à abertura. --></label>
+            <label for="campo-email" class="texto-oculto">E-mail</label>
 
             <!--
              * Abertura <input>: recebe um endereço de e-mail com verificação nativa de formato.
@@ -315,7 +315,7 @@
               autocomplete="email"
               required
             />
-          <!-- Fechamento </div>: encerra o elemento identificado por class="campo-linha". Não recebe atributos; eles pertencem à abertura. --></div>
+          </div>
           <!--
            * Abertura <button>: oferece a ação "Enviar link" com acionamento por ponteiro ou
            * teclado.
@@ -326,8 +326,8 @@
            * - class="btn btn-confirmacao": "btn" aplica tamanho, alinhamento e formato comuns aos
            * botões e links de ação; "btn-confirmacao" destaca visualmente a ação principal.
            -->
-          <button type="submit" class="btn btn-confirmacao">Enviar link<!-- Fechamento </button>: encerra o elemento identificado por class="btn btn-confirmacao". Não recebe atributos; eles pertencem à abertura. --></button>
-        <!-- Fechamento </form>: encerra o elemento de id "form-recuperar-senha". Não recebe atributos; eles pertencem à abertura. --></form>
+          <button type="submit" class="btn btn-confirmacao">Enviar link</button>
+        </form>
 
         <!--
          * Abertura <a>: oferece navegação por link quando possui um destino href.
@@ -345,8 +345,8 @@
            * - aria-hidden="true": retira este símbolo ou enfeite da leitura assistiva para não
            * repetir o nome já fornecido pelo controle ou texto.
            -->
-          <span aria-hidden="true">&larr;<!-- Fechamento </span>: encerra o trecho "←". Não recebe atributos; eles pertencem à abertura. --></span> Voltar para o login
-        <!-- Fechamento </a>: encerra o elemento identificado por class="link-retorno". Não recebe atributos; eles pertencem à abertura. --></a>
+          <span aria-hidden="true">&larr;</span> Voltar para o login
+        </a>
         <!--
          * Abertura <p>: organiza uma mensagem ou explicação como parágrafo; neste contexto,
          * diferencia o aviso sobre os limites da demonstração.
@@ -358,9 +358,9 @@
         <p class="texto-prototipo">
           Protótipo: o formulário apenas abre a tela de verificação; nenhum
           e-mail é enviado.
-        <!-- Fechamento </p>: encerra o elemento identificado por class="texto-prototipo". Não recebe atributos; eles pertencem à abertura. --></p>
-      <!-- Fechamento </section>: encerra o elemento identificado por class="cartao cartao--acesso cartao--recuperacao". Não recebe atributos; eles pertencem à abertura. --></section>
-    <!-- Fechamento </main>: encerra o elemento de id "section-recuperar-senha". Não recebe atributos; eles pertencem à abertura. --></main>
+        </p>
+      </section>
+    </main>
 
     <!--
      * Abertura <div>: agrupa elementos sem atribuir uma seção semântica adicional; é o ponto de
@@ -369,7 +369,7 @@
      * Atributos e motivos:
      * - id="footer-container": é o ponto de montagem de includes/footer.html em componente.js.
      -->
-    <div id="footer-container"><!-- Fechamento </div>: encerra o elemento de id "footer-container". Não recebe atributos; eles pertencem à abertura. --></div>
+    <div id="footer-container"></div>
 
     <!--
      * Abertura <script>: busca cabeçalho e rodapé e registra as interações compartilhadas.
@@ -378,7 +378,7 @@
      * - src="../assets/js/componente.js": carrega o arquivo que busca cabeçalho e rodapé e registra
      * as interações compartilhadas; o caminho é relativo a esta página.
      -->
-    <script src="../assets/js/componente.js"></script><!-- Fechamento </script>: encerra a declaração do script "../assets/js/componente.js". Não recebe atributos; eles pertencem à abertura. -->
+    <script src="../assets/js/componente.js"></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -392,7 +392,7 @@
     <script
       type="module"
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js". Não recebe atributos; eles pertencem à abertura. -->
+    ></script>
 
     <!--
      * Abertura <script>: carrega a biblioteca que registra os elementos ion-icon da interface.
@@ -406,6 +406,6 @@
     <script
       nomodule
       src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
-    ></script><!-- Fechamento </script>: encerra a declaração do script "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js". Não recebe atributos; eles pertencem à abertura. -->
-  <!-- Fechamento </body>: encerra o elemento identificado por class="page-acesso page-recuperar-senha". Não recebe atributos; eles pertencem à abertura. --></body>
-<!-- Fechamento </html>: encerra o documento HTML. Não recebe atributos; eles pertencem à abertura. --></html>
+    ></script>
+  </body>
+</html>
